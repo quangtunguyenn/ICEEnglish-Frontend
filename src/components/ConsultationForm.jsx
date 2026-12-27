@@ -1,4 +1,5 @@
 import { useId, useRef, useState } from "react";
+import { ArrowIcon } from "./ArrowIcon";
 import { createConsultationRequest, getApiErrorMessage } from "../services/api";
 import { validateConsultation } from "../utils/consultationValidation";
 import "./ConsultationForm.css";
@@ -74,7 +75,7 @@ export function ConsultationForm() {
         </label>
       </fieldset>
 
-      <button disabled={pending} type="submit">{pending ? "Đang gửi..." : "Gửi thông tin tư vấn"} <span aria-hidden="true">→</span></button>
+      <button disabled={pending} type="submit">{pending ? "Đang gửi..." : "Gửi thông tin tư vấn"} <span aria-hidden="true"><ArrowIcon direction="right" /></span></button>
 
       <dialog
         aria-describedby={dialogDescriptionId}

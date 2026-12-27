@@ -247,7 +247,15 @@ export function ExamResultPage({ resultOverride, returnTo, returnLabel }) {
       <ResultOverview
         backLabel={backLabel}
         backTo={backTo}
-        description={<>{result.examTitle || (isHomework ? 'Bài tập video' : isMock ? 'Bài thi thử' : 'Bài luyện đề')} · Nộp lúc: {resultOverride ? formatPracticeSubmissionDate(result.submittedAt) : formatDate(result.submittedAt)}</>}
+        description={
+          <>
+            {result.examTitle || (isHomework ? 'Bài tập video' : isMock ? 'Bài thi thử' : 'Bài luyện đề')}
+            {' · '}
+            <span className="whitespace-nowrap">
+              Nộp lúc: <time dateTime={result.submittedAt}>{resultOverride ? formatPracticeSubmissionDate(result.submittedAt) : formatDate(result.submittedAt)}</time>
+            </span>
+          </>
+        }
         eyebrow={isHomework ? 'Bài tập video' : isMock ? 'Thi thử' : 'Luyện đề'}
         stats={[
           { label: 'Điểm số', value: result.score ?? '—', caption: percentage == null ? null : `${percentage}% câu trả lời đúng`, primary: true },

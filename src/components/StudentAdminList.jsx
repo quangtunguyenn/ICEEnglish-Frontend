@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { getAdminStudents, getApiErrorMessage, setStudentActive } from '../services/api'
+import { deleteStudent, getAdminStudents, getApiErrorMessage, setStudentActive } from '../services/api'
 
 const button = 'rounded-lg bg-slate-900 px-4 py-2 text-sm font-bold text-white hover:bg-slate-700 disabled:opacity-50'
 const field = 'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-normal'
@@ -68,6 +68,26 @@ export function StudentAdminList({ created }) {
     }
   }
 
+  async function removeStudent(student) {
+    if (busyRef.current) return
+    const confirmation = window.prompt(`Xóa vĩnh viễn học sinh ${student.username}, toàn bộ bài làm và từ vựng yêu thích? Không thể hoàn tác.\nNhập chính xác tên đăng nhập để xác nhận:`)
+    if (confirmation !== student.username) return
+    busyRef.current = true
+    setBusy(true)
+    setActionError('')
+    setNotice('')
+    try {
+      await deleteStudent(student.id)
+      setNotice(`Đã xóa vĩnh viễn học sinh ${student.username}.`)
+      setRevision((value) => value + 1)
+    } catch (error) {
+      setActionError(studentError(error, 'Không thể xóa học sinh. Vui lòng thử lại.'))
+    } finally {
+      busyRef.current = false
+      setBusy(false)
+    }
+  }
+
   return (
     <section aria-label="Danh sách học sinh">
       <form className="flex flex-wrap items-end gap-3 rounded-xl bg-white p-5" onSubmit={applyFilters}>
@@ -103,7 +123,7 @@ export function StudentAdminList({ created }) {
                   <td className="p-3"><details><summary className="cursor-pointer font-semibold text-cyan-700">Xem thông tin</summary><p className="mt-2">IRN: {student.studentIrn ?? '—'}</p><p className="mt-1">Mật khẩu luyện tập: {student.passwordMock ?? '—'}</p></details></td>
                   <td className="p-3">{student.createdAt?.replace('T', ' ') ?? '—'}</td>
                   <td className="p-3">{student.isActive ? 'Đang hoạt động' : 'Đã vô hiệu hóa'}</td>
-                  <td className="p-3"><button aria-label={`${student.isActive ? 'Vô hiệu hóa' : 'Kích hoạt'} ${student.username}`} className={button} disabled={busy} onClick={() => changeStatus(student)} type="button">{student.isActive ? 'Vô hiệu hóa' : 'Kích hoạt'}</button></td>
+                  <td className="p-3"><div className="flex flex-wrap gap-2"><button aria-label={`${student.isActive ? 'Vô hiệu hóa' : 'Kích hoạt'} ${student.username}`} className={button} disabled={busy} onClick={() => changeStatus(student)} type="button">{student.isActive ? 'Vô hiệu hóa' : 'Kích hoạt'}</button><button aria-label={`Xóa vĩnh viễn ${student.username}`} className="rounded-lg bg-red-700 px-4 py-2 text-sm font-bold text-white hover:bg-red-800 disabled:opacity-50" disabled={busy} onClick={() => removeStudent(student)} type="button">Xóa vĩnh viễn</button></div></td>
                 </tr>
               ))}</tbody>
             </table>

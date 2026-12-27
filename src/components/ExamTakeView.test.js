@@ -61,6 +61,7 @@ test('shows tracking and submission errors for mock exams without treating the c
   assert.match(html, /Thử lại/)
   assert.match(html, /Không thể nộp bài/)
   assert.match(html, /hệ thống sẽ kiểm tra thời hạn/)
+  assert.match(html, /đang được tự động nộp/)
   assert.doesNotMatch(html, /disabled=""[^>]*>Lưu/)
   const unavailable = renderExam(false, true, false, { timerUnavailable: true, remainingSeconds: 0 })
   assert.match(unavailable, /Không khả dụng/)
@@ -74,7 +75,7 @@ test('shows the server start date in Vietnam time', () => {
 
 test('does not display the fullscreen gate while submission is in progress', () => {
   const html = renderExam(false, true, true)
-  assert.match(html, /Đang nộp/)
+  assert.match(html, /Đang nộp/i)
   assert.doesNotMatch(html, /Bắt đầu toàn màn hình/)
   assert.match(html, /<label[^>]*cursor-not-allowed[^>]*><input[^>]*disabled=""/)
   assert.match(renderExam(false, true), /<label[^>]*cursor-pointer[^>]*><input/)
@@ -85,7 +86,7 @@ for (const isMock of [false, true]) {
     const guest = renderExam(true, isMock)
     const student = renderExam(false, isMock)
     for (const html of [guest, student]) {
-      for (const label of ['Quay lại', 'Tiếp theo', 'Lưu', 'Nộp bài', 'Bắt đầu làm bài', 'Bắt đầu toàn màn hình']) {
+      for (const label of ['Quay lại', 'Tiếp theo', 'Lưu', 'NỘP BÀI', 'Bắt đầu làm bài', 'Bắt đầu toàn màn hình']) {
         assert.ok(html.includes(label), `Missing ${label}`)
       }
       assert.match(html, /role="dialog"/)
@@ -99,12 +100,12 @@ for (const isMock of [false, true]) {
       assert.doesNotMatch(html, /⊟|⊞|▤/)
     }
     if (isMock) {
-      assert.match(guest, /thời hạn nộp được máy chủ xác thực/)
+      assert.match(guest, /01:40/)
       assert.match(guest, /role="timer"/)
-      assert.ok(guest.indexOf('Nộp bài') < guest.indexOf('Quay lại'))
+      assert.ok(guest.indexOf('NỘP BÀI') < guest.indexOf('Quay lại'))
     } else {
       assert.doesNotMatch(guest, /role="timer"/)
-      assert.ok(guest.indexOf('Nộp bài') < guest.indexOf('Quay lại'))
+      assert.ok(guest.indexOf('NỘP BÀI') < guest.indexOf('Quay lại'))
     }
   })
 }
@@ -116,6 +117,23 @@ test('does not show a fullscreen prompt when the browser is already fullscreen',
   try {
     const html = renderExam(false, true)
     assert.doesNotMatch(html, /Bắt đầu toàn màn hình/)
+  } finally {
+    if (originalDocument === undefined) delete globalThis.document
+    else globalThis.document = originalDocument
+  }
+})
+
+test('offers normal exam entry when fullscreen is unavailable', () => {
+  const originalDocument = globalThis.document
+  globalThis.document = { fullscreenElement: null, documentElement: {} }
+
+  try {
+    for (const isMock of [false, true]) {
+      const html = renderExam(true, isMock)
+      assert.match(html, /Trình duyệt không hỗ trợ toàn màn hình/)
+      assert.match(html, /hệ thống sẽ cảnh báo nếu bạn rời khỏi trang/)
+      assert.doesNotMatch(html, /Bắt đầu toàn màn hình|Bạn đã thoát khỏi/)
+    }
   } finally {
     if (originalDocument === undefined) delete globalThis.document
     else globalThis.document = originalDocument

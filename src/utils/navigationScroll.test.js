@@ -1,12 +1,22 @@
 import assert from 'node:assert/strict'
 import { after, test } from 'node:test'
-import { scrollCurrentPageLinkToTop, scrollExamQuestionIntoView } from './navigationScroll.js'
+import {
+  disableBrowserScrollRestoration,
+  scrollCurrentPageLinkToTop,
+  scrollExamQuestionIntoView,
+} from './navigationScroll.js'
 
 const originalWindow = globalThis.window
 
 after(() => {
   if (originalWindow === undefined) delete globalThis.window
   else globalThis.window = originalWindow
+})
+
+test('disables native scroll restoration so reload cannot restore an old position later', () => {
+  const history = { scrollRestoration: 'auto' }
+  disableBrowserScrollRestoration(history)
+  assert.equal(history.scrollRestoration, 'manual')
 })
 
 test('selecting the current navigation page returns to the top', () => {

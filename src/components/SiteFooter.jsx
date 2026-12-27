@@ -4,7 +4,7 @@ import { scrollCurrentPageLinkToTop } from "../utils/navigationScroll";
 const currentYear = new Date().getFullYear();
 
 // Điền thông tin chính thức tại đây khi ICE công bố.
-const CONTACT = { phone: "0355 06 2416", additionalPhone: "0327 357 150", email: "contact@iceenglish.com" };
+const CONTACT = { phone: "0356 002 416", additionalPhone: "0327 357 150", email: "contact@iceenglish.com" };
 const SOCIAL_LINKS = [
   {
     name: "Facebook",

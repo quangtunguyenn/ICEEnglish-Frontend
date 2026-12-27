@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ArrowIcon } from "../components/ArrowIcon";
 import { useMarketingMotion } from "../hooks/useMarketingMotion";
 import "./MasterclassPage.css";
 
@@ -70,9 +71,9 @@ export function MasterclassPage() {
             </p>
             <div className="masterclass-actions">
               <a className="masterclass-button masterclass-button--gold" href="#gia-tri">
-                Khám phá khóa học <span aria-hidden="true">↓</span>
+                Khám phá khóa học <span aria-hidden="true"><ArrowIcon direction="down" /></span>
               </a>
-              <Link className="masterclass-text-link" to="/#tu-van">Trao đổi cùng ICE <span aria-hidden="true">↗</span></Link>
+              <Link className="masterclass-text-link" to="/#tu-van">Trao đổi cùng ICE <span aria-hidden="true"><ArrowIcon /></span></Link>
             </div>
           </div>
           <aside aria-label="Thông tin khóa học" className="masterclass-price-card" data-page-float>
@@ -113,7 +114,7 @@ export function MasterclassPage() {
                   <ul className="masterclass-tags">
                     {feature.tags.map((tag) => <li key={tag}>{tag}</li>)}
                   </ul>
-                  <Link className="masterclass-feature-link" to={feature.link}>{feature.action} <span aria-hidden="true">↗</span></Link>
+                  <Link className="masterclass-feature-link" to={feature.link}>{feature.action} <span aria-hidden="true"><ArrowIcon /></span></Link>
                 </div>
                 <figure className="masterclass-feature-image">
                   <div className="masterclass-image-bar"><span aria-hidden="true">● ● ●</span> ICE ENGLISH</div>
@@ -162,7 +163,7 @@ export function MasterclassPage() {
             <p>Nếu bạn muốn tìm hiểu thêm về lộ trình, hãy chia sẻ mục tiêu của mình với ICE English.</p>
           </div>
           <Link className="masterclass-button masterclass-button--navy" to="/#tu-van">
-            Tìm hiểu tư vấn khóa học <span aria-hidden="true">↗</span>
+            Tìm hiểu tư vấn khóa học <span aria-hidden="true"><ArrowIcon /></span>
           </Link>
         </div>
       </section>

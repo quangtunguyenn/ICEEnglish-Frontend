@@ -132,6 +132,11 @@ export async function setStudentActive(id, isActive) {
   return data
 }
 
+export async function deleteStudent(id) {
+  const { status } = await api.delete(`/api/v1/admin/students/${encodeURIComponent(id)}`)
+  if (status !== 204) throw new Error('Không thể xác nhận học sinh đã bị xóa. Vui lòng tải lại danh sách.')
+}
+
 export async function createConsultationRequest(payload) {
   const { data, status } = await api.post('/api/v1/consultation-requests', payload, { skipAuth: true })
   if (status !== 201) throw new Error('Không thể xác nhận yêu cầu đã được lưu. Vui lòng liên hệ ICE English trước khi gửi lại.')

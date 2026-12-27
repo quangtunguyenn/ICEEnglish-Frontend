@@ -1,11 +1,13 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import { ArrowIcon } from '../components/ArrowIcon'
 import { ExamQuestion } from '../components/ExamQuestion'
 import { ExamIdentityBar } from '../components/ExamIdentityBar'
 import { ResultOverview } from '../components/ResultOverview'
 import { PassageViewer } from '../components/PassageViewer'
 import { SubmitConfirmationDialog } from '../components/SubmitConfirmationDialog'
 import { useExamTimer } from '../hooks/useExamTimer'
+import { useExamFullscreen } from '../hooks/useExamFullscreen'
 import { useGuestMode } from '../hooks/useGuestMode'
 import {
   getApiErrorMessage,
@@ -80,10 +82,8 @@ export function HomeworkPage() {
   const [answerLoading, setAnswerLoading] = useState(false)
   const [answerError, setAnswerError] = useState('')
   const [examStartedAt, setExamStartedAt] = useState('')
-  const [securityWarning, setSecurityWarning] = useState(false)
-  const [hasEnteredFullscreen, setHasEnteredFullscreen] = useState(false)
+  const { enterExam, fullscreenError, fullscreenUnavailable, hasStarted, securityWarning } = useExamFullscreen()
   const startRequestedForRef = useRef(null)
-  const fullscreenStartedRef = useRef(false)
   const questionRefs = useRef({})
   const candidate = useMemo(() => getExamCandidate(guest), [guest])
 
@@ -143,46 +143,6 @@ export function HomeworkPage() {
       scrollExamQuestionIntoView(questionRefs.current[question.id])
     }
   }, [activePart, activeQuestionIndex])
-
-  useEffect(() => {
-    function handleVisibilityChange() {
-      if (fullscreenStartedRef.current && (document.hidden || !document.fullscreenElement)) {
-        setSecurityWarning(true)
-      }
-    }
-
-    function handleFullscreenChange() {
-      if (document.fullscreenElement) {
-        fullscreenStartedRef.current = true
-        setHasEnteredFullscreen(true)
-        setSecurityWarning(false)
-      } else if (fullscreenStartedRef.current && !document.hidden) {
-        setSecurityWarning(true)
-      }
-    }
-
-    document.addEventListener('visibilitychange', handleVisibilityChange)
-    document.addEventListener('fullscreenchange', handleFullscreenChange)
-    return () => {
-      document.removeEventListener('visibilitychange', handleVisibilityChange)
-      document.removeEventListener('fullscreenchange', handleFullscreenChange)
-    }
-  }, [])
-
-  function enterFullscreen() {
-    if (!document.documentElement.requestFullscreen) {
-      setSecurityWarning(true)
-      return
-    }
-
-    document.documentElement.requestFullscreen()
-      .then(() => {
-        fullscreenStartedRef.current = true
-        setHasEnteredFullscreen(true)
-        setSecurityWarning(false)
-      })
-      .catch(() => setSecurityWarning(true))
-  }
 
   function goToQuestion(nextPartIndex, questionIndex) {
     const part = parts[nextPartIndex]
@@ -384,12 +344,12 @@ export function HomeworkPage() {
           onClick={() => setSubmitConfirmationOpen(true)}
           type="button"
         >
-          {submitting ? 'Đang nộp...' : 'NỘP BÀI'}
+          {submitting ? 'ĐANG NỘP...' : 'NỘP BÀI'}
         </button>
       </ExamIdentityBar>
       <div className="flex min-h-11 shrink-0 items-center border-b border-slate-200 bg-white px-4 py-2 text-xs [:fullscreen_&]:hidden">
         <button className="font-semibold text-blue-700 hover:underline" onClick={() => navigate('/video', { state: { selectedTitle: location.state?.title } })} type="button">
-          ← Video bài giảng
+          <ArrowIcon direction="left" /> Video bài giảng
         </button>
       </div>
       <main className="grid min-h-0 flex-1 grid-cols-1 divide-y divide-slate-300 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:divide-x lg:divide-y-0">
@@ -458,24 +418,30 @@ export function HomeworkPage() {
           unansweredCount={Math.max(0, questionItems.length - answeredCount)}
         />
       )}
-      {!submitting && (!hasEnteredFullscreen || securityWarning) && (
+      {!submitting && (!hasStarted || securityWarning || fullscreenError) && (
         <div aria-modal="true" className="fixed inset-0 z-60 flex items-center justify-center bg-slate-950/75 p-6 backdrop-blur-sm" role="dialog">
           <div className="w-full max-w-md rounded-xl bg-white p-6 text-center shadow-2xl">
             <h2 className="text-lg font-bold text-slate-900">
-              {securityWarning ? 'Vui lòng quay lại chế độ làm bài' : 'Bắt đầu làm bài tập'}
+              {fullscreenError ? 'Không thể bật toàn màn hình' : securityWarning ? 'Vui lòng quay lại chế độ làm bài' : 'Bắt đầu làm bài tập'}
             </h2>
             <p className="mt-2 text-sm text-slate-600">
-              {securityWarning
-                ? 'Bạn đã thoát khỏi chế độ khóa màn hình hoặc chuyển tab. Hãy quay lại toàn màn hình để tiếp tục làm bài.'
-                : 'Bài tập yêu cầu chế độ toàn màn hình. Nhấn nút bên dưới để bắt đầu.'}
+              {fullscreenError
+                ? 'Trình duyệt không thể bật toàn màn hình. Vui lòng kiểm tra quyền của trình duyệt và thử lại.'
+                : fullscreenUnavailable
+                  ? securityWarning
+                    ? 'Bạn đã rời khỏi trang làm bài. Hãy tiếp tục khi bạn đã sẵn sàng.'
+                    : 'Trình duyệt không hỗ trợ toàn màn hình. Bạn có thể làm bài bình thường; hệ thống sẽ cảnh báo nếu bạn rời khỏi trang.'
+                  : securityWarning
+                    ? 'Bạn đã thoát khỏi chế độ khóa màn hình hoặc chuyển tab. Hãy quay lại toàn màn hình để tiếp tục làm bài.'
+                    : 'Bài tập yêu cầu chế độ toàn màn hình. Nhấn nút bên dưới để bắt đầu.'}
             </p>
             <button
               autoFocus
               className="mt-5 rounded bg-blue-600 px-5 py-2 font-semibold text-white transition hover:bg-blue-700"
-              onClick={enterFullscreen}
+              onClick={enterExam}
               type="button"
             >
-              {securityWarning ? 'Tiếp tục làm bài' : 'Bắt đầu toàn màn hình'}
+              {securityWarning ? 'Tiếp tục làm bài' : fullscreenUnavailable ? 'Bắt đầu làm bài tập' : 'Bắt đầu toàn màn hình'}
             </button>
           </div>
         </div>

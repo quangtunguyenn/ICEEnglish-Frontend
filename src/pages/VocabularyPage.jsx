@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { ArrowIcon } from "../components/ArrowIcon";
 import { useConsultationInvite } from "../components/ConsultationInvite";
 import { FavoriteToast } from "../components/FavoriteToast";
 import { BrandPageIntro } from "../components/PageIntro";
@@ -1001,7 +1002,7 @@ export function VocabularyPage() {
                 className="flex max-h-[88dvh] w-full max-w-3xl flex-col overflow-hidden rounded-[1.75rem] border border-white/40 bg-white shadow-[0_32px_90px_-24px_rgba(2,12,30,0.75)]"
                 role="dialog"
               >
-                <header className="relative overflow-hidden bg-gradient-to-br from-ice-navy via-[#153866] to-[#081a33] px-6 py-6 text-white sm:px-8 sm:py-7">
+                <header className="relative shrink-0 overflow-hidden bg-gradient-to-br from-ice-navy via-[#153866] to-[#081a33] px-6 py-6 text-white sm:px-8 sm:py-7">
                   <span
                     aria-hidden="true"
                     className="absolute -right-12 -top-24 h-64 w-64 rounded-full bg-ice-gold/20 blur-3xl"
@@ -1036,7 +1037,7 @@ export function VocabularyPage() {
                       </button>
                     </div>
                   </div>
-                  <div className="relative mt-5 flex items-center gap-2 rounded-2xl border border-white/15 bg-white/10 px-3.5 py-2.5 ring-1 ring-black/5">
+                  <div className="relative mt-2 mb-1 flex items-center gap-2 rounded-2xl border border-white/15 bg-white/10 px-3.5 py-2.5 ring-1 ring-black/5">
                     <Icon
                       className="h-5 w-5 shrink-0 text-white/55"
                       name="search"
@@ -1045,7 +1046,7 @@ export function VocabularyPage() {
                       aria-label="Tìm trong flashcard yêu thích"
                       autoComplete="off"
                       autoFocus
-                      className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-white/50"
+                      className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-white/50 "
                       onChange={(event) =>
                         setFavoriteSearch(event.target.value)
                       }
@@ -1121,7 +1122,7 @@ export function VocabularyPage() {
                                     aria-hidden="true"
                                     className="hidden h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-400 sm:flex"
                                   >
-                                    →
+                                    <ArrowIcon direction="right" />
                                   </span>
                                   <div className="min-w-0 border-l-2 border-ice-gold/70 pl-3 sm:border-l-0 sm:pl-0">
                                     <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">
@@ -1151,7 +1152,7 @@ export function VocabularyPage() {
                     )}
                 </div>
 
-                <footer className="flex items-center justify-between gap-3 border-t border-slate-200 bg-white px-5 py-4 sm:px-7">
+                <footer className="flex shrink-0 items-center justify-between gap-3 border-t border-slate-200 bg-white px-5 py-4 sm:px-7">
                   <p className="text-xs font-medium text-slate-500">
                     Đang hiển thị {filteredFavoriteVocabularies.length}/
                     {visibleFavoriteVocabularies.length} thẻ
@@ -1408,7 +1409,7 @@ export function VocabularyPage() {
                     Trước
                   </button>
                   <p className="hidden text-center text-xs text-slate-400 md:block">
-                    Phím tắt: ← → chuyển thẻ, Space lật thẻ, Home về thẻ đầu
+                    Phím tắt: mũi tên trái/phải chuyển thẻ, Space lật thẻ, Home về thẻ đầu
                   </p>
                   <div className="ml-auto flex items-center gap-2">
                     {!favoriteSection && (

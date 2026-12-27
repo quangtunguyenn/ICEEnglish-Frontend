@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import { after, before, test } from 'node:test'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -15,6 +16,18 @@ before(async () => {
 
 after(async () => {
   await server?.close()
+})
+
+test('honors portraits exist with exact filenames and contain JPEG data', async () => {
+  const html = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(HonorsPage)))
+  const images = [...html.matchAll(/<div class="honors-portrait"><img[^>]* src="([^"]+)"/g)]
+  assert.ok(images.length > 0, 'No portrait images were rendered')
+
+  for (const [, src] of images) {
+    const file = new URL(`../../public/${encodeURIComponent(src.slice(1))}`, import.meta.url)
+    const data = await readFile(file)
+    assert.deepEqual([...data.subarray(0, 3)], [0xff, 0xd8, 0xff], `Invalid JPEG: ${src}`)
+  }
 })
 
 test('honors page preserves each student result, available photo and feedback', () => {

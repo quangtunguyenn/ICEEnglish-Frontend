@@ -3,6 +3,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Link } from "react-router-dom";
+import { ArrowIcon } from "../components/ArrowIcon";
 import { ConsultationForm } from "../components/ConsultationForm";
 import "./HomePage.css";
 
@@ -141,7 +142,7 @@ function ZoomableImage({ src, alt, imageClassName, onOpen }) {
       type="button"
     >
       <img alt={alt} className={imageClassName} decoding="async" loading="lazy" src={src} />
-      <span className="exam-gallery-zoom" aria-hidden="true">↗</span>
+      <span className="exam-gallery-zoom" aria-hidden="true"><ArrowIcon /></span>
     </button>
   );
 }
@@ -368,7 +369,7 @@ function HomePage() {
           </p>
           <div className="hero-actions">
             <a className="primary-button" href="#lo-trinh">
-              Khám phá lộ trình <span>→</span>
+              Khám phá lộ trình <span aria-hidden="true"><ArrowIcon direction="right" /></span>
             </a>
             <Link className="secondary-button" to="/thi-thu">
               Trải nghiệm phòng thi ảo
@@ -406,7 +407,7 @@ function HomePage() {
             </div>
           </div>
           <div className="hero-float-card hero-float-card--top">
-            <span aria-hidden="true" className="hero-float-icon">↗</span>
+            <span aria-hidden="true" className="hero-float-icon"><ArrowIcon /></span>
             <span><b>Học và luyện tập</b><small>trên cùng một nền tảng</small></span>
           </div>
           <div className="hero-float-card hero-float-card--bottom">
@@ -444,7 +445,7 @@ function HomePage() {
                   <p>{feature.description}</p>
                   <Link className="feature-link" to={feature.destination}>
                     {feature.action}
-                    <span aria-hidden="true">↗</span>
+                    <span aria-hidden="true"><ArrowIcon /></span>
                   </Link>
                 </div>
               </article>
@@ -468,7 +469,7 @@ function HomePage() {
           </div>
           <ScreenshotGallery screenshots={examScreenshots} onOpen={openImage} />
           <Link className="feature-link exam-showcase-link" to="/thi-thu">
-            Trải nghiệm phòng thi ảo <span aria-hidden="true">↗</span>
+            Trải nghiệm phòng thi ảo <span aria-hidden="true"><ArrowIcon /></span>
           </Link>
         </div>
       </section>
@@ -529,7 +530,7 @@ function HomePage() {
                 Giải đề livestream chuyên sâu cùng học sinh.
               </p>
               <Link className="aca-link" to="/luyen-de">
-                Khám phá đề luyện tập <span aria-hidden="true">↗</span>
+                Khám phá đề luyện tập <span aria-hidden="true"><ArrowIcon /></span>
               </Link>
             </div>
           </div>
@@ -573,7 +574,7 @@ function HomePage() {
             ))}
           </div>
           <Link className="feature-link course-details-link" to="/khoa-hoc/ice-masterclass">
-            Tìm hiểu khóa học ICE Masterclass <span aria-hidden="true">↗</span>
+            Tìm hiểu khóa học ICE Masterclass <span aria-hidden="true"><ArrowIcon /></span>
           </Link>
         </div>
       </section>
@@ -585,7 +586,7 @@ function HomePage() {
           <p>Chọn một tính năng để bắt đầu học và rèn luyện ngay hôm nay.</p>
           <div className="hero-actions">
             <Link className="primary-button primary-button--light" to="/thi-thu">
-              Vào phòng thi ảo <span>→</span>
+              Vào phòng thi ảo <span aria-hidden="true"><ArrowIcon direction="right" /></span>
             </Link>
             <a className="cta-text-link" href="#tu-van">Tìm hiểu tư vấn khóa học</a>
           </div>

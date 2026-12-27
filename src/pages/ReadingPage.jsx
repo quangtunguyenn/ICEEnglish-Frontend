@@ -968,7 +968,7 @@ function ReadingVocabulary({ blogId, guest }) {
             <button className={btnOutline} disabled={current === 0} onClick={() => move(current - 1)} type="button">
               <Icon className="h-4 w-4" name="prev" />Trước
             </button>
-            <p className="hidden text-center text-xs text-slate-400 md:block">Phím tắt: ← → chuyển thẻ, Space lật thẻ, Home về thẻ đầu</p>
+            <p className="hidden text-center text-xs text-slate-400 md:block">Phím tắt: mũi tên trái/phải chuyển thẻ, Space lật thẻ, Home về thẻ đầu</p>
             <div className="ml-auto flex items-center gap-2">
               <button
                 aria-label="Thêm vào yêu thích"

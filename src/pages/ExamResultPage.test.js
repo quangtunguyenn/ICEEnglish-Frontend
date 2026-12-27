@@ -30,6 +30,24 @@ function renderResult(details, guest = false) {
   )
 }
 
+test('keeps the submission label and timestamp together on result pages', () => {
+  const result = {
+    guest: true,
+    resultMode: 'mock',
+    submittedAt: '2026-11-07T10:42:10Z',
+    details: [],
+  }
+  const html = renderToStaticMarkup(createElement(
+    MemoryRouter,
+    { initialEntries: [{ pathname: '/ket-qua/1', state: { result } }] },
+    createElement(Routes, null,
+      createElement(Route, { path: '/ket-qua/:submissionId', element: createElement(ExamResultPage) }),
+    ),
+  ))
+
+  assert.match(html, /class="whitespace-nowrap">Nộp lúc: <time[^>]*>[^<]+<\/time><\/span>/)
+})
+
 test('review links are shown for correct, incorrect and unanswered questions before answer reveal', () => {
   const html = renderResult([
     { questionId: 1, isCorrect: true, relatedVideo: { videoId: 11, videoTitle: 'Video đúng' } },

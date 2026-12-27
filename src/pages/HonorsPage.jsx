@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowIcon } from "../components/ArrowIcon";
 import { useMarketingMotion } from "../hooks/useMarketingMotion";
 import "./HonorsPage.css";
 
@@ -137,7 +138,7 @@ export function HonorsPage() {
               những bước tiến của riêng mỗi bạn. ICE trân trọng chia sẻ những
               dấu mốc ấy cùng các học sinh của mình.
             </p>
-            <a className="honors-hero-link" href="#ky-vinh-danh">Khám phá kỳ vinh danh <span aria-hidden="true">↓</span></a>
+            <a className="honors-hero-link" href="#ky-vinh-danh">Khám phá kỳ vinh danh <span aria-hidden="true"><ArrowIcon direction="down" /></span></a>
           </div>
           <div aria-hidden="true" className="honors-hero-art">
             <div className="honors-hero-ring" />
@@ -164,7 +165,7 @@ export function HonorsPage() {
               <span className="honors-edition-label">KỲ VINH DANH · 2026–2027</span>
               <h3>Điểm thi giữa kỳ 1<br />năm học 2026–2027</h3>
               <p>Ghi nhận thành quả học tập và những lời chia sẻ từ các bạn học sinh ICE.</p>
-              <span className="honors-edition-action">Xem câu chuyện <span aria-hidden="true">↗</span></span>
+              <span className="honors-edition-action">Xem câu chuyện <span aria-hidden="true"><ArrowIcon /></span></span>
             </div>
             <div aria-hidden="true" className="honors-edition-number"><small>GIỮA KỲ</small><strong>01</strong><span>2026 — 2027</span></div>
           </a>
@@ -193,7 +194,7 @@ export function HonorsPage() {
             <h2 id="honors-next-title">Câu chuyện tiếp theo<br /><em>có thể là của bạn.</em></h2>
             <p>Hãy cùng ICE nỗ lực và trở thành một trong những học sinh được vinh danh trong những kỳ tuyển sinh tiếp theo.</p>
           </div>
-          <Link className="honors-next-link" to="/khoa-hoc/ice-masterclass">Tìm hiểu ICE Masterclass <span aria-hidden="true">↗</span></Link>
+          <Link className="honors-next-link" to="/khoa-hoc/ice-masterclass">Tìm hiểu ICE Masterclass <span aria-hidden="true"><ArrowIcon /></span></Link>
         </div>
       </section>
     </div>

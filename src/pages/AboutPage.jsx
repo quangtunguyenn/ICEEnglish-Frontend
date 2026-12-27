@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ArrowIcon } from "../components/ArrowIcon";
 import { useMarketingMotion } from "../hooks/useMarketingMotion";
 import "./AboutPage.css";
 
@@ -43,7 +44,7 @@ export function AboutPage() {
               Chúng tôi tin rằng sự chuẩn bị cho một kỳ thi không chỉ bắt đầu
               từ những trang sách, mà còn từ sự tự tin của mỗi học sinh.
             </p>
-            <a className="about-hero-link" href="#cau-chuyen">Câu chuyện của chúng tôi <span aria-hidden="true">↓</span></a>
+            <a className="about-hero-link" href="#cau-chuyen">Câu chuyện của chúng tôi <span aria-hidden="true"><ArrowIcon direction="down" /></span></a>
           </div>
           <div className="about-hero-art">
             <div aria-hidden="true" className="about-hero-ring about-hero-ring--outer" />
@@ -121,7 +122,7 @@ export function AboutPage() {
             <div className="about-course-card-top"><span>KHÓA HỌC HIỆN CÓ</span><img alt="" src="/ice_english_emblem_vector.svg" /></div>
             <h3>ICE<br />Masterclass<span>.</span></h3>
             <p>Học kiến thức trọng tâm. Luyện tập có định hướng. Tự tin tiến đến ngày thi.</p>
-            <Link to="/khoa-hoc/ice-masterclass">Tìm hiểu ICE Masterclass <span aria-hidden="true">↗</span></Link>
+            <Link to="/khoa-hoc/ice-masterclass">Tìm hiểu ICE Masterclass <span aria-hidden="true"><ArrowIcon /></span></Link>
           </article>
         </div>
       </section>
@@ -139,7 +140,7 @@ export function AboutPage() {
               bộ. Chúng tôi sẽ tiếp tục lắng nghe, cải tiến và đặt người học
               ở trung tâm của mọi điều mình xây dựng.
             </p>
-            <Link to="/#tu-van">Trao đổi cùng ICE English <span aria-hidden="true">↗</span></Link>
+            <Link to="/#tu-van">Trao đổi cùng ICE English <span aria-hidden="true"><ArrowIcon /></span></Link>
           </div>
         </div>
       </section>

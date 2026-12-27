@@ -1,3 +1,5 @@
+import { ArrowIcon } from "./ArrowIcon";
+
 export function ExamSearchForm({ keywordInput, onKeywordChange, student = false }) {
   return (
     <div className="relative mb-6 max-w-xl">
@@ -45,7 +47,7 @@ export function ExamPager({ loading = false, onPageChange, page, totalPages }) {
           onClick={() => onPageChange(page - 1)}
           type="button"
         >
-          <span aria-hidden="true">←</span><span className="ml-1.5 hidden sm:inline">Trước</span>
+          <span aria-hidden="true"><ArrowIcon direction="left" /></span><span className="ml-1.5 hidden sm:inline">Trước</span>
         </button>
         {pages.map((number, index) => (
           <span className="inline-flex items-center gap-1.5" key={number}>
@@ -71,7 +73,7 @@ export function ExamPager({ loading = false, onPageChange, page, totalPages }) {
           onClick={() => onPageChange(page + 1)}
           type="button"
         >
-          <span className="mr-1.5 hidden sm:inline">Sau</span><span aria-hidden="true">→</span>
+          <span className="mr-1.5 hidden sm:inline">Sau</span><span aria-hidden="true"><ArrowIcon direction="right" /></span>
         </button>
       </div>
     </nav>

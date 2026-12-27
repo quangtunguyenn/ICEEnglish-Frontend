@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useExamFullscreen } from '../hooks/useExamFullscreen'
 import { ExamIdentityBar } from './ExamIdentityBar'
 import { ExamQuestion } from './ExamQuestion'
 import { PassageViewer } from './PassageViewer'
@@ -19,56 +20,15 @@ export function ExamTakeView({
 }) {
   const [highlightedPassages, setHighlightedPassages] = useState({})
   const [submitConfirmationOpen, setSubmitConfirmationOpen] = useState(false)
-  const [securityWarning, setSecurityWarning] = useState(false)
-  const [hasEnteredFullscreen, setHasEnteredFullscreen] = useState(
-    () => typeof document !== 'undefined' && Boolean(document.fullscreenElement),
-  )
-  const fullscreenStartedRef = useRef(false)
+  const { enterExam, fullscreenError, fullscreenUnavailable, hasStarted, securityWarning } = useExamFullscreen()
+  const autoSubmitStartedRef = useRef(false)
 
   useEffect(() => {
-    if (document.fullscreenElement) fullscreenStartedRef.current = true
-
-    function handleVisibilityChange() {
-      if (fullscreenStartedRef.current && (document.hidden || document.fullscreenElement === null)) {
-        setSecurityWarning(true)
-      }
-    }
-
-    function handleFullscreenChange() {
-      if (document.fullscreenElement) {
-        fullscreenStartedRef.current = true
-        setHasEnteredFullscreen(true)
-        setSecurityWarning(false)
-      } else if (fullscreenStartedRef.current && !document.hidden) {
-        setSecurityWarning(true)
-      }
-    }
-
-    document.addEventListener('visibilitychange', handleVisibilityChange)
-    document.addEventListener('fullscreenchange', handleFullscreenChange)
-    return () => {
-      document.removeEventListener('visibilitychange', handleVisibilityChange)
-      document.removeEventListener('fullscreenchange', handleFullscreenChange)
-    }
-  }, [])
-
-  function enterFullscreen() {
-    if (!document.documentElement.requestFullscreen) {
-      setSecurityWarning(true)
-      return
-    }
-
-    document.documentElement
-      .requestFullscreen()
-      .then(() => {
-        fullscreenStartedRef.current = true
-        setHasEnteredFullscreen(true)
-        setSecurityWarning(false)
-      })
-      .catch(() => {
-        setSecurityWarning(true)
-      })
-  }
+    if (!isMock || remainingSeconds > 0 || submitting || autoSubmitStartedRef.current) return
+    autoSubmitStartedRef.current = true
+    setSubmitConfirmationOpen(false)
+    void handleSubmit()
+  }, [handleSubmit, isMock, remainingSeconds, submitting])
 
   return (
     <div className="flex h-[calc(100vh-73px)] min-h-[620px] flex-col overflow-hidden bg-white text-slate-700 [:fullscreen_&]:h-screen">
@@ -88,7 +48,7 @@ export function ExamTakeView({
           onClick={() => setSubmitConfirmationOpen(true)}
           type="button"
         >
-          {submitting ? 'Đang nộp...' : 'NỘP BÀI'}
+          {submitting ? 'ĐANG NỘP...' : 'NỘP BÀI'}
         </button>
       </ExamIdentityBar>
       {trackingError && (
@@ -100,7 +60,7 @@ export function ExamTakeView({
       {error && <p className="shrink-0 bg-red-50 px-4 py-2 text-sm text-red-700" role="alert">{error}</p>}
       {isMock && !timerUnavailable && remainingSeconds === 0 && (
         <p className="shrink-0 bg-amber-50 px-4 py-2 text-sm text-amber-900">
-          Đồng hồ tham khảo đã về 0. Hãy nộp bài; hệ thống sẽ kiểm tra thời hạn.
+          Bộ đếm đã về 0. Bài thi đang được tự động nộp; hệ thống sẽ kiểm tra thời hạn.
         </p>
       )}
       <div aria-label="Điều khiển bài thi" className="grid min-h-11 shrink-0 grid-cols-1 items-center gap-2 border-b border-slate-200 bg-white px-4 py-2 text-xs lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]" role="toolbar">
@@ -213,7 +173,7 @@ export function ExamTakeView({
           unansweredCount={Math.max(0, questionCount - answeredCount)}
         />
       )}
-      {!submitting && (!hasEnteredFullscreen || securityWarning) && (
+      {!submitting && (!hasStarted || securityWarning || fullscreenError) && (
         <div
           aria-modal="true"
           className="fixed inset-0 z-[60] flex items-center justify-center overflow-x-hidden overflow-y-auto overscroll-contain bg-slate-950/75 p-4 backdrop-blur-sm sm:p-6"
@@ -221,20 +181,26 @@ export function ExamTakeView({
         >
           <div className="my-auto w-full min-w-0 max-w-md break-words rounded-xl bg-white p-5 text-center shadow-2xl sm:p-6">
             <h2 className="text-lg font-bold text-slate-900">
-              {securityWarning ? 'Vui lòng quay lại chế độ làm bài' : 'Bắt đầu làm bài'}
+              {fullscreenError ? 'Không thể bật toàn màn hình' : securityWarning ? 'Vui lòng quay lại chế độ làm bài' : 'Bắt đầu làm bài'}
             </h2>
             <p className="mt-2 text-sm text-slate-600">
-              {securityWarning
-                ? 'Bạn đã thoát khỏi chế độ khóa màn hình hoặc chuyển tab. Hãy quay lại toàn màn hình để tiếp tục làm bài.'
-                : 'Khi bắt đầu làm bài, giao diện bài thi sẽ bị khóa trong chế độ toàn màn hình. Nếu thoát chế độ này hoặc chuyển tab, hệ thống sẽ cảnh báo và yêu cầu quay lại.'}
+              {fullscreenError
+                ? 'Trình duyệt không thể bật toàn màn hình. Vui lòng kiểm tra quyền của trình duyệt và thử lại.'
+                : fullscreenUnavailable
+                  ? securityWarning
+                    ? 'Bạn đã rời khỏi trang làm bài. Hãy tiếp tục khi bạn đã sẵn sàng.'
+                    : 'Trình duyệt không hỗ trợ toàn màn hình. Bạn có thể làm bài bình thường; hệ thống sẽ cảnh báo nếu bạn rời khỏi trang.'
+                  : securityWarning
+                    ? 'Bạn đã thoát khỏi chế độ khóa màn hình hoặc chuyển tab. Hãy quay lại toàn màn hình để tiếp tục làm bài.'
+                    : 'Khi bắt đầu làm bài, giao diện bài thi sẽ bị khóa trong chế độ toàn màn hình. Nếu thoát chế độ này hoặc chuyển tab, hệ thống sẽ cảnh báo và yêu cầu quay lại.'}
             </p>
             <button
               autoFocus
               className="mt-5 rounded bg-blue-600 px-5 py-2 font-semibold text-white transition hover:bg-blue-700"
-              onClick={enterFullscreen}
+              onClick={enterExam}
               type="button"
             >
-              {securityWarning ? 'Tiếp tục làm bài' : 'Bắt đầu toàn màn hình'}
+              {securityWarning ? 'Tiếp tục làm bài' : fullscreenUnavailable ? 'Bắt đầu làm bài' : 'Bắt đầu toàn màn hình'}
             </button>
           </div>
         </div>

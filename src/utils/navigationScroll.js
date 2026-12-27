@@ -1,3 +1,7 @@
+export function disableBrowserScrollRestoration(history) {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+}
+
 export function scrollCurrentPageLinkToTop(event) {
   if (
     event.button !== 0 ||

@@ -88,6 +88,22 @@ test('status changes send boolean and require a matching response', async () => 
   }
 })
 
+test('student deletion is authenticated, bodyless, and requires a 204 response', async () => {
+  requests.length = 0
+  storage.set('accessToken', 'admin-token')
+  status = 204
+  await api.deleteStudent('student / 1')
+  assert.deepEqual(requests[0], {
+    method: 'DELETE', url: '/api/v1/admin/students/student%20%2F%201',
+    authorization: 'Bearer admin-token', body: '',
+  })
+  status = 200
+  body = {}
+  await assert.rejects(api.deleteStudent('student-1'), /Không thể xác nhận/)
+  status = 403
+  await assert.rejects(api.deleteStudent('student-1'), (error) => error.response.status === 403)
+})
+
 test('authenticated 401 clears matching session without relying on the error body', async () => {
   status = 401
   body = {}
