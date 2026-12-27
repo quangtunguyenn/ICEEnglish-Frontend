@@ -4,21 +4,23 @@ import { useConsultationInvite } from '../components/ConsultationInvite'
 import { CourseStrip } from '../components/CourseStrip'
 import { FavoriteToast } from '../components/FavoriteToast'
 import { Icon } from '../components/Icon'
-import { TryInstead } from '../components/TryInstead'
+import { KeepProgress } from '../components/study/StudyBits'
 import { BackLink, Bubble, Button, ErrorNote, PageHeader, SearchField, SkeletonRows, StateNote } from '../components/ui'
 import { WordDeck } from '../components/vocabulary/WordDeck'
-import { useFavoriteWords } from '../hooks/useFavoriteWords'
+import { TOPIC_GROUPS, TOTAL_WORDS } from '../content/vocabulary/topics'
 import { useGuestMode } from '../hooks/useGuestMode'
+import { useSaveWords } from '../hooks/useSaveWords'
+import { useStudy } from '../hooks/useStudy'
 import {
   getApiErrorMessage,
-  getFavoriteVocabularyDeck,
   getGuestVideos,
   getGuestVideoVocabularies,
   getVideoTitles,
   getVideoVocabularies,
-  removeFavoriteVocabulary,
 } from '../services/api'
+import { getStats, KNOWN_STAGE, liveEntries } from '../study/srs'
 import { freeFirst } from '../utils/freeFirst'
+import { speak } from '../utils/speech'
 import { getVideoId, getVideoTitle, sortVideoTitles } from '../utils/videoTitles'
 import { normalizeVideoVocabularies } from '../utils/videoVocabulary'
 
@@ -34,16 +36,15 @@ function hasWords(lesson) {
 }
 
 function useLessons(guest) {
-  const [state, setState] = useState({ lessons: null, error: '' })
-  const [attempt, setAttempt] = useState(0)
+  const [lessons, setLessons] = useState(null)
   useEffect(() => {
     let active = true
     ;(guest ? getGuestVideos() : getVideoTitles())
-      .then((items) => { if (active) setState({ lessons: freeFirst(sortVideoTitles(items.filter(hasWords)), guest), error: '' }) })
-      .catch((error) => { if (active) setState({ lessons: null, error: getApiErrorMessage(error, 'Không thể tải danh sách chủ đề.') }) })
+      .then((items) => { if (active) setLessons(freeFirst(sortVideoTitles(items.filter(hasWords)), guest)) })
+      .catch(() => { /* Kho từ theo chủ đề vẫn học được, nên thiếu danh sách bài học thì thôi. */ })
     return () => { active = false }
-  }, [attempt, guest])
-  return { ...state, retry: () => { setState({ lessons: null, error: '' }); setAttempt((value) => value + 1) } }
+  }, [guest])
+  return lessons
 }
 
 function Tabs({ mine }) {
@@ -63,59 +64,115 @@ function Tabs({ mine }) {
   )
 }
 
-function TopicList({ guest }) {
+/** Có từ tới hạn thì nhắc ngay đầu trang. */
+function DueStrip({ words }) {
+  const { due } = getStats(words)
+  if (!due) return null
+  return (
+    <Link className="mb-8 flex items-center gap-4 rounded-2xl bg-ice-gold p-4 text-ice-navy transition-transform hover:-translate-y-0.5 sm:px-6" to="/on-tap">
+      <Icon name="refresh" size="1.6rem" />
+      <span className="min-w-0 flex-1"><strong className="text-lg">{due} từ đang chờ bạn ôn</strong><span className="block leading-snug">Ôn bây giờ là đúng lúc nhất để nhớ lâu.</span></span>
+      <Icon name="arrowRight" />
+    </Link>
+  )
+}
+
+function TopicCard({ topic, saved }) {
+  return (
+    <Link className="panel group flex h-full flex-col p-5 transition-transform hover:-translate-y-1" to={`/tu-vung/${topic.id}`}>
+      <span className="flex items-start justify-between gap-3">
+        <span className="text-lg font-bold leading-snug text-ice-navy">{topic.title}</span>
+        <span className="shrink-0 rounded-lg bg-ice-sky px-2 py-0.5 text-sm font-bold tabular-nums text-ice-navy">{topic.count} từ</span>
+      </span>
+      <span className="mt-0.5 text-sm text-ice-muted" lang="en">{topic.english}</span>
+      <span className="mt-3 leading-snug" lang="en">{topic.sample}</span>
+      {saved > 0 && (
+        <span className="mt-auto block pt-4">
+          <span aria-hidden="true" className="block h-2 overflow-hidden rounded-full bg-ice-sky"><span className="block h-full rounded-full bg-ice-gold" style={{ width: `${Math.min(100, (saved / topic.count) * 100)}%` }} /></span>
+          <span className="mt-1.5 block text-sm font-semibold text-ice-muted">Đã lưu {saved}/{topic.count}</span>
+        </span>
+      )}
+    </Link>
+  )
+}
+
+function LessonLists({ guest }) {
   const inviteToCourse = useConsultationInvite()
-  const { lessons, error, retry } = useLessons(guest)
+  const lessons = useLessons(guest)
+  if (!lessons?.length) return null
   const rowClass = 'flex h-full w-full items-center gap-4 rounded-2xl p-4 text-left sm:p-5'
+  return (
+    <section aria-labelledby="lesson-words-title" className="mt-12">
+      <h2 className="display-3" id="lesson-words-title">Từ vựng theo bài học của lớp</h2>
+      <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {lessons.map((lesson) => {
+          const id = getVideoId(lesson)
+          const title = getVideoTitle(lesson)
+          const locked = guest && lesson.accessible !== true
+          const count = getWordCount(lesson)
+          const content = (
+            <>
+              <Bubble className={locked ? 'text-ice-muted' : ''} on={locked ? undefined : 'gold'} size="3rem"><Icon name={locked ? 'lock' : 'cards'} size="1.25rem" /></Bubble>
+              <span className="min-w-0 flex-1">
+                <span className={`block break-words text-lg font-bold leading-snug ${locked ? 'text-ice-muted' : 'text-ice-navy'}`}>{title}</span>
+                <span className="text-ice-muted">{[count && `${count} từ`, locked && 'dành cho học viên'].filter(Boolean).join(', ')}</span>
+              </span>
+              <Icon className={locked ? 'text-ice-muted' : 'text-ice-navy'} name="arrowRight" />
+            </>
+          )
+          return (
+            <li key={id || title}>
+              {locked
+                ? <button className={`${rowClass} bg-white/60 hover:bg-white`} onClick={() => inviteToCourse(title)} type="button">{content}</button>
+                : <Link className={`${rowClass} bg-white shadow-panel transition-transform hover:-translate-y-1`} to={`/tu-vung?bai=${encodeURIComponent(id)}`}>{content}</Link>}
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
+
+function TopicList({ guest }) {
+  const { words } = useStudy()
+  const savedByTopic = useMemo(() => {
+    const counts = {}
+    for (const [, item] of liveEntries(words)) if (item.from) counts[item.from] = (counts[item.from] ?? 0) + 1
+    return counts
+  }, [words])
 
   return (
     <div className="shell pb-16">
-      <PageHeader description="Chọn một chủ đề, lật thẻ cho nhớ rồi làm trắc nghiệm để tự kiểm tra." title="Từ vựng"><Tabs /></PageHeader>
-      {error && <ErrorNote message={error} onRetry={retry} />}
-      {!error && !lessons && <SkeletonRows />}
-      {lessons?.length === 0 && (
-        <StateNote action={guest && <TryInstead />} title="Chưa có chủ đề nào">Bộ từ đầu tiên đang được soạn. Bạn quay lại sau nhé.</StateNote>
-      )}
-      {lessons?.length > 0 && (
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {lessons.map((lesson, index) => {
-            const id = getVideoId(lesson)
-            const title = getVideoTitle(lesson)
-            const locked = guest && lesson.accessible !== true
-            const count = getWordCount(lesson)
-            const content = (
-              <>
-                <Bubble className={locked ? 'text-ice-muted' : ''} on={locked ? undefined : 'gold'} size="3rem">
-                  {locked ? <Icon name="lock" size="1.25rem" /> : index + 1}
-                </Bubble>
-                <span className="min-w-0 flex-1">
-                  <span className={`block break-words text-lg font-bold leading-snug ${locked ? 'text-ice-muted' : 'text-ice-navy'}`}>{title}</span>
-                  <span className="text-ice-muted">{[count && `${count} từ`, locked && 'dành cho học viên'].filter(Boolean).join(', ')}</span>
-                </span>
-                <Icon className={locked ? 'text-ice-muted' : 'text-ice-navy'} name="arrowRight" />
-              </>
-            )
-            return (
-              <li key={id || title}>
-                {locked
-                  ? <button className={`${rowClass} bg-white/60 hover:bg-white`} onClick={() => inviteToCourse(title)} type="button">{content}</button>
-                  : <Link className={`${rowClass} bg-white shadow-panel transition-transform hover:-translate-y-1`} to={`/tu-vung?bai=${encodeURIComponent(id)}`}>{content}</Link>}
-              </li>
-            )
-          })}
-        </ul>
-      )}
-      {guest && lessons && <CourseStrip title="Thuộc từ rồi, giờ học cách dùng trong bài đọc." />}
+      <PageHeader
+        description={`${TOTAL_WORDS.toLocaleString('vi-VN')} từ và cụm từ hay gặp trong đề, có phát âm, ví dụ và lịch nhắc ôn. Miễn phí toàn bộ.`}
+        title="Kho từ vựng thi THPT"
+      >
+        <Tabs />
+      </PageHeader>
+      <DueStrip words={words} />
+      {TOPIC_GROUPS.map((group, index) => (
+        <section aria-labelledby={`topic-group-${index}`} className={index ? 'mt-12' : ''} key={group.title}>
+          <h2 className="display-3" id={`topic-group-${index}`}>{group.title}</h2>
+          <p className="mt-1 max-w-2xl leading-relaxed text-ice-muted">{group.description}</p>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+            {group.topics.map((topic) => <li key={topic.id}><TopicCard saved={savedByTopic[topic.id] ?? 0} topic={topic} /></li>)}
+          </ul>
+        </section>
+      ))}
+      <LessonLists guest={guest} />
+      {guest && <CourseStrip title="Thuộc từ rồi, giờ học cách dùng trong bài thi." />}
     </div>
   )
 }
 
 function LessonWords({ lessonId, guest }) {
   const inviteToCourse = useConsultationInvite()
-  const { lessons } = useLessons(guest)
+  const lessons = useLessons(guest)
   const [state, setState] = useState({ words: null, error: '', locked: false })
   const [attempt, setAttempt] = useState(0)
-  const { saveWord, saving, toast, error: saveError } = useFavoriteWords(guest)
+  const position = lessons?.findIndex((lesson) => String(getVideoId(lesson)) === String(lessonId)) ?? -1
+  const title = position >= 0 ? getVideoTitle(lessons[position]) : 'Từ vựng'
+  const { toast, isSaved, toggle } = useSaveWords(title)
 
   useEffect(() => {
     let active = true
@@ -129,8 +186,6 @@ function LessonWords({ lessonId, guest }) {
     return () => { active = false }
   }, [attempt, guest, lessonId])
 
-  const position = lessons?.findIndex((lesson) => String(getVideoId(lesson)) === String(lessonId)) ?? -1
-  const title = position >= 0 ? getVideoTitle(lessons[position]) : 'Từ vựng'
   const next = position >= 0 ? lessons.slice(position + 1).find((lesson) => !guest || lesson.accessible === true) : null
   const { words, error, locked } = state
 
@@ -141,7 +196,7 @@ function LessonWords({ lessonId, guest }) {
       <h1 className="display-3 mx-auto mb-6 mt-2 max-w-3xl">{title}</h1>
       {locked ? (
         <StateNote action={<Button onClick={() => inviteToCourse(title)}>Xem cách mở</Button>} pose="chitay" title="Chủ đề này dành cho học viên">
-          Bạn vẫn học miễn phí được các chủ đề đang mở.
+          Kho từ vựng theo chủ đề vẫn mở miễn phí cho bạn.
         </StateNote>
       ) : error ? (
         <ErrorNote message={error} onRetry={() => { setState({ words: null, error: '', locked: false }); setAttempt((value) => value + 1) }} />
@@ -149,10 +204,9 @@ function LessonWords({ lessonId, guest }) {
         <div className="mx-auto max-w-3xl"><SkeletonRows className="h-96" rows={1} /></div>
       ) : words.length ? (
         <WordDeck
+          isSaved={isSaved}
           nextAction={next && <Button to={`/tu-vung?bai=${encodeURIComponent(getVideoId(next))}`} variant="navy">Học {getVideoTitle(next)}</Button>}
-          onSave={saveWord}
-          saveError={saveError}
-          saving={saving}
+          onSave={toggle}
           words={words}
         />
       ) : (
@@ -162,121 +216,108 @@ function LessonWords({ lessonId, guest }) {
   )
 }
 
-function MyWords({ guest }) {
-  const inviteToCourse = useConsultationInvite()
-  const [deck, setDeck] = useState(null)
-  const [loadError, setLoadError] = useState('')
-  const [attempt, setAttempt] = useState(0)
+const FILTERS = [
+  ['all', 'Tất cả', () => true],
+  ['learning', 'Đang học', (item) => (item.s ?? 0) < KNOWN_STAGE],
+  ['known', 'Đã nhớ chắc', (item) => (item.s ?? 0) >= KNOWN_STAGE],
+]
+
+/** Mức nhớ của một từ: càng nhiều vạch vàng càng nhớ lâu. */
+function StageBar({ stage }) {
+  return (
+    <span className="flex gap-0.5" title={`Mức nhớ ${stage}/6`}>
+      {Array.from({ length: 6 }, (_, index) => <span aria-hidden="true" className={`h-3.5 w-1.5 rounded-full ${index < stage ? 'bg-ice-gold' : 'bg-ice-line'}`} key={index} />)}
+      <span className="sr-only">Mức nhớ {stage} trên 6</span>
+    </span>
+  )
+}
+
+function MyWords() {
+  const { words } = useStudy()
   const [query, setQuery] = useState('')
-  const [practicing, setPracticing] = useState(false)
-  const { saveWord, saving, toast, notify, error, setError } = useFavoriteWords(guest)
+  const [filter, setFilter] = useState('all')
+  const [limit, setLimit] = useState(60)
+  const { toast, isSaved, toggle, saveAll } = useSaveWords('Tự thêm')
+  const [message, setMessage] = useState('')
+  const stats = getStats(words)
 
-  useEffect(() => {
-    if (guest) return undefined
-    let active = true
-    getFavoriteVocabularyDeck()
-      .then((result) => { if (active) { setDeck(result); setLoadError('') } })
-      .catch((requestError) => { if (active) setLoadError(getApiErrorMessage(requestError, 'Không thể tải danh sách từ của bạn.')) })
-    return () => { active = false }
-  }, [attempt, guest])
-
-  const favorites = deck?.favorites
   const shown = useMemo(() => {
     const keyword = query.trim().toLocaleLowerCase('vi-VN')
-    return (favorites ?? []).filter((item) => !keyword || `${item.word} ${item.meaning}`.toLocaleLowerCase('vi-VN').includes(keyword))
-  }, [favorites, query])
+    const matches = FILTERS.find(([id]) => id === filter)[2]
+    return liveEntries(words)
+      .filter(([, item]) => matches(item) && (!keyword || `${item.w} ${item.m}`.toLocaleLowerCase('vi-VN').includes(keyword)))
+      .sort(([, a], [, b]) => (b.add ?? 0) - (a.add ?? 0))
+  }, [filter, query, words])
 
-  async function addWord(event) {
+  function addWord(event) {
     event.preventDefault()
     const form = event.currentTarget
     const values = new FormData(form)
-    const created = await saveWord({ word: values.get('word').trim(), meaning: values.get('meaning').trim() })
-    if (!created) return
+    const word = { word: values.get('word').trim(), meaning: values.get('meaning').trim() }
+    if (!word.word || !word.meaning) return
+    if (isSaved(word)) {
+      setMessage(`“${word.word}” đã có trong sổ của bạn rồi.`)
+      return
+    }
+    saveAll([word])
+    setMessage('')
     form.reset()
     form.elements.namedItem('word').focus()
-    setAttempt((value) => value + 1)
-  }
-
-  async function removeWord(item) {
-    setError('')
-    try {
-      await removeFavoriteVocabulary(item.id)
-      setDeck((current) => ({ ...current, favorites: current.favorites.filter(({ id }) => id !== item.id) }))
-      notify(item.word, 'removed')
-    } catch (requestError) {
-      setError(getApiErrorMessage(requestError, 'Không thể xóa từ này. Vui lòng thử lại.'))
-    }
-  }
-
-  if (practicing && favorites?.length) {
-    return (
-      <div className="shell pb-16">
-        <div className="pt-4 sm:pt-6">
-          <button className="-ml-2 inline-flex min-h-11 items-center gap-2 rounded-xl px-2 font-semibold text-ice-navy hover:text-ice-blue" onClick={() => setPracticing(false)} type="button">
-            <Icon name="arrowLeft" /> Danh sách từ của tôi
-          </button>
-        </div>
-        <h1 className="display-3 mx-auto mb-6 mt-2 max-w-3xl">Ôn từ của tôi</h1>
-        <WordDeck quizOptions={deck.quizOptions.length > 1 ? deck.quizOptions : favorites} words={favorites} />
-      </div>
-    )
   }
 
   return (
     <div className="shell pb-16">
       <FavoriteToast notification={toast} />
-      <PageHeader description="Gặp từ lạ ở đâu cũng lưu về đây, rảnh vài phút là mở ra ôn." title="Từ của tôi"><Tabs mine /></PageHeader>
-      {guest ? (
-        <StateNote
-          action={<><Button onClick={() => inviteToCourse('Từ của tôi')}>Xem cách mở</Button><Button to="/tu-vung" variant="white">Học theo chủ đề</Button></>}
-          pose="chitay"
-          title="Danh sách từ riêng dành cho học viên"
-        >
-          Học viên lưu được từ trong mọi bài học, bài đọc và tự thêm từ của mình.
-        </StateNote>
-      ) : (
-        <div className="grid items-start gap-6 *:min-w-0 lg:grid-cols-[20rem_1fr] lg:gap-10">
-          <form className="panel p-5 sm:p-6 lg:sticky lg:top-24" onSubmit={addWord}>
-            <h2 className="text-xl font-bold">Thêm từ mới</h2>
-            <label className="mt-4 block">
-              <span className="mb-2 block font-bold text-ice-navy">Từ tiếng Anh</span>
-              <input autoCapitalize="none" autoComplete="off" className="field" maxLength={100} name="word" required spellCheck="false" />
-            </label>
-            <label className="mt-4 block">
-              <span className="mb-2 block font-bold text-ice-navy">Nghĩa tiếng Việt</span>
-              <input autoComplete="off" className="field" name="meaning" required />
-            </label>
-            {error && <p className="mt-4 rounded-xl bg-ice-wrong-soft px-4 py-3 font-medium text-ice-wrong" role="alert">{error}</p>}
-            <Button className="mt-5 w-full" disabled={saving} type="submit"><Icon name="plus" /> {saving ? 'Đang lưu...' : 'Thêm vào danh sách'}</Button>
-          </form>
-          <div aria-live="polite">
-            {loadError && <ErrorNote message={loadError} onRetry={() => { setLoadError(''); setAttempt((value) => value + 1) }} />}
-            {!loadError && !favorites && <SkeletonRows rows={4} />}
-            {favorites?.length === 0 && (
-              <StateNote title="Danh sách đang trống">Thêm từ ở đây, hoặc bấm “Lưu từ” khi đang học một chủ đề.</StateNote>
-            )}
-            {favorites?.length > 0 && (
-              <>
-                <div className="flex flex-wrap items-center gap-3">
-                  <SearchField className="min-w-52 flex-1" label="Tìm trong từ của tôi" onChange={setQuery} placeholder="Tìm từ hoặc nghĩa" value={query} />
-                  <Button onClick={() => setPracticing(true)}>Ôn {favorites.length} từ này</Button>
-                </div>
-                <ul className="mt-4 grid gap-px overflow-hidden rounded-2xl bg-ice-line shadow-panel">
-                  {shown.map((item) => (
-                    <li className="flex items-center gap-3 bg-white py-3 pl-5 pr-3" key={item.id}>
-                      <p className="min-w-0 flex-1 break-words"><strong className="text-ice-navy" lang="en">{item.word}</strong><br />{item.meaning}</p>
-                      <button aria-label={`Xóa ${item.word}`} className="grid size-11 shrink-0 place-items-center rounded-full text-ice-muted hover:bg-ice-wrong-soft hover:text-ice-wrong" onClick={() => removeWord(item)} type="button">
-                        <Icon name="close" />
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-                {!shown.length && <p className="mt-4 text-ice-muted">Không có từ nào khớp với “{query}”.</p>}
-              </>
-            )}
-          </div>
+      <PageHeader description="Từ bạn lưu ở kho từ vựng, bài đọc và sau mỗi đề đều nằm ở đây." title="Từ của tôi"><Tabs mine /></PageHeader>
+      <div className="grid items-start gap-6 *:min-w-0 lg:grid-cols-[20rem_1fr] lg:gap-10">
+        <form className="panel p-5 sm:p-6 lg:sticky lg:top-24" onSubmit={addWord}>
+          <h2 className="text-xl font-bold">Thêm từ mới</h2>
+          <label className="mt-4 block">
+            <span className="mb-2 block font-bold text-ice-navy">Từ tiếng Anh</span>
+            <input autoCapitalize="none" autoComplete="off" className="field" maxLength={100} name="word" required spellCheck="false" />
+          </label>
+          <label className="mt-4 block">
+            <span className="mb-2 block font-bold text-ice-navy">Nghĩa tiếng Việt</span>
+            <input autoComplete="off" className="field" maxLength={200} name="meaning" required />
+          </label>
+          {message && <p className="mt-4 rounded-xl bg-ice-gold-100 px-4 py-3 font-medium text-ice-gold-800" role="alert">{message}</p>}
+          <Button className="mt-5 w-full" type="submit"><Icon name="plus" /> Thêm vào sổ</Button>
+        </form>
+        <div>
+          {stats.total === 0 ? (
+            <StateNote action={<Button to="/tu-vung">Chọn chủ đề</Button>} title="Sổ từ đang trống">Mở một chủ đề rồi bấm “Lưu từ”, hoặc tự thêm từ bạn gặp ở lớp.</StateNote>
+          ) : (
+            <>
+              <div className="flex flex-wrap items-center gap-3">
+                <SearchField className="min-w-52 flex-1" label="Tìm trong từ của tôi" onChange={setQuery} placeholder="Tìm từ hoặc nghĩa" value={query} />
+                <Button to="/on-tap">{stats.due ? `Ôn ${stats.due} từ` : 'Vào ôn tập'}</Button>
+              </div>
+              <div aria-label="Lọc theo mức nhớ" className="mt-4 flex flex-wrap gap-2" role="group">
+                {FILTERS.map(([id, label, matches]) => (
+                  <button aria-pressed={filter === id} className={`min-h-11 rounded-xl px-4 font-bold ${filter === id ? 'bg-ice-navy text-white' : 'bg-ice-sky text-ice-navy hover:bg-ice-line'}`} key={id} onClick={() => setFilter(id)} type="button">
+                    {label} {liveEntries(words).filter(([, item]) => matches(item)).length}
+                  </button>
+                ))}
+              </div>
+              <ul className="mt-4 grid gap-px overflow-hidden rounded-2xl bg-ice-line shadow-panel">
+                {shown.slice(0, limit).map(([key, item]) => (
+                  <li className="flex items-center gap-2 bg-white py-3 pl-2 pr-3 sm:gap-3" key={key}>
+                    <button aria-label={`Nghe phát âm từ ${item.w}`} className="grid size-11 shrink-0 place-items-center rounded-full text-ice-blue hover:bg-ice-sky" onClick={() => speak(item.w)} type="button"><Icon name="sound" /></button>
+                    <p className="min-w-0 flex-1 break-words"><strong className="text-ice-navy" lang="en">{item.w}</strong> {item.p && <span className="text-ice-muted max-sm:hidden">{item.p}</span>}<br />{item.m}</p>
+                    <StageBar stage={item.s ?? 0} />
+                    <button aria-label={`Xóa ${item.w}`} className="grid size-11 shrink-0 place-items-center rounded-full text-ice-muted hover:bg-ice-wrong-soft hover:text-ice-wrong" onClick={() => toggle({ word: item.w })} type="button">
+                      <Icon name="close" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              {!shown.length && <p className="mt-4 text-ice-muted">Không có từ nào khớp.</p>}
+              {shown.length > limit && <button className="link mt-3 min-h-11" onClick={() => setLimit(limit + 100)} type="button">Xem thêm {shown.length - limit} từ</button>}
+              <div className="mt-6"><KeepProgress title={`Giữ ${stats.total} từ này`} /></div>
+            </>
+          )}
         </div>
-      )}
+      </div>
     </div>
   )
 }
@@ -287,7 +328,7 @@ export function VocabularyPage() {
   const [params] = useSearchParams()
   const lessonId = params.get('bai') || location.state?.videoId
 
-  if (params.get('muc') === MY_WORDS) return <MyWords guest={guest} key={String(guest)} />
+  if (params.get('muc') === MY_WORDS) return <MyWords />
   if (lessonId) return <LessonWords guest={guest} key={`${guest}:${lessonId}`} lessonId={lessonId} />
   return <TopicList guest={guest} key={String(guest)} />
 }

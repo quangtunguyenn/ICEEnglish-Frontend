@@ -2,17 +2,12 @@
 import { formatPracticeSubmissionDate } from '../utils/practiceHistory'
 import { track } from './analytics'
 import { getRetryDelay, retryRequest } from './retry'
+import { getSession, notifyAuthChange } from './session'
 
-const api = axios.create({
+export const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? '' : 'http://localhost:8080'),
   headers: { 'Content-Type': 'application/json' },
 })
-
-function notifyAuthChange() {
-  if (typeof window !== 'undefined') {
-    window.dispatchEvent(new Event('iceenglish:auth-change'))
-  }
-}
 
 export function logout() {
   localStorage.removeItem('accessToken')
@@ -91,17 +86,18 @@ export async function loginStudent(credentials) {
   }
 
   localStorage.removeItem('currentUser')
-  localStorage.setItem('accessToken', accessToken)
-  const refreshToken = result?.refreshToken || result?.refresh_token
-  if (refreshToken) {
-    localStorage.setItem('refreshToken', refreshToken)
-  }
   if (result.user || result.student) {
     localStorage.setItem('currentUser', JSON.stringify(result.user || result.student))
   }
-  notifyAuthChange()
+  startSession(accessToken)
 
   return result
+}
+
+/** Giữ phiên vừa được cấp (đăng nhập, đăng ký, Google, kích hoạt, đổi mật khẩu). */
+export function startSession(accessToken) {
+  localStorage.setItem('accessToken', accessToken)
+  notifyAuthChange()
 }
 
 export async function getAuthProfile() {
@@ -111,7 +107,10 @@ export async function getAuthProfile() {
     throw new Error('Phiên đăng nhập đã thay đổi. Vui lòng thử lại.')
   }
   const profile = data?.data || data?.result || data
+  const before = getSession()
   localStorage.setItem('currentUser', JSON.stringify(profile))
+  const after = getSession()
+  if (before?.role !== after?.role || before?.fullName !== after?.fullName) notifyAuthChange()
   return profile
 }
 
@@ -332,8 +331,10 @@ export async function getMockExams({ page = 0, size = 12, keyword = '', status =
   return normalizePage(data, page, size)
 }
 
+/** Khách và tài khoản miễn phí cùng dùng phần nội dung mở sẵn. */
 export function isGuestUser() {
-  return typeof localStorage !== 'undefined' && !localStorage.getItem('accessToken')
+  if (typeof localStorage === 'undefined') return false
+  return !localStorage.getItem('accessToken') || getSession()?.isMember === true
 }
 
 function readingBase(guest) {
@@ -487,6 +488,7 @@ export async function getExamAnswersRevealed(examId) {
 
 export async function startExam(examId) {
   const { data } = await api.post(`/api/v1/submissions/start/${examId}`)
+  track('student_exam_started')
   return data.data || data
 }
 

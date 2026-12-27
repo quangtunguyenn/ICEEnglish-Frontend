@@ -5,8 +5,9 @@ import { useConsultationInvite } from '../components/ConsultationInvite'
 import { getQuestionStatus, PassageReview, QuestionReview } from '../components/exam/QuestionReview'
 import { Icon } from '../components/Icon'
 import { ResultOverview } from '../components/ResultOverview'
+import { ExamPack } from '../components/study/ExamPack'
 import { Button, StateNote } from '../components/ui'
-import { COURSE, EXAM, formatScore } from '../config/site'
+import { COURSE, EXAM, formatPrice, formatScore } from '../config/site'
 import { useGuestMode } from '../hooks/useGuestMode'
 import { getApiErrorMessage, getExamAnswersRevealed, getGuestExamPartLogs, getSubmissionPartLogs } from '../services/api'
 import { buildNumberMap, renumberText } from '../utils/examNumbering'
@@ -121,11 +122,11 @@ function CourseInvite({ missed, total }) {
           {missed > 0 ? `${missed} câu chưa đúng là ${formatScore(points)} điểm đang chờ bạn.` : `Đúng hết! Giữ phong độ này tới ${EXAM.dateLabel} nhé.`}
         </h2>
         <p className="mt-3 max-w-xl text-lg leading-relaxed">
-          {COURSE.name} có {COURSE.sessionsPerWeek} buổi chữa đề online mỗi tuần cùng giảng viên. Sai câu nào, gỡ câu đó.
+          Ở {COURSE.name}, mỗi tuần bạn làm {COURSE.examsPerWeek} đề {COURSE.examSet} được giảng viên sửa, rồi có {COURSE.extraClassesPerWeek} buổi extra class online để hỏi lại đúng những câu này.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Button to="/#tu-van" variant="navy">Nhận tư vấn</Button>
-          <Button to={COURSE.path} variant="white">Xem khóa học</Button>
+          <Button to={COURSE.path} variant="white">Xem khóa {formatPrice(COURSE.price)}</Button>
         </div>
       </div>
       <Mascot className="absolute -bottom-3 right-3 hidden h-56 w-auto sm:block" pose="chitay" sizes="21rem" />
@@ -161,6 +162,7 @@ function groupQuestionsByPart(result, partTimeLogs) {
   const groups = new Map(parts.map((part) => [part.partId, {
     key: part.partId,
     name: part.partName || logByPartId.get(String(part.partId))?.partName,
+    partType: part.partType || part.part_type || '',
     passageText: part.passageText || part.passage_text || '',
     translate: translations.get(part.partId)?.translate || '',
     questions: [],
@@ -173,6 +175,7 @@ function groupQuestionsByPart(result, partTimeLogs) {
       groups.set(key, {
         key,
         name: translation?.partName || logByPartId.get(String(key))?.partName || '',
+        partType: translation?.partType || question.partType || question.part_type || '',
         passageText: translation?.passage_text || translation?.passageText || '',
         translate: translation?.translate || '',
         questions: [],
@@ -369,14 +372,24 @@ export function ExamResultPage({ resultOverride, returnTo, returnLabel }) {
 
       {location.state?.submissionWarnings?.map((warning) => <Note key={warning}>{warning}</Note>)}
 
-      {guest && !isHomework && <CourseInvite missed={totalIncorrect} total={result.totalQuestions ?? questions.length} />}
-
       {guest && result.answerUrl && (
         <p className="mt-6">
           <Button href={result.answerUrl} rel="noreferrer" target="_blank" variant="white">Xem file đáp án chi tiết <Icon name="external" /></Button>
         </p>
       )}
       {guest && result.answerUrlError && <Note>{result.answerUrlError}</Note>}
+
+      {!isHomework && questions.length > 0 && !waitForAnswerOrder && (
+        <ExamPack
+          answersRevealed={answersRevealed}
+          attemptId={guest ? result.submissionId : submissionId ?? result.submissionId}
+          mode={isMock ? 'MOCK' : 'PRACTICE'}
+          parts={answerParts}
+          result={result}
+        />
+      )}
+
+      {guest && !isHomework && <CourseInvite missed={totalIncorrect} total={result.totalQuestions ?? questions.length} />}
 
       {!isHomework && (
         <section className="mt-12">

@@ -1,5 +1,6 @@
 // Thông tin kinh doanh dùng chung cho toàn website. Sửa ở đây là mọi trang đổi theo.
-// Mục nào để trống ('' hoặc null) sẽ tự ẩn, không hiện chữ "chưa cập nhật".
+// Giảng viên, lịch học, ngày khai giảng, Zalo, địa chỉ, tài khoản ngân hàng: điền trong trang quản trị,
+// mục Cài đặt (đọc qua services/site.js). Mục nào chưa điền thì tự ẩn.
 export const CONTACT = {
   phones: [
     { label: '0356 002 416', tel: '0356002416' },
@@ -8,22 +9,26 @@ export const CONTACT = {
   email: 'contact@iceenglish.com',
   facebook: 'https://www.facebook.com/website.iceenglish.vn',
   tiktok: 'https://www.tiktok.com/@ice.english2',
-  zalo: '', // Ví dụ: 'https://zalo.me/0356002416'
-  address: '', // Địa chỉ lớp học tại Bình Dương
-  legalName: '', // Tên hộ kinh doanh hoặc công ty và mã số thuế
 }
 
 export const COURSE = {
   name: 'ICE Masterclass',
   path: '/khoa-hoc/ice-masterclass',
   price: 699000,
+  examSet: 'ACA', // Bộ đề ICE tự biên soạn, chỉ dùng trong lớp
   examsPerWeek: 2,
-  sessionsPerWeek: 3,
+  extraClassesPerWeek: 3,
+  classesPerWeek: 5, // 2 buổi làm đề và 3 buổi extra class, tất cả online
   sprintExams: 40,
-  schedule: '', // Lịch học, ví dụ: 'Tối thứ 3, 5, 7 lúc 19:30'
-  openingDate: '', // Ngày khai giảng gần nhất, ví dụ: '11/01/2027'
-  trial: '', // Chính sách học thử hoặc hoàn phí
-  teacher: null, // Ví dụ: { name: 'Thầy ...', bio: '...', photo: '/students/thay.webp' }
+}
+
+/** Một tuần ở lớp Masterclass, tất cả các buổi đều online. */
+export const CLASS_WEEK = {
+  exams: [
+    { title: 'Buổi luyện đề', text: `Làm một đề ${COURSE.examSet}, giảng viên ICE sửa bài.` },
+    { title: 'Buổi thi khảo sát chất lượng', text: 'Thêm một đề nữa, làm nghiêm túc như thi thật, giảng viên sửa.' },
+  ],
+  extras: { title: 'Extra class', text: 'Ôn tập, giải đáp, luyện thêm và củng cố chỗ còn hổng.' },
 }
 
 export const EXAM = {

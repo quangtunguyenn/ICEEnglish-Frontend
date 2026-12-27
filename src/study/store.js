@@ -1,0 +1,272 @@
+// Bộ nhớ tự học: từ đã lưu, câu từng sai và tiến bộ. Luôn ghi vào máy trước nên dùng được ngay, không cần
+// tài khoản và không chờ mạng. Có tài khoản thì tự gộp lên máy chủ để đổi máy vẫn còn.
+import { track } from '../services/analytics.js'
+import { getStudyDocs, putStudyDoc } from '../services/account.js'
+import { getSession, subscribeSession } from '../services/session.js'
+import { dayToKey, toDay } from './dates.js'
+import { emptyDoc, KINDS, mergeDocs, tidyDoc } from './merge.js'
+import { FIXED_STAGE, liveEntries, reviewed } from './srs.js'
+
+const STORAGE_KEY = 'ice-study'
+const GUEST = 'guest'
+const PUSH_DELAY = 3000
+const RETRY_DELAY = 45000
+
+const newState = (owner) => ({
+  owner,
+  docs: Object.fromEntries(KINDS.map((kind) => [kind, { version: 0, dirty: false, data: emptyDoc(kind) }])),
+})
+
+let state = newState(GUEST)
+let savedText = null
+let snapshot = toSnapshot(state)
+let pushTimer = 0
+let pushing = null
+let connecting = null
+const EMPTY_SNAPSHOT = toSnapshot(newState(GUEST))
+const listeners = new Set()
+
+function toSnapshot({ owner, docs }) {
+  return { owner, words: docs.words.data.items, mistakes: docs.mistakes.data, progress: docs.progress.data }
+}
+
+/** Lấy bản mới nhất trên máy; tab khác có thể vừa ghi. */
+function pull() {
+  let text = null
+  try { text = localStorage.getItem(STORAGE_KEY) } catch { return }
+  if (text === savedText) return
+  savedText = text
+  try {
+    const saved = JSON.parse(text)
+    if (saved?.owner && KINDS.every((kind) => saved.docs?.[kind]?.data)) state = saved
+  } catch { /* Bản lưu hỏng thì bắt đầu lại từ trống. */ }
+  snapshot = toSnapshot(state)
+}
+
+function commit(next) {
+  state = next
+  snapshot = toSnapshot(state)
+  try {
+    savedText = JSON.stringify(state)
+    localStorage.setItem(STORAGE_KEY, savedText)
+  } catch { /* Hết chỗ hoặc bị chặn: vẫn dùng được tới khi đóng trang. */ }
+  listeners.forEach((listener) => listener())
+}
+
+function update(kind, change) {
+  pull()
+  const doc = state.docs[kind]
+  const data = tidyDoc(kind, change(doc.data))
+  commit({ ...state, docs: { ...state.docs, [kind]: { ...doc, data, dirty: true } } })
+  schedulePush(PUSH_DELAY)
+}
+
+/* ── Đồng bộ với tài khoản ── */
+
+const isSynced = () => state.owner !== GUEST && getSession()?.userId === state.owner
+
+function schedulePush(delay) {
+  if (!isSynced()) return
+  clearTimeout(pushTimer)
+  pushTimer = setTimeout(pushStudy, delay)
+}
+
+async function pushKind(kind) {
+  for (let attempt = 0; attempt < 4 && isSynced() && state.docs[kind].dirty; attempt += 1) {
+    const { data: sent, version } = state.docs[kind]
+    const result = await putStudyDoc(kind, version, sent)
+    if (!isSynced()) return
+    pull()
+    const doc = state.docs[kind]
+    const next = result.conflict
+      ? { version: result.version, dirty: true, data: mergeDocs(kind, doc.data, { ...emptyDoc(kind), ...result.data }) }
+      : { version: result.version, dirty: doc.data !== sent && JSON.stringify(doc.data) !== JSON.stringify(sent), data: doc.data }
+    commit({ ...state, docs: { ...state.docs, [kind]: next } })
+  }
+}
+
+/** Đẩy phần chưa lưu lên máy chủ. Mất mạng thì để đó, lát nữa tự thử lại. */
+export function pushStudy() {
+  clearTimeout(pushTimer)
+  pushing ??= (async () => {
+    try {
+      for (const kind of KINDS) await pushKind(kind)
+    } catch {
+      schedulePush(RETRY_DELAY)
+    } finally {
+      pushing = null
+    }
+  })()
+  return pushing
+}
+
+async function connect() {
+  const session = getSession()
+  pull()
+  if (!session?.isLearner || !session.userId) {
+    // Đăng xuất: dữ liệu đã nằm trên tài khoản, không để lại trên máy dùng chung.
+    if (state.owner !== GUEST) commit(newState(GUEST))
+    return
+  }
+  const { userId } = session
+  const remote = await getStudyDocs()
+  if (getSession()?.userId !== userId) return
+  pull()
+  // Dữ liệu lúc còn là khách được gộp vào tài khoản; dữ liệu của tài khoản khác thì không.
+  const local = state.owner === GUEST || state.owner === userId ? state : newState(userId)
+  const docs = Object.fromEntries(KINDS.map((kind) => {
+    const { version, data } = remote?.[kind] ?? { version: 0, data: null }
+    const mine = local.docs[kind].data
+    if (!data) return [kind, { version: 0, dirty: JSON.stringify(mine) !== JSON.stringify(emptyDoc(kind)), data: mine }]
+    const base = { ...emptyDoc(kind), ...data }
+    const merged = mergeDocs(kind, base, mine)
+    return [kind, { version, dirty: JSON.stringify(merged) !== JSON.stringify(tidyDoc(kind, base)), data: merged }]
+  }))
+  commit({ owner: userId, docs })
+  schedulePush(500)
+}
+
+function syncStudy() {
+  connecting ??= connect()
+    .catch(() => { /* Chưa có mạng: dùng bản trên máy, lần mở sau sẽ gộp. */ })
+    .finally(() => { connecting = null })
+  return connecting
+}
+
+/** Gọi một lần lúc mở trang. */
+export function startStudySync() {
+  let user = getSession()?.userId ?? ''
+  pull()
+  syncStudy()
+  subscribeSession(() => {
+    const current = getSession()?.userId ?? ''
+    if (current === user) return
+    user = current
+    // Lần kết nối trước có thể đang dở với tài khoản cũ.
+    Promise.resolve(connecting).then(syncStudy)
+  })
+  window.addEventListener('storage', (event) => {
+    if (event.key !== STORAGE_KEY) return
+    pull()
+    listeners.forEach((listener) => listener())
+  })
+  window.addEventListener('online', () => schedulePush(1000))
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && isSynced() && KINDS.some((kind) => state.docs[kind].dirty)) pushStudy()
+  })
+}
+
+/* ── Đọc và ghi ── */
+
+export function subscribeStudy(listener) {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}
+
+export function getStudy() {
+  return snapshot
+}
+
+export const getEmptyStudy = () => EMPTY_SNAPSHOT
+
+export const wordKey = (word) => String(word ?? '').trim().toLocaleLowerCase('en').replace(/\s+/g, ' ')
+
+const countDay = (days, name, amount = 1, day = dayToKey(toDay())) => ({
+  ...days,
+  [day]: { ...days[day], [name]: (days[day]?.[name] ?? 0) + amount },
+})
+
+/** Ghi nhận hôm nay có học: `e` nộp đề, `r` ôn thẻ, `w` lưu từ. */
+function logDay(name, amount) {
+  update('progress', (progress) => ({ ...progress, days: countDay(progress.days, name, amount) }))
+}
+
+/** Lưu từ vào sổ, trả về số từ mới. Từ đã có thì giữ nguyên lịch ôn. */
+export function saveWords(words, source = '') {
+  pull()
+  const now = Date.now()
+  const fresh = words.filter((item) => {
+    const existing = state.docs.words.data.items[wordKey(item.word)]
+    return wordKey(item.word) && item.meaning && (!existing || existing.del)
+  })
+  if (!fresh.length) return 0
+  update('words', (doc) => ({
+    items: {
+      ...doc.items,
+      ...Object.fromEntries(fresh.map((item, index) => [wordKey(item.word), {
+        w: item.word.trim(),
+        m: item.meaning.trim(),
+        ...(item.pos && { k: item.pos }),
+        ...(item.phonetic && { p: item.phonetic }),
+        ...(item.exampleSentence && { e: item.exampleSentence }),
+        ...(item.exampleSentenceTranslate && { t: item.exampleSentenceTranslate }),
+        ...(source && { from: source }),
+        s: 0,
+        due: toDay(),
+        add: now + index,
+        upd: now,
+      }])),
+    },
+  }))
+  logDay('w', fresh.length)
+  track('words_saved', { count: fresh.length })
+  return fresh.length
+}
+
+export function removeWord(key) {
+  update('words', (doc) => ({ items: { ...doc.items, [key]: { del: 1, upd: Date.now() } } }))
+}
+
+/** Cất câu sai để hẹn làm lại. Câu đã có trong sổ mà sai lần nữa thì hẹn lại từ đầu. */
+function saveMistakes(mistakes, passages = {}) {
+  if (!mistakes.length) return
+  const now = Date.now()
+  update('mistakes', (doc) => ({
+    items: {
+      ...doc.items,
+      ...Object.fromEntries(mistakes.map(({ id, ...item }) => [id, { ...item, s: 0, due: toDay() + 1, upd: now }])),
+    },
+    passages: { ...doc.passages, ...passages },
+  }))
+}
+
+export function removeMistake(key) {
+  update('mistakes', (doc) => ({ ...doc, items: { ...doc.items, [key]: { del: 1, upd: Date.now() } } }))
+}
+
+export function recordReview(kind, key, correct) {
+  update(kind, (doc) => {
+    if (!doc.items[key]) return doc
+    const item = reviewed(doc.items[key], correct, { key })
+    // Câu sai đã đúng đủ số lần cách ngày thì ra khỏi sổ.
+    const fixed = kind === 'mistakes' && item.s >= FIXED_STAGE
+    return { ...doc, items: { ...doc.items, [key]: fixed ? { del: 1, upd: item.upd } : item } }
+  })
+  logDay('r')
+}
+
+/** Ghi điểm một lần nộp bài. Mở lại trang kết quả không tính thêm. */
+export function recordExam(id, attempt) {
+  pull()
+  if (!id || state.docs.progress.data.history[id]) return
+  update('progress', (progress) => ({
+    ...progress,
+    history: { ...progress.history, [id]: attempt },
+    days: countDay(progress.days, 'e', 1, dayToKey(toDay(attempt.at))),
+  }))
+}
+
+/** Cất câu sai của một lần nộp bài vào sổ, đúng một lần dù mở lại trang kết quả bao nhiêu lần. */
+export function saveExamMistakes(id, mistakes, passages) {
+  pull()
+  const attempt = state.docs.progress.data.history[id]
+  if (!attempt || attempt.kept) return
+  saveMistakes(mistakes, passages)
+  update('progress', (progress) => ({ ...progress, history: { ...progress.history, [id]: { ...progress.history[id], kept: 1 } } }))
+}
+
+export function setGoal(changes) {
+  update('progress', (progress) => ({ ...progress, goal: { ...progress.goal, ...changes, upd: Date.now() } }))
+}
+
+export const countWords = (words) => liveEntries(words).length

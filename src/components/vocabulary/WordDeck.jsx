@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { speak } from '../../utils/speech'
 import { createQuiz, shuffleOrder } from '../../utils/wordDeck'
 import { Mascot } from '../Brand'
 import { Icon } from '../Icon'
 import { Bubble, Button } from '../ui'
-import { speak, VocabularyFlashcard } from '../VocabularyFlashcard'
+import { VocabularyFlashcard } from '../VocabularyFlashcard'
 
 const LETTERS = ['A', 'B', 'C', 'D']
 
@@ -55,7 +56,7 @@ function DeckSummary({ mode, total, wrongWords, onQuiz, onRestart, onReviewWrong
       <p className="mx-auto mt-2 max-w-md leading-relaxed">
         {mode === 'flip'
           ? 'Giờ làm trắc nghiệm để biết mình nhớ được bao nhiêu.'
-          : perfect ? 'Mai mở lại một lần nữa là nhớ lâu.' : 'Xem lại mấy từ này một lượt nữa là nhớ.'}
+          : perfect ? 'Lưu bộ này lại, ICE nhắc bạn ôn đúng lúc sắp quên.' : 'Xem lại mấy từ này một lượt nữa là nhớ.'}
       </p>
       {mode === 'quiz' && wrongWords.length > 0 && (
         <ul className="mx-auto mt-5 flex max-w-xl flex-wrap justify-center gap-2">
@@ -75,9 +76,9 @@ function DeckSummary({ mode, total, wrongWords, onQuiz, onRestart, onReviewWrong
 
 /**
  * Bộ thẻ từ: lật thẻ rồi trắc nghiệm, có xáo thẻ, vuốt trái phải và phím tắt.
- * Đổi danh sách từ thì truyền `key` mới để bắt đầu lại.
+ * Đổi danh sách từ thì truyền `key` mới để bắt đầu lại. `onSave` và `isSaved` nối với sổ từ của người học.
  */
-export function WordDeck({ words, quizOptions = words, onSave, saving = false, saveError = '', nextAction }) {
+export function WordDeck({ words, quizOptions = words, onSave, isSaved, showList = true, nextAction }) {
   const [mode, setMode] = useState('flip')
   const [order, setOrder] = useState(() => words.map((_, index) => index))
   const [shuffled, setShuffled] = useState(false)
@@ -223,22 +224,21 @@ export function WordDeck({ words, quizOptions = words, onSave, saving = false, s
               <Icon name="arrowLeft" /> <span className="max-sm:sr-only">Trước</span>
             </Button>
             {onSave && (
-              <Button className="mx-auto" disabled={saving} onClick={() => onSave(word)} variant="white">
-                <Icon name="heart" /> {saving ? 'Đang lưu...' : 'Lưu từ'}
+              <Button aria-pressed={isSaved(word)} className="mx-auto" onClick={() => onSave(word)} variant="white">
+                <Icon className={isSaved(word) ? 'text-ice-right' : ''} name={isSaved(word) ? 'check' : 'heart'} /> {isSaved(word) ? 'Đã lưu' : 'Lưu từ'}
               </Button>
             )}
             <Button className={onSave ? '' : 'ml-auto'} onClick={() => go(index + 1)} variant={mode === 'flip' || picked ? 'gold' : 'white'}>
               {index === total - 1 ? 'Xong' : 'Tiếp'} <Icon name="arrowRight" />
             </Button>
           </div>
-          {saveError && <p className="mt-4 rounded-xl bg-ice-wrong-soft px-4 py-3 font-medium text-ice-wrong" role="alert">{saveError}</p>}
           <p className="mt-5 text-center text-sm text-ice-muted max-lg:hidden">
             Phím tắt: mũi tên trái phải để đổi từ, {mode === 'flip' ? 'phím cách để lật thẻ' : 'phím A, B, C, D để chọn'}.
           </p>
         </>
       )}
 
-      <details className="group mt-10 border-t border-ice-line pt-2">
+      {showList && <details className="group mt-10 border-t border-ice-line pt-2">
         <summary className="flex min-h-14 list-none items-center justify-between gap-3 text-lg font-bold text-ice-navy [&::-webkit-details-marker]:hidden">
           Xem cả {words.length} từ
           <Icon className="transition-transform group-open:rotate-180" name="chevronDown" />
@@ -262,7 +262,7 @@ export function WordDeck({ words, quizOptions = words, onSave, saving = false, s
             </li>
           ))}
         </ul>
-      </details>
+      </details>}
     </div>
   )
 }

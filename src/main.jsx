@@ -3,11 +3,14 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import '@fontsource-variable/lexend'
 import './index.css'
 import App, { preloadPage } from './App.jsx'
-import { initAnalytics } from './services/analytics.js'
+import { countVisit, initAnalytics } from './services/analytics.js'
+import { startStudySync } from './study/store.js'
 import { disableBrowserScrollRestoration } from './utils/navigationScroll.js'
 
 disableBrowserScrollRestoration(window.history)
 initAnalytics()
+countVisit()
+startStudySync()
 
 const root = document.getElementById('root')
 const app = (
