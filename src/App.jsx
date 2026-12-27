@@ -7,7 +7,13 @@ import { useGuestMode } from './hooks/useGuestMode'
 import { MainLayout } from './layouts/MainLayout'
 import { scrollToElement } from './utils/navigationScroll'
 
-const page = (load, name) => lazy(() => load().then((module) => ({ default: module[name] })))
+/** Trang tải khi cần. Trang đã gọi preload() thì hiện ra ngay, không qua khung chờ. */
+function page(load, name) {
+  let ready = null
+  const Page = lazy(() => (ready ? { then: (resolve) => resolve(ready) } : load().then((module) => ({ default: module[name] }))))
+  Page.preload = () => load().then((module) => { ready = { default: module[name] } })
+  return Page
+}
 const readingPages = () => import('./pages/ReadingPage')
 
 const HomePage = page(() => import('./pages/HomePage'), 'HomePage')
@@ -32,6 +38,23 @@ const TeacherPage = page(() => import('./pages/TeacherPage'), 'TeacherPage')
 const ReadingListPage = page(readingPages, 'ReadingListPage')
 const ReadingDetailPage = page(readingPages, 'ReadingDetailPage')
 const ReadingVocabularyPage = page(readingPages, 'ReadingVocabularyPage')
+
+export const PRERENDERED_PAGES = {
+  '/': HomePage,
+  '/khoa-hoc/ice-masterclass': MasterclassPage,
+  '/vinh-danh': HonorsPage,
+  '/ve-chung-toi': AboutPage,
+  '/chinh-sach-bao-mat': PrivacyPage,
+  '/luyen-de': PracticePage,
+  '/thi-thu': MockExamPage,
+  '/tu-vung': VocabularyPage,
+  '/doc-hieu': ReadingListPage,
+}
+
+/** Tải sẵn mã của trang đang mở, để lúc gắn sự kiện vào HTML dựng sẵn thì nội dung không bị nháy. */
+export function preloadPage(pathname) {
+  return PRERENDERED_PAGES[pathname.replace(/(.)\/+$/, '$1')]?.preload() ?? Promise.resolve()
+}
 
 export function AppRoutes() {
   return (

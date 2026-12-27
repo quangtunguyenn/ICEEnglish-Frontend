@@ -2,7 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import '@fontsource-variable/lexend'
 import './index.css'
-import App from './App.jsx'
+import App, { preloadPage } from './App.jsx'
 import { initAnalytics } from './services/analytics.js'
 import { disableBrowserScrollRestoration } from './utils/navigationScroll.js'
 
@@ -17,5 +17,10 @@ const app = (
 )
 
 // Trang giới thiệu đã được dựng sẵn HTML lúc build (scripts/prerender.mjs) thì chỉ cần gắn sự kiện vào.
-if (root.hasChildNodes()) hydrateRoot(root, app)
-else createRoot(root).render(app)
+// Chờ mã của trang tải xong đã, nếu không nội dung sẽ biến mất một nhịp rồi mới hiện lại.
+if (root.hasChildNodes()) {
+  const hydrate = () => hydrateRoot(root, app)
+  preloadPage(window.location.pathname).then(hydrate, hydrate)
+} else {
+  createRoot(root).render(app)
+}

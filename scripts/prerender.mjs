@@ -61,13 +61,13 @@ const fonts = (await readdir('dist/assets')).filter((file) => /^lexend-(latin|vi
 const server = await createServer({ server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', logLevel: 'error' })
 
 try {
-  const { AppRoutes } = await server.ssrLoadModule('/src/App.jsx')
+  const { AppRoutes, PRERENDERED_PAGES } = await server.ssrLoadModule('/src/App.jsx')
   const { getPageMeta, getRouteSeo, getStructuredData, publicPages, SITE_URL } = await server.ssrLoadModule('/src/utils/seo.js')
   const { COURSE_FAQ, FAQ } = await server.ssrLoadModule('/src/pages/home/Faq.jsx')
   const faqs = { '/': FAQ, '/khoa-hoc/ice-masterclass': COURSE_FAQ }
   const routes = Object.keys(publicPages)
-  const missing = routes.filter((route) => !PAGE_MODULES[route])
-  if (missing.length) throw new Error(`Thiếu trang trong PAGE_MODULES: ${missing.join(', ')}`)
+  const missing = routes.filter((route) => !PAGE_MODULES[route] || !PRERENDERED_PAGES[route])
+  if (missing.length) throw new Error(`Thiếu trang trong PAGE_MODULES hoặc PRERENDERED_PAGES (App.jsx): ${missing.join(', ')}`)
 
   for (const route of routes) {
     const errors = []
