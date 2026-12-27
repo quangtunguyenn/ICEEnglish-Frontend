@@ -1,5 +1,7 @@
 ﻿import axios from 'axios'
 import { formatPracticeSubmissionDate } from '../utils/practiceHistory'
+import { track } from './analytics'
+import { getRetryDelay, retryRequest } from './retry'
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? '' : 'http://localhost:8080'),
@@ -55,6 +57,9 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
+    const retryDelay = getRetryDelay(error)
+    if (retryDelay !== null) return retryRequest(api, error, retryDelay)
+
     const status = error.response?.status
     const message = [
       error.response?.data?.message,
@@ -140,6 +145,7 @@ export async function deleteStudent(id) {
 export async function createConsultationRequest(payload) {
   const { data, status } = await api.post('/api/v1/consultation-requests', payload, { skipAuth: true })
   if (status !== 201) throw new Error('Không thể xác nhận yêu cầu đã được lưu. Vui lòng liên hệ ICE English trước khi gửi lại.')
+  track('consultation_submitted')
   return data
 }
 
@@ -415,6 +421,7 @@ export async function startGuestExam(examId, submissionId) {
     null,
     guestAttemptConfig(submissionId),
   )
+  if (!submissionId) track('guest_exam_started', { examId })
   return unwrapApiData(data)
 }
 
@@ -446,9 +453,11 @@ export async function submitGuestExam(examId, submissionId, payload) {
   const { data } = await api.post(
     `/api/v1/guest/exams/${encodeURIComponent(examId)}/submit`,
     payload,
-    guestAttemptConfig(submissionId),
+    { ...guestAttemptConfig(submissionId), retryable: true },
   )
-  return unwrapApiData(data)
+  const result = unwrapApiData(data)
+  track('guest_exam_submitted', { examId, score: result?.score, totalQuestions: result?.totalQuestions })
+  return result
 }
 
 export async function getGuestExamAnswerUrl(examId, submissionId) {
@@ -491,7 +500,9 @@ export async function startVideoHomework(videoId) {
 }
 
 export async function submitExam(payload) {
-  const { data } = await api.post('/api/v1/submissions/submit', payload)
+  // Chỉ thử lại khi có submissionId: server nhận ra lượt đã nộp và không ghi trùng.
+  const { data } = await api.post('/api/v1/submissions/submit', payload, { retryable: Boolean(payload?.submissionId) })
+  track('student_exam_submitted')
   return data.data || data
 }
 
@@ -613,8 +624,9 @@ export async function submitGuestHomework(videoId, submissionId, payload) {
   const { data } = await api.post(
     `/api/v1/guest/videos/${encodeURIComponent(videoId)}/homework/submit`,
     payload,
-    guestAttemptConfig(submissionId),
+    { ...guestAttemptConfig(submissionId), retryable: true },
   )
+  track('guest_homework_submitted', { videoId })
   return unwrapApiData(data)
 }
 
