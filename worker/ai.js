@@ -13,7 +13,9 @@ const CACHE_VERSION = 1
 const CACHE_SECONDS = 30 * 86400
 const FIRST_TEXT_MS = 10000
 const STALL_MS = 15000
-const GATE_MS = 6000
+const GATE_MS = 7000
+// Thỉnh thoảng một lượt gọi bị kẹt vài giây: chưa có nhãn thì gọi thêm lượt nữa chạy song song, lấy nhãn hợp lệ tới trước.
+const GATE_CALLS = [{ model: MODELS[0], after: 0 }, { model: MODELS[0], after: 1500 }, { model: MODELS[1], after: 3000 }]
 const MAX_TOKENS = 350
 
 const LETTERS = ['A', 'B', 'C', 'D']
@@ -188,17 +190,36 @@ async function classify(env, messages) {
     { role: 'system', content: GATE_PROMPT },
     { role: 'user', content: `${JSON.stringify({ truoc_do: recent.slice(0, -1), tin_nhan_cuoi: recent.at(-1).text })}\nNhãn:` },
   ]
-  for (const model of MODELS) {
-    let failure
-    const result = await settle(
-      Promise.resolve().then(() => env.AI.run(model, options(input, 16, 0))).catch((error) => { failure = error }),
-      GATE_MS,
-    )
-    if (failure && isQuotaError(failure)) return null
-    const label = readGateLabel(outputOf(result))
-    if (label) return label
-  }
-  return null
+  return (await settle(new Promise((resolve) => {
+    let next = 0
+    let running = 0
+    let finished = false
+    let timer
+    const finish = (label) => {
+      finished = true
+      clearTimeout(timer)
+      resolve(label)
+    }
+    const start = async () => {
+      clearTimeout(timer)
+      if (finished || next >= GATE_CALLS.length) return
+      const { model, after } = GATE_CALLS[next++]
+      if (next < GATE_CALLS.length) timer = setTimeout(start, GATE_CALLS[next].after - after)
+      running += 1
+      let label = null
+      try {
+        label = readGateLabel(outputOf(await env.AI.run(model, options(input, 16, 0))))
+      } catch (error) {
+        if (isQuotaError(error)) return finish(null)
+      }
+      running -= 1
+      if (finished) return
+      if (label) finish(label)
+      else if (next < GATE_CALLS.length) start() // Lượt này hỏng thì gọi lượt sau ngay, không chờ hẹn giờ.
+      else if (!running) finish(null)
+    }
+    start()
+  }), GATE_MS)) ?? null
 }
 
 /** Lớp chặn thứ hai: model trả lời tự thấy ngoài phạm vi thì báo `onOffTopic` thay vì gửi chữ đi. */

@@ -236,8 +236,19 @@ test('without a valid label the assistant does not answer at all', async () => {
     const env = makeEnv(() => sseStream(['x']), { label: () => label })
     assert.equal((await send(post('/ai/chat', ask('hi')), env)).status, 503, String(label))
     assert.equal(env.calls.length, 0)
-    assert.equal(env.gate.length, 2)
+    assert.equal(env.gate.length, 3)
   }
+})
+
+test('a stuck label call is asked again in parallel instead of failing the question', async () => {
+  let asked = 0
+  const env = makeEnv(() => sseStream(['ok']), { label: () => 'HOC' })
+  const run = env.AI.run
+  env.AI.run = (model, input) => (input.messages[0].content === GATE_PROMPT && ++asked === 1 ? new Promise(() => {}) : run(model, input))
+  const started = Date.now()
+  assert.equal((await send(post('/ai/chat', ask('hi')), env)).status, 200)
+  assert.equal(asked, 2)
+  assert.ok(Date.now() - started < 4000)
 })
 
 test('the label step sees the conversation as data and the label must stand alone', async () => {
