@@ -1,6 +1,7 @@
 // Thông tin do quản trị viên tự điền trong mục Cài đặt (giảng viên, lịch học, tài khoản ngân hàng...).
 // Trang hiện ngay bằng bản đã lưu trên máy rồi cập nhật ngầm, nên backend có ngủ cũng không ai phải chờ.
 import { useSyncExternalStore } from 'react'
+import { cloudImage } from '../utils/cloudImage'
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
 const CACHE_KEY = 'ice-site'
@@ -10,12 +11,17 @@ let site = EMPTY
 let request = null
 const listeners = new Set()
 
+function teacherPhoto(raw) {
+  if (raw?.teacherPhotoUrl) return cloudImage(raw.teacherPhotoUrl, 640)
+  return raw?.teacherPhotoVersion ? `${API_BASE}/api/v1/site/teacher-photo?v=${encodeURIComponent(raw.teacherPhotoVersion)}` : null
+}
+
 function normalize(raw, ready) {
   const info = Object.fromEntries(Object.entries(raw?.info ?? {}).filter(([, value]) => value))
   return {
     info,
     services: raw?.services ?? {},
-    teacherPhoto: raw?.teacherPhotoVersion ? `${API_BASE}/api/v1/site/teacher-photo?v=${encodeURIComponent(raw.teacherPhotoVersion)}` : null,
+    teacherPhoto: teacherPhoto(raw),
     ready,
   }
 }

@@ -1,7 +1,7 @@
 import Highlight from '@tiptap/extension-highlight'
 import StarterKit from '@tiptap/starter-kit'
 import { flip, offset, shift, useFloating } from '@floating-ui/react'
-import { EditorContent, useEditor } from '@tiptap/react'
+import { EditorContent, Node, useEditor } from '@tiptap/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { formatInlineText, textToHtml } from '../utils/textFormatting'
 
@@ -11,6 +11,18 @@ const COLORS = [
   ['#f9a8d4', 'hồng'],
 ]
 
+/** Giữ ảnh trong đề khi bật tô màu; không khai báo thì trình soạn thảo tự bỏ mọi thẻ ảnh. */
+const ExamImage = Node.create({
+  name: 'examImage',
+  group: 'inline',
+  inline: true,
+  atom: true,
+  selectable: false,
+  addAttributes: () => ({ src: { default: '' }, alt: { default: '' }, class: { default: 'exam-image' } }),
+  parseHTML: () => [{ tag: 'img.exam-image' }],
+  renderHTML: ({ HTMLAttributes }) => ['img', HTMLAttributes],
+})
+
 function HighlightEditor({ content, className, savedContent, onContentChange }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const selectionRef = useRef(null)
@@ -18,6 +30,7 @@ function HighlightEditor({ content, className, savedContent, onContentChange }) 
     extensions: [
       StarterKit.configure({ history: false }),
       Highlight.configure({ multicolor: true }),
+      ExamImage,
     ],
     content: savedContent || content,
     editable: false,

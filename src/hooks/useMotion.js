@@ -32,14 +32,14 @@ export function revealOnScroll(gsap, scope) {
 
 /**
  * Gắn chuyển động GSAP cho một vùng. Thư viện chỉ tải khi trang đã rảnh, nội dung luôn hiện sẵn khi chưa có
- * chuyển động, và người dùng tắt hiệu ứng trong máy thì không chạy gì.
+ * chuyển động. Chạy cả khi máy bật "giảm chuyển động": nhiều laptop bật sẵn mà chủ máy không biết, và ICE đã
+ * quyết định hiệu ứng luôn chạy, nên giữ chúng ngắn, nhẹ và không nhấp nháy.
  */
 export function useMotion(setup) {
   const scopeRef = useRef(null)
   const setupRef = useRef(setup)
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
     let context
     let cancelled = false
     const start = () => loadGsap().then(({ gsap, ScrollTrigger }) => {

@@ -90,9 +90,10 @@ const getMainNav = (html) => {
   return [...html.slice(start, html.indexOf('</nav>', start)).matchAll(/href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((match) => [match[2], match[1]])
 }
 
-test('guest navigation puts free practice first and the course next to the results', () => {
+test('guest navigation starts with the weekly campaign and keeps the course next to the results', () => {
   token = null
   assert.deepEqual(getMainNav(renderLayout()), [
+    ['Giả sử mai thi', '/gia-su'],
     ['Luyện đề', '/luyen-de'],
     ['Thi thử', '/thi-thu'],
     ['Từ vựng', '/tu-vung'],

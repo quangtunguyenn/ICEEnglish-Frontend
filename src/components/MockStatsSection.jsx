@@ -163,7 +163,7 @@ function Skeleton({ className = "" }) {
   return (
     <span
       aria-hidden="true"
-      className={`block rounded-md bg-current opacity-10 motion-safe:animate-pulse ${className}`}
+      className={`block rounded-md bg-current opacity-10 animate-pulse ${className}`}
     />
   );
 }
@@ -460,7 +460,7 @@ export function MockStatsSection() {
                     Xem thống kê
                   </span>
                   <Icon
-                    className="h-5 w-5 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-ice-navy motion-reduce:transition-none"
+                    className="h-5 w-5 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-ice-navy"
                     name="chevron"
                   />
                 </button>
@@ -547,7 +547,7 @@ function ScoreHistogram({ distribution }) {
             </span>
             <div aria-hidden="true" className="flex h-48 w-full items-end pt-6">
               <div
-                className={`relative w-full rounded-t-md motion-safe:transition-[height] motion-safe:duration-500 ${bucket === peak ? "bg-ice-navy" : "bg-ice-navy/25"}`}
+                className={`relative w-full rounded-t-md transition-[height] duration-500 ${bucket === peak ? "bg-ice-navy" : "bg-ice-navy/25"}`}
                 style={{
                   height: `${bucket.count ? Math.max(3, (bucket.count / maxCount) * 100) : 0}%`,
                 }}

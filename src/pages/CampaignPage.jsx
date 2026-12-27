@@ -1,0 +1,195 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { STYLES } from '../campaign/score'
+import { formatDay, formatSession } from '../campaign/time'
+import { Character, getCharacter, getCharacterRatio } from '../components/campaign/Character'
+import { ClassInvite } from '../components/campaign/ClassInvite'
+import { Popup } from '../components/campaign/Popup'
+import { SchoolBoard } from '../components/campaign/SchoolBoard'
+import { QuizLoading, WeekQuiz } from '../components/campaign/WeekQuiz'
+import { Icon } from '../components/Icon'
+import { Bubble, Button, FoldEdge } from '../components/ui'
+import { COURSE } from '../config/site'
+import { useMotion } from '../hooks/useMotion'
+import { DEFAULT_SCHOOLS, getRun, isWeekly, useCampaign } from '../services/campaign'
+
+const FRIENDS = DEFAULT_SCHOOLS.map((school) => ({ school, id: getCharacter(school) }))
+
+const RULES = [
+  ['Tính số bạn, không tính điểm', 'Trường nào nhiều bạn làm bài nhất thì thắng tuần đó. ICE không hiện tên hay điểm của ai.'],
+  ['Mỗi bạn một lượt mỗi tuần', 'Bài khóa sổ lúc 18:00 Chủ nhật. Bài cũ vẫn mở để làm bù, nhưng không tính vào bảng trường.'],
+  ['Trường vừa thắng nghỉ một tuần', 'Để trường khác có cơ hội.'],
+  ['Trường nào cũng tham gia được', 'Không thấy tên trường mình thì chọn “Trường khác” rồi gõ vào.'],
+]
+
+function animateCampaign({ gsap }) {
+  gsap.from('[data-week-line]', {
+    scaleX: 0,
+    ease: 'none',
+    scrollTrigger: { trigger: '[data-week]', start: 'top 80%', end: 'top 30%', scrub: 0.4 },
+  })
+}
+
+function Opening({ campaign, onInvite }) {
+  const { round, nextOpensOn } = campaign
+  const weekly = isWeekly(round)
+  return (
+    <section className="on-navy relative overflow-hidden bg-ice-navy text-white">
+      <div aria-hidden="true" className="absolute inset-0 bg-[url(/brand/bubbles.svg)] bg-[length:22rem] opacity-[0.07]" />
+      <div className="shell relative grid items-end gap-x-12 gap-y-8 pb-[clamp(3.5rem,8vw,7rem)] pt-7 sm:pt-12 lg:grid-cols-[0.95fr_1.05fr]">
+        <div className="lg:pb-10">
+          <h1 className="display-1 text-white">Giả sử <span className="block text-ice-gold">mai thi…</span></h1>
+          <p className="lead mt-5 max-w-lg text-white/85">Mỗi thứ Hai một tình huống, một bài ngắn, một con số: nếu mai thi thật, em được mấy điểm?</p>
+          <p className="mt-4 min-h-7 text-lg font-semibold text-ice-gold">
+            {weekly ? (round.week ? `Tuần ${round.week}: ${round.title}` : round.title) : nextOpensOn ? `Bài đầu tiên mở ${formatDay(nextOpensOn)}. Giờ em làm thử được rồi.` : ''}
+          </p>
+          <div className="mt-6 flex flex-col gap-3.5 sm:flex-row">
+            <Button size="lg" to="#bai-tuan">{weekly ? 'Làm bài tuần này' : 'Làm thử 5 câu'}</Button>
+            {weekly && <Button className="sm:min-h-15 sm:px-7" onClick={onInvite} variant="line"><Icon name="users" /> Mời cả lớp</Button>}
+          </div>
+        </div>
+        <div aria-hidden="true" className="flex items-end justify-center">
+          {FRIENDS.map(({ id }, index) => (
+            <span className="character-hop -mx-[1.2%] min-w-0" key={id} style={{ animationDelay: `${index * 0.35}s`, flex: `${getCharacterRatio(id)} 1 0` }}>
+              <Character className="h-auto w-full" eager id={id} />
+            </span>
+          ))}
+        </div>
+      </div>
+      <FoldEdge className="text-ice-mist" />
+    </section>
+  )
+}
+
+function WeekPlan({ sessionAt }) {
+  const steps = [
+    ['Thứ Hai', 'Bài mới mở', 'Xem tình huống trên TikTok, vào đây làm bài và biết Điểm giả sử.'],
+    ['Trong tuần', 'Rủ trường, rủ lớp', 'Lớp nào đủ 20 bạn, thầy ICE chữa riêng cho lớp đó 30 phút online. Mỗi tuần nhận 3 lớp đủ sớm nhất.'],
+    [sessionAt ? formatSession(sessionAt) : '20:00 Chủ nhật', 'Thầy chữa đề', 'Em thi trọn một đề trước đó, thầy chữa đúng những câu nhiều bạn sai. Miễn phí một lần.'],
+  ]
+  return (
+    <section aria-labelledby="week-plan-title" className="bg-white py-14 sm:py-24">
+      <div className="shell">
+        <h2 className="display-2 max-w-2xl" data-reveal id="week-plan-title">Một tuần chơi như thế nào?</h2>
+        <div className="relative mt-10" data-week>
+          <span aria-hidden="true" className="absolute left-0 right-[26%] top-5.5 h-1.5 rounded-full bg-ice-sky max-lg:hidden" />
+          <span aria-hidden="true" className="absolute left-0 right-[26%] top-5.5 h-1.5 origin-left rounded-full bg-ice-gold max-lg:hidden" data-week-line />
+          <ol className="relative grid gap-8 lg:grid-cols-3 lg:gap-12">
+            {steps.map(([when, title, text], index) => (
+              <li className="flex gap-4 lg:block" key={title}>
+                <Bubble on="gold" size="3.2rem">{index + 1}</Bubble>
+                <div>
+                  <p className="font-bold text-ice-blue lg:mt-5">{when}</p>
+                  <h3 className="mt-0.5 text-2xl font-extrabold leading-tight">{title}</h3>
+                  <p className="mt-2 leading-relaxed">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="mt-9"><Button to="/giu-cho" variant="navy">Giữ chỗ buổi thầy chữa</Button></div>
+      </div>
+    </section>
+  )
+}
+
+function Rules() {
+  return (
+    <section aria-labelledby="rules-title" className="py-14 sm:py-24">
+      <div className="shell grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
+        <h2 className="display-2" data-reveal id="rules-title">Luật chơi, bốn dòng</h2>
+        <ul className="grid gap-x-10 gap-y-7 sm:grid-cols-2" data-reveal="0.1">
+          {RULES.map(([title, text]) => (
+            <li key={title}><h3 className="text-xl font-extrabold leading-snug">{title}</h3><p className="mt-1.5 leading-relaxed">{text}</p></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+function Friends() {
+  return (
+    <section aria-labelledby="friends-title" className="bg-white py-14 sm:py-24">
+      <div className="shell">
+        <h2 className="display-2" data-reveal id="friends-title">Năm bạn trong video</h2>
+        <p className="lead mt-4 max-w-xl" data-reveal>Làm xong bài, em sẽ biết mình làm bài giống bạn nào.</p>
+        <ul className="-mx-5 mt-8 flex snap-x scroll-px-5 gap-4 overflow-x-auto px-5 pb-3 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-6 lg:overflow-visible lg:px-0">
+          {FRIENDS.map(({ id, school }) => (
+            <li className="flex w-44 shrink-0 snap-start flex-col rounded-3xl bg-ice-mist px-4 pb-5 pt-6 text-center lg:w-auto" key={id}>
+              <Character className="mx-auto h-44 w-auto" id={id} />
+              <h3 className="mt-4 text-xl font-extrabold">{STYLES[id].name}</h3>
+              <p className="font-semibold text-ice-navy">{STYLES[id].trait}</p>
+              <p className="mt-1 text-[0.95rem] text-ice-muted">{school}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-sm leading-relaxed text-ice-muted">Nhân vật và tình huống là giả định, không đại diện cho nhà trường.</p>
+      </div>
+    </section>
+  )
+}
+
+/** Danh sách không tải đáp án các tuần cũ nên chỉ nhắc số câu đã làm. */
+function Weeks({ campaign }) {
+  const { round, past, nextOpensOn } = campaign
+  const weeks = [...(isWeekly(round) ? [{ ...round, questionCount: round.questions.length }] : []), ...past]
+  if (!weeks.length) return null
+  return (
+    <section aria-labelledby="weeks-title" className="py-14 sm:py-24">
+      <div className="shell">
+        <h2 className="display-2" data-reveal id="weeks-title">Tất cả các tuần</h2>
+        <ul className="mt-8 grid gap-3">
+          {weeks.map((item) => {
+            const run = getRun({ week: item.week, questions: { length: item.questionCount } })
+            const done = run?.step === 'score'
+            const isCurrent = item.week === round?.week
+            return (
+              <li key={item.week}>
+                <Link className="panel flex min-h-20 items-center gap-4 p-4 transition-transform hover:-translate-y-0.5 hover:bg-ice-gold-50 sm:px-6" to={`/gia-su/${item.week}`}>
+                  <Bubble on={done ? 'right' : isCurrent ? 'gold' : undefined} size="2.8rem">{done ? <Icon name="check" strokeWidth={3} /> : item.week}</Bubble>
+                  <span className="min-w-0 flex-1"><span className="block text-lg font-bold leading-snug text-ice-navy">{item.title}</span><span className="text-ice-muted">{isCurrent ? 'Tuần này' : formatDay(item.opensOn)} · {item.topic || `${item.questionCount} câu`}{done && ` · đã làm ${run.answers.filter(Boolean).length} câu`}</span></span>
+                  <Icon className="text-ice-muted" name="chevronRight" />
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+        {nextOpensOn && <p className="mt-5 text-ice-muted">Bài kế tiếp mở {formatDay(nextOpensOn)}.</p>}
+      </div>
+    </section>
+  )
+}
+
+/** Trang riêng của chiến dịch. Trang chủ chỉ giữ câu hỏi của tuần, còn luật chơi, bảng trường đầy đủ và các tuần cũ ở đây. */
+export function CampaignPage() {
+  const campaign = useCampaign()
+  const pageRef = useMotion(animateCampaign)
+  const [inviting, setInviting] = useState(false)
+  const { round, status, schools } = campaign
+  const weekly = isWeekly(round)
+  return (
+    <div className="overflow-x-clip" ref={pageRef}>
+      <Opening campaign={campaign} onInvite={() => setInviting(true)} />
+      <section aria-label={weekly ? 'Bài tuần này' : 'Bài làm thử'} className="scroll-mt-4 pb-14 pt-4 sm:pb-24" id="bai-tuan">
+        <div className="shell"><div className="mx-auto max-w-2xl">{status === 'ready' ? <WeekQuiz key={round.week} round={round} schools={schools} /> : <QuizLoading />}</div></div>
+      </section>
+      {weekly && <SchoolBoard campaign={campaign} />}
+      <WeekPlan sessionAt={campaign.nextSessionAt} />
+      <Rules />
+      <Friends />
+      <Weeks campaign={campaign} />
+      <section aria-labelledby="join-title" className="on-navy relative overflow-hidden bg-ice-navy py-14 text-white sm:py-20">
+        <div aria-hidden="true" className="absolute inset-0 bg-[url(/brand/bubbles.svg)] bg-[length:22rem] opacity-[0.07]" />
+        <div className="shell relative flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between" data-reveal>
+          <div>
+            <h2 className="display-2 text-white" id="join-title">Muốn tuần nào cũng có thầy chữa?</h2>
+            <p className="lead mt-3 max-w-xl text-white/85">{COURSE.name}: {COURSE.examsPerWeek} đề được chữa và {COURSE.extraClassesPerWeek} buổi extra class mỗi tuần, học tới ngày thi.</p>
+          </div>
+          <Button className="shrink-0" size="lg" to={COURSE.path}>Xem lớp học</Button>
+        </div>
+      </section>
+      {inviting && <Popup onClose={() => setInviting(false)} title="Mời cả lớp"><ClassInvite week={round.week} /></Popup>}
+    </div>
+  )
+}

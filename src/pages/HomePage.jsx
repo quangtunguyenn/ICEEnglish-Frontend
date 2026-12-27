@@ -32,7 +32,7 @@ function GuestHome() {
   return (
     <div className="overflow-x-clip" ref={pageRef}>
       <Hero campaign={campaign} />
-      {isWeekly(campaign.round) ? <SchoolBoard campaign={campaign} /> : null}
+      {isWeekly(campaign.round) ? <SchoolBoard campaign={campaign} compact /> : null}
       <Weekend campaign={campaign} />
       <LessonVideo />
       <Results />

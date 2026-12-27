@@ -38,7 +38,6 @@ const DIFFICULTIES = { EASY: 'Dễ', MEDIUM: 'Vừa', HARD: 'Khó' }
 
 const CONTENT_TYPES = { ARTICLE: 'Bài báo', MAGAZINE: 'Tạp chí', STORY: 'Câu chuyện', PASSAGE: 'Bài đọc' }
 
-const scrollBehavior = () => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth')
 const readingPath = (id, suffix = '') => `/doc-hieu/${encodeURIComponent(id)}${suffix}`
 
 /* ───────────── Danh sách bài đọc ───────────── */
@@ -331,7 +330,7 @@ function ReadingDetail({ blogId, guest }) {
   function showEvidence(blockId, question) {
     const element = document.getElementById(`passage-${blockId}`)
     if (!element) return
-    element.scrollIntoView({ behavior: scrollBehavior(), block: 'center' })
+    element.scrollIntoView({ behavior: 'smooth', block: 'center' })
     element.focus({ preventScroll: true })
     setHighlightId(blockId)
     setReturnTo(question)
@@ -340,7 +339,7 @@ function ReadingDetail({ blogId, guest }) {
   }
 
   function scrollToQuestion(id) {
-    document.getElementById(`question-${id}`)?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' })
+    document.getElementById(`question-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     setReturnTo(null)
   }
 

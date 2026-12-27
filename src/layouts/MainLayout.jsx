@@ -16,7 +16,9 @@ import { getProfileInitial } from '../utils/profile'
 
 const TRIAL = '/giu-cho'
 // Trang mở đầu bằng khối xanh đậm thì thanh đầu trang cùng màu cho liền.
-const NAVY_PAGES = ['/', COURSE.path, '/ve-chung-toi']
+const NAVY_PAGES = ['/', COURSE.path, '/ve-chung-toi', '/gia-su']
+
+const campaignLink = { label: 'Giả sử mai thi', to: '/gia-su', icon: 'calendar', wide: true }
 
 const guestNavigation = [
   { label: 'Luyện đề', to: '/luyen-de', icon: 'paper' },
@@ -37,7 +39,7 @@ const learnerNavigation = [
 ]
 
 const moreLinks = [
-  { label: 'Bài mỗi tuần', to: '/gia-su', icon: 'calendar' },
+  campaignLink,
   { label: 'Ôn tập', to: '/on-tap', icon: 'refresh', due: true },
   { label: 'Cách làm bài', to: '/cach-lam-bai', icon: 'check' },
   { label: 'Lộ trình', to: '/lo-trinh', icon: 'flag' },
@@ -301,11 +303,11 @@ function SiteHeader({ session, navy, visible, onReveal, headerRef, onLogout }) {
           <Logo className="h-[1.55rem] w-auto lg:h-[1.85rem]" height={30} tone={navy ? 'white' : 'navy'} />
         </Link>
         <nav aria-label="Điều hướng chính" className="hidden items-stretch self-stretch lg:flex">
-          {(session?.isLearner ? learnerNavigation : guestNavigation).map((item) => (
+          {(session?.isLearner ? learnerNavigation : [campaignLink, ...guestNavigation]).map((item) => (
             <NavLink
-              className={({ isActive }) => `relative flex items-center px-3 font-semibold transition-colors xl:px-4 ${
+              className={({ isActive }) => `relative items-center whitespace-nowrap px-3 font-semibold transition-colors ${item.wide ? 'hidden xl:flex' : 'flex'} ${
                 isActive
-                  ? 'after:absolute after:inset-x-3 after:bottom-0 after:h-1 after:rounded-t-full after:bg-ice-gold xl:after:inset-x-4'
+                  ? 'after:absolute after:inset-x-3 after:bottom-0 after:h-1 after:rounded-t-full after:bg-ice-gold'
                   : navy ? 'text-white/85 hover:text-white' : 'text-ice-text hover:text-ice-blue'
               }`}
               end={item.end}

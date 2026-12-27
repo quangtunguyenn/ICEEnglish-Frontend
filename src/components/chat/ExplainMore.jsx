@@ -54,7 +54,7 @@ export function ExplainMore({ question, options, correct, picked, official, pass
       {(busy || text) && (
         <div aria-label="AI giảng thêm" className="mt-3 rounded-2xl border-2 border-ice-line bg-white p-4 outline-none sm:p-5" ref={resultRef} role="group" tabIndex={-1}>
           <p className="mb-2 font-bold text-ice-navy">AI giảng thêm</p>
-          {text ? <AnswerText text={text} /> : <p className="text-ice-muted motion-safe:animate-pulse">Đang soạn lời giảng...</p>}
+          {text ? <AnswerText text={text} /> : <p className="text-ice-muted animate-pulse">Đang soạn lời giảng...</p>}
           {status === 'cut' && <p className="mt-2 text-sm text-ice-muted">Lời giảng dừng giữa chừng.</p>}
           <p className="mt-3 text-sm text-ice-muted">AI có thể sai. Khi khác nhau, bạn theo lời giải chính thức ở trên.</p>
         </div>

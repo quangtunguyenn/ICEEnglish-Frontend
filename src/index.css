@@ -373,6 +373,16 @@
     color: inherit;
   }
 
+  .exam-image {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 70vh;
+    margin: 0.5em auto;
+    border-radius: 0.5rem;
+  }
+
   .exam-text h2 {
     margin: 0 0 1rem;
     color: inherit;
@@ -425,6 +435,26 @@
   to {
     background-position: 100% 0;
   }
+}
+
+/* Lâu lâu vẫy ba nhịp rồi nghỉ, để góc màn hình không gây rối mắt khi đang đọc */
+@keyframes mascot-hello {
+  0%, 82%, 86%, 90%, 94% { background-position: 0 0; }
+  80.6%, 84.6%, 88.6%, 92.6% { background-position: 50% 0; }
+  81.3%, 85.3%, 89.3%, 93.3% { background-position: 100% 0; }
+}
+
+/* Nhân vật nhún lần lượt như làn sóng */
+@keyframes character-hop {
+  0%, 12%, 100% { translate: 0 0; }
+  4% { translate: 0 -7%; }
+  8% { translate: 0 0; }
+  10% { translate: 0 -2%; }
+}
+
+@utility character-hop {
+  display: block;
+  animation: character-hop 4.5s ease-in-out infinite;
 }
 
 @keyframes mascot-blink {
@@ -501,13 +531,4 @@
   animation: fade-in 0.25s ease-out both;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
+

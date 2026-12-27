@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { track } from '../../services/analytics'
-import { Icon } from '../Icon'
+import { WavingMascot } from '../Brand'
 
-/** Nút nổi mở trợ lý AI. `raised`: trang có thanh tab dưới trên điện thoại thì nút nằm phía trên thanh đó. */
+/** Linh vật ICE đứng ở góc, bấm vào là mở trợ lý AI. `raised`: trang có thanh tab dưới trên điện thoại thì nút nằm phía trên thanh đó. */
 export function ChatWidget({ raised = false }) {
   const [Panel, setPanel] = useState(null)
   const [status, setStatus] = useState('closed')
@@ -37,12 +37,14 @@ export function ChatWidget({ raised = false }) {
         aria-busy={status === 'loading'}
         aria-haspopup="dialog"
         aria-label="Hỏi trợ lý AI"
-        className="flex h-14 min-w-14 items-center justify-center gap-2 rounded-full bg-ice-navy px-4 font-bold text-white shadow-[0_0_0_0.1875rem_#fff,0_0.75rem_1.5rem_-0.5rem_rgb(5_15_48/0.6)] transition-colors hover:bg-[#123584]"
+        className="group flex items-center gap-2.5"
         onClick={open}
         type="button"
       >
-        <Icon className={`text-ice-gold ${status === 'loading' ? 'motion-safe:animate-pulse' : ''}`} name="chat" size="1.6rem" />
-        <span className="max-sm:hidden">Hỏi trợ lý AI</span>
+        <span className="rounded-2xl rounded-br-sm bg-white px-4 py-2.5 font-bold text-ice-navy shadow-[0_0.5rem_1.5rem_-0.5rem_rgb(5_15_48/0.45)] transition-colors group-hover:bg-ice-gold max-sm:hidden">Hỏi trợ lý AI</span>
+        <span className={`grid size-16 place-items-center rounded-full border-3 border-ice-gold bg-white shadow-[0_0.75rem_1.5rem_-0.5rem_rgb(5_15_48/0.6)] transition-transform group-hover:scale-108 group-active:scale-95 lg:size-20 ${status === 'loading' ? 'animate-pulse' : ''}`}>
+          <WavingMascot className="w-14 lg:w-[4.4rem]" mini />
+        </span>
       </button>
       {status === 'open' && Panel && <Panel onClose={() => setStatus('closed')} />}
     </div>

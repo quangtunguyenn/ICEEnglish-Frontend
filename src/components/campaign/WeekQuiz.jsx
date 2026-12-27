@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { MIN_ANSWERED } from '../../campaign/score'
+import { estimateScore, formatScore, getMark, MIN_ANSWERED } from '../../campaign/score'
 import { track } from '../../services/analytics'
 import { getMySchool, getRun, isWeekly, saveMySchool, saveRun, sendEntry } from '../../services/campaign'
 import { getQuizMistakes } from '../../study/pack'
@@ -10,7 +10,7 @@ import { ExamText, Options } from './QuestionCard'
 import { SchoolStep } from './SchoolStep'
 import { ScoreCard } from './ScoreCard'
 
-const newRun = (round) => ({ answers: round.questions.map(() => null), index: 0, startedAt: null, seconds: 0, step: 'questions' })
+const newRun = (round) => ({ answers: round.questions.map(() => null), index: 0, startedAt: null, seconds: 0, step: 'questions', mark: null })
 const countAnswered = (answers) => answers.filter(Boolean).length
 const formatClock = (seconds) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
 
@@ -57,7 +57,7 @@ function FirstAnswer({ question, picked, onNext }) {
   const right = picked === question.answer
   const ref = useRef(null)
   // Trên điện thoại lời giải nằm dưới mép màn hình, chọn xong thì cuộn vừa đủ để thấy.
-  useEffect(() => { ref.current?.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }) }, [])
+  useEffect(() => { ref.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }, [])
   return (
     <div className="animate-rise mt-4 scroll-mb-24 border-t-2 border-dashed border-ice-line pt-4" ref={ref} role="status">
       <p className={`text-lg font-extrabold ${right ? 'text-ice-right' : 'text-ice-wrong'}`}>{right ? 'Đúng rồi!' : `Chưa đúng, đáp án là ${question.answer}`}</p>
@@ -67,11 +67,21 @@ function FirstAnswer({ question, picked, onNext }) {
   )
 }
 
+/** Điểm tạm của đề dài, để em biết mình đang ở đâu mà không phải dừng bài. */
+function MarkNote({ mark }) {
+  const { score, low, high, atLeast } = estimateScore(mark.correct, mark.answered)
+  return (
+    <p className="animate-pop mt-2.5 rounded-xl bg-ice-gold-100 px-4 py-2.5 leading-snug" key={mark.answered} role="status">
+      Điểm tạm sau {mark.answered} câu, ước lượng: <strong className="text-ice-navy">{atLeast ? `từ ${formatScore(low)} trở lên` : `${formatScore(score)} (từ ${formatScore(low)} tới ${formatScore(high)})`}</strong>
+    </p>
+  )
+}
+
 /** Trên điện thoại, nút trợ lý tạm ẩn khi bài làm đang ở trên màn hình để không đè lên đáp án (xem ChatWidget). */
 function useQuietChat(ref) {
   useEffect(() => {
     const root = document.documentElement
-    const observer = new IntersectionObserver(([entry]) => { root.toggleAttribute('data-quiz', entry.isIntersecting) }, { rootMargin: '-20% 0px' })
+    const observer = new IntersectionObserver(([entry]) => { root.toggleAttribute('data-quiz', entry.isIntersecting) }, { rootMargin: '-20% 0px -10% 0px' })
     if (ref.current) observer.observe(ref.current)
     return () => {
       observer.disconnect()
@@ -144,7 +154,8 @@ export function WeekQuiz({ round, schools }) {
   function pick(letter) {
     if (isFirstRevealed) return
     if (!startedAt) track(isWeekly(round) ? 'week_started' : 'mini_test_started')
-    update({ answers: answers.map((answer, position) => (position === index ? letter : answer)), startedAt: startedAt ?? Date.now() })
+    const next = answers.map((answer, position) => (position === index ? letter : answer))
+    update({ answers: next, startedAt: startedAt ?? Date.now(), mark: getMark(round.questions, next, run.mark) })
   }
 
   function go(position) {
@@ -179,6 +190,7 @@ export function WeekQuiz({ round, schools }) {
             </p>
           </div>
           <Progress answers={answers} index={index} onJump={go} />
+          {run.mark && <MarkNote mark={run.mark} />}
           <div className="animate-fade mt-2.5" key={index}>
             {passage && (
               <details className="mb-4 rounded-xl bg-ice-mist px-4" open>

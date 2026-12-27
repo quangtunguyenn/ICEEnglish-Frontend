@@ -49,7 +49,7 @@ const VocabularyTopicPage = page(() => import('./pages/VocabularyTopicPage'), 'V
 const ReviewPage = page(() => import('./pages/ReviewPage'), 'ReviewPage')
 const RoadmapPage = page(() => import('./pages/RoadmapPage'), 'RoadmapPage')
 const StrategiesPage = page(() => import('./pages/StrategiesPage'), 'StrategiesPage')
-const WeeksPage = page(campaignPages, 'WeeksPage')
+const CampaignPage = page(() => import('./pages/CampaignPage'), 'CampaignPage')
 const PastWeekPage = page(campaignPages, 'PastWeekPage')
 const ReservePage = page(campaignPages, 'ReservePage')
 const SeatPage = page(campaignPages, 'SeatPage')
@@ -75,7 +75,7 @@ export const PRERENDERED_PAGES = {
   '/thi-thu': MockExamPage,
   '/tu-vung': VocabularyPage,
   '/doc-hieu': ReadingListPage,
-  '/gia-su': WeeksPage,
+  '/gia-su': CampaignPage,
   '/giu-cho': ReservePage,
   '/cach-lam-bai': StrategiesPage,
   '/lo-trinh': RoadmapPage,
@@ -128,7 +128,7 @@ export function AppRoutes() {
               <Route path="/on-tap" element={<ReviewPage />} />
               <Route path="/lo-trinh" element={<RoadmapPage />} />
               <Route path="/cach-lam-bai" element={<StrategiesPage />} />
-              <Route path="/gia-su" element={<WeeksPage />} />
+              <Route path="/gia-su" element={<CampaignPage />} />
               <Route path="/gia-su/:week" element={<PastWeekPage />} />
               <Route path="/giu-cho" element={<ReservePage />} />
               <Route path="/ve" element={<SeatPage />} />

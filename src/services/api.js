@@ -399,6 +399,11 @@ export async function archiveReadingBlog(id) {
   await api.patch(`/api/v1/admin/reading-blogs/${encodeURIComponent(id)}/archive`)
 }
 
+/** `url` lấy từ kho ảnh; trống là gỡ ảnh bìa. */
+export async function setReadingCover(id, url) {
+  await api.put(`/api/v1/admin/reading-blogs/${encodeURIComponent(id)}/cover`, { url })
+}
+
 export async function setReadingGuestAccess(id, guestAccessible) {
   await api.put(`/api/v1/admin/reading-blogs/${encodeURIComponent(id)}/guest-access`, { guestAccessible })
 }

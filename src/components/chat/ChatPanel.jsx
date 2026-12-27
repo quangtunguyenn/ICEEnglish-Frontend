@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { askAssistant, MAX_QUESTION, toSpokenText } from '../../services/ai'
 import { track } from '../../services/analytics'
+import { WavingMascot } from '../Brand'
 import { Icon } from '../Icon'
 import { Button } from '../ui'
 import { AnswerText } from './AnswerText'
@@ -156,7 +157,8 @@ export function ChatPanel({ onClose }) {
       onClose={onClose}
       ref={dialogRef}
     >
-      <header className="on-navy flex items-center gap-2 bg-ice-navy py-2 pl-5 pr-2 text-white">
+      <header className="on-navy flex items-center gap-2 bg-ice-navy py-2 pl-3 pr-2 text-white">
+        <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white"><WavingMascot className="w-10" mini /></span>
         <div className="min-w-0 flex-1">
           <h2 className="text-lg font-bold leading-snug text-white outline-none" id="chat-title" ref={titleRef} tabIndex={-1}>Trợ lý ICE</h2>
           <p className="text-sm text-white/80">Trợ lý AI, không phải người thật</p>
@@ -181,6 +183,7 @@ export function ChatPanel({ onClose }) {
       >
         {!messages.length && (
           <div>
+            <WavingMascot className="mx-auto mb-4 w-44" />
             <p className="leading-relaxed">Chào bạn! Mình chỉ trả lời về tiếng Anh thi THPT và ICE English: ngữ pháp, từ vựng, cách làm bài, khóa học.</p>
             <ul className="mt-4 grid gap-2">
               {SUGGESTIONS.map((question) => (
@@ -201,7 +204,7 @@ export function ChatPanel({ onClose }) {
           {messages.map((message, index) => <Message key={index} message={message} onNavigate={close} />)}
           {busy && (
             <li className="mr-4 justify-self-start rounded-3xl rounded-bl-lg bg-ice-mist px-4 py-3">
-              {pending ? <AnswerText text={pending} /> : <p className="text-ice-muted motion-safe:animate-pulse">Đang nghĩ...</p>}
+              {pending ? <AnswerText text={pending} /> : <p className="text-ice-muted animate-pulse">Đang nghĩ...</p>}
             </li>
           )}
         </ol>

@@ -9,6 +9,7 @@ let growth
 let enrollment
 let member
 let settings
+let library
 
 before(async () => {
   server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' })
@@ -16,6 +17,7 @@ before(async () => {
   enrollment = await server.ssrLoadModule('/src/components/admin/EnrollmentAdminSection.jsx')
   member = await server.ssrLoadModule('/src/components/admin/MemberAdminSection.jsx')
   settings = await server.ssrLoadModule('/src/components/admin/SiteSettingsSection.jsx')
+  library = await server.ssrLoadModule('/src/components/admin/ImageLibrarySection.jsx')
 })
 
 after(async () => {
@@ -25,7 +27,7 @@ after(async () => {
 const render = (component, props) => renderToStaticMarkup(createElement(component, props))
 
 test('every section renders its loading state on the server', () => {
-  for (const component of [growth.GrowthOverview, enrollment.EnrollmentAdminSection, member.MemberAdminSection, settings.SiteSettingsSection]) {
+  for (const component of [growth.GrowthOverview, enrollment.EnrollmentAdminSection, member.MemberAdminSection, settings.SiteSettingsSection, library.ImageLibrarySection]) {
     assert.match(render(component, {}), /Đang tải/)
   }
 })
@@ -105,8 +107,19 @@ test('settings form fills every field, groups by place and shows the service sta
   assert.match(html, /<option value="970436" selected="">Vietcombank/)
   assert.match(html, /teacher-photo\?v=ab12/)
   assert.equal(html.match(/Đang chạy/g).length, 1)
-  assert.equal(html.match(/Chưa bật/g).length, 2)
+  assert.equal(html.match(/Chưa bật/g).length, 3)
+  const url = 'https://res.cloudinary.com/ice-anh/image/upload/v1/ice/1-co-mai.webp'
+  assert.match(render(settings.SiteSettingsForm, { view: { info, teacherPhotoUrl: url, services: { images: true } } }), /upload\/f_auto,q_auto,c_limit,w_640\/v1\/ice\/1-co-mai\.webp/)
   assert.doesNotMatch(html, /Có thay đổi chưa lưu/)
   // Để trống hết cũng dựng được, không lộ chữ null.
   assert.doesNotMatch(render(settings.SiteSettingsForm, { view: { info: {}, services: {} } }), /null|undefined/)
+})
+
+test('an image card names the picture, asks for a small copy and offers copy and delete', () => {
+  const html = render(library.ImageCard, { image: { id: 'ice/8233063199-bien-bao-0a1b2c3d', url: 'https://res.cloudinary.com/ice-anh/image/upload/v1/ice/8233063199-bien-bao-0a1b2c3d.webp', width: 800, height: 600, bytes: 52000 }, onCopy() {}, onDelete() {} })
+  assert.match(html, /alt="Ảnh bien bao"/)
+  assert.match(html, /c_limit,w_480/)
+  assert.match(html, /800 x 600, 51 KB/)
+  assert.match(html, /Chép vào đề/)
+  assert.match(html, />Xóa</)
 })

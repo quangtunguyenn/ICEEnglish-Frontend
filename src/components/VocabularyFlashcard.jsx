@@ -25,7 +25,7 @@ export function VocabularyFlashcard({ vocabulary, isFlipped, onFlip }) {
         type="button"
       >
         <span
-          className="grid min-h-[21rem] transition-transform duration-500 ease-[cubic-bezier(0.34,1.3,0.5,1)] [transform-style:preserve-3d] motion-reduce:transition-none sm:min-h-[24rem]"
+          className="grid min-h-[21rem] transition-transform duration-500 ease-[cubic-bezier(0.34,1.3,0.5,1)] [transform-style:preserve-3d] sm:min-h-[24rem]"
           style={{ transform: `rotateY(${isFlipped ? 180 : 0}deg)` }}
         >
           {faces.map((face) => (

@@ -6,8 +6,12 @@ import {
   getApiErrorMessage,
   importReadingBlog,
   publishReadingBlog,
+  setReadingCover,
   setReadingGuestAccess,
 } from '../services/api'
+import { uploadPhoto } from '../services/images'
+import { ImageFileButton } from './admin/ImageFileButton'
+import { ReadingCover } from './ReadingCover'
 
 const button = 'rounded-lg bg-ice-navy px-4 py-2 text-sm font-bold text-white hover:bg-ice-blue disabled:opacity-50'
 const STATUS = { DRAFT: 'Bản nháp', PUBLISHED: 'Đang mở', ARCHIVED: 'Đã gỡ' }
@@ -101,6 +105,12 @@ export function ReadingAdminSection() {
     if (outcome.success) setPreview(null)
   }
 
+  async function changeCover(url) {
+    await setReadingCover(selectedId, url)
+    await loadPreview(selectedId)
+    setNotice(url ? 'Đã đổi ảnh bìa.' : 'Đã gỡ ảnh bìa.')
+  }
+
   function search(event) {
     event.preventDefault()
     setError('')
@@ -141,6 +151,14 @@ export function ReadingAdminSection() {
             <button className={button} disabled={busy || preview.blog.status === 'PUBLISHED'} onClick={() => mutate(() => publishReadingBlog(selectedId), 'Đã đăng bài đọc.')} type="button">Đăng bài</button>
             <button className={button} disabled={busy || preview.blog.status === 'ARCHIVED'} onClick={() => mutate(() => archiveReadingBlog(selectedId), 'Đã gỡ bài đọc.')} type="button">Gỡ bài</button>
             <button className={button} disabled={busy} onClick={() => mutate(() => setReadingGuestAccess(selectedId, !preview.blog.guestAccessible), 'Đã đổi quyền của khách.')} type="button">{preview.blog.guestAccessible ? 'Chỉ cho học viên' : 'Mở miễn phí'}</button>
+          </div>
+          <div>
+            <h3 className="font-bold">Ảnh bìa</h3>
+            <ReadingCover className="mt-2 aspect-[16/9] w-full max-w-sm rounded-xl" url={preview.blog.coverImageUrl} />
+            <div className="mt-3 flex flex-wrap items-start gap-3">
+              <ImageFileButton disabled={busy} onFile={async (image) => changeCover((await uploadPhoto(image)).url)}>{preview.blog.coverImageUrl ? 'Đổi ảnh bìa' : 'Chọn ảnh bìa'}</ImageFileButton>
+              {preview.blog.coverImageUrl && <button className="min-h-11 px-2 text-sm font-bold text-ice-wrong hover:underline" disabled={busy} onClick={() => changeCover('').catch((err) => setError(errorMessage(err)))} type="button">Gỡ ảnh</button>}
+            </div>
           </div>
           <div><h3 className="font-bold">Nội dung và bản dịch</h3>{preview.passageBlocks.map((block) => <div className="mt-3 rounded-lg bg-slate-50 p-3" key={block.id}><p className="whitespace-pre-wrap">{block.id}: {block.text}</p>{block.translation && <p className="mt-2 whitespace-pre-wrap text-slate-600">{block.translation}</p>}</div>)}</div>
           <div><h3 className="font-bold">Từ vựng</h3>{preview.vocabularies.map((word) => <p className="mt-2 text-sm" key={word.id}>{word.word} {word.phonetic} — {word.meaning}{word.exampleSentence ? ` · ${word.exampleSentence}` : ''}{word.exampleTranslation ? ` · ${word.exampleTranslation}` : ''}</p>)}</div>

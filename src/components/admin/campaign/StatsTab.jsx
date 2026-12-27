@@ -23,7 +23,7 @@ function RankedQuestions({ items, questions, passages }) {
             <li key={item.number}>
               <details className="group rounded-xl border border-slate-200">
                 <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 rounded-xl px-3 py-2 hover:bg-slate-50 [&::-webkit-details-marker]:hidden">
-                  <Icon className="text-slate-500 transition-transform group-open:rotate-90 motion-reduce:transition-none" name="chevronRight" />
+                  <Icon className="text-slate-500 transition-transform group-open:rotate-90" name="chevronRight" />
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                       <strong className="text-ice-navy">Câu {item.number}</strong>

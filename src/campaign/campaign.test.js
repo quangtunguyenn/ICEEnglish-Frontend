@@ -47,6 +47,18 @@ test('năm kiểu làm bài xét đúng thứ tự', () => {
   assert.equal(style({ questions: reading }), 'tri')
 })
 
+test('đề dài hiện điểm tạm mỗi 10 câu và không lộ đáp án', () => {
+  const long = Array.from({ length: 30 }, () => question())
+  const answers = (right, wrong = 0) => long.map((_, index) => (index < right ? 'A' : index < right + wrong ? 'B' : null))
+  assert.equal(score.getMark(long, answers(9)), null)
+  const first = score.getMark(long, answers(7, 3))
+  assert.deepEqual(first, { answered: 10, correct: 7 })
+  assert.equal(score.getMark(long, answers(8, 2), first), first)
+  assert.deepEqual(score.getMark(long, answers(15, 5), first), { answered: 20, correct: 15 })
+  assert.equal(score.getMark(long, answers(30), first), first)
+  assert.equal(score.getMark(long.slice(0, 20), answers(10).slice(0, 20)), null)
+})
+
 test('câu bỏ trống không tính là sai', () => {
   assert.deepEqual(score.gradeAnswers([question(), question(), question()], ['A', 'B', null]), { answered: 2, correct: 1, wrong: 1 })
   assert.equal(score.getWeakSkills([question(), question()], ['B', null])[0].total, 1)

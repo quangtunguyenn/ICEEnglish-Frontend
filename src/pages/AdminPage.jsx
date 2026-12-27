@@ -26,6 +26,7 @@ import { CampaignAdminSection } from '../components/admin/CampaignAdminSection'
 import { EnrollmentAdminSection } from '../components/admin/EnrollmentAdminSection'
 import { GrowthOverview } from '../components/admin/GrowthOverview'
 import { MemberAdminSection } from '../components/admin/MemberAdminSection'
+import { ImageLibrarySection } from '../components/admin/ImageLibrarySection'
 import { SiteSettingsSection } from '../components/admin/SiteSettingsSection'
 import { StudentAdminList } from '../components/StudentAdminList'
 import { formatInlineText, questionToHtml, textToHtml } from '../utils/textFormatting'
@@ -53,6 +54,7 @@ const navigation = [
   { id: 'bundle', label: 'Thêm bài học', icon: 'upload', description: 'Từ vựng, bài tập về nhà, tài liệu của một buổi học.' },
   { id: 'videos', label: 'Danh sách bài học', icon: 'layers', adminOnly: true, description: 'Xếp thứ tự, mở miễn phí hoặc xóa bài học.' },
   { id: 'reading', label: 'Bài đọc hiểu', icon: 'book', adminOnly: true, description: 'Tải bài đọc lên, xem trước và đăng.' },
+  { id: 'images', label: 'Kho ảnh', icon: 'image', adminOnly: true, description: 'Ảnh cho đề thi, bài tập và chiến dịch.' },
   { id: 'settings', label: 'Cài đặt website', icon: 'settings', adminOnly: true, description: 'Giảng viên, lịch học, liên hệ, tài khoản nhận học phí.' },
 ]
 
@@ -129,6 +131,7 @@ const iconPaths = {
   logout: <><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="m16 17 5-5-5-5" /><path d="M21 12H9" /></>,
   chart: <path d="M5 19.5V12M12 19.5V5M19 19.5V9" />,
   wallet: <path d="M4.5 8.5h15v10h-15zM4.5 8.5l11-4v4M15.5 13.5H17" />,
+  image: <><rect height="16" rx="2" width="18" x="3" y="4" /><circle cx="9" cy="10" r="1.8" /><path d="m4 18 5-4.500 3.500 3 3.500-4 4.500 5" /></>,
   settings: <path d="M4 7h8.5M17.5 7H20M4 17h2.5M11.5 17H20M15 9.5a2.5 2.5 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM9 19.5a2.5 2.5 0 1 0 0-5 2.500 2.500 0 0 0 0 5z" />,
   upload: <><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m17 8-5-5-5 5" /><path d="M12 3v12" /></>,
   search: <><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></>,
@@ -156,7 +159,7 @@ function Icon({ name, className = 'h-5 w-5' }) {
 
 function Spinner() {
   return (
-    <svg aria-hidden="true" className="h-4 w-4 animate-spin motion-reduce:animate-none" fill="none" viewBox="0 0 24 24">
+    <svg aria-hidden="true" className="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" />
       <path d="M22 12a10 10 0 0 0-10-10" stroke="currentColor" strokeLinecap="round" strokeWidth="3" />
     </svg>
@@ -741,7 +744,7 @@ export function AdminPage() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-[17rem] flex-col border-r border-slate-200 bg-white transition-[transform,visibility] duration-300 motion-reduce:transition-none lg:visible lg:translate-x-0 ${menuOpen ? 'visible translate-x-0 shadow-2xl' : 'invisible -translate-x-full'}`}
+        className={`fixed inset-y-0 left-0 z-40 flex w-[17rem] flex-col border-r border-slate-200 bg-white transition-[transform,visibility] duration-300 lg:visible lg:translate-x-0 ${menuOpen ? 'visible translate-x-0 shadow-2xl' : 'invisible -translate-x-full'}`}
         id="admin-sidebar"
       >
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-slate-200 px-5">
@@ -890,6 +893,7 @@ export function AdminPage() {
           {activeSection === 'campaign' && isAdmin && <CampaignAdminSection onDirtyChange={setSectionDirty} />}
           {activeSection === 'enrollments' && isAdmin && <EnrollmentAdminSection onPendingChange={setPendingOrders} />}
           {activeSection === 'members' && isAdmin && <MemberAdminSection />}
+          {activeSection === 'images' && isAdmin && <ImageLibrarySection />}
           {activeSection === 'settings' && isAdmin && <SiteSettingsSection onDirtyChange={setSectionDirty} />}
           {activeSection === 'consultations' && <ConsultationAdminSection onPendingChange={setPendingLeads} />}
           {activeSection === 'students' && isAdmin && (
@@ -980,7 +984,7 @@ function OverviewSection({ displayName, exams, examsLoading, isAdmin, items, onN
                   {item.id === 'exams' && !examsLoading && (
                     <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">{exams.length} đề</span>
                   )}
-                  <Icon className="h-4 w-4 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-slate-500 motion-reduce:transition-none" name="chevron" />
+                  <Icon className="h-4 w-4 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-slate-500" name="chevron" />
                 </button>
               </li>
             ))}
@@ -1170,8 +1174,7 @@ function ExamsSection({
 
   useEffect(() => {
     if (!preview) return
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    previewRef.current?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
+    previewRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }, [preview])
 
   return (
@@ -1242,7 +1245,7 @@ function ExamsSection({
               <div aria-busy="true" className="space-y-1 p-1" role="status">
                 <span className="sr-only">Đang tải danh sách…</span>
                 {[0, 1, 2, 3].map((item) => (
-                  <div className="animate-pulse rounded-xl px-3 py-3 motion-reduce:animate-none" key={item}>
+                  <div className="animate-pulse rounded-xl px-3 py-3" key={item}>
                     <div className="h-3.5 w-4/5 rounded bg-slate-200" />
                     <div className="mt-2 h-2.5 w-3/5 rounded bg-slate-100" />
                   </div>
@@ -1348,7 +1351,7 @@ function ExamsSection({
                 role="switch"
                 type="button"
               >
-                <span className={`absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform motion-reduce:transition-none ${answersRevealed === true ? 'translate-x-5' : ''}`} />
+                <span className={`absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${answersRevealed === true ? 'translate-x-5' : ''}`} />
               </button>
             </div>
 
@@ -1369,7 +1372,7 @@ function ExamsSection({
                 role="switch"
                 type="button"
               >
-                <span className={`absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform motion-reduce:transition-none ${guestAccess ? 'translate-x-5' : ''}`} />
+                <span className={`absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${guestAccess ? 'translate-x-5' : ''}`} />
               </button>
             </div>
           </Card>
@@ -1427,7 +1430,7 @@ function ExamPreview({ onClose, preview }) {
           return (
             <details className="group overflow-hidden rounded-xl border border-slate-200 bg-white" key={part.id || part.partId || partIndex} open>
               <summary className={`flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1.5 bg-white px-4 py-3.5 hover:bg-slate-50 focus-visible:-outline-offset-2 [&::-webkit-details-marker]:hidden ${focusRing}`}>
-                <Icon className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-90 motion-reduce:transition-none" name="chevron" />
+                <Icon className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-90" name="chevron" />
                 <h3 className="font-bold text-slate-900">{part.partName || part.part_name || `Phần ${partIndex + 1}`}</h3>
                 {part.partType && <Badge tone="bg-cyan-50 text-cyan-800 ring-cyan-600/20">{getPartLabel(part.partType)}</Badge>}
                 {part.fixedPosition && <Badge tone="bg-amber-50 text-amber-800 ring-amber-600/25">Cố định vị trí</Badge>}

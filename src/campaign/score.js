@@ -38,6 +38,16 @@ export function gradeAnswers(questions, answers) {
   return { answered, correct, wrong: answered - correct }
 }
 
+const MARK_FROM = 30
+const MARK_EVERY = 10
+
+/** Bài từ 30 câu: cứ 10 câu chốt một điểm tạm. Chốt rồi thì giữ nguyên, đổi đáp án không dò ra được câu nào đúng. */
+export function getMark(questions, answers, previous = null) {
+  const { answered, correct } = gradeAnswers(questions, answers)
+  const isNew = questions.length >= MARK_FROM && answered % MARK_EVERY === 0 && answered > (previous?.answered ?? 0) && answered < questions.length
+  return isNew ? { answered, correct } : previous
+}
+
 /** Số câu cần đúng thêm trong đề 40 câu để tới mục tiêu. */
 export const getExtraNeeded = (score, target) => Math.max(0, Math.ceil((target - score) / EXAM_POINTS))
 

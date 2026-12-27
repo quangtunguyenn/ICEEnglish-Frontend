@@ -146,8 +146,8 @@ function Week() {
 /** Máy tính: màn hình đứng lại, linh vật đi dọc đường khi cuộn. Điện thoại: lộ trình dọc. */
 function Road() {
   return (
-    <section aria-labelledby="road-title" className="relative motion-safe:lg:h-[240vh]" data-road>
-      <div className="overflow-hidden py-16 sm:py-24 motion-safe:lg:sticky motion-safe:lg:top-0 motion-safe:lg:flex motion-safe:lg:h-dvh motion-safe:lg:flex-col motion-safe:lg:justify-center motion-safe:lg:py-0">
+    <section aria-labelledby="road-title" className="relative lg:h-[240vh]" data-road>
+      <div className="overflow-hidden py-16 sm:py-24 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:justify-center lg:py-0">
         <div className="shell">
           <h2 className="display-2 max-w-2xl" id="road-title">Bốn chặng từ hôm nay tới ngày thi</h2>
           <div className="mt-9 lg:hidden"><CourseRoadmap /></div>
@@ -155,7 +155,7 @@ function Road() {
             <span aria-hidden="true" className="absolute left-0 right-[calc(20%-3.5rem)] top-6 h-2 rounded-full bg-ice-line" />
             <span aria-hidden="true" className="absolute left-0 right-[calc(20%-3.5rem)] top-6 h-2 origin-left rounded-full bg-ice-gold" data-road-line />
             <span className="absolute bottom-full left-[80%] mb-3 -translate-x-[4.6rem]" data-road-mascot>
-              <Mascot className="h-48 w-auto max-w-none motion-safe:animate-[mascot-bob_1.4s_ease-in-out_infinite]" pose="chitay" sizes="20rem" />
+              <Mascot className="h-48 w-auto max-w-none animate-[mascot-bob_1.4s_ease-in-out_infinite]" pose="chitay" sizes="20rem" />
             </span>
             <ol className="relative grid grid-cols-5">
               {COURSE_STAGES.map((stage, index) => (

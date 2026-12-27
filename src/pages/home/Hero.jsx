@@ -31,12 +31,12 @@ export function Hero({ campaign }) {
           {isWeekly(round) && round.title && <p className="mt-5 hidden text-lg lg:block">Tuần này: <strong className="text-ice-gold">{round.title}</strong>{round.source && `. ${round.source}`}.</p>}
           {days ? <p className="mt-3 hidden text-lg lg:block">Còn <strong className="text-ice-gold">{days} ngày</strong> tới kỳ thi (dự kiến {EXAM.dateLabel}).</p> : null}
           <div aria-hidden="true" className="mt-auto hidden items-end justify-start pt-10 lg:flex">
-            {GROUP.map((id) => <Character className="-mr-5 h-48 w-auto xl:h-56" eager id={id} key={id} />)}
+            {GROUP.map((id, index) => <span className="character-hop -mr-5 shrink-0" key={id} style={{ animationDelay: `${index * 0.35}s` }}><Character className="h-48 w-auto xl:h-56" eager id={id} /></span>)}
           </div>
         </div>
         <div className="min-w-0 self-start">
           {status === 'ready' ? <WeekQuiz key={round.week} round={round} schools={schools} /> : <QuizLoading />}
-          {campaign.past.length > 0 && <p className="mt-3 text-center"><Link className="inline-flex min-h-11 items-center gap-2 font-semibold text-white/85 hover:text-ice-gold" to="/gia-su">Làm lại các tuần trước <Icon name="arrowRight" size="1rem" /></Link></p>}
+          <p className="mt-3 text-center"><Link className="inline-flex min-h-11 items-center gap-2 font-semibold text-white/85 hover:text-ice-gold" to="/gia-su">Mỗi tuần một bài mới. Xem luật chơi <Icon name="arrowRight" size="1rem" /></Link></p>
         </div>
       </div>
       <FoldEdge className={isWeekly(round) ? 'text-white' : 'text-ice-mist'} />

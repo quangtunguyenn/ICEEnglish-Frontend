@@ -6,10 +6,9 @@ export function disableBrowserScrollRestoration(history) {
 export function scrollToElement(id, { smooth = false } = {}) {
   let attempts = 0
   let timer
-  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   const tick = () => {
     const target = document.getElementById(id)
-    if (target) target.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'instant', block: 'start' })
+    if (target) target.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant', block: 'start' })
     else if (attempts++ < 30) timer = setTimeout(tick, 100)
   }
   tick()

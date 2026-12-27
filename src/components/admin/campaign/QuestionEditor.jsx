@@ -133,7 +133,7 @@ export function QuestionEditor({ form, setForm, locked, onPickFromExam }) {
                   onClick={() => setOpenId(open ? '' : question.id)}
                   type="button"
                 >
-                  <Icon className={`text-slate-500 transition-transform motion-reduce:transition-none ${open ? 'rotate-90' : ''}`} name="chevronRight" />
+                  <Icon className={`text-slate-500 transition-transform ${open ? 'rotate-90' : ''}`} name="chevronRight" />
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-1.5">
                       <strong className="text-sm text-ice-navy">Câu {index + 1}</strong>

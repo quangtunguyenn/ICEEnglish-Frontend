@@ -44,18 +44,20 @@ export function Mascot({ pose = 'chao', className = '', sizes = '16rem', eager =
   )
 }
 
-/** Linh vật vẫy tay thật: thân đứng yên, cánh tay chạy 7 khung hình, thỉnh thoảng chớp mắt. */
-export function WavingMascot({ className = '' }) {
+/** Linh vật vẫy tay thật: thân đứng yên, cánh tay chạy 7 khung hình, thỉnh thoảng chớp mắt. `mini`: ảnh nhỏ, lâu lâu mới vẫy một lần. */
+export function WavingMascot({ className = '', mini = false }) {
+  const size = mini ? 'mini' : 'wave'
+  const arm = mini ? 'bg-[url(/mascot/mini-arm.webp)] animate-[mascot-hello_7s_step-end_infinite]' : 'bg-[url(/mascot/wave-arm.webp)] animate-[mascot-wave_0.62s_steps(6)_infinite_alternate]'
   return (
     <div aria-hidden="true" className={`select-none ${className}`}>
       <div className="relative">
-      <img alt="" className="block w-full" draggable="false" height="422" src="/mascot/wave-body.webp" width="640" />
+      <img alt="" className="block w-full" draggable="false" height="422" src={`/mascot/${size}-body.webp`} width="640" />
       <span
-        className="absolute left-[76.546%] top-[10.547%] block h-[42.969%] w-[23.454%] bg-[url(/mascot/wave-arm.webp)] bg-[length:700%_100%] bg-no-repeat motion-safe:animate-[mascot-wave_0.62s_steps(6)_infinite_alternate]"
+        className={`absolute left-[76.546%] top-[10.547%] block h-[42.969%] w-[23.454%] bg-[length:700%_100%] bg-no-repeat ${arm}`}
       />
       <img
         alt=""
-        className="invisible absolute left-[25.515%] top-[22.07%] w-[15.593%] motion-safe:animate-[mascot-blink_4.6s_steps(1)_infinite]"
+        className="invisible absolute left-[25.515%] top-[22.07%] w-[15.593%] animate-[mascot-blink_4.6s_steps(1)_infinite]"
         draggable="false"
         height="81"
         src="/mascot/wave-blink.webp"

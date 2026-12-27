@@ -149,4 +149,5 @@ export async function getSiteSettings() {
 }
 
 export const saveSiteSettings = (info) => api.put('/api/v1/admin/site', { info })
-export const saveTeacherPhoto = (dataUrl) => api.put('/api/v1/admin/site/teacher-photo', { dataUrl })
+/** `{ url }` khi ảnh ở kho Cloudinary, `{ dataUrl }` khi lưu thẳng vào database; trống là gỡ ảnh. */
+export const saveTeacherPhoto = (photo) => api.put('/api/v1/admin/site/teacher-photo', photo)

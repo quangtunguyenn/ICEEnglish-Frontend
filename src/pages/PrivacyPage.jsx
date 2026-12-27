@@ -35,7 +35,7 @@ const SECTIONS = [
     title: 'Ai xem được, giữ bao lâu',
     items: [
       'Chỉ người phụ trách của ICE xem được thông tin liên lạc và điểm của bạn. Phụ huynh xem được báo cáo học tập khi bạn tự gửi đường dẫn; bạn đổi hoặc tắt đường dẫn đó lúc nào cũng được.',
-      'Dữ liệu nằm trên máy chủ tại Singapore, đường truyền được mã hóa. Các bên giúp website chạy: Cloudflare (trang web và AI), Render và Neon (máy chủ, dữ liệu), Resend (gửi email).',
+      'Dữ liệu nằm trên máy chủ tại Singapore, đường truyền được mã hóa. Các bên giúp website chạy: Cloudflare (trang web và AI), Render và Neon (máy chủ, dữ liệu), Resend (gửi email), Cloudinary (lưu ảnh của website).',
       'Thông tin giữ chỗ tự xóa sau 270 ngày, bài làm của khách sau 180 ngày. Tài khoản giữ tới khi bạn xóa.',
       'Phiếu điểm gửi ba mẹ nằm trọn trong đường dẫn, ICE không giữ bản nào.',
       'Điểm và lời kể của học viên chỉ được đăng công khai khi bạn đó đồng ý.',

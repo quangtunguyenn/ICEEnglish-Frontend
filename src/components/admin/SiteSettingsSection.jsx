@@ -2,11 +2,14 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { BANKS } from '../../config/banks'
 import { COURSE, formatPrice } from '../../config/site'
 import { getAdminError, getSiteSettings, getTeacherPhotoUrl, saveSiteSettings, saveTeacherPhoto } from '../../services/adminSite'
+import { uploadImage } from '../../services/images'
 import { loadSite } from '../../services/site'
+import { readDataUrl, shrinkPhoto } from '../../utils/shrinkPhoto'
 import { buildVietQr } from '../../utils/vietqr'
 import { Icon } from '../Icon'
 import { Button, SkeletonRows } from '../ui'
-import { findSettingsProblem, fitSize, formatServerTime, formToSettings, isBankAccount, MAX_PHOTO_BYTES, settingsToForm } from './growth'
+import { ImageFileButton } from './ImageFileButton'
+import { findSettingsProblem, formatServerTime, formToSettings, isBankAccount, MAX_PHOTO_BYTES, settingsToForm } from './growth'
 
 const inputClass =
   'h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-ice-navy focus:ring-4 focus:ring-ice-navy/10 sm:text-sm'
@@ -16,43 +19,8 @@ const SERVICES = [
   { id: 'email', label: 'Gửi thư điện tử', gives: 'Bật lên thì website tự gửi đường dẫn kích hoạt, hướng dẫn chuyển khoản, thư đặt lại mật khẩu và báo cho ICE khi có khách mới.' },
   { id: 'telegram', label: 'Báo qua Telegram', gives: 'Bật lên thì điện thoại của ICE nhận tin ngay khi có người để lại số, giữ chỗ hoặc báo đã chuyển khoản.' },
   { id: 'autoPayment', label: 'Tự xác nhận học phí', gives: 'Bật lên thì tiền vào đúng mã đơn là tài khoản học viên tự mở, không cần bấm “Đã nhận tiền”.' },
+  { id: 'images', label: 'Kho ảnh Cloudinary', gives: 'Bật lên thì có mục Kho ảnh để đưa ảnh vào đề thi, đổi ảnh bìa bài đọc, và ảnh giảng viên tải nhanh hơn.' },
 ]
-
-/** Vẽ lại ảnh ở cỡ nhỏ dần cho tới khi đủ nhẹ. Chỉ nhận tệp trình duyệt giải mã được thành ảnh thật. */
-async function shrinkPhoto(file) {
-  let bitmap
-  try {
-    bitmap = await createImageBitmap(file)
-  } catch {
-    throw new Error('Không mở được tệp này như một tấm ảnh. Bạn chọn ảnh JPG hoặc PNG nhé.')
-  }
-  try {
-    for (const [side, quality] of [[960, 0.86], [960, 0.72], [720, 0.72], [540, 0.6], [400, 0.5]]) {
-      const canvas = document.createElement('canvas')
-      Object.assign(canvas, fitSize(bitmap.width, bitmap.height, side))
-      canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height)
-      const blob = await new Promise((resolve) => { canvas.toBlob(resolve, 'image/webp', quality) })
-      // Safari không ghi được WebP và lặng lẽ trả về PNG.
-      if (blob?.type !== 'image/webp') {
-        if (file.type === 'image/webp' && file.size <= MAX_PHOTO_BYTES) return await readDataUrl(file)
-        throw new Error('Trình duyệt này không thu nhỏ ảnh được. Bạn thêm ảnh bằng Chrome trên máy tính hoặc điện thoại Android nhé.')
-      }
-      if (blob.size <= MAX_PHOTO_BYTES) return await readDataUrl(blob)
-    }
-  } finally {
-    bitmap.close()
-  }
-  throw new Error('Ảnh vẫn quá nặng sau khi thu nhỏ. Bạn chọn ảnh khác nhé.')
-}
-
-function readDataUrl(blob) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader()
-    reader.onload = () => resolve(reader.result)
-    reader.onerror = () => reject(new Error('Không đọc được ảnh. Bạn chọn lại nhé.'))
-    reader.readAsDataURL(blob)
-  })
-}
 
 function Field({ label, hint, long = false, onChange, ...props }) {
   const id = useId()
@@ -83,26 +51,9 @@ function Group({ title, empty, children }) {
   )
 }
 
-function PhotoPicker({ src, disabled, onPick }) {
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
-  const inputId = useId()
-
-  async function choose(event) {
-    const [file] = event.target.files
-    event.target.value = ''
-    if (!file) return
-    setBusy(true)
-    setError('')
-    try {
-      onPick(await shrinkPhoto(file))
-    } catch (failure) {
-      setError(getAdminError(failure, 'Chưa dùng được ảnh này. Bạn chọn ảnh khác nhé.'))
-    } finally {
-      setBusy(false)
-    }
-  }
-
+function PhotoPicker({ src, disabled, inCloud, onPick }) {
+  // Kho ảnh nhận cả JPEG; database chỉ nhận WebP nhẹ.
+  const pick = async (file) => onPick(await readDataUrl(await shrinkPhoto(file, { side: 960, maxBytes: MAX_PHOTO_BYTES, webpOnly: !inCloud })))
   return (
     <div className="sm:col-span-2">
       <p className="text-sm font-semibold text-slate-700">Ảnh giảng viên</p>
@@ -111,17 +62,20 @@ function PhotoPicker({ src, disabled, onPick }) {
           ? <img alt="Ảnh giảng viên đang chọn" className="size-28 rounded-2xl object-cover ring-1 ring-slate-200" src={src} />
           : <span className="grid size-28 place-items-center rounded-2xl bg-slate-100 text-slate-400"><Icon name="user" size="2.5rem" /></span>}
         <div className="flex flex-wrap gap-2.5">
-          <label className="btn btn-white btn-sm min-h-11 focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-ice-blue" htmlFor={inputId}>
-            {busy ? 'Đang thu nhỏ...' : src ? 'Đổi ảnh' : 'Chọn ảnh'}
-            <input accept="image/*" className="sr-only" disabled={busy || disabled} id={inputId} onChange={choose} type="file" />
-          </label>
-          {src && <Button className="min-h-11" disabled={busy || disabled} onClick={() => { setError(''); onPick('') }} size="sm" variant="white">Gỡ ảnh</Button>}
+          <ImageFileButton busyLabel="Đang thu nhỏ..." disabled={disabled} onFile={pick}>{src ? 'Đổi ảnh' : 'Chọn ảnh'}</ImageFileButton>
+          {src && <Button className="min-h-11" disabled={disabled} onClick={() => onPick('')} size="sm" variant="white">Gỡ ảnh</Button>}
         </div>
       </div>
       <p className="mt-1.5 text-sm text-slate-500">Ảnh được thu nhỏ ngay trên máy bạn. Chỉ dùng ảnh khi giảng viên đã đồng ý.</p>
-      {error && <p className="mt-2 text-sm font-semibold text-ice-wrong" role="alert">{error}</p>}
     </div>
   )
+}
+
+/** Có kho ảnh thì gửi lên đó, chưa có thì lưu thẳng vào database như trước. */
+async function storePhoto(photo, inCloud) {
+  if (!photo || !inCloud) return saveTeacherPhoto({ dataUrl: photo })
+  const { url } = await uploadImage(await (await fetch(photo)).blob(), 'giang-vien')
+  return saveTeacherPhoto({ url })
 }
 
 export function QrPreview({ bin, accountNumber }) {
@@ -218,7 +172,7 @@ export function SiteSettingsForm({ view, onSaved, onDirtyChange }) {
       await saveSiteSettings(formToSettings(latest.info, form))
       infoSaved = true
       setSaved(form)
-      if (photo !== null) await saveTeacherPhoto(photo)
+      if (photo !== null) await storePhoto(photo, view.services?.images)
       const next = await getSiteSettings().catch(() => null)
       if (next) {
         const clean = settingsToForm(next.info)
@@ -250,7 +204,7 @@ export function SiteSettingsForm({ view, onSaved, onDirtyChange }) {
         <Field label="Tên giảng viên" maxLength={100} {...bind('teacherName')} />
         <Field hint="Ví dụ: Tối thứ hai, tư, sáu từ 19:30" label="Lịch học" maxLength={200} {...bind('schedule')} />
         <div className="sm:col-span-2"><Field hint="Tối đa 600 ký tự. Chỉ ghi điều có thật và kiểm chứng được." label="Giới thiệu giảng viên" long maxLength={600} {...bind('teacherBio')} /></div>
-        <PhotoPicker disabled={busy} onPick={(next) => { setPhoto(next === '' && !view.teacherPhotoVersion ? null : next); setNotice('') }} src={photo ?? getTeacherPhotoUrl(view.teacherPhotoVersion)} />
+        <PhotoPicker disabled={busy} inCloud={view.services?.images} onPick={(next) => { setPhoto(next === '' && !getTeacherPhotoUrl(view) ? null : next); setNotice('') }} src={photo ?? getTeacherPhotoUrl(view)} />
         <Field label="Khai giảng" maxLength={100} {...bind('openingDate')} />
         <Field label="Học thử" maxLength={200} {...bind('trial')} />
       </Group>

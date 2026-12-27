@@ -1,4 +1,5 @@
 // Mọi lệnh gọi máy chủ của trang quản trị cho: tổng quan, ghi danh, tài khoản, cài đặt website.
+import { cloudImage } from '../utils/cloudImage'
 import { api, getApiErrorMessage } from './api'
 
 export {
@@ -16,8 +17,9 @@ export {
   saveTeacherPhoto,
 } from './account'
 
-/** `version` đổi theo từng ảnh nên trình duyệt không hiện nhầm ảnh cũ. */
-export function getTeacherPhotoUrl(version) {
+/** Ảnh ở kho Cloudinary, hoặc ảnh trong database (`version` đổi theo từng ảnh nên không hiện nhầm ảnh cũ). */
+export function getTeacherPhotoUrl({ teacherPhotoUrl, teacherPhotoVersion: version }) {
+  if (teacherPhotoUrl) return cloudImage(teacherPhotoUrl, 640)
   return version ? api.getUri({ url: '/api/v1/site/teacher-photo', params: { v: version } }) : ''
 }
 

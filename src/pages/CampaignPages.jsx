@@ -1,17 +1,17 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { estimateScore, formatScore, getExtraNeeded } from '../campaign/score'
 import { decodeSlip } from '../campaign/slip'
-import { formatDay, formatSession, getCalendarUrl, isPast } from '../campaign/time'
+import { formatSession, getCalendarUrl, isPast } from '../campaign/time'
 import { ClassProgress } from '../components/campaign/ClassInvite'
 import { ReserveForm, SeatSteps } from '../components/campaign/ReserveForm'
 import { QuizLoading, WeekQuiz } from '../components/campaign/WeekQuiz'
 import { Icon } from '../components/Icon'
-import { BackLink, Bubble, Button, ErrorNote, PageHeader, PageLoading, StateNote } from '../components/ui'
+import { BackLink, Bubble, Button, ErrorNote, PageLoading, StateNote } from '../components/ui'
 import { CONTACT, COURSE, EXAM, formatPrice } from '../config/site'
 import { track } from '../services/analytics'
 import { getApiErrorMessage } from '../services/api'
-import { cancelSeat, getClass, getPastRound, getRun, getSeat, getSeatId, isWeekly, saveMySchool, saveSeatId, useCampaign } from '../services/campaign'
+import { cancelSeat, getClass, getPastRound, getSeat, getSeatId, saveMySchool, saveSeatId, useCampaign } from '../services/campaign'
 import { useSite } from '../services/site'
 
 function useLoad(load, key) {
@@ -171,41 +171,7 @@ export function ClassPage() {
   )
 }
 
-/* ── Các tuần đã qua ── */
-
-export function WeeksPage() {
-  const { round, past, nextOpensOn, status } = useCampaign()
-  const weeks = [...(isWeekly(round) ? [{ ...round, questionCount: round.questions.length }] : []), ...past]
-  return (
-    <div className="shell pb-16">
-      <PageHeader description="Mỗi thứ Hai một tình huống, một bài ngắn, một con số. Bài cũ vẫn mở để em làm bù." title="Giả sử mai thi" />
-      {status === 'loading' ? <PageLoading /> : weeks.length ? (
-        <ul className="grid gap-3">
-          {weeks.map((item) => {
-            const run = getRun({ week: item.week, questions: { length: item.questionCount } })
-            const done = run?.step === 'score'
-            const isCurrent = item.week === round?.week
-            return (
-              <li key={item.week}>
-                <Link className="panel flex min-h-20 items-center gap-4 p-4 hover:bg-ice-gold-50 sm:px-6" to={`/gia-su/${item.week}`}>
-                  <Bubble on={done ? 'right' : isCurrent ? 'gold' : undefined} size="2.8rem">{done ? <Icon name="check" strokeWidth={3} /> : item.week}</Bubble>
-                  <span className="min-w-0 flex-1"><span className="block text-lg font-bold leading-snug text-ice-navy">{item.title}</span><span className="text-ice-muted">{isCurrent ? 'Tuần này' : formatDay(item.opensOn)} · {item.topic || `${item.questionCount} câu`}{done && ` · ${describeRun(run, item)}`}</span></span>
-                  <Icon className="text-ice-muted" name="chevronRight" />
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
-      ) : (
-        <StateNote action={<Button to="/">Làm thử 5 câu</Button>} title="Bài đầu tiên sắp mở">{nextOpensOn ? `Hẹn em ${formatDay(nextOpensOn)}.` : 'Trong lúc chờ, em thử 5 câu có sẵn trên trang chủ.'}</StateNote>
-      )}
-      {weeks.length > 0 && nextOpensOn && <p className="mt-5 text-ice-muted">Bài kế tiếp mở {formatDay(nextOpensOn)}.</p>}
-    </div>
-  )
-}
-
-/** Trang danh sách không tải đáp án các tuần cũ nên chỉ nhắc số câu đã làm. */
-const describeRun = (run) => `đã làm ${run.answers.filter(Boolean).length} câu`
+/* ── Làm lại một tuần ── */
 
 export function PastWeekPage() {
   const { week } = useParams()
