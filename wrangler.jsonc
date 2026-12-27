@@ -1,6 +1,6 @@
 {
   // Cloudflare Workers phục vụ trang tĩnh trong dist; mọi đường dẫn không phải file sẽ trả index.html cho React Router.
-  "name": "iceenglish",
+  "name": "iceenglish-frontend",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
