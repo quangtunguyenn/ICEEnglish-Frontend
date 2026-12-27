@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Navigate, useNavigate } from 'react-router-dom'
 import {
   archiveExam,
   createStudent,
@@ -7,6 +7,7 @@ import {
   getAdminExams,
   getApiErrorMessage,
   getAuthProfile,
+  getConsultationRequests,
   getExamAnswersRevealed,
   getExamPreview,
   importExam,
@@ -16,34 +17,39 @@ import {
   toggleExamAnswersRevealed,
   uploadLearningBundle,
 } from '../services/api'
+import { Logo } from '../components/Brand'
 import { ReadingAdminSection } from '../components/ReadingAdminSection'
 import { VideoGuestAccessSection } from '../components/VideoGuestAccessSection'
 import { ConsultationAdminSection } from '../components/ConsultationAdminSection'
+import { StarterContentCard } from '../components/StarterContentCard'
 import { StudentAdminList } from '../components/StudentAdminList'
 import { formatInlineText, questionToHtml, textToHtml } from '../utils/textFormatting'
 import { getUserRoles } from '../utils/authRoles'
+import { getPartLabel } from '../utils/examList'
 
 /* ────────────────────────────────────────────────────────────────────────────
  * Constants & helpers
  * ────────────────────────────────────────────────────────────────────────── */
 
 const EXAM_MODES = ['GENERAL_EXAM', 'MOCK', 'HOMEWORK']
+const TYPE_LABELS = { GENERAL_EXAM: 'Đề luyện', MOCK: 'Đề thi thử', HOMEWORK: 'Bài tập về nhà' }
+const STATUS_LABELS = { DRAFT: 'Bản nháp', PUBLISHED: 'Đang mở', ARCHIVED: 'Đã gỡ' }
 const FILE_ACCEPT = 'application/json,.json,text/plain,.txt'
 
 const navigation = [
-  { id: 'overview', label: 'Tổng quan', icon: 'dashboard', description: 'Lối tắt đến các công cụ quản trị.' },
-  { id: 'bundle', label: 'Nội dung bài học', icon: 'layers', description: 'Tạo video, homework và từ vựng trong một lần tải lên.' },
-  { id: 'videos', label: 'Danh sách video', icon: 'layers', adminOnly: true, description: 'Xem ID, tên video và bật/tắt quyền xem của khách.' },
-  { id: 'exams', label: 'Quản lý đề thi', icon: 'fileText', description: 'Import, preview, publish hoặc archive đề thi.' },
-  { id: 'students', label: 'Tài khoản học sinh', icon: 'users', adminOnly: true, description: 'Tạo tài khoản và quản lý trạng thái học sinh.' },
-  { id: 'reading', label: 'Quản lý bài đọc', icon: 'book', adminOnly: true, description: 'Quản lý nội dung bài đọc.' },
-  { id: 'consultations', label: 'Yêu cầu tư vấn', icon: 'message', description: 'Theo dõi các yêu cầu tư vấn.' },
+  { id: 'overview', label: 'Tổng quan', icon: 'dashboard' },
+  { id: 'consultations', label: 'Khách tư vấn', icon: 'message', description: 'Gọi lại những bạn vừa để lại số.' },
+  { id: 'students', label: 'Học viên', icon: 'users', adminOnly: true, description: 'Tạo tài khoản, khóa hoặc mở lại tài khoản.' },
+  { id: 'exams', label: 'Đề thi', icon: 'fileText', description: 'Tải đề lên, xem trước, đăng, mở miễn phí cho khách.' },
+  { id: 'bundle', label: 'Thêm bài học', icon: 'upload', description: 'Từ vựng, bài tập về nhà, tài liệu của một buổi học.' },
+  { id: 'videos', label: 'Danh sách bài học', icon: 'layers', adminOnly: true, description: 'Xếp thứ tự, mở miễn phí hoặc xóa bài học.' },
+  { id: 'reading', label: 'Bài đọc hiểu', icon: 'book', adminOnly: true, description: 'Tải bài đọc lên, xem trước và đăng.' },
 ]
 
 const examWorkflow = [
-  { title: 'Import', text: 'Tải file JSON lên, đề được lưu ở trạng thái DRAFT.' },
-  { title: 'Preview', text: 'Rà soát nội dung, đáp án và lời giải.' },
-  { title: 'Publish', text: 'Mở đề để học sinh truy cập.' },
+  { title: 'Tải lên', text: 'Đề mới là bản nháp, học sinh chưa thấy.' },
+  { title: 'Xem trước', text: 'Rà lại câu hỏi, đáp án và lời giải.' },
+  { title: 'Đăng', text: 'Học sinh làm được ngay. Muốn khách làm thử thì bật thêm “Mở miễn phí”.' },
 ]
 
 const emptyStudent = {
@@ -51,10 +57,10 @@ const emptyStudent = {
 }
 
 const inputClass =
-  'h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-[#102b5c] focus:ring-4 focus:ring-[#102b5c]/10'
+  'h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-ice-navy focus:ring-4 focus:ring-ice-navy/10'
 
 const focusRing =
-  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102b5c]'
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ice-navy'
 
 function readStoredProfile() {
   try {
@@ -145,7 +151,7 @@ function Spinner() {
 }
 
 const buttonStyles = {
-  primary: 'bg-[#102b5c] text-white shadow-sm hover:bg-[#0b1f44]',
+  primary: 'bg-ice-navy text-white shadow-sm hover:bg-ice-ink',
   secondary: 'border border-slate-300 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50',
   success: 'bg-emerald-600 text-white shadow-sm hover:bg-emerald-700',
   danger: 'border border-red-200 bg-white text-red-700 hover:bg-red-50',
@@ -192,10 +198,10 @@ function PageHeader({ badge, description, title }) {
   return (
     <header className="mb-7">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="font-gf uppercase text-2xl font-extrabold tracking-tight text-[#102b5c] sm:text-[1.75rem]">{title}</h1>
+        <h1 className="display-3">{title}</h1>
         {badge && <Badge tone="bg-amber-50 text-amber-800 ring-amber-600/25">{badge}</Badge>}
       </div>
-      {description && <p className="mt-1.5 max-w-2xl text-sm font-inter leading-6 text-slate-500">{description}</p>}
+      {description && <p className="mt-1.5 max-w-2xl text-sm leading-6 text-slate-500">{description}</p>}
     </header>
   )
 }
@@ -250,9 +256,9 @@ function FileDropzone({ disabled, file, id, onChange }) {
   return (
     <div>
       <label
-        className={`flex cursor-pointer items-center gap-4 rounded-xl border p-4 transition focus-within:ring-4 focus-within:ring-[#102b5c]/15 ${
+        className={`flex cursor-pointer items-center gap-4 rounded-xl border p-4 transition focus-within:ring-4 focus-within:ring-ice-navy/15 ${
           dragging
-            ? 'border-dashed border-[#102b5c] bg-[#102b5c]/[0.04]'
+            ? 'border-dashed border-ice-navy bg-ice-navy/[0.04]'
             : file
               ? 'border-emerald-300 bg-emerald-50/60'
               : 'border-dashed border-slate-300 bg-slate-50/70 hover:border-slate-400 hover:bg-slate-50'
@@ -277,7 +283,7 @@ function FileDropzone({ disabled, file, id, onChange }) {
           }}
           type="file"
         />
-        <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${file ? 'bg-emerald-100 text-emerald-700' : 'bg-white text-[#102b5c] shadow-sm ring-1 ring-slate-200'}`}>
+        <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${file ? 'bg-emerald-100 text-emerald-700' : 'bg-white text-ice-navy shadow-sm ring-1 ring-slate-200'}`}>
           <Icon name={file ? 'fileText' : 'upload'} />
         </span>
         <span className="min-w-0 flex-1">
@@ -289,7 +295,7 @@ function FileDropzone({ disabled, file, id, onChange }) {
           ) : (
             <>
               <span className="block text-lg font-semibold text-slate-800">Kéo thả file JSON vào đây</span>
-              <span className="block font-gf text-sm text-slate-500">hoặc nhấn để chọn từ máy (.json, .txt)</span>
+              <span className="block text-sm text-slate-500">hoặc nhấn để chọn từ máy (.json, .txt)</span>
             </>
           )}
         </span>
@@ -408,6 +414,7 @@ export function AdminPage() {
   const [answersRevealed, setAnswersRevealed] = useState(null)
   const [guestOverrides, setGuestOverrides] = useState({})
   const [confirmAction, setConfirmAction] = useState(null)
+  const [pendingLeads, setPendingLeads] = useState(null)
   const deletingDrafts = useRef(false)
   const busy = busyKey !== ''
 
@@ -436,6 +443,9 @@ export function AdminPage() {
     fetchAllExams()
       .then((list) => { if (active) setExams(list) })
       .finally(() => { if (active) setExamsLoading(false) })
+    getConsultationRequests({ status: 'NOT_DONE' })
+      .then((rows) => { if (active) setPendingLeads(rows.length) })
+      .catch(() => { /* Chỉ là con số nhắc việc; mục Khách tư vấn sẽ báo lỗi đầy đủ. */ })
     return () => { active = false }
   }, [access])
 
@@ -502,13 +512,13 @@ export function AdminPage() {
   async function handleBundleSubmit(event) {
     event.preventDefault()
     if (!bundleFile) {
-      setError('Vui lòng chọn file JSON learning bundle.')
+      setError('Bạn chưa chọn file bài học.')
       return
     }
     const result = await runAction(
       'bundle',
       () => uploadLearningBundle(bundleFile),
-      'Đã tạo nội dung bài học thành công.',
+      'Đã thêm bài học.',
     )
     if (result) setBundleFile(null)
   }
@@ -516,35 +526,40 @@ export function AdminPage() {
   async function handleExamImport(event) {
     event.preventDefault()
     if (!examFile) {
-      setError('Vui lòng chọn file JSON đề thi.')
+      setError('Bạn chưa chọn file đề thi.')
       return
     }
     const result = await runAction(
       'import',
       () => importExam(examFile, examType),
-      'Đã import đề ở trạng thái DRAFT.',
+      'Đã tải đề lên dạng nháp. Xem trước rồi bấm Đăng đề.',
     )
     if (result) {
       const importedId = getExamId(result)
       setExamFile(null)
       setPreview(null)
       if (importedId) setExamId(importedId)
+      refreshExamList()
     }
   }
 
   async function handlePreview() {
-    const result = await runAction('preview', () => getExamPreview(examId), 'Đã tải bản preview.')
+    const result = await runAction('preview', () => getExamPreview(examId))
     if (result) setPreview(result)
   }
 
   async function handlePublish() {
-    const result = await runAction('publish', () => publishExam(examId), 'Đề đã được publish.')
-    if (result !== null) refreshExamList()
+    const result = await runAction('publish', () => publishExam(examId), 'Đã đăng đề, học sinh làm được ngay.')
+    if (result === null) return
+    setPreview((current) => current && { ...current, status: 'PUBLISHED' })
+    refreshExamList()
   }
 
   async function handleArchive() {
-    const result = await runAction('archive', () => archiveExam(examId), 'Đề đã được archive.')
-    if (result !== null) refreshExamList()
+    const result = await runAction('archive', () => archiveExam(examId), 'Đã gỡ đề, học sinh không còn thấy.')
+    if (result === null) return
+    setPreview((current) => current && { ...current, status: 'ARCHIVED' })
+    refreshExamList()
   }
 
   async function runConfirmed() {
@@ -606,16 +621,16 @@ export function AdminPage() {
     const result = await runAction('guest', () => setExamGuestAccess(examId, next))
     if (result === null) return
     setGuestOverrides((current) => ({ ...current, [examId]: next }))
-    setNotice(next ? 'Khách đã được phép trải nghiệm đề này.' : 'Đề này đã được khóa với khách.')
+    setNotice(next ? 'Đề này đã mở miễn phí cho khách.' : 'Đề này chỉ còn dành cho học viên.')
   }
 
   async function handleCopyId() {
     try {
       await navigator.clipboard.writeText(examId)
       setError('')
-      setNotice('Đã sao chép Exam ID.')
+      setNotice('Đã chép mã đề.')
     } catch {
-      setError('Không thể sao chép. Hãy chọn Exam ID và sao chép thủ công.')
+      setError('Không chép tự động được. Bạn bôi đen mã đề rồi chép tay nhé.')
     }
   }
 
@@ -649,9 +664,9 @@ export function AdminPage() {
 
   if (access === 'checking') {
     return (
-      <main className="grid min-h-screen place-items-center bg-[#f5f6f9] px-4">
+      <main className="grid min-h-screen place-items-center bg-ice-mist px-4">
         <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-4 text-sm font-semibold text-slate-600 shadow-sm" role="status">
-          <span className="text-[#102b5c]"><Spinner /></span>
+          <span className="text-ice-navy"><Spinner /></span>
           Đang xác minh quyền truy cập…
         </div>
       </main>
@@ -666,31 +681,31 @@ export function AdminPage() {
   const visibleNavigation = navigation.filter((item) => !item.adminOnly || isAdmin)
   const activeSection = visibleNavigation.some((item) => item.id === section) ? section : 'overview'
   const activeItem = visibleNavigation.find((item) => item.id === activeSection)
-  const displayName = profile?.fullName || profile?.username || 'Staff'
+  const displayName = profile?.fullName || profile?.username || 'bạn'
 
   const confirmCopy = confirmAction === 'deleteDrafts'
     ? {
         title: 'Xóa tất cả đề nháp?',
-        description: 'Tất cả đề DRAFT cùng các phần và câu hỏi thuộc đề sẽ bị xóa vĩnh viễn, không thể hoàn tác. Đề PUBLISHED và ARCHIVED không bị ảnh hưởng.',
+        description: 'Mọi đề nháp cùng câu hỏi bên trong bị xóa vĩnh viễn, không lấy lại được. Đề đã đăng và đề đã gỡ không bị ảnh hưởng.',
         confirmLabel: 'Xóa tất cả đề nháp',
         tone: 'danger',
       }
     : confirmAction === 'archive'
     ? {
-        title: 'Archive đề thi này?',
-        description: 'Đề sẽ chuyển sang trạng thái ARCHIVED và học sinh không còn truy cập được.',
-        confirmLabel: 'Archive đề',
+        title: 'Gỡ đề này xuống?',
+        description: 'Học sinh sẽ không còn thấy và không làm được đề này nữa.',
+        confirmLabel: 'Gỡ đề',
         tone: 'danger',
       }
     : {
-        title: 'Publish đề thi này?',
-        description: 'Học sinh có thể truy cập đề ngay sau khi publish. Hãy chắc chắn bạn đã preview đề.',
-        confirmLabel: 'Publish đề',
+        title: 'Đăng đề này?',
+        description: 'Học sinh làm được ngay sau khi đăng. Bạn nhớ xem trước câu hỏi và đáp án đã.',
+        confirmLabel: 'Đăng đề',
         tone: 'success',
       }
 
   return (
-    <div className="min-h-screen bg-[#f5f6f9] font-manrope text-slate-900 antialiased">
+    <div className="min-h-screen bg-ice-mist text-slate-900 antialiased">
       <a
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:shadow-lg"
         href="#main-content"
@@ -713,9 +728,9 @@ export function AdminPage() {
         id="admin-sidebar"
       >
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-slate-200 px-5">
-          <Link aria-label="ICE English — trang quản trị" className={`rounded-lg ${focusRing}`} onClick={() => changeSection('overview')} to="/quan-tri">
-            <img alt="" aria-hidden="true" className="h-10 w-auto object-contain" src="/logo.png" />
-          </Link>
+          <button aria-label="ICE English, về Tổng quan" className={`rounded-lg ${focusRing}`} onClick={() => changeSection('overview')} type="button">
+            <Logo height={28} />
+          </button>
           <button
             aria-label="Đóng menu"
             className={`grid h-9 w-9 place-items-center rounded-lg text-slate-500 hover:bg-slate-100 lg:hidden ${focusRing}`}
@@ -732,14 +747,17 @@ export function AdminPage() {
             return (
               <button
                 aria-current={active ? 'page' : undefined}
-                className={`relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition ${focusRing} ${active ? 'bg-[#102b5c]/[0.07] text-[#102b5c]' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`}
+                className={`relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition ${focusRing} ${active ? 'bg-ice-navy/[0.07] text-ice-navy' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`}
                 key={item.id}
                 onClick={() => changeSection(item.id)}
                 type="button"
               >
                 {active && <span aria-hidden="true" className="absolute -left-3 bottom-2 top-2 w-1 rounded-r-full bg-ice-gold" />}
-                <Icon className={`h-[1.15rem] w-[1.15rem] ${active ? 'text-[#102b5c]' : 'text-slate-400'}`} name={item.icon} />
+                <Icon className={`h-[1.15rem] w-[1.15rem] ${active ? 'text-ice-navy' : 'text-slate-400'}`} name={item.icon} />
                 {item.label}
+                {item.id === 'consultations' && pendingLeads > 0 && (
+                  <span className="ml-auto rounded-full bg-ice-gold px-2 py-0.5 text-xs font-extrabold text-ice-navy">{pendingLeads}<span className="sr-only"> khách chờ gọi</span></span>
+                )}
               </button>
             )
           })}
@@ -747,7 +765,7 @@ export function AdminPage() {
 
         <div className="shrink-0 border-t border-slate-200 p-3">
           <div className="flex items-center gap-3 rounded-xl p-2">
-            <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#102b5c] text-sm font-bold text-ice-gold">
+            <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ice-navy text-sm font-bold text-ice-gold">
               {getInitials(displayName)}
             </span>
             <div className="min-w-0 flex-1">
@@ -769,7 +787,7 @@ export function AdminPage() {
 
       {/* Content */}
       <div className="lg:pl-[17rem]">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-slate-200/80 bg-[#f5f6f9]/85 px-4 backdrop-blur sm:px-8">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-slate-200/80 bg-ice-mist/85 px-4 backdrop-blur sm:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button
               aria-controls="admin-sidebar"
@@ -794,10 +812,13 @@ export function AdminPage() {
           {activeSection === 'overview' && (
             <OverviewSection
               displayName={displayName}
-              examsCount={exams.length}
+              exams={exams}
               examsLoading={examsLoading}
+              isAdmin={isAdmin}
               items={visibleNavigation.filter((item) => item.id !== 'overview')}
               onNavigate={changeSection}
+              onStarterLoaded={() => refreshExamList()}
+              pendingLeads={pendingLeads}
             />
           )}
           {activeSection === 'bundle' && (
@@ -845,7 +866,7 @@ export function AdminPage() {
             await refreshExamList({ strict: true })
           }} />}
           {activeSection === 'reading' && isAdmin && <ReadingAdminSection />}
-          {activeSection === 'consultations' && <ConsultationAdminSection />}
+          {activeSection === 'consultations' && <ConsultationAdminSection onPendingChange={setPendingLeads} />}
           {activeSection === 'students' && isAdmin && (
             <StudentsSection
               loading={busyKey === 'student'}
@@ -871,7 +892,7 @@ export function AdminPage() {
         description={confirmCopy.description}
         error={confirmAction === 'deleteDrafts' ? error : ''}
         examId={examId}
-        examTitle={confirmAction === 'deleteDrafts' ? '' : selectedExam ? getExamTitle(selectedExam) : 'Đề chưa có trong danh sách'}
+        examTitle={confirmAction === 'deleteDrafts' ? '' : selectedExam ? getExamTitle(selectedExam) : 'Đề nháp, chưa đăng'}
         onCancel={() => setConfirmAction(null)}
         onConfirm={runConfirmed}
         open={confirmAction !== null}
@@ -886,16 +907,36 @@ export function AdminPage() {
  * Overview
  * ────────────────────────────────────────────────────────────────────────── */
 
-function OverviewSection({ displayName, examsCount, examsLoading, items, onNavigate }) {
+function OverviewSection({ displayName, exams, examsLoading, isAdmin, items, onNavigate, onStarterLoaded, pendingLeads }) {
+  const missingExams = ['GENERAL_EXAM', 'MOCK'].some((type) =>
+    !exams.some((exam) => exam.examType === type && exam.status === 'PUBLISHED'))
+  // Giữ thẻ lại sau khi nạp xong để người quản trị đọc được bước tiếp theo.
+  const [starterShown, setStarterShown] = useState(false)
+  const showStarter = isAdmin && !examsLoading && (missingExams || starterShown)
+
   return (
     <>
-      <PageHeader
-        description="Quản lý nội dung học tập, đề thi và trạng thái công bố từ một nơi."
-        title={`Xin chào, ${displayName}`}
-      />
+      <PageHeader title={`Chào ${displayName}`} />
+      {pendingLeads > 0 && (
+        <button
+          className={`mb-6 flex w-full items-center gap-5 rounded-2xl bg-ice-gold p-5 text-left text-ice-navy sm:p-6 ${focusRing}`}
+          onClick={() => onNavigate('consultations')}
+          type="button"
+        >
+          <span className="text-5xl font-extrabold tabular-nums">{pendingLeads}</span>
+          <span className="flex-1 text-lg font-bold leading-snug">khách để lại số đang chờ ICE gọi</span>
+          <Icon className="h-6 w-6 shrink-0" name="chevron" />
+        </button>
+      )}
+      {showStarter && (
+        <StarterContentCard
+          onLoaded={onStarterLoaded}
+          onOpenExams={() => onNavigate('exams')}
+          onStart={() => setStarterShown(true)}
+        />
+      )}
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]">
         <Card className="overflow-hidden">
-          <h2 className="border-b border-slate-100 px-5 py-4 text-sm font-bold text-slate-900">Công cụ quản trị</h2>
           <ul className="divide-y divide-slate-100">
             {items.map((item) => (
               <li key={item.id}>
@@ -904,15 +945,15 @@ function OverviewSection({ displayName, examsCount, examsLoading, items, onNavig
                   onClick={() => onNavigate(item.id)}
                   type="button"
                 >
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#102b5c]/[0.06] text-[#102b5c] transition group-hover:bg-[#102b5c] group-hover:text-white">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-ice-navy/[0.06] text-ice-navy transition group-hover:bg-ice-navy group-hover:text-white">
                     <Icon name={item.icon} />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-[15px] font-bold text-slate-900">{item.label}</span>
-                    <span className="mt-0.5 block text-sm font-google-sans leading-5 text-slate-500">{item.description}</span>
+                    <span className="mt-0.5 block text-sm leading-5 text-slate-500">{item.description}</span>
                   </span>
                   {item.id === 'exams' && !examsLoading && (
-                    <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">{examsCount} đề</span>
+                    <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">{exams.length} đề</span>
                   )}
                   <Icon className="h-4 w-4 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-slate-500 motion-reduce:transition-none" name="chevron" />
                 </button>
@@ -921,28 +962,26 @@ function OverviewSection({ displayName, examsCount, examsLoading, items, onNavig
           </ul>
         </Card>
 
-        <section className="relative isolate overflow-hidden rounded-2xl bg-[#0b1f44] p-6 text-white shadow-[0_20px_50px_-30px_rgba(7,21,46,0.8)]">
-          <img alt="" aria-hidden="true" className="pointer-events-none absolute -bottom-16 -right-8 -z-10 w-56 opacity-[0.07] brightness-0 invert" src="/ice_english_emblem_vector.svg" />
-          <h2 className="font-manrope text-lg font-extrabold">Quy trình đề thi</h2>
-          <p className="mt-1 text-sm leading-6 text-slate-300">Từ bản nháp đến lớp học trong ba bước.</p>
+        <section className="relative isolate overflow-hidden rounded-2xl bg-ice-ink p-6 text-white shadow-[0_20px_50px_-30px_rgba(7,21,46,0.8)]">
+          <h2 className="text-lg font-extrabold text-white">Đưa một đề lên website</h2>
           <ol className="mt-5">
             {examWorkflow.map((step, index) => (
               <li
                 className={`relative pb-6 pl-11 last:pb-0 ${index < examWorkflow.length - 1 ? 'before:absolute before:left-[0.9rem] before:top-9 before:h-[calc(100%-2rem)] before:w-px before:bg-white/15' : ''}`}
                 key={step.title}
               >
-                <span className="absolute left-0 top-0 grid h-[1.9rem] w-[1.9rem] place-items-center rounded-full bg-ice-gold text-xs font-extrabold text-[#0b1f44]">{index + 1}</span>
+                <span className="absolute left-0 top-0 grid h-[1.9rem] w-[1.9rem] place-items-center rounded-full bg-ice-gold text-xs font-extrabold text-ice-ink">{index + 1}</span>
                 <p className="pt-0.5 text-sm font-bold">{step.title}</p>
                 <p className="mt-0.5 text-sm leading-5 text-slate-300">{step.text}</p>
               </li>
             ))}
           </ol>
           <button
-            className="mt-6 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-ice-gold px-4 text-sm font-extrabold text-[#0b1f44] transition hover:bg-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="mt-6 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-ice-gold px-4 text-sm font-extrabold text-ice-ink transition hover:bg-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             onClick={() => onNavigate('exams')}
             type="button"
           >
-            Mở quản lý đề
+            Tải đề lên
             <Icon className="h-4 w-4" name="chevron" />
           </button>
         </section>
@@ -955,37 +994,42 @@ function OverviewSection({ displayName, examsCount, examsLoading, items, onNavig
  * Learning bundle
  * ────────────────────────────────────────────────────────────────────────── */
 
+function SampleLink({ file }) {
+  return <a className="link mt-4 inline-block text-sm" download href={`/mau/${file}`}>Tải file mẫu</a>
+}
+
 function BundleSection({ busy, file, loading, onFileChange, onSubmit }) {
   return (
     <>
       <PageHeader
-        description="Tạo video, homework và từ vựng trong một lần tải lên. Loại video (video.type): lecture (mặc định) bắt buộc homework và từ vựng; practice và exam_tips thì tùy chọn."
-        title="Tải learning bundle"
+        description="Một file cho một buổi học. Có từ vựng, bài tập về nhà hoặc link video đều được, chỉ cần có ít nhất một thứ."
+        title="Thêm bài học"
       />
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <Card className="p-6">
           <form className="space-y-5" onSubmit={onSubmit}>
             <div>
-              <p className="mb-2 text-sm font-semibold text-slate-700" id="bundle-file-label">File JSON</p>
+              <p className="mb-2 text-sm font-semibold text-slate-700" id="bundle-file-label">File bài học</p>
               <FileDropzone disabled={busy} file={file} id="learning-bundle-file" onChange={onFileChange} />
             </div>
             <div className="flex justify-end border-t border-slate-100 pt-5">
               <Button disabled={busy || !file} icon="upload" loading={loading} type="submit">
-                {loading ? 'Đang tải lên…' : 'Tạo nội dung bài học'}
+                {loading ? 'Đang tải lên…' : 'Thêm bài học'}
               </Button>
             </div>
           </form>
         </Card>
         <Card className="p-5">
-          <h2 className="text-sm font-bold text-slate-900">Một lần tải lên tạo ra</h2>
+          <h2 className="text-sm font-bold text-slate-900">Trong file có thể có</h2>
           <ul className="mt-3 space-y-2.5">
-            {['Video bài học', 'Homework', 'Từ vựng'].map((text) => (
+            {['Từ vựng kèm nghĩa và ví dụ', 'Bài tập về nhà có lời giải', 'Link tài liệu', 'Link video YouTube, không bắt buộc'].map((text) => (
               <li className="flex items-center gap-2.5 text-sm text-slate-600" key={text}>
                 <span className="grid h-5 w-5 place-items-center rounded-full bg-emerald-100 text-emerald-700"><Icon className="h-3 w-3" name="check" /></span>
                 {text}
               </li>
             ))}
           </ul>
+          <SampleLink file="bai-hoc-mau.json" />
         </Card>
       </div>
     </>
@@ -1012,15 +1056,14 @@ function StudentsSection({ busy, loading, onChange, onSubmit, student }) {
   return (
     <>
       <PageHeader
-        
-        description="Xem, tìm kiếm và quản lý trạng thái tài khoản học sinh."
-        title="Tài khoản học sinh"
+        description="Tìm học viên, xem thông tin thi thử, khóa hoặc mở lại tài khoản."
+        title="Học viên"
       />
       <StudentAdminList created={created} />
 
       <Card className="mt-8">
         <div className="border-b border-slate-100 px-6 py-4">
-          <h2 className="text-base font-extrabold text-slate-900">Tạo tài khoản học sinh</h2>
+          <h2 className="text-base font-extrabold text-slate-900">Tạo tài khoản học viên</h2>
           <p className="mt-0.5 text-sm text-slate-500">Các trường có dấu * là bắt buộc.</p>
         </div>
         <form onSubmit={submitStudent}>
@@ -1034,10 +1077,10 @@ function StudentsSection({ busy, loading, onChange, onSubmit, student }) {
 
           <div className="border-t border-slate-100 bg-slate-50/50 p-6">
             <h3 className="text-sm font-bold text-slate-800">Thông tin thi thử <span className="font-medium text-slate-500">(không bắt buộc)</span></h3>
-            <p className="mt-0.5 text-sm text-slate-500">Mật khẩu luyện tập độc lập với mật khẩu đăng nhập tài khoản.</p>
+            <p className="mt-0.5 text-sm text-slate-500">Dùng để đăng nhập vào phòng thi thử như ngày thi thật, khác với mật khẩu tài khoản.</p>
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
-              <FormField label="Mã IRN học sinh" maxLength={50} name="studentIrn" onChange={updateField} value={student.studentIrn} />
-              <FormField autoComplete="off" label="Mật khẩu luyện tập" maxLength={100} name="passwordMock" onChange={updateField} value={student.passwordMock} />
+              <FormField label="Số báo danh" maxLength={50} name="studentIrn" onChange={updateField} value={student.studentIrn} />
+              <FormField autoComplete="off" label="Mật khẩu thi thử" maxLength={100} name="passwordMock" onChange={updateField} value={student.passwordMock} />
               <FormField label="Ngày sinh" name="dob" onChange={updateField} type="date" value={student.dob} />
               <div>
                 <label className="text-sm font-semibold text-slate-700" htmlFor={genderId}>Giới tính</label>
@@ -1109,8 +1152,8 @@ function ExamsSection({
   return (
     <>
       <PageHeader
-        description="Import, preview, publish hoặc archive đề. Trạng thái đáp án có thể được bật/tắt riêng."
-        title="Quản lý đề thi"
+        description="Tải đề lên, xem trước, rồi đăng cho học sinh làm."
+        title="Đề thi"
       />
 
       {/* Import */}
@@ -1122,24 +1165,25 @@ function ExamsSection({
               {['GENERAL_EXAM', 'MOCK'].map((type) => (
                 <button
                   aria-checked={examType === type}
-                  className={`h-9 rounded-lg px-3.5 text-xs font-bold transition ${focusRing} ${examType === type ? 'bg-white text-[#102b5c] shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}
+                  className={`h-9 rounded-lg px-3.5 text-xs font-bold transition ${focusRing} ${examType === type ? 'bg-white text-ice-navy shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}
                   key={type}
                   onClick={() => onExamTypeChange(type)}
                   role="radio"
                   type="button"
                 >
-                  {type}
+                  {type === 'MOCK' ? 'Đề thi thử' : 'Đề luyện'}
                 </button>
               ))}
             </div>
-            <p className="mt-2 text-sm font-google-sans text-slate-500">Đề được import ở trạng thái DRAFT.</p>
+            <p className="mt-2 text-sm text-slate-500">Tải lên xong là bản nháp, chưa ai thấy.</p>
+            <SampleLink file={examType === 'MOCK' ? 'de-thi-thu-mau.json' : 'de-luyen-mau.json'} />
           </div>
           <div>
-            <p className="mb-1.5 text-sm font-semibold text-slate-700">File JSON đề thi</p>
+            <p className="mb-1.5 text-sm font-semibold text-slate-700">File đề</p>
             <FileDropzone disabled={busy} file={examFile} id="exam-import-file" onChange={onExamFileChange} />
           </div>
           <Button disabled={busy || !examFile} icon="upload" loading={busyKey === 'import'} type="submit">
-            {busyKey === 'import' ? 'Đang import…' : 'Import đề'}
+            {busyKey === 'import' ? 'Đang tải lên…' : 'Tải đề lên'}
           </Button>
         </form>
       </Card>
@@ -1153,16 +1197,16 @@ function ExamsSection({
         <Card className="overflow-hidden xl:sticky xl:top-24">
           <div className="border-b border-slate-100 p-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold text-slate-900">Đề đã publish</h2>
+              <h2 className="text-sm font-bold text-slate-900">Tất cả đề</h2>
               {!examsLoading && <Badge>{exams.length}</Badge>}
             </div>
             <div className="relative mt-3">
               <Icon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" name="search" />
               <input
-                aria-label="Tìm đề theo tên hoặc ID"
+                aria-label="Tìm đề theo tên hoặc mã"
                 className={`${inputClass} h-10 pl-9`}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Tìm theo tên hoặc ID"
+                placeholder="Tìm theo tên hoặc mã"
                 type="search"
                 value={query}
               />
@@ -1181,7 +1225,7 @@ function ExamsSection({
               </div>
             )}
             {!examsLoading && !exams.length && (
-              <p className="px-3 py-8 text-center text-sm text-slate-500">Chưa có đề publish trong danh sách.</p>
+              <p className="px-3 py-8 text-center text-sm text-slate-500">Chưa có đề nào. Tải đề đầu tiên lên ở khung phía trên.</p>
             )}
             {!examsLoading && exams.length > 0 && !filteredExams.length && (
               <p className="px-3 py-8 text-center text-sm text-slate-500">Không tìm thấy đề phù hợp.</p>
@@ -1194,16 +1238,17 @@ function ExamsSection({
                   <li key={id}>
                     <button
                       aria-pressed={selected}
-                      className={`relative w-full rounded-xl px-3 py-2.5 text-left transition ${focusRing} ${selected ? 'bg-[#102b5c]/[0.07]' : 'hover:bg-slate-50'}`}
+                      className={`relative w-full rounded-xl px-3 py-2.5 text-left transition ${focusRing} ${selected ? 'bg-ice-navy/[0.07]' : 'hover:bg-slate-50'}`}
                       onClick={() => onSelectExam(exam)}
                       type="button"
                     >
                       {selected && <span aria-hidden="true" className="absolute bottom-2.5 left-0 top-2.5 w-1 rounded-r-full bg-ice-gold" />}
-                      <span className={`line-clamp-2 block text-[16px] font-gf font-bold ${selected ? 'text-ice-navy' : 'text-slate-800'}`}>{getExamTitle(exam)}</span>
-                      <span className="mt-0.5 block truncate font-semibold font-gf text-[12px] text-ice-navy">{id}</span>
-                      {getGuestAccess(exam, guestOverrides, id) && (
-                        <span className="mt-1 inline-block rounded-full bg-ice-gold-100 px-2 py-0.5 text-[11px] font-bold text-ice-gold-800">Khách trải nghiệm</span>
-                      )}
+                      <span className={`line-clamp-2 block text-[16px] font-bold ${selected ? 'text-ice-navy' : 'text-slate-800'}`}>{getExamTitle(exam)}</span>
+                      <span className="mt-1.5 flex flex-wrap gap-1.5">
+                        {TYPE_LABELS[exam.examType] && <Badge>{TYPE_LABELS[exam.examType]}</Badge>}
+                        {exam.status === 'DRAFT' && <Badge tone={statusTone.DRAFT}>{STATUS_LABELS.DRAFT}</Badge>}
+                        {getGuestAccess(exam, guestOverrides, id) && <Badge tone={statusTone.PUBLISHED}>Miễn phí</Badge>}
+                      </span>
                     </button>
                   </li>
                 )
@@ -1217,34 +1262,34 @@ function ExamsSection({
           <Card className="p-5 sm:p-6">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <h2 className="line-clamp-2 text-lg font-extrabold text-[#102b5c]">
-                  {examId ? (selectedExam ? getExamTitle(selectedExam) : 'Đề chưa có trong danh sách') : 'Chọn một đề để bắt đầu'}
+                <h2 className="line-clamp-2 text-lg font-extrabold text-ice-navy">
+                  {examId ? (selectedExam ? getExamTitle(selectedExam) : 'Đề nháp, chưa đăng') : 'Chọn một đề để bắt đầu'}
                 </h2>
                 {!examId && (
                   <p className="mt-1 text-sm leading-6 text-slate-500">
-                    Chọn đề ở danh sách bên cạnh, hoặc dán Exam ID của đề vừa import để preview và publish.
+                    Chọn đề ở danh sách bên cạnh, hoặc tải một đề mới lên.
                   </p>
                 )}
               </div>
             </div>
 
             <div className="mt-5">
-              <label className="text-sm font-semibold text-slate-700" htmlFor="exam-id-input">Exam ID</label>
+              <label className="text-sm font-semibold text-slate-700" htmlFor="exam-id-input">Mã đề</label>
               <div className="relative mt-1.5">
                 <input
-                  className={`${inputClass} pr-11 font-gf text-[15px]`}
+                  className={`${inputClass} pr-11 text-[15px]`}
                   id="exam-id-input"
                   onChange={(event) => onExamIdChange(event.target.value)}
-                  placeholder="Dán Exam ID tại đây"
+                  placeholder="Tự điền khi bạn chọn đề"
                   spellCheck={false}
                   value={examId}
                 />
                 <button
-                  aria-label="Sao chép Exam ID"
+                  aria-label="Chép mã đề"
                   className={`absolute right-1.5 top-1.5 grid h-8 w-8 place-items-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 disabled:opacity-40 ${focusRing}`}
                   disabled={!examId}
                   onClick={onCopyId}
-                  title="Sao chép Exam ID"
+                  title="Chép mã đề"
                   type="button"
                 >
                   <Icon className="h-4 w-4" name="copy" />
@@ -1253,10 +1298,10 @@ function ExamsSection({
             </div>
 
             <div className="mt-4 flex flex-wrap items-center gap-2">
-              <Button disabled={busy || !examId} icon="eye" loading={busyKey === 'preview'} onClick={onPreview} variant="secondary">Preview</Button>
-              <Button disabled={busy || !examId} icon="send" loading={busyKey === 'publish'} onClick={onPublish} variant="success">Publish</Button>
+              <Button disabled={busy || !examId} icon="eye" loading={busyKey === 'preview'} onClick={onPreview} variant="secondary">Xem trước</Button>
+              <Button disabled={busy || !examId} icon="send" loading={busyKey === 'publish'} onClick={onPublish} variant="success">Đăng đề</Button>
               <span className="hidden flex-1 sm:block" />
-              <Button disabled={busy || !examId} icon="archive" loading={busyKey === 'archive'} onClick={onArchive} variant="danger">Archive</Button>
+              <Button disabled={busy || !examId} icon="archive" loading={busyKey === 'archive'} onClick={onArchive} variant="danger">Gỡ đề</Button>
             </div>
 
             <div className="mt-5 flex items-center justify-between gap-4 rounded-xl bg-slate-50 px-4 py-3.5 ring-1 ring-inset ring-slate-200">
@@ -1266,7 +1311,7 @@ function ExamsSection({
                   {!examId && 'Chọn một đề để bật hoặc tắt.'}
                   {examId && answersRevealed === null && 'Đang kiểm tra trạng thái đáp án…'}
                   {examId && answersRevealed === 'error' && 'Không xác định được trạng thái đáp án.'}
-                  {examId && answersKnown && (answersRevealed ? 'Học sinh đang xem được đáp án.' : 'Đáp án đang được ẩn với học sinh.')}
+                  {examId && answersKnown && (answersRevealed ? 'Học viên nộp bài xong xem được đáp án và lời giải.' : 'Đang ẩn: học viên nộp bài xong chỉ thấy điểm. Đề luyện nên bật ngay khi đăng.')}
                 </p>
               </div>
               <button
@@ -1284,10 +1329,10 @@ function ExamsSection({
 
             <div className="mt-3 flex items-center justify-between gap-4 rounded-xl bg-slate-50 px-4 py-3.5 ring-1 ring-inset ring-slate-200">
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-slate-800" id="guest-switch-label">Cho khách trải nghiệm</p>
+                <p className="text-sm font-semibold text-slate-800" id="guest-switch-label">Mở miễn phí cho khách</p>
                 <p className="mt-0.5 text-xs leading-5 text-slate-500" role="status">
                   {!examId && 'Chọn một đề để bật hoặc tắt.'}
-                  {examId && (guestAccess ? 'Khách có thể làm đề này không cần đăng nhập.' : 'Đề đang bị khóa với khách; khách chỉ thấy tên đề.')}
+                  {examId && (guestAccess ? 'Ai vào website cũng làm được đề này.' : 'Khách chỉ thấy tên đề, muốn làm thì phải là học viên.')}
                 </p>
               </div>
               <button
@@ -1338,14 +1383,14 @@ function ExamPreview({ onClose, preview }) {
       <header className="flex items-start justify-between gap-4 border-b border-slate-100 p-5 sm:p-6">
         <div className="min-w-0">
           <h2 className="text-lg font-extrabold text-slate-900">{getExamTitle(exam)}</h2>
-          <p className="mt-1 text-sm text-slate-500">Bản preview cho staff: đầy đủ đề theo thứ tự gốc, kèm đáp án và lời giải.</p>
+          <p className="mt-1 text-sm text-slate-500">Đủ câu hỏi theo thứ tự gốc, kèm đáp án và lời giải. Chỉ người quản lý xem được.</p>
           <div className="mt-3 flex flex-wrap gap-1.5">
-            <Badge>{parts.length} part</Badge>
+            <Badge>{parts.length} phần</Badge>
             <Badge>{questionTotal} câu</Badge>
             {duration > 0 && <Badge>{duration} phút</Badge>}
-            {exam.examType && <Badge>{exam.examType}</Badge>}
-            {exam.status && <Badge tone={statusTone[exam.status] || undefined}>{exam.status}</Badge>}
-            <Badge>{exam.shuffleParts ? 'Trộn part: bật' : 'Trộn part: tắt'}</Badge>
+            {exam.examType && <Badge>{TYPE_LABELS[exam.examType] ?? exam.examType}</Badge>}
+            {exam.status && <Badge tone={statusTone[exam.status] || undefined}>{STATUS_LABELS[exam.status] ?? exam.status}</Badge>}
+            <Badge>{exam.shuffleParts ? 'Có trộn phần' : 'Không trộn phần'}</Badge>
           </div>
         </div>
         <Button className="shrink-0" icon="x" onClick={onClose} variant="ghost">Đóng</Button>
@@ -1358,8 +1403,8 @@ function ExamPreview({ onClose, preview }) {
             <details className="group overflow-hidden rounded-xl border border-slate-200 bg-white" key={part.id || part.partId || partIndex} open>
               <summary className={`flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1.5 bg-white px-4 py-3.5 hover:bg-slate-50 focus-visible:-outline-offset-2 [&::-webkit-details-marker]:hidden ${focusRing}`}>
                 <Icon className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-90 motion-reduce:transition-none" name="chevron" />
-                <h3 className="font-bold text-slate-900">{part.partName || part.part_name || `Part ${partIndex + 1}`}</h3>
-                {part.partType && <Badge tone="bg-cyan-50 text-cyan-800 ring-cyan-600/20">{part.partType}</Badge>}
+                <h3 className="font-bold text-slate-900">{part.partName || part.part_name || `Phần ${partIndex + 1}`}</h3>
+                {part.partType && <Badge tone="bg-cyan-50 text-cyan-800 ring-cyan-600/20">{getPartLabel(part.partType)}</Badge>}
                 {part.fixedPosition && <Badge tone="bg-amber-50 text-amber-800 ring-amber-600/25">Cố định vị trí</Badge>}
                 {part.shuffleGroup && <Badge tone="bg-violet-50 text-violet-800 ring-violet-600/20">Nhóm: {part.shuffleGroup}</Badge>}
                 <span className="ml-auto text-xs font-semibold text-slate-500">{questions.length} câu</span>
@@ -1422,7 +1467,7 @@ function ExamPreview({ onClose, preview }) {
                       )}
                       {relatedVideoIds.length > 0 && (
                         <p className="mt-3 break-all font-mono text-[11px] text-slate-500">
-                          Video ôn tập: {relatedVideoIds.join(', ')}
+                          Bài học liên quan: {relatedVideoIds.join(', ')}
                         </p>
                       )}
                     </article>

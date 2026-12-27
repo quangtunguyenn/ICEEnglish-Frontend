@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useMatch, useNavigate, useParams } from 'react-router-dom'
+import { ExamRoomState } from '../components/exam/ExamRoomState'
 import { ExamTakeView } from '../components/ExamTakeView'
 import { useConsultationInvite } from '../components/ConsultationInvite'
 import { useExamTimer } from '../hooks/useExamTimer'
@@ -144,7 +145,7 @@ export function GuestExamTakePage() {
             JSON.stringify({ submissionId: attemptId, answers: restoredAnswers, startedAt }),
           )
           if (saved?.submissionId === attemptId) {
-            setSaveStatus({ error: false, message: 'Đã khôi phục câu trả lời tạm thời trên trình duyệt này.' })
+            setSaveStatus({ error: false, message: 'Đã khôi phục bài đang làm dở' })
           }
         } catch {
           setWarning('Không lưu được lượt làm tạm thời trên trình duyệt; tránh tải lại trang.')
@@ -261,6 +262,7 @@ export function GuestExamTakePage() {
         JSON.stringify({ submissionId, answers: nextAnswers }),
       )
       setHasUnsavedChanges(false)
+      setSaveStatus({ error: false, message: 'Đã lưu trên máy này' })
       setWarning('')
     } catch {
       setWarning('Không lưu được câu trả lời tạm thời trên trình duyệt; tránh tải lại trang.')
@@ -272,7 +274,7 @@ export function GuestExamTakePage() {
     try {
       sessionStorage.setItem(getGuestAttemptKey(examId), JSON.stringify({ submissionId, answers }))
       setHasUnsavedChanges(false)
-      setSaveStatus({ error: false, message: 'Đã lưu đáp án trên trình duyệt này; không đồng bộ lên server.' })
+      setSaveStatus({ error: false, message: 'Đã lưu trên máy này' })
     } catch {
       setSaveStatus({ error: true, message: 'Không lưu được trên máy. Bộ nhớ có thể bị từ chối hoặc đã hết dung lượng.' })
     }
@@ -289,18 +291,18 @@ export function GuestExamTakePage() {
     goToQuestion(nextPartIndex, questionPositions[key] ?? 0)
   }
 
-  if (loading) return <div className="p-12 text-center text-slate-600">Đang tải đề mẫu...</div>
-  if (error && !exam) {
+  if (loading) return <ExamRoomState />
+  if (!exam || !activePart) {
     return (
-      <div className="mx-auto max-w-3xl p-8 text-center">
-        <p className="rounded-lg bg-red-50 p-4 text-red-700" role="alert">{error}</p>
-        <button className="mt-4 rounded-lg bg-cyan-600 px-4 py-2 font-bold text-white" onClick={() => setRetry((value) => value + 1)} type="button">
-          Bắt đầu lượt mới / thử lại
-        </button>
-      </div>
+      <ExamRoomState
+        backLabel={isMockRoute ? 'Về danh sách thi thử' : 'Về danh sách đề'}
+        backTo={isMockRoute ? '/thi-thu' : '/luyen-de'}
+        error={error || 'Đề này chưa có câu hỏi. Bạn chọn đề khác nhé.'}
+        onRetry={() => setRetry((value) => value + 1)}
+        retryLabel="Bắt đầu lượt mới"
+      />
     )
   }
-  if (!exam || !activePart) return null
 
   return (
     <ExamTakeView

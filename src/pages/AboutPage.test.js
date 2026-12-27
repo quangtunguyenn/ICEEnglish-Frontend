@@ -18,11 +18,11 @@ after(async () => {
 })
 
 test('about page tells the ICE story and links to the current course', () => {
-  const html = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(AboutPage)))
+  const html = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(AboutPage))).toLocaleLowerCase('vi')
   for (const text of [
     'tổ chức giáo dục', 'kiến thức và', 'tâm lý', 'lấy học sinh làm trung tâm',
-    'Innovative', 'Creative', 'Effective', 'cải tiến công nghệ', 'tư duy khai phóng',
-    'giá trị mang đến cho học sinh', 'ICE Masterclass', 'cam kết mang đến trải nghiệm học tập trọn vẹn',
+    'innovative', 'creative', 'effective', 'cải tiến công nghệ', 'tư duy khai phóng',
+    'giá trị mang đến cho học sinh', 'ice masterclass', 'cam kết mang đến trải nghiệm học tập trọn vẹn',
   ]) {
     assert.ok(html.includes(text), `Missing about information: ${text}`)
   }

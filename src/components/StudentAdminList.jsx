@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { deleteStudent, getAdminStudents, getApiErrorMessage, setStudentActive } from '../services/api'
 
-const button = 'rounded-lg bg-slate-900 px-4 py-2 text-sm font-bold text-white hover:bg-slate-700 disabled:opacity-50'
+const button = 'rounded-lg bg-ice-navy px-4 py-2 text-sm font-bold text-white hover:bg-ice-blue disabled:opacity-50'
 const field = 'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-normal'
 
 function studentError(error, fallback) {
@@ -106,7 +106,7 @@ export function StudentAdminList({ created }) {
       {(actionError || current?.error) && <p className="mt-4 rounded-lg bg-red-50 p-4 text-sm text-red-700" role="alert">{actionError || current.error}</p>}
       {notice && <p className="mt-4 rounded-lg bg-emerald-50 p-4 text-sm text-emerald-800" role="status">{notice}</p>}
       {!current && <p className="mt-4 text-sm text-slate-500" role="status">Đang tải danh sách học sinh...</p>}
-      {current?.error && <button className="mt-4 font-bold text-cyan-700 underline" onClick={() => setRevision((value) => value + 1)} type="button">Tải lại danh sách</button>}
+      {current?.error && <button className="mt-4 font-bold text-ice-blue underline" onClick={() => setRevision((value) => value + 1)} type="button">Tải lại danh sách</button>}
       {current?.items && (
         <div className="mt-4 overflow-x-auto rounded-xl bg-white">
           {current.items.length === 0 ? <p className="p-5 text-sm text-slate-500">Không có học sinh phù hợp.</p> : (
@@ -120,8 +120,8 @@ export function StudentAdminList({ created }) {
                   <td className="p-3">{student.username}</td>
                   <td className="p-3">{student.dob ?? '—'}</td>
                   <td className="p-3">{({ MALE: 'Nam', FEMALE: 'Nữ', OTHER: 'Khác' })[student.gender] ?? '—'}</td>
-                  <td className="p-3"><details><summary className="cursor-pointer font-semibold text-cyan-700">Xem thông tin</summary><p className="mt-2">IRN: {student.studentIrn ?? '—'}</p><p className="mt-1">Mật khẩu luyện tập: {student.passwordMock ?? '—'}</p></details></td>
-                  <td className="p-3">{student.createdAt?.replace('T', ' ') ?? '—'}</td>
+                  <td className="p-3"><details><summary className="cursor-pointer font-semibold text-ice-blue">Xem thông tin</summary><p className="mt-2">Số báo danh: {student.studentIrn ?? '—'}</p><p className="mt-1">Mật khẩu thi thử: {student.passwordMock ?? '—'}</p></details></td>
+                  <td className="p-3">{student.createdAt?.slice(0, 10).split('-').reverse().join('/') ?? '—'}</td>
                   <td className="p-3">{student.isActive ? 'Đang hoạt động' : 'Đã vô hiệu hóa'}</td>
                   <td className="p-3"><div className="flex flex-wrap gap-2"><button aria-label={`${student.isActive ? 'Vô hiệu hóa' : 'Kích hoạt'} ${student.username}`} className={button} disabled={busy} onClick={() => changeStatus(student)} type="button">{student.isActive ? 'Vô hiệu hóa' : 'Kích hoạt'}</button><button aria-label={`Xóa vĩnh viễn ${student.username}`} className="rounded-lg bg-red-700 px-4 py-2 text-sm font-bold text-white hover:bg-red-800 disabled:opacity-50" disabled={busy} onClick={() => removeStudent(student)} type="button">Xóa vĩnh viễn</button></div></td>
                 </tr>

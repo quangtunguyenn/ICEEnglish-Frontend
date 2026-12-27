@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useMatch, useNavigate, useParams } from "react-router-dom";
+import { ExamRoomState } from "../components/exam/ExamRoomState";
 import { ExamTakeView } from "../components/ExamTakeView";
 import { useExamTimer } from "../hooks/useExamTimer";
 import { useActivePartTracking } from "../hooks/useActivePartTracking";
@@ -51,6 +52,7 @@ export function ExamTakePage() {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [attemptUsed, setAttemptUsed] = useState(false);
   const [timerUnavailable, setTimerUnavailable] = useState(false);
   const [saveStatus, setSaveStatus] = useState(null);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
@@ -65,6 +67,7 @@ export function ExamTakePage() {
   const answersTouchedRef = useRef(false);
   const loadRequestRef = useRef(null);
   const submitInFlightRef = useRef(false);
+  const saveDraftRef = useRef(null);
   const activePart = exam?.parts?.[partIndex];
   const activePartId = activePart?.id || activePart?.partId;
   const submissionIdForTracking = exam?.submissionId;
@@ -199,12 +202,15 @@ export function ExamTakePage() {
           if (restored)
             setSaveStatus({
               error: false,
-              message: "Đã khôi phục bản lưu thi thử trên máy này.",
+              message: "Đã khôi phục bài đang làm dở",
             });
         }
         setExam(loadedExam);
       })
       .catch((requestError) => {
+        // Đề thi thử đã nộp, hoặc đã hết giờ khi học sinh rời đi.
+        if (active && isMockRoute && requestError?.response?.status === 409)
+          setAttemptUsed(true);
         if (active)
           setError(
             getApiErrorMessage(
@@ -307,7 +313,7 @@ export function ExamTakePage() {
       if (savedDraft && restoredAnswerCount > 0) {
         setSaveStatus({
           error: false,
-          message: `Đã khôi phục ${restoredAnswerCount} câu trả lời từ bản lưu trên máy.`,
+          message: `Đã khôi phục ${restoredAnswerCount} câu đã làm`,
         });
       }
     } catch {
@@ -401,8 +407,7 @@ export function ExamTakePage() {
         setHasUnsavedChanges(false);
         setSaveStatus({
           error: false,
-          message:
-            "Đã lưu trên trình duyệt này; đáp án không được đồng bộ lên server.",
+          message: "Đã lưu trên máy này",
         });
       } catch (saveError) {
         setSaveStatus({
@@ -442,7 +447,7 @@ export function ExamTakePage() {
       setHasUnsavedChanges(false);
       setSaveStatus({
         error: false,
-        message: "Đã lưu đáp án và thời gian trên trình duyệt này.",
+        message: "Đã lưu trên máy này",
       });
       try {
         localStorage.setItem(
@@ -472,6 +477,16 @@ export function ExamTakePage() {
       });
     }
   }
+
+  // Tự lưu sau khi chọn đáp án một nhịp, để lỡ tắt máy hay mất mạng vẫn còn bài.
+  useEffect(() => {
+    saveDraftRef.current = handleSaveDraft;
+  });
+  useEffect(() => {
+    if (!hasUnsavedChanges || submitting) return undefined;
+    const timerId = window.setTimeout(() => saveDraftRef.current(), 800);
+    return () => window.clearTimeout(timerId);
+  }, [answers, hasUnsavedChanges, submitting]);
 
   function toggleMark(questionId) {
     setMarkedQuestions((current) => ({
@@ -604,13 +619,21 @@ export function ExamTakePage() {
     });
   }, [answers, exam, isGeneralExam, isMock, mockDraft, navigate]);
 
-  if (loading)
+  if (loading) return <ExamRoomState />;
+  if (!exam || !activePart)
     return (
-      <div className="p-12 text-center text-slate-600">Đang tải bài thi...</div>
+      <ExamRoomState
+        backLabel={isMockRoute ? "Về danh sách thi thử" : "Về danh sách đề"}
+        backTo={isMockRoute ? "/thi-thu" : "/luyen-de"}
+        error={
+          attemptUsed
+            ? "Mỗi đề thi thử chỉ thi một lần, như thi thật. Bạn chọn đề khác để thi tiếp nhé."
+            : error || "Đề này chưa có câu hỏi. Bạn chọn đề khác nhé."
+        }
+        onRetry={attemptUsed ? undefined : () => window.location.reload()}
+        title={attemptUsed ? "Bạn đã dùng lượt thi đề này" : undefined}
+      />
     );
-  if (error && !exam)
-    return <div className="p-12 text-center text-red-600">{error}</div>;
-  if (!exam || !activePart) return null;
 
   return (
     <ExamTakeView

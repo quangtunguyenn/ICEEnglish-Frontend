@@ -1,4 +1,7 @@
 User-agent: *
-Allow: /
+Disallow: /quan-tri
+Disallow: /giao-vien
+Disallow: /ket-qua/
+Disallow: /mau/
 
 Sitemap: https://iceenglish.vn/sitemap.xml

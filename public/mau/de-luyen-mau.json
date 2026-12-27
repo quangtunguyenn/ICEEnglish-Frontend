@@ -1,0 +1,122 @@
+{
+  "exam": {
+    "title": "Đề luyện mẫu",
+    "shuffle_parts": false
+  },
+  "parts": [
+    {
+      "part_type": "CLOZE_TEST",
+      "part_name": "Điền từ: quảng cáo",
+      "recommended_time_seconds": 240,
+      "order_index": 1,
+      "passage_text": "# JOIN THE RIVERSIDE GREEN WEEKEND!\n\nAre you looking for a (1) ______ way to spend your weekend? The Riverside Youth Club is inviting students aged 15 to 18 to take part (2) ______ our two-day community project. Volunteers will plant trees, paint old benches and learn how to turn kitchen waste (3) ______ natural fertiliser.\n\n- No experience is needed: every team is led by a trained guide (4) ______ will show you what to do.\n- Lunch, gloves and tools are provided free of charge.\n- Everyone who completes both days will (5) ______ a certificate of participation.\n\nPlaces are limited, so please register online before Friday. If you have any questions, do not hesitate (6) ______ us at the club office.",
+      "translate": "# THAM GIA CUỐI TUẦN XANH RIVERSIDE!\n\nBạn đang tìm một cách ý nghĩa để trải qua cuối tuần? Câu lạc bộ Thanh niên Riverside mời các bạn học sinh từ 15 đến 18 tuổi tham gia dự án cộng đồng kéo dài hai ngày. Tình nguyện viên sẽ trồng cây, sơn lại ghế cũ và học cách biến rác nhà bếp thành phân bón tự nhiên.\n\n- Không cần kinh nghiệm: mỗi đội có một hướng dẫn viên đã được đào tạo chỉ cho bạn việc cần làm.\n- Bữa trưa, găng tay và dụng cụ được cung cấp miễn phí.\n- Ai hoàn thành cả hai ngày sẽ nhận giấy chứng nhận tham gia.\n\nSố chỗ có hạn, vui lòng đăng ký trực tuyến trước thứ Sáu. Nếu có thắc mắc, đừng ngần ngại liên hệ văn phòng câu lạc bộ.",
+      "questions": [
+        {
+          "order_index": 1,
+          "content": "Choose the best option for blank (1).",
+          "options": {
+            "A": "meaning",
+            "B": "meaningful",
+            "C": "meaningfully",
+            "D": "meaningless"
+          },
+          "correct_option": "B",
+          "explanation": "Cần một tính từ đứng trước danh từ \"way\". \"Meaningful\" (có ý nghĩa) hợp nghĩa; \"meaningless\" là vô nghĩa, \"meaning\" là danh từ, \"meaningfully\" là trạng từ."
+        },
+        {
+          "order_index": 2,
+          "content": "Choose the best option for blank (2).",
+          "options": {
+            "A": "in",
+            "B": "at",
+            "C": "for",
+            "D": "on"
+          },
+          "correct_option": "A",
+          "explanation": "Cụm cố định: take part in something = tham gia việc gì."
+        },
+        {
+          "order_index": 3,
+          "content": "Choose the best option for blank (3).",
+          "options": {
+            "A": "off",
+            "B": "up",
+            "C": "out",
+            "D": "into"
+          },
+          "correct_option": "D",
+          "explanation": "Cấu trúc: turn A into B = biến A thành B."
+        },
+        {
+          "order_index": 4,
+          "content": "Choose the best option for blank (4).",
+          "options": {
+            "A": "who",
+            "B": "which",
+            "C": "whose",
+            "D": "whom"
+          },
+          "correct_option": "A",
+          "explanation": "Đại từ quan hệ thay cho \"a trained guide\" (người) và làm chủ ngữ của \"will show\", nên dùng \"who\"."
+        },
+        {
+          "order_index": 5,
+          "content": "Choose the best option for blank (5).",
+          "options": {
+            "A": "achieve",
+            "B": "perform",
+            "C": "receive",
+            "D": "deliver"
+          },
+          "correct_option": "C",
+          "explanation": "Receive a certificate = nhận giấy chứng nhận. Các động từ còn lại không kết hợp đúng nghĩa trong câu."
+        },
+        {
+          "order_index": 6,
+          "content": "Choose the best option for blank (6).",
+          "options": {
+            "A": "contacting",
+            "B": "to contact",
+            "C": "contact",
+            "D": "to contacting"
+          },
+          "correct_option": "B",
+          "explanation": "Cấu trúc: hesitate to do something. \"Do not hesitate to contact us\" = đừng ngần ngại liên hệ."
+        }
+      ]
+    },
+    {
+      "part_type": "ARRANGEMENT",
+      "part_name": "Sắp xếp câu",
+      "recommended_time_seconds": 300,
+      "order_index": 2,
+      "questions": [
+        {
+          "order_index": 13,
+          "content": "Choose the best arrangement to make a meaningful exchange.\na. Nam: That's great! How did you manage to do that?\nb. Linh: I've just got 9 points in the English mock test.\nc. Linh: I practised with past papers every weekend.",
+          "options": {
+            "A": "c – a – b",
+            "B": "b – a – c",
+            "C": "a – b – c",
+            "D": "b – c – a"
+          },
+          "correct_option": "B",
+          "explanation": "Linh báo tin (b), Nam khen và hỏi cách làm (a), Linh trả lời (c)."
+        },
+        {
+          "order_index": 14,
+          "content": "Choose the best arrangement to make a meaningful exchange.\na. Mai: Have you visited either of them yet?\nb. Tuan: I'm still deciding between two schools in Ho Chi Minh City.\nc. Mai: Good idea. Seeing the campus will help you make up your mind.\nd. Mai: Which university are you going to apply to?\ne. Tuan: Only one. I'm going to see the other next Saturday.",
+          "options": {
+            "A": "d – a – b – e – c",
+            "B": "a – e – d – b – c",
+            "C": "d – b – a – e – c",
+            "D": "d – b – c – a – e"
+          },
+          "correct_option": "C",
+          "explanation": "Mở đầu bằng câu hỏi về trường (d), Tuấn trả lời còn phân vân giữa hai trường (b), \"either of them\" nối tiếp hai trường đó (a), rồi trả lời (e) và nhận xét (c)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "video": {
+    "title": "Thế giới việc làm",
+    "position": "5.1"
+  },
+  "vocabularies": [
+    {
+      "word": "applicant",
+      "phonetic": "/ˈæp.lɪ.kənt/",
+      "meaning": "người xin việc, ứng viên",
+      "example_sentence": "Over fifty applicants attended the interview.",
+      "example_sentence_translate": "Hơn năm mươi ứng viên đã tham dự buổi phỏng vấn."
+    },
+    {
+      "word": "vacancy",
+      "phonetic": "/ˈveɪ.kən.si/",
+      "meaning": "vị trí còn trống",
+      "example_sentence": "The bookshop has a vacancy for a part-time assistant.",
+      "example_sentence_translate": "Hiệu sách đang trống một vị trí trợ lý bán thời gian."
+    },
+    {
+      "word": "qualification",
+      "phonetic": "/ˌkwɒl.ɪ.fɪˈkeɪ.ʃən/",
+      "meaning": "bằng cấp, trình độ",
+      "example_sentence": "This job does not require any formal qualifications.",
+      "example_sentence_translate": "Công việc này không yêu cầu bằng cấp chính quy."
+    },
+    {
+      "word": "apprenticeship",
+      "phonetic": "/əˈpren.tɪ.ʃɪp/",
+      "meaning": "thời gian học việc",
+      "example_sentence": "He did an apprenticeship as an electrician.",
+      "example_sentence_translate": "Anh ấy đã học việc để trở thành thợ điện."
+    },
+    {
+      "word": "flexible",
+      "phonetic": "/ˈflek.sə.bəl/",
+      "meaning": "linh hoạt",
+      "example_sentence": "Flexible hours allow her to study in the evening.",
+      "example_sentence_translate": "Giờ làm linh hoạt giúp cô ấy học vào buổi tối."
+    },
+    {
+      "word": "income",
+      "phonetic": "/ˈɪŋ.kʌm/",
+      "meaning": "thu nhập",
+      "example_sentence": "Many families depend on a single income.",
+      "example_sentence_translate": "Nhiều gia đình sống dựa vào một nguồn thu nhập."
+    },
+    {
+      "word": "rewarding",
+      "phonetic": "/rɪˈwɔː.dɪŋ/",
+      "meaning": "đáng làm, đem lại sự hài lòng",
+      "example_sentence": "Teaching can be a rewarding career.",
+      "example_sentence_translate": "Dạy học có thể là một nghề nhiều ý nghĩa."
+    },
+    {
+      "word": "demanding",
+      "phonetic": "/dɪˈmɑːn.dɪŋ/",
+      "meaning": "đòi hỏi cao, vất vả",
+      "example_sentence": "Nursing is a demanding but meaningful job.",
+      "example_sentence_translate": "Điều dưỡng là công việc vất vả nhưng ý nghĩa."
+    },
+    {
+      "word": "colleague",
+      "phonetic": "/ˈkɒl.iːɡ/",
+      "meaning": "đồng nghiệp",
+      "example_sentence": "She gets on well with her colleagues.",
+      "example_sentence_translate": "Cô ấy hoà hợp với đồng nghiệp."
+    },
+    {
+      "word": "promotion",
+      "phonetic": "/prəˈməʊ.ʃən/",
+      "meaning": "sự thăng chức",
+      "example_sentence": "He got a promotion after two years.",
+      "example_sentence_translate": "Anh ấy được thăng chức sau hai năm."
+    },
+    {
+      "word": "employ",
+      "phonetic": "/ɪmˈplɔɪ/",
+      "meaning": "thuê, tuyển dụng",
+      "example_sentence": "The factory employs more than 500 workers.",
+      "example_sentence_translate": "Nhà máy thuê hơn 500 công nhân."
+    },
+    {
+      "word": "unemployment",
+      "phonetic": "/ˌʌn.ɪmˈplɔɪ.mənt/",
+      "meaning": "tình trạng thất nghiệp",
+      "example_sentence": "Unemployment among young people is falling.",
+      "example_sentence_translate": "Tỉ lệ thất nghiệp ở người trẻ đang giảm."
+    },
+    {
+      "word": "soft skills",
+      "phonetic": "/ˌsɒft ˈskɪlz/",
+      "meaning": "kỹ năng mềm",
+      "example_sentence": "Employers look for candidates with good soft skills.",
+      "example_sentence_translate": "Nhà tuyển dụng tìm ứng viên có kỹ năng mềm tốt."
+    },
+    {
+      "word": "career path",
+      "phonetic": "/kəˈrɪə pɑːθ/",
+      "meaning": "con đường sự nghiệp",
+      "example_sentence": "A mentor can help you choose a career path.",
+      "example_sentence_translate": "Người cố vấn có thể giúp bạn chọn con đường sự nghiệp."
+    },
+    {
+      "word": "apply for",
+      "phonetic": "/əˈplaɪ fɔːr/",
+      "meaning": "nộp đơn xin",
+      "example_sentence": "She applied for a summer job at a café.",
+      "example_sentence_translate": "Cô ấy nộp đơn xin việc hè ở một quán cà phê."
+    },
+    {
+      "word": "deal with",
+      "phonetic": "/ˈdiːl wɪð/",
+      "meaning": "xử lý, giải quyết",
+      "example_sentence": "Receptionists often have to deal with complaints.",
+      "example_sentence_translate": "Lễ tân thường phải giải quyết các lời phàn nàn."
+    },
+    {
+      "word": "work overtime",
+      "phonetic": "/wɜːk ˈəʊ.və.taɪm/",
+      "meaning": "làm thêm giờ",
+      "example_sentence": "The staff had to work overtime before the holiday.",
+      "example_sentence_translate": "Nhân viên phải làm thêm giờ trước kỳ nghỉ."
+    },
+    {
+      "word": "responsible for",
+      "phonetic": "/rɪˈspɒn.sə.bəl fɔːr/",
+      "meaning": "chịu trách nhiệm về",
+      "example_sentence": "She is responsible for training new staff.",
+      "example_sentence_translate": "Cô ấy chịu trách nhiệm đào tạo nhân viên mới."
+    },
+    {
+      "word": "experience",
+      "phonetic": "/ɪkˈspɪə.ri.əns/",
+      "meaning": "kinh nghiệm",
+      "example_sentence": "Volunteering gives students valuable experience.",
+      "example_sentence_translate": "Làm tình nguyện mang lại cho học sinh kinh nghiệm quý giá."
+    },
+    {
+      "word": "retire",
+      "phonetic": "/rɪˈtaɪər/",
+      "meaning": "nghỉ hưu",
+      "example_sentence": "My grandfather retired at the age of sixty.",
+      "example_sentence_translate": "Ông tôi nghỉ hưu năm sáu mươi tuổi."
+    }
+  ]
+}

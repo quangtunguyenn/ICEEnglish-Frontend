@@ -564,6 +564,16 @@ export async function getMockScores() {
   return normalizePage(data, 0, 100).items
 }
 
+/** Tổng quan của Góc học tập: đề đang làm dở, điểm gần đây, tỉ lệ đúng theo dạng bài. */
+export async function getStudentProgress() {
+  const { data } = await api.get('/api/v1/submissions/progress')
+  const result = unwrapApiData(data)
+  if (!Array.isArray(result?.recent) || !Array.isArray(result.inProgress) || !Array.isArray(result.partAccuracy)) {
+    throw new Error('Không thể hiển thị tiến độ học lúc này. Vui lòng tải lại trang.')
+  }
+  return result
+}
+
 export async function getMockReview(examId) {
   const { data } = await api.get(`/api/v1/submissions/mock/${examId}/review`)
   return unwrapApiData(data)
@@ -638,35 +648,8 @@ export async function getGuestHomeworkAnswers(videoId, submissionId) {
   return unwrapApiData(data)
 }
 
-export async function getVideoByTitle(title) {
-  const { data } = await api.get('/api/v1/videos', { params: { title } })
-  const candidates = [
-    data,
-    data?.data,
-    data?.result,
-    data?.content,
-    data?.items,
-    data?.data?.content,
-    data?.data?.items,
-    data?.result?.content,
-    data?.result?.items,
-  ]
-  const videos = candidates.find(Array.isArray) || []
-  const normalizedTitle = String(title).trim().toLocaleLowerCase()
-
-  return videos.find((video) =>
-    [video?.title, video?.videoTitle, video?.video_title]
-      .some((videoTitle) => String(videoTitle || '').trim().toLocaleLowerCase() === normalizedTitle),
-  ) || null
-}
-
 export async function getVideoLearningContent(videoId) {
   const { data } = await api.get(`/api/v1/videos/${videoId}/learning-content`)
-  return unwrapApiData(data)
-}
-
-export async function getVideoDocument(videoId) {
-  const { data } = await api.get(`/api/v1/videos/${videoId}/document`)
   return unwrapApiData(data)
 }
 

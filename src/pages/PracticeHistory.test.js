@@ -93,7 +93,7 @@ test('submission date is displayed in Vietnam time regardless of device timezone
   assert.throws(() => formatPracticeSubmissionDate('2026-11-06T14:30:00'), /không hợp lệ/)
 })
 
-test('history displays the branded heading and retains the back link and loading state', () => {
+test('history displays its heading and retains the back link and loading state', () => {
   const html = renderToStaticMarkup(
     createElement(MemoryRouter, { initialEntries: ['/luyen-de/exam-1/lich-su'] },
       createElement(Routes, null,
@@ -102,9 +102,7 @@ test('history displays the branded heading and retains the back link and loading
     ),
   )
 
-  assert.match(html, /ICE English \/ Phòng luyện tập/)
-  assert.match(html, /<h1[^>]*>LỊCH SỬ LUYỆN TẬP<\/h1>/)
-  assert.match(html, /src="\/ice_english_emblem_vector\.svg"/)
+  assert.match(html, /<h1[^>]*>Các lần làm đề<\/h1>/)
   assert.match(html, /href="\/luyen-de"[^>]*>/)
   assert.match(html, /aria-busy="true"/)
 })

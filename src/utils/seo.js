@@ -1,188 +1,153 @@
-const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://iceenglish.vn').replace(/\/+$/, '')
-const SITE_NAME = 'ICE English'
-const DEFAULT_DESCRIPTION =
-  'ICE English đồng hành cùng học sinh ôn thi tiếng Anh THPTQG qua bài giảng, luyện đề, từ vựng, đọc hiểu và phòng thi ảo.'
-const SOCIAL_IMAGE = `${SITE_URL}/ice-learning-hero.png`
+import { CONTACT, COURSE, EXAM, formatPrice } from '../config/site.js'
 
-const publicPages = {
+export const SITE_URL = (import.meta.env?.VITE_SITE_URL || 'https://iceenglish.vn').replace(/\/+$/, '')
+const SITE_NAME = 'ICE English'
+const SOCIAL_IMAGE = `${SITE_URL}/brand/og.jpg`
+const DEFAULT_DESCRIPTION =
+  `Luyện đề, thi thử ${EXAM.questions} câu trong ${EXAM.minutes} phút như thi thật và chữa đề cùng giảng viên, dành cho học sinh lớp 12 Bình Dương thi tiếng Anh THPT ${EXAM.year}.`
+
+/** Các trang công khai: được dựng sẵn HTML lúc build và đưa lên Google. */
+export const publicPages = {
   '/': {
-    title: 'Ôn thi tiếng Anh THPTQG 2027 | ICE English',
-    description:
-      'Ôn thi tiếng Anh THPTQG cùng ICE English: học bài giảng, luyện từ vựng và đọc hiểu, làm đề và trải nghiệm phòng thi ảo.',
+    title: `Luyện thi tiếng Anh THPT ${EXAM.year} Bình Dương | ${SITE_NAME}`,
+    description: `${DEFAULT_DESCRIPTION} Làm thử miễn phí, không cần tài khoản.`,
   },
-  '/ve-chung-toi': {
-    title: 'Về ICE English | Đồng hành ôn thi tiếng Anh THPTQG',
-    description:
-      'Tìm hiểu ICE English và hành trình đồng hành cùng học sinh xây nền kiến thức, sự tự tin và tâm thế vững vàng trước kỳ thi THPTQG.',
-  },
-  '/khoa-hoc/ice-masterclass': {
-    title: 'ICE Masterclass | Khóa học ôn thi tiếng Anh THPTQG',
-    description:
-      'Khám phá ICE Masterclass: lộ trình học, luyện đề, chữa đề và theo dõi tiến bộ cho kỳ thi tiếng Anh THPTQG.',
+  [COURSE.path]: {
+    title: `${COURSE.name}: khóa luyện thi tiếng Anh THPT ${EXAM.year}, ${formatPrice(COURSE.price)}`,
+    description: `Mỗi tuần ${COURSE.examsPerWeek} đề và ${COURSE.sessionsPerWeek} buổi chữa đề online cùng giảng viên, khoảng ${COURSE.sprintExams} đề nước rút trước ngày thi. Học phí ${formatPrice(COURSE.price)} cả khóa.`,
   },
   '/vinh-danh': {
-    title: 'Vinh danh học sinh ICE English | Hành trình tiến bộ',
-    description:
-      'Cùng ICE English ghi nhận những nỗ lực, dấu mốc và bước tiến của học sinh trong hành trình học tập và ôn thi.',
+    title: `Bảng điểm học viên ${SITE_NAME}: 4,6 lên 7, 6,5 lên 9`,
+    description: 'Điểm tiếng Anh trước và sau khi học ICE của 11 học viên, kèm lời các bạn kể lại nguyên văn.',
+  },
+  '/luyen-de': {
+    title: `Luyện đề tiếng Anh THPT ${EXAM.year} online, có đáp án | ${SITE_NAME}`,
+    description: 'Làm đề tiếng Anh theo cấu trúc thi tốt nghiệp THPT mới, nộp là có điểm, đáp án và giải thích từng câu. Có đề miễn phí.',
   },
   '/thi-thu': {
-    title: 'Thi thử tiếng Anh THPTQG online | ICE English',
-    description:
-      'Làm quen cấu trúc và thao tác phòng thi với các đề thi thử tiếng Anh THPTQG trên ICE English.',
-  },
-  '/video': {
-    title: 'Bài giảng tiếng Anh online | ICE English',
-    description:
-      'Học tiếng Anh qua bài giảng video, củng cố kiến thức và ôn tập theo các chuyên đề trên ICE English.',
+    title: `Thi thử tiếng Anh THPT ${EXAM.year} online, chấm điểm ngay | ${SITE_NAME}`,
+    description: `Phòng thi thử tiếng Anh ${EXAM.questions} câu trong ${EXAM.minutes} phút, đồng hồ chạy như thi thật, nộp bài biết điểm ngay.`,
   },
   '/tu-vung': {
-    title: 'Học từ vựng tiếng Anh với flashcard | ICE English',
-    description:
-      'Luyện từ vựng tiếng Anh theo chủ đề với flashcard, phát âm, nghĩa và ví dụ trong ngữ cảnh.',
+    title: `Từ vựng tiếng Anh THPT theo chủ đề | ${SITE_NAME}`,
+    description: 'Học từ vựng theo chủ đề thi THPT bằng thẻ lật có phát âm, nghĩa và ví dụ, rồi làm trắc nghiệm để tự kiểm tra.',
   },
   '/doc-hieu': {
-    title: 'Luyện đọc hiểu tiếng Anh | Thư viện ICE English',
-    description:
-      'Khám phá thư viện bài đọc tiếng Anh, luyện kỹ năng đọc hiểu và học từ vựng trong ngữ cảnh cùng ICE English.',
+    title: `Luyện đọc hiểu tiếng Anh THPT có giải thích | ${SITE_NAME}`,
+    description: 'Bài đọc ngắn kèm câu hỏi đọc hiểu, giải thích vì sao đúng, vì sao sai và chỉ ra dẫn chứng ngay trong bài.',
+  },
+  '/ve-chung-toi': {
+    title: `Về ${SITE_NAME}, luyện thi tiếng Anh cho học sinh Bình Dương`,
+    description: 'ICE English giúp thí sinh THPT vững kiến thức và vững tâm lý trước kỳ thi tiếng Anh, bắt đầu từ học sinh Bình Dương.',
+  },
+  '/chinh-sach-bao-mat': {
+    title: `Chính sách bảo mật | ${SITE_NAME}`,
+    description: 'ICE English lưu thông tin gì của bạn, dùng để làm gì và cách yêu cầu xem, sửa hoặc xóa.',
   },
 }
 
-const privateRoutePatterns = [
-  /^\/dang-nhap(?:\/|$)/,
-  /^\/quan-tri(?:\/|$)/,
-  /^\/giao-vien(?:\/|$)/,
-  /^\/luyen-de(?:\/|$)/,
-  /^\/ket-qua(?:\/|$)/,
-  /^\/thi-thu\/.+/,
-  /^\/video\/.+\/homework$/,
-  /^\/doc-hieu\/.+\/tu-vung$/,
+const PRIVATE_TITLES = [
+  [/^\/dang-nhap/, 'Đăng nhập học viên'],
+  [/^\/quan-tri/, 'Quản trị'],
+  [/^\/giao-vien/, 'Giáo viên'],
+  [/^\/bai-hoc/, 'Bài học'],
+  [/^\/ket-qua/, 'Kết quả bài làm'],
+  [/^\/luyen-de\/./, 'Luyện đề'],
+  [/^\/thi-thu\/./, 'Thi thử'],
+  [/^\/doc-hieu\/.+\/tu-vung/, 'Từ vựng trong bài đọc'],
+  [/^\/doc-hieu\/./, 'Bài đọc tiếng Anh'],
 ]
 
 export function getRouteSeo(pathname) {
-  if (publicPages[pathname]) {
-    return { ...publicPages[pathname], indexable: true, type: 'website' }
-  }
+  const page = publicPages[pathname.replace(/(.)\/+$/, '$1')]
+  if (page) return { ...page, indexable: true }
+  const label = PRIVATE_TITLES.find(([pattern]) => pattern.test(pathname))?.[1]
+  return { title: label ? `${label} | ${SITE_NAME}` : SITE_NAME, description: DEFAULT_DESCRIPTION, indexable: false }
+}
 
-  if (/^\/doc-hieu\/[^/]+$/.test(pathname)) {
-    return {
-      title: 'Bài đọc tiếng Anh | ICE English',
-      description: 'Đọc bài, luyện câu hỏi và học từ vựng tiếng Anh cùng ICE English.',
-      indexable: false,
-      type: 'article',
-    }
-  }
-
-  if (privateRoutePatterns.some((pattern) => pattern.test(pathname))) {
-    return {
-      title: 'ICE English',
-      description: DEFAULT_DESCRIPTION,
-      indexable: false,
-      type: 'website',
-    }
-  }
-
+/** Mọi thẻ meta của một trang, dùng chung cho trình duyệt và cho script dựng sẵn HTML. */
+export function getPageMeta(pathname, { title, description = DEFAULT_DESCRIPTION, indexable = false, type = 'website' }) {
+  const url = new URL(pathname, `${SITE_URL}/`).toString()
   return {
-    title: 'ICE English',
-    description: DEFAULT_DESCRIPTION,
-    indexable: false,
-    type: 'website',
-  }
-}
-
-function setMeta(attribute, key, content) {
-  let element = document.head.querySelector(`meta[${attribute}="${key}"]`)
-  if (!element) {
-    element = document.createElement('meta')
-    element.setAttribute(attribute, key)
-    document.head.appendChild(element)
-  }
-  element.setAttribute('content', content)
-}
-
-function setCanonical(url, indexable) {
-  let element = document.head.querySelector('link[rel="canonical"]')
-  if (!indexable) {
-    element?.remove()
-    return
-  }
-  if (!element) {
-    element = document.createElement('link')
-    element.setAttribute('rel', 'canonical')
-    document.head.appendChild(element)
-  }
-  element.setAttribute('href', url)
-}
-
-function setStructuredData(url, title, description, indexable) {
-  const id = 'ice-english-structured-data'
-  let script = document.getElementById(id)
-  if (!indexable) {
-    script?.remove()
-    return
-  }
-  if (!script) {
-    script = document.createElement('script')
-    script.id = id
-    script.type = 'application/ld+json'
-    document.head.appendChild(script)
-  }
-  script.textContent = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': `${SITE_URL}/#organization`,
-        name: SITE_NAME,
-        url: SITE_URL,
-        logo: `${SITE_URL}/logo.png`,
-      },
-      {
-        '@type': 'WebSite',
-        '@id': `${SITE_URL}/#website`,
-        name: SITE_NAME,
-        url: SITE_URL,
-        inLanguage: 'vi-VN',
-        publisher: { '@id': `${SITE_URL}/#organization` },
-      },
-      {
-        '@type': 'WebPage',
-        '@id': `${url}#webpage`,
-        url,
-        name: title,
-        description,
-        inLanguage: 'vi-VN',
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-      },
+    title,
+    canonical: indexable ? url : null,
+    meta: [
+      ['name', 'description', description],
+      ['name', 'robots', indexable ? 'index,follow,max-image-preview:large' : 'noindex,nofollow'],
+      ['property', 'og:type', type],
+      ['property', 'og:locale', 'vi_VN'],
+      ['property', 'og:site_name', SITE_NAME],
+      ['property', 'og:title', title],
+      ['property', 'og:description', description],
+      ['property', 'og:url', url],
+      ['property', 'og:image', SOCIAL_IMAGE],
+      ['property', 'og:image:width', '1200'],
+      ['property', 'og:image:height', '630'],
+      ['name', 'twitter:card', 'summary_large_image'],
     ],
-  })
+  }
+}
+
+/** Dữ liệu có cấu trúc cho Google: ICE là ai, phục vụ ở đâu, khóa học giá bao nhiêu. */
+export function getStructuredData(pathname, faq = []) {
+  const organization = { '@id': `${SITE_URL}/#organization` }
+  const graph = [
+    {
+      '@type': 'EducationalOrganization',
+      ...organization,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/icon-512.png`,
+      email: CONTACT.email,
+      telephone: CONTACT.phones.map((phone) => `+84${phone.tel.slice(1)}`),
+      areaServed: 'Bình Dương, Việt Nam',
+      sameAs: [CONTACT.facebook, CONTACT.tiktok],
+      ...(CONTACT.address && { address: CONTACT.address }),
+    },
+    { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: SITE_NAME, url: SITE_URL, inLanguage: 'vi-VN', publisher: organization },
+  ]
+  if (pathname === COURSE.path) {
+    graph.push({
+      '@type': 'Course',
+      name: `${COURSE.name}, luyện thi tiếng Anh THPT ${EXAM.year}`,
+      description: publicPages[COURSE.path].description,
+      url: `${SITE_URL}${COURSE.path}`,
+      inLanguage: 'vi-VN',
+      provider: organization,
+      offers: { '@type': 'Offer', category: 'Paid', price: COURSE.price, priceCurrency: 'VND' },
+      hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', endDate: new Date(EXAM.startsAt).toISOString().slice(0, 10) },
+    })
+  }
+  if (faq.length) {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: faq.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })),
+    })
+  }
+  return { '@context': 'https://schema.org', '@graph': graph }
 }
 
 export function updatePageSeo(pathname, metadata) {
-  const title = metadata.title || 'ICE English'
-  const description = metadata.description || DEFAULT_DESCRIPTION
-  const indexable = Boolean(metadata.indexable)
-  const url = new URL(pathname, `${SITE_URL}/`).toString()
-
+  const { title, canonical, meta } = getPageMeta(pathname, metadata)
   document.title = title
-  setMeta('name', 'description', description)
-  setMeta(
-    'name',
-    'robots',
-    indexable ? 'index,follow,max-image-preview:large' : 'noindex,nofollow',
-  )
-  setMeta('property', 'og:type', metadata.type || 'website')
-  setMeta('property', 'og:locale', 'vi_VN')
-  setMeta('property', 'og:site_name', SITE_NAME)
-  setMeta('property', 'og:title', title)
-  setMeta('property', 'og:description', description)
-  setMeta('property', 'og:url', url)
-  setMeta('property', 'og:image', SOCIAL_IMAGE)
-  setMeta('name', 'twitter:card', 'summary_large_image')
-  setMeta('name', 'twitter:title', title)
-  setMeta('name', 'twitter:description', description)
-  setMeta('name', 'twitter:image', SOCIAL_IMAGE)
-  setCanonical(url, indexable)
-  setStructuredData(url, title, description, indexable)
+  for (const [attribute, key, content] of meta) {
+    let element = document.head.querySelector(`meta[${attribute}="${key}"]`)
+    if (!element) {
+      element = document.createElement('meta')
+      element.setAttribute(attribute, key)
+      document.head.append(element)
+    }
+    element.setAttribute('content', content)
+  }
+  let link = document.head.querySelector('link[rel="canonical"]')
+  if (!canonical) {
+    link?.remove()
+    return
+  }
+  if (!link) {
+    link = document.createElement('link')
+    link.rel = 'canonical'
+    document.head.append(link)
+  }
+  link.href = canonical
 }
-
-export { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL }

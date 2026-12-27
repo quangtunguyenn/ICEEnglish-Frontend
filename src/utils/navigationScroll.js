@@ -2,6 +2,20 @@ export function disableBrowserScrollRestoration(history) {
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
 }
 
+/** Cuộn tới phần tử theo id. Trang còn đang tải thì thử lại trong 3 giây; trả về hàm hủy. */
+export function scrollToElement(id, { smooth = false } = {}) {
+  let attempts = 0
+  let timer
+  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  const tick = () => {
+    const target = document.getElementById(id)
+    if (target) target.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'instant', block: 'start' })
+    else if (attempts++ < 30) timer = setTimeout(tick, 100)
+  }
+  tick()
+  return () => clearTimeout(timer)
+}
+
 export function scrollCurrentPageLinkToTop(event) {
   if (
     event.button !== 0 ||

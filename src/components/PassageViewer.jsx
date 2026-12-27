@@ -5,14 +5,14 @@ import { EditorContent, useEditor } from '@tiptap/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { formatInlineText, textToHtml } from '../utils/textFormatting'
 
-export function HighlightableContent({
-  content,
-  className = '',
-  allowHighlight = true,
-  savedContent,
-  onContentChange,
-}) {
-  const [contextMenu, setContextMenu] = useState(false)
+const COLORS = [
+  ['#fde68a', 'vàng'],
+  ['#86efac', 'xanh lá'],
+  ['#f9a8d4', 'hồng'],
+]
+
+function HighlightEditor({ content, className, savedContent, onContentChange }) {
+  const [menuOpen, setMenuOpen] = useState(false)
   const selectionRef = useRef(null)
   const editor = useEditor({
     extensions: [
@@ -27,105 +27,88 @@ export function HighlightableContent({
     },
   })
   const { refs, floatingStyles } = useFloating({
-    open: contextMenu,
+    open: menuOpen,
     placement: 'bottom-start',
-    middleware: [offset(8), flip(), shift({ padding: 8 })],
+    middleware: [offset(12), flip(), shift({ padding: 8 })],
   })
   const setFloatingRef = useCallback((node) => refs.setFloating(node), [refs])
 
   useEffect(() => {
-    if (!contextMenu) return undefined
+    if (!menuOpen) return undefined
 
     function handlePointerDown(event) {
       if (refs.floating.current?.contains(event.target)) return
-      setContextMenu(false)
+      setMenuOpen(false)
       selectionRef.current = null
     }
 
     document.addEventListener('pointerdown', handlePointerDown, true)
     return () => document.removeEventListener('pointerdown', handlePointerDown, true)
-  }, [contextMenu, refs.floating])
+  }, [menuOpen, refs.floating])
 
-  function closeContextMenu() {
-    setContextMenu(false)
+  function applyToSelection(command) {
+    if (editor && selectionRef.current) {
+      editor.commands.setTextSelection(selectionRef.current)
+      command(editor.chain()).run()
+    }
+    setMenuOpen(false)
     selectionRef.current = null
   }
 
-  function restoreSelection() {
-    if (!editor || !selectionRef.current) return false
-    editor.commands.setTextSelection(selectionRef.current)
-    return true
-  }
-
-  function highlightSelection(color) {
-    if (restoreSelection()) editor.chain().setHighlight({ color }).run()
-    closeContextMenu()
-  }
-
-  function clearHighlight() {
-    if (restoreSelection()) editor.chain().unsetHighlight().run()
-    closeContextMenu()
-  }
-
-  function handleContextMenu(event) {
-    if (!allowHighlight || !editor) return
-    const selection = editor.state.selection
-    if (selection.empty) return
-
-    event.preventDefault()
+  function openMenu({ clientX, clientY }) {
+    const selection = editor?.state.selection
+    if (!selection || selection.empty) return false
     selectionRef.current = { from: selection.from, to: selection.to }
     refs.setPositionReference({
       getBoundingClientRect: () => ({
-        top: event.clientY,
-        bottom: event.clientY,
-        left: event.clientX,
-        right: event.clientX,
-        width: 0,
-        height: 0,
-        x: event.clientX,
-        y: event.clientY,
-        toJSON: () => {},
+        top: clientY, bottom: clientY, left: clientX, right: clientX,
+        width: 0, height: 0, x: clientX, y: clientY, toJSON: () => {},
       }),
     })
-    setContextMenu(true)
+    setMenuOpen(true)
+    return true
   }
 
   return (
     <div
       className={className}
-      onContextMenu={handleContextMenu}
+      onContextMenu={(event) => { if (openMenu(event)) event.preventDefault() }}
+      onPointerUp={(event) => {
+        // Bôi đen bằng chuột là hiện bảng màu ngay; chờ một nhịp để trình soạn thảo nhận vùng chọn.
+        if (event.pointerType !== 'mouse' || event.button !== 0) return
+        const point = { clientX: event.clientX, clientY: event.clientY }
+        window.setTimeout(() => openMenu(point), 20)
+      }}
     >
-      <EditorContent className="exam-passage-editor" editor={editor} />
-      {contextMenu && allowHighlight && (
+      <EditorContent className="exam-text" editor={editor} />
+      {menuOpen && (
         <div
-          className="fixed z-50 min-w-44 rounded border border-slate-200 bg-white p-1 text-xs shadow-lg"
+          aria-label="Tô màu đoạn đã chọn"
+          className="animate-fade fixed z-50 flex items-center gap-1 rounded-xl bg-ice-navy p-1.5 font-sans shadow-[0_1rem_2rem_-0.5rem_rgb(5_15_48/0.5)]"
           data-highlight-menu
+          onClick={(event) => event.preventDefault()}
           ref={setFloatingRef}
+          role="toolbar"
           style={floatingStyles}
-          onClick={(event) => event.stopPropagation()}
         >
-          <div className="border-b border-slate-100 px-3 py-2 font-semibold text-slate-600">
-            Chọn màu highlight
-          </div>
-          <div className="flex gap-2 px-3 py-2">
-            {[
-              ['#86efac', 'xanh lá'],
-              ['#f9a8d4', 'hồng'],
-              ['#fde68a', 'vàng'],
-            ].map(([color, label]) => (
-              <button
-                aria-label={`Highlight màu ${label}`}
-                className="h-6 w-6 rounded-full border transition hover:scale-110 hover:ring-2 hover:ring-slate-400 hover:ring-offset-1"
-                key={color}
-                onClick={() => highlightSelection(color)}
-                style={{ backgroundColor: color, borderColor: color }}
-                title={label}
-                type="button"
-              />
-            ))}
-          </div>
-          <button className="block w-full rounded px-3 py-2 text-left text-red-600 hover:bg-red-50" onClick={clearHighlight} type="button">
-            Xóa highlight
+          {COLORS.map(([color, label]) => (
+            <button
+              aria-label={`Tô màu ${label}`}
+              className="grid size-9 place-items-center rounded-lg hover:bg-white/15"
+              key={color}
+              onClick={() => applyToSelection((chain) => chain.setHighlight({ color }))}
+              title={`Tô màu ${label}`}
+              type="button"
+            >
+              <span className="size-5.5 rounded-full" style={{ backgroundColor: color }} />
+            </button>
+          ))}
+          <button
+            className="h-9 rounded-lg px-3 text-sm font-semibold text-white hover:bg-white/15"
+            onClick={() => applyToSelection((chain) => chain.unsetHighlight())}
+            type="button"
+          >
+            Xóa màu
           </button>
         </div>
       )}
@@ -133,18 +116,25 @@ export function HighlightableContent({
   )
 }
 
+/** Nội dung đề. `content` luôn đi qua textFormatting (đã thoát ký tự HTML) nên an toàn để chèn thẳng. */
+export function HighlightableContent({ content, className = '', allowHighlight = true, savedContent, onContentChange }) {
+  return allowHighlight
+    ? <HighlightEditor className={className} content={content} onContentChange={onContentChange} savedContent={savedContent} />
+    : <div className={className}><div className="exam-text" dangerouslySetInnerHTML={{ __html: content }} /></div>
+}
+
 export function PassageViewer({ text, title, allowHighlight = true, savedContent, onContentChange }) {
   return (
-    <article className="relative h-full overflow-y-auto bg-white px-10 py-8">
+    <article className="px-5 py-6 text-[#17171c] sm:px-9 sm:py-8" lang="en">
       {title && (
         <h2
-          className="mb-5 text-base font-bold text-slate-900"
+          className="mb-5 font-paper text-[1.12rem] font-bold leading-relaxed text-[#17171c]"
           dangerouslySetInnerHTML={{ __html: formatInlineText(title) }}
         />
       )}
       <HighlightableContent
         allowHighlight={allowHighlight}
-        className="text-[14px] leading-[1.65] text-slate-700"
+        className="max-w-[44rem] font-paper text-[1.12rem] leading-[1.75]"
         content={textToHtml(text)}
         onContentChange={onContentChange}
         savedContent={savedContent}

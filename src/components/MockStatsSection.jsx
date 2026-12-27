@@ -11,7 +11,7 @@ import { formatDuration, formatPercent, formatScore } from "../utils/mockStats";
 
 const PAGE_SIZE = 10;
 const FOCUS =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102b5c]";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ice-navy";
 const SURFACE =
   "rounded-2xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(16,43,92,0.05)]";
 
@@ -198,7 +198,7 @@ function Segmented({ label, value, onChange, options }) {
       {options.map((option) => (
         <button
           aria-pressed={option.value === value}
-          className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${FOCUS} ${option.value === value ? "bg-white text-[#102b5c] shadow-sm" : "text-slate-500 hover:text-slate-800"}`}
+          className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${FOCUS} ${option.value === value ? "bg-white text-ice-navy shadow-sm" : "text-slate-500 hover:text-slate-800"}`}
           key={option.value}
           onClick={() => onChange(option.value)}
           type="button"
@@ -216,7 +216,7 @@ function Panel({ id, title, description, action, children }) {
       <header className="flex flex-col gap-3 border-b border-slate-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
         <div>
           <h2
-            className="font-gf text-xl font-extrabold tracking-tight text-[#102b5c]"
+            className="text-xl font-extrabold tracking-tight text-ice-navy"
             id={id}
           >
             {title}
@@ -244,7 +244,7 @@ function Meta({ icon, children }) {
 function PageButton({ children, ...props }) {
   return (
     <button
-      className={`rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:border-[#102b5c]/30 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 ${FOCUS}`}
+      className={`rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:border-ice-navy/30 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 ${FOCUS}`}
       type="button"
       {...props}
     >
@@ -319,12 +319,9 @@ export function MockStatsSection() {
     <section aria-labelledby="mock-stats-title" className="space-y-6">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2
-            className="font-gf text-3xl font-extrabold tracking-tight text-[#102b5c] sm:text-4xl"
-            id="mock-stats-title"
-          >
+          <h1 className="display-3" id="mock-stats-title">
             Thống kê thi thử
-          </h2>
+          </h1>
           <p className="mt-2 max-w-xl text-sm leading-6 text-slate-600">
             Chọn một đề để xem kết quả tổng quan, bảng xếp hạng và phân tích
             từng câu hỏi của học sinh.
@@ -333,7 +330,7 @@ export function MockStatsSection() {
         <p aria-live="polite" className="text-sm text-slate-500">
           {list ? (
             <>
-              <strong className="font-extrabold tabular-nums text-[#102b5c]">
+              <strong className="font-extrabold tabular-nums text-ice-navy">
                 {totalItems}
               </strong>{" "}
               đề đã công bố
@@ -353,7 +350,7 @@ export function MockStatsSection() {
             />
             <input
               aria-label="Tìm theo tên đề"
-              className="h-11 w-full rounded-xl border border-transparent bg-slate-50 pl-11 pr-11 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#102b5c]/25 focus:bg-white focus:ring-4 focus:ring-[#102b5c]/10"
+              className="h-11 w-full rounded-xl border border-transparent bg-slate-50 pl-11 pr-11 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-ice-navy/25 focus:bg-white focus:ring-4 focus:ring-ice-navy/10"
               onChange={(event) => setKeywordInput(event.target.value)}
               placeholder="Tìm theo tên đề thi"
               type="search"
@@ -391,11 +388,11 @@ export function MockStatsSection() {
           <div className="px-6 py-14 text-center">
             <span
               aria-hidden="true"
-              className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[#102b5c]/[0.06] text-[#102b5c]"
+              className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-ice-navy/[0.06] text-ice-navy"
             >
               <Icon className="h-6 w-6" name="file" />
             </span>
-            <h3 className="mt-4 font-gf text-lg font-bold text-[#102b5c]">
+            <h3 className="mt-4 text-lg font-bold text-ice-navy">
               {keyword
                 ? "Không có đề nào khớp từ khóa"
                 : "Chưa có đề thi được công bố"}
@@ -407,7 +404,7 @@ export function MockStatsSection() {
             </p>
             {keyword && (
               <button
-                className={`mt-5 rounded-lg bg-[#102b5c] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#174783] ${FOCUS}`}
+                className={`mt-5 rounded-lg bg-ice-navy px-4 py-2 text-xs font-bold text-white transition hover:bg-ice-blue ${FOCUS}`}
                 onClick={() => setKeywordInput("")}
                 type="button"
               >
@@ -437,12 +434,12 @@ export function MockStatsSection() {
                   />
                   <span
                     aria-hidden="true"
-                    className="hidden h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#102b5c]/[0.06] text-[#102b5c] sm:grid"
+                    className="hidden h-11 w-11 shrink-0 place-items-center rounded-xl bg-ice-navy/[0.06] text-ice-navy sm:grid"
                   >
                     <Icon className="h-5 w-5" name="file" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block font-gf text-lg font-bold leading-snug text-slate-900 transition-colors group-hover:text-[#102b5c]">
+                    <span className="block text-lg font-bold leading-snug text-slate-900 transition-colors group-hover:text-ice-navy">
                       {exam.title}
                     </span>
                     <span className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-slate-500">
@@ -459,11 +456,11 @@ export function MockStatsSection() {
                       )}
                     </span>
                   </span>
-                  <span className="hidden text-sm font-semibold text-[#102b5c] sm:inline">
+                  <span className="hidden text-sm font-semibold text-ice-navy sm:inline">
                     Xem thống kê
                   </span>
                   <Icon
-                    className="h-5 w-5 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-[#102b5c] motion-reduce:transition-none"
+                    className="h-5 w-5 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-ice-navy motion-reduce:transition-none"
                     name="chevron"
                   />
                 </button>
@@ -485,7 +482,7 @@ export function MockStatsSection() {
                 "Đang cập nhật…"
               ) : (
                 <>
-                  Trang <strong className="text-[#102b5c]">{page + 1}</strong> /{" "}
+                  Trang <strong className="text-ice-navy">{page + 1}</strong> /{" "}
                   {totalPages}
                 </>
               )}
@@ -516,11 +513,11 @@ export function MockStatsSection() {
 function HeroStat({ label, detail, value, ready, featured = false }) {
   return (
     <div
-      className={`bg-[#102b5c] px-5 py-4 sm:px-6 sm:py-5 ${featured ? "col-span-2 lg:col-span-1" : ""}`}
+      className={`bg-ice-navy px-5 py-4 sm:px-6 sm:py-5 ${featured ? "col-span-2 lg:col-span-1" : ""}`}
     >
       <dt className="text-xs font-medium text-slate-300">{label}</dt>
       <dd
-        className={`mt-1.5 font-gf font-extrabold tabular-nums ${featured ? "text-3xl text-amber-300 sm:text-4xl" : "text-2xl sm:text-3xl"}`}
+        className={`mt-1.5 font-extrabold tabular-nums ${featured ? "text-3xl text-amber-300 sm:text-4xl" : "text-2xl sm:text-3xl"}`}
       >
         {ready ? value : <Skeleton className="h-8 w-20" />}
       </dd>
@@ -550,7 +547,7 @@ function ScoreHistogram({ distribution }) {
             </span>
             <div aria-hidden="true" className="flex h-48 w-full items-end pt-6">
               <div
-                className={`relative w-full rounded-t-md motion-safe:transition-[height] motion-safe:duration-500 ${bucket === peak ? "bg-[#102b5c]" : "bg-[#102b5c]/25"}`}
+                className={`relative w-full rounded-t-md motion-safe:transition-[height] motion-safe:duration-500 ${bucket === peak ? "bg-ice-navy" : "bg-ice-navy/25"}`}
                 style={{
                   height: `${bucket.count ? Math.max(3, (bucket.count / maxCount) * 100) : 0}%`,
                 }}
@@ -654,7 +651,7 @@ function QuestionRow({ question, hasData }) {
     <li className="px-5 py-5 sm:px-7">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-baseline gap-3">
-          <span className="font-gf text-lg font-extrabold text-[#102b5c]">
+          <span className="text-lg font-extrabold text-ice-navy">
             Câu {question.questionNumber}
           </span>
           {question.partName && (
@@ -750,7 +747,7 @@ function MockExamDetail({ exam, onBack }) {
   return (
     <section aria-labelledby="mock-exam-detail-title" className="space-y-6">
       <button
-        className={`inline-flex items-center gap-1.5 rounded-lg py-1.5 pr-3 text-sm font-semibold text-slate-600 transition hover:text-[#102b5c] ${FOCUS}`}
+        className={`inline-flex items-center gap-1.5 rounded-lg py-1.5 pr-3 text-sm font-semibold text-slate-600 transition hover:text-ice-navy ${FOCUS}`}
         onClick={onBack}
         type="button"
       >
@@ -758,10 +755,10 @@ function MockExamDetail({ exam, onBack }) {
         Danh sách đề thi
       </button>
 
-      <header className="overflow-hidden rounded-2xl bg-[#102b5c] text-white shadow-[0_18px_40px_-28px_rgba(7,21,46,0.8)]">
+      <header className="overflow-hidden rounded-2xl bg-ice-navy text-white shadow-[0_18px_40px_-28px_rgba(7,21,46,0.8)]">
         <div className="p-6 sm:p-8">
           <h1
-            className="font-gf text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl"
+            className="display-3 text-white"
             id="mock-exam-detail-title"
           >
             {exam.title}
@@ -833,7 +830,7 @@ function MockExamDetail({ exam, onBack }) {
             peak && (
               <p className="text-sm text-slate-500">
                 Đông nhất:{" "}
-                <strong className="font-bold text-[#102b5c]">
+                <strong className="font-bold text-ice-navy">
                   {peak.label}
                 </strong>{" "}
                 ({peak.count} học sinh)
@@ -925,7 +922,7 @@ function MockExamDetail({ exam, onBack }) {
                       <span className="flex items-center gap-3">
                         <span
                           aria-hidden="true"
-                          className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#102b5c]/[0.07] text-xs font-bold text-[#102b5c]"
+                          className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ice-navy/[0.07] text-xs font-bold text-ice-navy"
                         >
                           {initials(item.fullName)}
                         </span>
@@ -934,7 +931,7 @@ function MockExamDetail({ exam, onBack }) {
                         </span>
                       </span>
                     </td>
-                    <td className="px-3 py-3 text-right font-gf text-base font-extrabold tabular-nums text-[#102b5c]">
+                    <td className="px-3 py-3 text-right text-base font-extrabold tabular-nums text-ice-navy">
                       {formatScore(item.score)}
                     </td>
                     <td className="px-3 py-3 text-right tabular-nums text-slate-600">

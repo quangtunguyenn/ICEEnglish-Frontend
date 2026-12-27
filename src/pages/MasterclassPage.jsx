@@ -1,172 +1,239 @@
-import { Link } from "react-router-dom";
-import { ArrowIcon } from "../components/ArrowIcon";
-import { useMarketingMotion } from "../hooks/useMarketingMotion";
-import "./MasterclassPage.css";
+import { Mascot } from '../components/Brand'
+import { Icon } from '../components/Icon'
+import { animateScoreRails } from '../components/ScoreRail'
+import { Bubble, Button, FoldEdge } from '../components/ui'
+import { CONTACT, COURSE, EXAM } from '../config/site'
+import { useMotion } from '../hooks/useMotion'
+import { COURSE_FAQ, Faq } from './home/Faq'
+import { AskParents, COURSE_STAGES, CoursePriceCard, CourseRoadmap } from './home/Offer'
+import { Results } from './home/Results'
+import { Signup } from './home/Signup'
 
-const learningFeatures = [
-  {
-    number: "01",
-    label: "HỌC KIẾN THỨC",
-    title: "Học có trọng tâm, nhớ bằng thực hành",
-    description:
-      "Hệ thống bài giảng tập trung vào kiến thức trọng tâm, đi cùng các bộ từ vựng theo chủ đề. Bài tập về nhà giúp ôn lại bài giảng, còn flashcard sinh động giúp việc ghi nhớ từ vựng trở nên chủ động hơn.",
-    image: "/bai-giang.png",
-    alt: "Giao diện bài giảng video và danh sách chuyên đề trên ICE English",
-    tags: ["Bài giảng trọng tâm", "Bài tập về nhà", "Từ vựng & flashcard"],
-    link: "/video",
-    action: "Khám phá bài giảng",
-  },
-  {
-    number: "02",
-    label: "LÀM QUEN PHÒNG THI",
-    title: "Luyện thao tác trước ngày thi",
-    description:
-      "Phòng thi ảo được xây dựng theo sát giao diện do Bộ Giáo dục và Đào tạo công bố. Từ đăng nhập, chọn đáp án đến quản lý thời gian, học sinh có thể làm quen từng thao tác để tự tin hơn khi bước vào kỳ thi.",
-    image: "/phong-thi-ao.png",
-    alt: "Giao diện phòng thi ảo với bài đọc, câu hỏi và đồng hồ làm bài",
-    tags: ["Giao diện mô phỏng", "Luyện tập bấm giờ"],
-    link: "/thi-thu",
-    action: "Trải nghiệm phòng thi",
-  },
-  {
-    number: "03",
-    label: "NHÌN LẠI & TIẾN BỘ",
-    title: "Mỗi bài làm là một cơ hội hiểu mình hơn",
-    description:
-      "Xem kết quả trực quan, đáp án và gợi ý video ôn tập kiến thức liên quan. Biểu đồ điểm số và lịch sử làm đề giúp học sinh theo dõi sự tiến bộ qua từng bài thi và nhận ra phần cần cải thiện.",
-    image: "/chi-tiet-ket-qua.png",
-    alt: "Giao diện kết quả thi thử và thời gian làm từng phần",
-    tags: ["Kết quả trực quan", "Video ôn tập", "Biểu đồ & lịch sử"],
-    link: "/thi-thu",
-    action: "Tìm hiểu thi thử",
-  },
-  {
-    number: "04",
-    label: "TRAU DỒI ĐỌC HIỂU",
-    title: "Đọc nhiều hơn, hiểu sâu hơn",
-    description:
-      "Thư viện đọc hiểu sử dụng bài đọc từ các nguồn uy tín, giúp học sinh tiếp xúc với nhiều chủ đề và trau dồi kỹ năng đọc hiểu cùng vốn từ trong ngữ cảnh.",
-    image: "/thu-vien.png",
-    alt: "Giao diện thư viện bài đọc của ICE English",
-    tags: ["Chủ đề đa dạng", "Từ vựng trong ngữ cảnh"],
-    link: "/doc-hieu",
-    action: "Khám phá thư viện",
-  },
-];
+// Trích đoạn minh họa cho ba buổi chữa đề; mẹo trong đó là mẹo làm bài thật.
+const SESSIONS = [
+  { type: 'Điền từ', ask: 'Câu 17 sao chọn led mà không phải leading?', reply: 'Buổi học được dẫn dắt, nên là bị động: which is led.' },
+  { type: 'Sắp xếp câu', ask: 'Làm sao nhận ra câu mở đoạn?', reply: 'Bỏ các câu có However, This, They. Câu còn lại thường là câu mở.' },
+  { type: 'Đọc hiểu', ask: 'Câu suy luận em toàn sai.', reply: 'Đáp án đúng luôn có dẫn chứng trong bài. Chỉ được dòng nào thì mới chọn.' },
+]
 
-export function MasterclassPage() {
-  const pageRef = useMarketingMotion();
+const COMPARISON = [
+  ['Đề luyện và đề thi thử', 'Các đề mở miễn phí', 'Mở toàn bộ kho đề'],
+  ['Chấm điểm ngay khi nộp', true, true],
+  ['Lưu lịch sử, biểu đồ lên điểm', false, true],
+  ['Chỉ ra dạng bài yếu nhất', false, true],
+  ['Bài tập về nhà theo buổi học', false, true],
+  ['Chữa đề online cùng giảng viên', false, `${COURSE.sessionsPerWeek} buổi mỗi tuần`],
+  ['Đề nước rút trước ngày thi', false, `Khoảng ${COURSE.sprintExams} đề`],
+]
 
+function animateCourse({ gsap, scope }) {
+  const road = scope.querySelector('[data-road]')
+  if (window.matchMedia('(min-width: 1024px)').matches) {
+    const stops = [...road.querySelectorAll('[data-road-stop]')]
+    const distance = () => stops.at(-1).offsetLeft - stops[0].offsetLeft
+    const timeline = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: road, start: 'top top', end: 'bottom bottom', scrub: 0.5, invalidateOnRefresh: true },
+    })
+    timeline
+      .from('[data-road-line]', { scaleX: 0, duration: 1 }, 0)
+      .from('[data-road-mascot]', { x: () => -distance(), duration: 1 }, 0)
+    stops.slice(1).forEach((stop, index) => {
+      timeline.from(stop, { opacity: 0.25, duration: 0.08 }, (index + 1) / (stops.length - 1) - 0.08)
+    })
+  } else {
+    gsap.from('[data-roadmap-line]', {
+      scaleY: 0,
+      ease: 'none',
+      scrollTrigger: { trigger: '[data-roadmap]', start: 'top 75%', end: 'bottom 60%', scrub: 0.4 },
+    })
+  }
+  animateScoreRails(gsap, scope)
+}
+
+function CourseHero() {
   return (
-    <div className="masterclass-page" ref={pageRef}>
-      <section aria-labelledby="masterclass-title" className="masterclass-hero">
-        <div className="masterclass-shell masterclass-hero-layout" data-page-hero>
-          <div className="masterclass-hero-copy">
-            <span className="masterclass-kicker"><span aria-hidden="true" /> ICE ENGLISH · MASTERCLASS</span>
-            <h1 id="masterclass-title">Một hành trình ôn thi.<br /><em>Rõ ràng từng bước.</em></h1>
-            <p>
-              Từ xây nền kiến thức, luyện đề đến làm quen phòng thi và nhìn lại
-              tiến bộ — ICE Masterclass đồng hành cùng bạn trên hành trình chinh
-              phục kỳ thi tiếng Anh THPT.
-            </p>
-            <div className="masterclass-actions">
-              <a className="masterclass-button masterclass-button--gold" href="#gia-tri">
-                Khám phá khóa học <span aria-hidden="true"><ArrowIcon direction="down" /></span>
-              </a>
-              <Link className="masterclass-text-link" to="/#tu-van">Trao đổi cùng ICE <span aria-hidden="true"><ArrowIcon /></span></Link>
-            </div>
+    <section className="on-navy relative overflow-hidden bg-ice-navy text-white">
+      <div aria-hidden="true" className="absolute inset-0 bg-[url(/brand/bubbles.svg)] bg-[length:22rem] opacity-[0.07] [mask-image:linear-gradient(115deg,transparent_38%,#000)]" />
+      <div className="shell relative grid items-center gap-12 pb-[clamp(6rem,11vw,10rem)] pt-8 sm:pt-14 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16">
+        <div>
+          <h1 className="text-white">
+            <span className="block text-lg font-semibold leading-snug text-ice-gold sm:text-xl">{COURSE.name}, luyện thi tiếng Anh THPT {EXAM.year}</span>
+            <span className="display-1 mt-3 block sm:mt-5">
+              Mỗi tuần {COURSE.examsPerWeek} đề, {COURSE.sessionsPerWeek} buổi chữa.
+              <span className="block text-ice-gold">Vào phòng thi là quen tay.</span>
+            </span>
+          </h1>
+          <p className="lead mt-6 max-w-lg text-white/85">
+            Củng cố ngữ pháp trước, giải đề đều mỗi tuần, có giảng viên chữa cùng cho tới sát ngày thi {EXAM.dateLabel}.
+          </p>
+          <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center sm:gap-4">
+            <Button size="lg" to="#tu-van">Nhận tư vấn</Button>
+            <Button className="sm:min-h-15 sm:px-7" href={`tel:${CONTACT.phones[0].tel}`} variant="line"><Icon name="phone" /> {CONTACT.phones[0].label}</Button>
           </div>
-          <aside aria-label="Thông tin khóa học" className="masterclass-price-card" data-page-float>
-            <div className="masterclass-price-top">
-              <span>ICE MASTERCLASS</span>
-              <img alt="" src="/ice_english_emblem_vector.svg" />
-            </div>
-            <p className="masterclass-price-label">Học phí khóa học</p>
-            <p className="masterclass-price">699.000 <span>VND</span></p>
-            <p className="masterclass-price-description">Một lộ trình kết nối việc học, luyện tập và theo dõi tiến bộ.</p>
-            <div className="masterclass-price-divider" />
-            <div className="masterclass-price-row"><span>Học</span><strong>Kiến thức &amp; từ vựng</strong></div>
-            <div className="masterclass-price-row"><span>Luyện</span><strong>Đề thi &amp; phòng thi ảo</strong></div>
-            <div className="masterclass-price-row"><span>Tiến bộ</span><strong>Chữa đề &amp; nhìn lại</strong></div>
-          </aside>
         </div>
-        <div className="masterclass-shell masterclass-rhythm" aria-label="Nhịp học và luyện tập">
-          <div><strong>02</strong><span>đề luyện tập<br />mỗi tuần</span></div>
-          <div><strong>03</strong><span>buổi chữa đề online<br />mỗi tuần</span></div>
-          <div><strong>~40</strong><span>đề tăng cường<br />giai đoạn nước rút</span></div>
-        </div>
-      </section>
+        <CoursePriceCard>
+          <Button size="lg" to="#tu-van">Nhận tư vấn</Button>
+        </CoursePriceCard>
+      </div>
+      <FoldEdge className="text-white" />
+    </section>
+  )
+}
 
-      <section aria-labelledby="masterclass-values-title" className="masterclass-values" id="gia-tri">
-        <div className="masterclass-shell">
-          <div className="masterclass-section-heading" data-page-reveal>
-            <span className="masterclass-eyebrow">GIÁ TRỊ KHÓA HỌC</span>
-            <h2 id="masterclass-values-title">Học, luyện và tiến bộ.<br /><span>Trên cùng một hành trình.</span></h2>
-            <p>Không chỉ dừng lại ở việc giải đề, mỗi phần trong khóa học được kết nối để bạn hiểu kiến thức, luyện kỹ năng và nhìn rõ sự tiến bộ của mình.</p>
-          </div>
-          <div className="masterclass-feature-list">
-            {learningFeatures.map((feature) => (
-              <article className="masterclass-feature" data-page-reveal key={feature.number}>
-                <div className="masterclass-feature-copy">
-                  <div className="masterclass-feature-index"><span>{feature.number}</span>{feature.label}</div>
-                  <h3>{feature.title}</h3>
-                  <p>{feature.description}</p>
-                  <ul className="masterclass-tags">
-                    {feature.tags.map((tag) => <li key={tag}>{tag}</li>)}
-                  </ul>
-                  <Link className="masterclass-feature-link" to={feature.link}>{feature.action} <span aria-hidden="true"><ArrowIcon /></span></Link>
-                </div>
-                <figure className="masterclass-feature-image">
-                  <div className="masterclass-image-bar"><span aria-hidden="true">● ● ●</span> ICE ENGLISH</div>
-                  <img alt={feature.alt} decoding="async" loading="lazy" src={feature.image} />
-                </figure>
-              </article>
+function ExamStack() {
+  return (
+    <div aria-hidden="true" className="relative mx-auto h-60 w-full max-w-sm">
+      {['Đề 2', 'Đề 1'].map((label, index) => (
+        <div className={`sheet absolute top-0 h-60 w-44 p-4 sm:w-48 ${index ? 'left-[6%] -rotate-6' : 'right-[6%] top-3 rotate-6'}`} key={label}>
+          <p className="font-extrabold">{label}</p>
+          <p className="text-xs">{EXAM.questions} câu, {EXAM.minutes} phút</p>
+          <div className="mt-3 grid grid-cols-5 justify-items-center gap-1.5">
+            {Array.from({ length: 20 }, (_, position) => (
+              <Bubble key={position} on={(position * 7 + index * 3) % 4 === 1 ? 'navy' : undefined} size="1.35rem">{'ABCD'[position % 4]}</Bubble>
             ))}
           </div>
         </div>
-      </section>
-
-      <section aria-labelledby="masterclass-practice-title" className="masterclass-practice">
-        <div className="masterclass-shell">
-          <div className="masterclass-practice-heading" data-page-reveal>
-            <div>
-              <span className="masterclass-eyebrow">LUYỆN ĐỀ CÓ ĐỒNG HÀNH</span>
-              <h2 id="masterclass-practice-title">Luyện đều hôm nay.<br /><span>Vững vàng ngày mai.</span></h2>
-            </div>
-            <p>Giữ nhịp luyện tập xuyên suốt, được chữa đề cùng giảng viên và tăng cường đúng thời điểm trước kỳ thi.</p>
-          </div>
-          <div className="masterclass-practice-grid">
-            <article data-page-reveal>
-              <span className="masterclass-practice-number">01 / NHỊP LUYỆN TẬP</span>
-              <h3>Đều đặn mỗi tuần</h3>
-              <p>Luyện <strong>2 đề mỗi tuần</strong> và tham gia <strong>1 đề đánh giá năng lực thường xuyên</strong> để nhìn lại năng lực của mình.</p>
-            </article>
-            <article data-page-reveal>
-              <span className="masterclass-practice-number">02 / CÙNG GIẢNG VIÊN</span>
-              <h3>Hiểu sâu qua chữa đề</h3>
-              <p>Tham gia <strong>3 buổi chữa đề online mỗi tuần</strong> cùng giảng viên, củng cố cách làm và kiến thức sau khi luyện tập.</p>
-            </article>
-            <article data-page-reveal>
-              <span className="masterclass-practice-number">03 / GIAI ĐOẠN NƯỚC RÚT</span>
-              <h3>Tăng tốc trước kỳ thi</h3>
-              <p>Tăng cường khoảng <strong>40 đề</strong> và giải đề từ các Sở Giáo dục và Đào tạo. Đề được phân tích và cải tiến liên tục.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="masterclass-next-title" className="masterclass-next">
-        <div className="masterclass-shell masterclass-next-layout" data-page-reveal>
-          <div>
-            <span className="masterclass-eyebrow">ĐỒNG HÀNH CÙNG ICE ENGLISH</span>
-            <h2 id="masterclass-next-title">Bắt đầu từ một<br /><span>mục tiêu rõ ràng.</span></h2>
-            <p>Nếu bạn muốn tìm hiểu thêm về lộ trình, hãy chia sẻ mục tiêu của mình với ICE English.</p>
-          </div>
-          <Link className="masterclass-button masterclass-button--navy" to="/#tu-van">
-            Tìm hiểu tư vấn khóa học <span aria-hidden="true"><ArrowIcon /></span>
-          </Link>
-        </div>
-      </section>
+      ))}
     </div>
-  );
+  )
+}
+
+function Week() {
+  return (
+    <section aria-labelledby="week-title" className="bg-white py-14 sm:py-24">
+      <div className="shell">
+        <div className="max-w-2xl" data-reveal>
+          <h2 className="display-2" id="week-title">Một tuần học ở ICE</h2>
+          <p className="lead mt-4">Tự làm trước, rồi mang câu sai vào buổi chữa. Trích đoạn trong hình là ví dụ.</p>
+        </div>
+        <div className="mt-10 grid gap-14 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
+          <div data-reveal>
+            <ExamStack />
+            <h3 className="display-3 mt-9">{COURSE.examsPerWeek} đề, tự chọn giờ làm</h3>
+            <p className="mt-2 leading-relaxed">Làm trên website, nộp là có điểm. Kèm đề đánh giá năng lực thường xuyên để biết mình đang ở đâu.</p>
+          </div>
+          <div data-reveal="0.1">
+            <ul className="grid gap-4 sm:grid-cols-3">
+              {SESSIONS.map((session, index) => (
+                <li className="flex flex-col overflow-hidden rounded-2xl bg-ice-mist shadow-panel sm:min-h-60" key={session.type}>
+                  <p className="flex justify-between gap-2 bg-ice-navy px-4 py-2.5 font-bold text-white"><span>Buổi {index + 1}</span><span className="font-medium text-ice-gold">{session.type}</span></p>
+                  <div className="grid flex-1 content-start gap-2.5 p-3.5 text-[0.95rem] leading-snug">
+                    <p className="mr-5 rounded-2xl rounded-bl-sm bg-white px-3.5 py-2.5 shadow-panel">{session.ask}</p>
+                    <p className="ml-5 rounded-2xl rounded-br-sm bg-ice-gold-200 px-3.5 py-2.5 font-medium text-ice-navy">{session.reply}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <h3 className="display-3 mt-9">{COURSE.sessionsPerWeek} buổi chữa đề online cùng giảng viên</h3>
+            <p className="mt-2 leading-relaxed">Đi vào bản chất từng dạng câu hỏi và mẹo làm nhanh, để lần sau gặp lại là làm đúng.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** Máy tính: màn hình đứng lại, linh vật đi dọc đường khi cuộn. Điện thoại: lộ trình dọc. */
+function Road() {
+  return (
+    <section aria-labelledby="road-title" className="relative motion-safe:lg:h-[240vh]" data-road>
+      <div className="overflow-hidden py-16 sm:py-24 motion-safe:lg:sticky motion-safe:lg:top-0 motion-safe:lg:flex motion-safe:lg:h-dvh motion-safe:lg:flex-col motion-safe:lg:justify-center motion-safe:lg:py-0">
+        <div className="shell">
+          <h2 className="display-2 max-w-2xl" id="road-title">Bốn chặng từ hôm nay tới ngày thi</h2>
+          <div className="mt-9 lg:hidden"><CourseRoadmap /></div>
+          <div className="relative mt-60 max-lg:hidden">
+            <span aria-hidden="true" className="absolute left-0 right-[calc(20%-3.5rem)] top-6 h-2 rounded-full bg-ice-line" />
+            <span aria-hidden="true" className="absolute left-0 right-[calc(20%-3.5rem)] top-6 h-2 origin-left rounded-full bg-ice-gold" data-road-line />
+            <span className="absolute bottom-full left-[80%] mb-3 -translate-x-[4.6rem]" data-road-mascot>
+              <Mascot className="h-48 w-auto max-w-none motion-safe:animate-[mascot-bob_1.4s_ease-in-out_infinite]" pose="chitay" sizes="20rem" />
+            </span>
+            <ol className="relative grid grid-cols-5">
+              {COURSE_STAGES.map((stage, index) => (
+                <li className="pr-7" data-road-stop key={stage.title}>
+                  <Bubble on="gold" size="3.5rem">{index + 1}</Bubble>
+                  <h3 className="mt-5 text-xl font-bold leading-snug">{stage.title}</h3>
+                  <p className="mt-1.5 leading-relaxed">{stage.text}</p>
+                </li>
+              ))}
+              <li data-road-stop>
+                <Bubble on="navy" size="3.5rem"><Icon name="flag" size="1.6rem" /></Bubble>
+                <p className="mt-5 text-xl font-bold leading-snug text-ice-navy">Ngày thi</p>
+                <p className="mt-1.5"><span className="sticker px-2 font-extrabold">{EXAM.dateLabel}</span></p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function ComparisonCell({ value, strong }) {
+  if (value === true) return <><Bubble on={strong ? 'navy' : 'right'} size="1.9rem"><Icon name="check" size="1rem" strokeWidth={3.5} /></Bubble><span className="sr-only">Có</span></>
+  if (value === false) return <><Icon className="mx-auto text-ice-muted" name="minus" /><span className="sr-only">Không có</span></>
+  return value
+}
+
+function Comparison() {
+  return (
+    <section aria-labelledby="compare-title" className="bg-white pb-14 pt-2 sm:pb-24">
+      <div className="shell">
+        <h2 className="display-2 max-w-3xl" data-reveal id="compare-title">Dùng thử miễn phí và học viên khác nhau chỗ nào?</h2>
+        <div className="mt-8 overflow-hidden rounded-3xl shadow-panel sm:mt-10" data-reveal>
+          <table className="w-full table-fixed border-collapse text-left leading-snug max-sm:text-[0.95rem]">
+            <caption className="sr-only">So sánh quyền lợi khi dùng thử và khi là học viên</caption>
+            <thead>
+              <tr className="text-ice-navy">
+                <td className="w-[40%]" />
+                <th className="px-2 py-4 text-center font-bold sm:py-5 sm:text-lg" scope="col">Dùng thử</th>
+                <th className="bg-ice-gold px-2 py-4 text-center font-extrabold sm:py-5 sm:text-lg" scope="col">Học viên</th>
+              </tr>
+            </thead>
+            <tbody>
+              {COMPARISON.map(([label, guest, student]) => (
+                <tr className="border-t border-ice-line" key={label}>
+                  <th className="px-4 py-4 font-semibold text-ice-navy sm:px-8" scope="row">{label}</th>
+                  <td className="px-2 py-4 text-center"><ComparisonCell value={guest} /></td>
+                  <td className="bg-ice-gold-50 px-2 py-4 text-center font-bold text-ice-navy"><ComparisonCell strong value={student} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** Chỉ hiện khi đã điền `COURSE.teacher` trong config/site.js. */
+function Teacher() {
+  const { teacher } = COURSE
+  if (!teacher) return null
+  return (
+    <section aria-labelledby="teacher-title" className="shell grid items-center gap-8 py-16 sm:grid-cols-[auto_1fr] sm:gap-14 sm:py-24" data-reveal>
+      {teacher.photo && <img alt={teacher.name} className="size-56 rounded-3xl object-cover sm:size-72" height="576" loading="lazy" src={teacher.photo} width="576" />}
+      <div>
+        <h2 className="display-2" id="teacher-title">Người chữa bài cho bạn: {teacher.name}</h2>
+        <p className="lead mt-4 max-w-2xl">{teacher.bio}</p>
+      </div>
+    </section>
+  )
+}
+
+export function MasterclassPage() {
+  const pageRef = useMotion(animateCourse)
+  return (
+    <div ref={pageRef}>
+      <CourseHero />
+      <Week />
+      <Road />
+      <Teacher />
+      <div className="bg-white pt-16 sm:pt-28"><Results /></div>
+      <Comparison />
+      <AskParents tone="mist" />
+      <div className="bg-white pt-14 sm:pt-24"><Faq items={COURSE_FAQ} title="Học sinh và ba mẹ hay hỏi" /></div>
+      <Signup />
+    </div>
+  )
 }

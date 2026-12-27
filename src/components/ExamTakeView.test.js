@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { after, before, test } from 'node:test'
 import { createElement, createRef } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { MemoryRouter } from 'react-router-dom'
 import { createServer } from 'vite'
 
 let server
@@ -20,7 +21,7 @@ function renderExam(guest, isMock, submitting = false, overrides = {}) {
   const question = { id: 'q1', orderIndex: 1, content: 'Question', optA: 'Answer' }
   const activePart = { id: 'p1', questions: [question] }
   const noop = () => {}
-  return renderToStaticMarkup(createElement(ExamTakeView, {
+  return renderToStaticMarkup(createElement(MemoryRouter, null, createElement(ExamTakeView, {
     guest,
     isMock,
     submitting,
@@ -48,7 +49,7 @@ function renderExam(guest, isMock, submitting = false, overrides = {}) {
     goToNextPart: noop,
     goToPreviousPart: noop,
     ...overrides,
-  }))
+  })))
 }
 
 test('shows tracking and submission errors for mock exams without treating the countdown as server expiry', () => {
@@ -86,26 +87,25 @@ for (const isMock of [false, true]) {
     const guest = renderExam(true, isMock)
     const student = renderExam(false, isMock)
     for (const html of [guest, student]) {
-      for (const label of ['Quay lại', 'Tiếp theo', 'Lưu', 'NỘP BÀI', 'Bắt đầu làm bài', 'Bắt đầu toàn màn hình']) {
+      for (const label of ['Quay lại', 'Tiếp theo', 'Lưu', 'Nộp bài', 'Rời phòng thi', 'Bắt đầu làm bài', 'Bắt đầu toàn màn hình']) {
         assert.ok(html.includes(label), `Missing ${label}`)
       }
       assert.match(html, /role="dialog"/)
-      assert.match(html, /giao diện bài thi sẽ bị khóa trong chế độ toàn màn hình/)
-      assert.match(html, /exam-question-dot/)
+      assert.match(html, /Thoát ra hoặc chuyển tab thì màn hình này sẽ hiện lên/)
+      assert.match(html, /aria-label="Câu 1[^"]*"/)
       assert.match(html, /Đánh dấu câu 1/)
       assert.match(html, /Nguyễn Thị Linh Chi/)
       assert.match(html, /SBD: 01000071/)
-      assert.match(html, /Môn thi: TIẾNG ANH/)
+      assert.match(html, /Môn thi: Tiếng Anh/)
       assert.match(html, /Ngày thi:/)
       assert.doesNotMatch(html, /⊟|⊞|▤/)
     }
     if (isMock) {
       assert.match(guest, /01:40/)
       assert.match(guest, /role="timer"/)
-      assert.ok(guest.indexOf('NỘP BÀI') < guest.indexOf('Quay lại'))
     } else {
       assert.doesNotMatch(guest, /role="timer"/)
-      assert.ok(guest.indexOf('NỘP BÀI') < guest.indexOf('Quay lại'))
+      assert.match(guest, /không giới hạn giờ/)
     }
   })
 }
@@ -130,9 +130,9 @@ test('offers normal exam entry when fullscreen is unavailable', () => {
   try {
     for (const isMock of [false, true]) {
       const html = renderExam(true, isMock)
-      assert.match(html, /Trình duyệt không hỗ trợ toàn màn hình/)
-      assert.match(html, /hệ thống sẽ cảnh báo nếu bạn rời khỏi trang/)
-      assert.doesNotMatch(html, /Bắt đầu toàn màn hình|Bạn đã thoát khỏi/)
+      assert.match(html, /Trình duyệt này không có chế độ toàn màn hình/)
+      assert.match(html, /sẽ được nhắc nếu rời khỏi trang/)
+      assert.doesNotMatch(html, /Bắt đầu toàn màn hình|Bạn vừa/)
     }
   } finally {
     if (originalDocument === undefined) delete globalThis.document

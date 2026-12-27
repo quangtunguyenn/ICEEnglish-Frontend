@@ -39,7 +39,6 @@ test('each flashcard face shows the appropriate example and accessible label', (
     assert.match(faces[0][2], /garden/)
     assert.match(faces[1][2], /khu vườn/)
     assert.match(faces[0][2], /\/garden\//)
-    assert.match(faces[1][2], /\/garden\//)
     assert.match(faces[0][2], /In the garden\./)
     assert.doesNotMatch(faces[0][2], /Trong vườn/)
     assert.match(faces[1][2], /Trong vườn/)

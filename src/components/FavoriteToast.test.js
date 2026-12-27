@@ -17,15 +17,15 @@ after(async () => {
 })
 
 test('describes the word and action for favorite vocabulary notifications', () => {
-  for (const [variant, verb, preposition] of [
-    ['added', 'Đã thêm', 'vào'],
-    ['removed', 'Đã xóa', 'khỏi'],
+  for (const [variant, verb, place] of [
+    ['added', 'Đã thêm', 'vào Từ của tôi'],
+    ['removed', 'Đã xóa', 'khỏi Từ của tôi'],
   ]) {
     const html = renderToStaticMarkup(createElement(FavoriteToast, {
       notification: { id: 1, word: 'provide', variant },
     }))
-    assert.match(html, new RegExp(`${verb} .*“provide”.* ${preposition} danh sách flashcard yêu thích`))
+    assert.match(html, new RegExp(`${verb} <strong>“provide”</strong> ${place}`))
     assert.match(html, new RegExp(`data-variant="${variant}"`))
-    assert.match(html, /class="favorite-toast__logo" src="\/ice_english_emblem_vector\.svg"/)
+    assert.match(html, /aria-live="polite"/)
   }
 })

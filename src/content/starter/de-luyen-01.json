@@ -1,0 +1,546 @@
+{
+  "exam": {
+    "title": "ICE luyện đề số 01",
+    "shuffle_parts": false
+  },
+  "parts": [
+    {
+      "part_type": "CLOZE_TEST",
+      "part_name": "Điền từ: quảng cáo",
+      "recommended_time_seconds": 240,
+      "order_index": 1,
+      "passage_text": "# WEEKEND PHOTOGRAPHY WORKSHOP\n\nDo you want to take better photos with just your phone? Join our two-day workshop at the Youth House, where you will learn from a (1) ______ photographer with ten years of experience.\n\nYou will find out how to use natural light, choose the right angle and (2) ______ a story with a single picture. Each group has only twelve students, so everyone will get personal advice. On Sunday afternoon, you will also join a (3) ______ around the old town.\n\n- All participants can borrow a tripod, so there is no need (4) ______ your own equipment.\n- The best photos will be put (5) ______ display in our main hall for a month.\n- Students (6) ______ a place before 15 March will get a 20% discount.\n\nSend us a message today to sign up!",
+      "translate": "# LỚP CHỤP ẢNH CUỐI TUẦN\n\nBạn muốn chụp ảnh đẹp hơn chỉ với chiếc điện thoại? Hãy tham gia lớp học hai ngày tại Nhà Thanh niên, nơi bạn được học với một nhiếp ảnh gia chuyên nghiệp có mười năm kinh nghiệm.\n\nBạn sẽ biết cách dùng ánh sáng tự nhiên, chọn góc máy phù hợp và kể một câu chuyện chỉ bằng một tấm ảnh. Mỗi nhóm chỉ có mười hai học sinh, nên ai cũng được góp ý riêng. Chiều Chủ nhật, bạn còn được tham gia một buổi đi bộ thực hành chụp ảnh quanh khu phố cổ.\n\n- Mọi người đều được mượn chân máy, nên không cần mang theo thiết bị của mình.\n- Những tấm ảnh đẹp nhất sẽ được trưng bày ở sảnh chính trong một tháng.\n- Học sinh đặt chỗ trước ngày 15 tháng 3 được giảm 20%.\n\nHãy nhắn cho chúng tôi hôm nay để đăng ký!",
+      "questions": [
+        {
+          "order_index": 1,
+          "content": "Choose the best option for blank (1).",
+          "options": {
+            "A": "profession",
+            "B": "professional",
+            "C": "professionally",
+            "D": "professionalism"
+          },
+          "correct_option": "B",
+          "explanation": "Cần tính từ đứng trước danh từ \"photographer\": a professional photographer = nhiếp ảnh gia chuyên nghiệp. \"Profession\" và \"professionalism\" là danh từ, \"professionally\" là trạng từ."
+        },
+        {
+          "order_index": 2,
+          "content": "Choose the best option for blank (2).",
+          "options": {
+            "A": "say",
+            "B": "speak",
+            "C": "tell",
+            "D": "talk"
+          },
+          "correct_option": "C",
+          "explanation": "Cụm cố định: tell a story = kể một câu chuyện. \"Say\", \"speak\" và \"talk\" không đi với \"a story\"."
+        },
+        {
+          "order_index": 3,
+          "content": "Choose the best option for blank (3).",
+          "options": {
+            "A": "walk practical photo",
+            "B": "photo practical walk",
+            "C": "practical walk photo",
+            "D": "practical photo walk"
+          },
+          "correct_option": "D",
+          "explanation": "Trật tự cụm danh từ: tính từ (practical) + danh từ bổ nghĩa (photo) + danh từ chính (walk)."
+        },
+        {
+          "order_index": 4,
+          "content": "Choose the best option for blank (4).",
+          "options": {
+            "A": "to bring",
+            "B": "bringing",
+            "C": "bring",
+            "D": "brought"
+          },
+          "correct_option": "A",
+          "explanation": "Cấu trúc: there is no need to do something = không cần làm gì."
+        },
+        {
+          "order_index": 5,
+          "content": "Choose the best option for blank (5).",
+          "options": {
+            "A": "in",
+            "B": "at",
+            "C": "on",
+            "D": "for"
+          },
+          "correct_option": "C",
+          "explanation": "Cụm cố định: put something on display = trưng bày thứ gì."
+        },
+        {
+          "order_index": 6,
+          "content": "Choose the best option for blank (6).",
+          "options": {
+            "A": "booked",
+            "B": "booking",
+            "C": "which book",
+            "D": "are booking"
+          },
+          "correct_option": "B",
+          "explanation": "Rút gọn mệnh đề quan hệ chủ động: students who book → students booking. \"Booked\" mang nghĩa bị động, \"which\" không thay cho người, \"are booking\" làm câu có hai động từ chính."
+        }
+      ]
+    },
+    {
+      "part_type": "CLOZE_TEST",
+      "part_name": "Điền từ: tờ rơi",
+      "recommended_time_seconds": 240,
+      "order_index": 2,
+      "passage_text": "# STAY SAFE FROM ONLINE SCAMS\n\nEvery day, thousands of people lose money to strangers on the Internet. Scammers are becoming more (7) ______, but a few simple habits can protect you.\n\n- Stop and think: Be careful with messages that ask you to act immediately. Scammers want you to make a decision before you have time to think (8) ______.\n- Keep your codes private: Never give your password or bank code to anyone, (9) ______ to a person who claims to work for your bank.\n- Check the source: Before you click on a link, look carefully at the web address. A single (10) ______ letter may lead you to a fake website.\n- Speak up: If you have been tricked, tell an adult and report it to the police (11) ______ feeling ashamed.\n\nThe more people talk about scams, (12) ______ it becomes for scammers to succeed.",
+      "translate": "# AN TOÀN TRƯỚC LỪA ĐẢO TRÊN MẠNG\n\nMỗi ngày có hàng nghìn người mất tiền cho người lạ trên Internet. Kẻ lừa đảo ngày càng nhiều mánh khóe hơn, nhưng vài thói quen đơn giản có thể bảo vệ bạn.\n\n- Dừng lại và suy nghĩ: Cẩn thận với những tin nhắn bắt bạn phải làm ngay. Kẻ lừa đảo muốn bạn quyết định trước khi kịp suy nghĩ thấu đáo.\n- Giữ kín mã của bạn: Không bao giờ đưa mật khẩu hay mã ngân hàng cho ai, kể cả người tự nhận là nhân viên ngân hàng.\n- Kiểm tra nguồn: Trước khi bấm vào một đường dẫn, hãy nhìn kỹ địa chỉ trang web. Chỉ một chữ cái bị thiếu cũng có thể đưa bạn tới trang giả.\n- Lên tiếng: Nếu bị lừa, hãy nói với người lớn và báo công an thay vì thấy xấu hổ.\n\nCàng nhiều người nói về các trò lừa đảo, kẻ lừa đảo càng khó thành công.",
+      "questions": [
+        {
+          "order_index": 7,
+          "content": "Choose the best option for blank (7).",
+          "options": {
+            "A": "creative",
+            "B": "create",
+            "C": "creation",
+            "D": "creatively"
+          },
+          "correct_option": "A",
+          "explanation": "Sau \"become\" cần tính từ: becoming more creative = ngày càng nhiều mánh khóe hơn."
+        },
+        {
+          "order_index": 8,
+          "content": "Choose the best option for blank (8).",
+          "options": {
+            "A": "clear",
+            "B": "clearly",
+            "C": "clearness",
+            "D": "cleared"
+          },
+          "correct_option": "B",
+          "explanation": "Trạng từ bổ nghĩa cho động từ \"think\": think clearly = suy nghĩ thấu đáo."
+        },
+        {
+          "order_index": 9,
+          "content": "Choose the best option for blank (9).",
+          "options": {
+            "A": "even though",
+            "B": "not only",
+            "C": "not even",
+            "D": "rather than"
+          },
+          "correct_option": "C",
+          "explanation": "Sau \"never... anyone\", dùng \"not even\" để nhấn mạnh: không đưa cho ai, kể cả người tự nhận làm ở ngân hàng."
+        },
+        {
+          "order_index": 10,
+          "content": "Choose the best option for blank (10).",
+          "options": {
+            "A": "losing",
+            "B": "missing",
+            "C": "absent",
+            "D": "gone"
+          },
+          "correct_option": "B",
+          "explanation": "A missing letter = một chữ cái bị thiếu. \"Losing\" nghĩa là đang làm mất; \"absent\" dùng cho người vắng mặt; \"gone\" không đứng trước danh từ."
+        },
+        {
+          "order_index": 11,
+          "content": "Choose the best option for blank (11).",
+          "options": {
+            "A": "because of",
+            "B": "in spite",
+            "C": "in case of",
+            "D": "instead of"
+          },
+          "correct_option": "D",
+          "explanation": "Instead of + V-ing = thay vì. \"In spite\" thiếu \"of\" nên sai ngữ pháp."
+        },
+        {
+          "order_index": 12,
+          "content": "Choose the best option for blank (12).",
+          "options": {
+            "A": "the harder",
+            "B": "harder",
+            "C": "the hardest",
+            "D": "the more hard"
+          },
+          "correct_option": "A",
+          "explanation": "So sánh kép: The more..., the harder... = càng... càng khó. \"Hard\" là tính từ ngắn nên thêm \"-er\"."
+        }
+      ]
+    },
+    {
+      "part_type": "ARRANGEMENT",
+      "part_name": "Sắp xếp câu",
+      "recommended_time_seconds": 300,
+      "order_index": 3,
+      "questions": [
+        {
+          "order_index": 13,
+          "content": "Choose the best arrangement to make a meaningful exchange.\na. Huy: Sure. Just remember to give it back before the test on Friday.\nb. An: Huy, could I borrow your Maths notebook?\nc. An: Thanks! I'll return it tomorrow morning.",
+          "options": {
+            "A": "c – b – a",
+            "B": "a – b – c",
+            "C": "b – a – c",
+            "D": "b – c – a"
+          },
+          "correct_option": "C",
+          "explanation": "An hỏi mượn vở (b), Huy đồng ý và dặn ngày trả (a), An cảm ơn và hẹn trả sớm (c)."
+        },
+        {
+          "order_index": 14,
+          "content": "Choose the best arrangement to make a meaningful exchange.\na. Vy: Yes, but they are afraid that artists cannot find a job.\nb. Mr Long: Then show them what designers do and how much they can earn.\nc. Vy: I want to study design, but my parents prefer economics.\nd. Mr Long: Have you told them how much you love drawing?\ne. Vy: That's a good idea. I'll prepare something for them this weekend.",
+          "options": {
+            "A": "d – a – b – c – e",
+            "B": "c – a – d – b – e",
+            "C": "c – d – e – b – a",
+            "D": "c – d – a – b – e"
+          },
+          "correct_option": "D",
+          "explanation": "Vy nêu vấn đề (c), thầy hỏi lại, \"them\" chỉ bố mẹ vừa nhắc (d), Vy trả lời Yes, but... (a), thầy gợi ý cách giải quyết (b), Vy đồng ý (e)."
+        },
+        {
+          "order_index": 15,
+          "content": "Choose the best arrangement to make a complete letter.\nDear Ms Parker,\na. I am writing to ask whether I could join the school trip to Cuc Phuong National Park.\nb. If there are still places, please let me know how much it costs and what I should bring.\nc. Unfortunately, I was ill last week, so I missed the day when everyone signed up.\nd. I have wanted to see the turtle conservation centre there since I watched a film about it.\ne. Thank you for your time, and I look forward to your reply.\nYours sincerely,\nMinh Anh",
+          "options": {
+            "A": "a – d – c – b – e",
+            "B": "c – d – a – b – e",
+            "C": "d – a – e – c – b",
+            "D": "a – b – e – d – c"
+          },
+          "correct_option": "A",
+          "explanation": "Mở đầu bằng mục đích viết thư (a), \"there\" chỉ vườn quốc gia vừa nhắc (d), lý do chưa đăng ký (c), lời hỏi còn chỗ không (b), lời cảm ơn cuối thư (e)."
+        },
+        {
+          "order_index": 16,
+          "content": "Choose the best arrangement to make a complete paragraph.\na. However, I soon realised that I understood very little without subtitles.\nb. Last summer, I decided to improve my listening by watching films in English.\nc. After three months, I could follow most conversations without subtitles and even catch some of the jokes.\nd. So I switched to short clips and watched each one twice, first with English subtitles and then without them.\ne. I would now recommend this method to anyone who finds listening difficult.",
+          "options": {
+            "A": "b – c – a – d – e",
+            "B": "b – a – d – c – e",
+            "C": "a – b – d – e – c",
+            "D": "e – b – a – c – d"
+          },
+          "correct_option": "B",
+          "explanation": "Bối cảnh (b), khó khăn với However (a), giải pháp với So (d), kết quả sau ba tháng (c), lời khuyên rút ra (e)."
+        },
+        {
+          "order_index": 17,
+          "content": "Choose the best arrangement to make a complete paragraph.\na. For example, a café near my school gives a discount to customers who bring their own cups.\nb. Plastic cups are used for a few minutes but stay in nature for hundreds of years.\nc. If more businesses follow this example, our streets and rivers will be much cleaner.\nd. For this reason, many shops in my city are trying to cut down on them.\ne. Thanks to this small reward, it now throws away half as many cups as before.",
+          "options": {
+            "A": "b – a – d – e – c",
+            "B": "b – d – e – a – c",
+            "C": "d – b – a – e – c",
+            "D": "b – d – a – e – c"
+          },
+          "correct_option": "D",
+          "explanation": "Nêu vấn đề (b), \"For this reason\" và \"them\" nối tiếp (d), ví dụ cụ thể (a), \"this small reward\" chỉ khoản giảm giá vừa nêu (e), rồi kết luận (c)."
+        }
+      ]
+    },
+    {
+      "part_type": "FILLIN_CLOZE",
+      "part_name": "Điền câu và mệnh đề",
+      "recommended_time_seconds": 300,
+      "order_index": 4,
+      "passage_text": "# THE RETURN OF THE BICYCLE\n\nFor many years, the bicycle was the most common way to travel in Vietnamese towns. As motorbikes became cheaper, however, bicycles gradually disappeared from the streets. Today, public bike-sharing systems (18) ______. With a phone, anyone can unlock a bicycle at one station and return it at another.\n\nFor short trips, cycling has obvious advantages. It costs very little, produces no smoke and keeps people fit. Riders also avoid having to look for a parking space, (19) ______. Students, (20) ______, are among the most regular users.\n\nNot everyone is ready to change, though. Many people say that they do not feel safe (21) ______. Others complain that the stations are too far from their homes.\n\nCity planners know that bicycles alone cannot solve traffic problems. (22) ______. When a cheap bike ride connects a bus stop to a school or an office, more people may decide to leave their motorbikes at home.",
+      "translate": "# XE ĐẠP TRỞ LẠI\n\nTrong nhiều năm, xe đạp là phương tiện đi lại phổ biến nhất ở các thị xã, thành phố Việt Nam. Tuy nhiên, khi xe máy rẻ hơn, xe đạp dần biến mất khỏi đường phố. Ngày nay, các hệ thống xe đạp công cộng đang đưa chúng trở lại. Chỉ với một chiếc điện thoại, ai cũng có thể mở khóa một chiếc xe ở trạm này và trả ở trạm khác.\n\nVới những quãng đường ngắn, đi xe đạp có những lợi ích rõ ràng: tốn rất ít tiền, không thải khói và giúp người ta khỏe mạnh. Người đi xe cũng không phải tìm chỗ đậu, vốn là vấn đề thật sự ở trung tâm thành phố. Học sinh, sinh viên, phần lớn không có xe máy, nằm trong nhóm dùng thường xuyên nhất.\n\nTuy vậy, không phải ai cũng sẵn sàng thay đổi. Nhiều người nói họ thấy không an toàn khi đạp xe cạnh xe tải và xe buýt. Người khác phàn nàn rằng các trạm quá xa nhà.\n\nCác nhà quy hoạch biết rằng chỉ riêng xe đạp không thể giải quyết vấn đề giao thông. Dù vậy, họ tin rằng xe đạp có thể giúp giao thông công cộng tiện hơn. Khi một chuyến xe đạp giá rẻ nối trạm xe buýt với trường học hay văn phòng, nhiều người có thể sẽ để xe máy ở nhà.",
+      "questions": [
+        {
+          "order_index": 18,
+          "content": "Choose the best option for blank (18).",
+          "options": {
+            "A": "that are bringing them back",
+            "B": "are bringing them back",
+            "C": "bringing them back",
+            "D": "which bring them back"
+          },
+          "correct_option": "B",
+          "explanation": "Câu đã có chủ ngữ \"public bike-sharing systems\" nhưng chưa có động từ chính, nên cần động từ chia thì: are bringing."
+        },
+        {
+          "order_index": 19,
+          "content": "Choose the best option for blank (19).",
+          "options": {
+            "A": "which can be a real problem in the city centre",
+            "B": "it can be a real problem in the city centre",
+            "C": "that can be a real problem in the city centre",
+            "D": "what can be a real problem in the city centre"
+          },
+          "correct_option": "A",
+          "explanation": "Mệnh đề quan hệ sau dấu phẩy thay cho cả ý \"phải tìm chỗ đậu xe\" nên dùng \"which\". \"That\" không đứng sau dấu phẩy; dùng \"it\" sẽ nối hai câu bằng dấu phẩy là sai."
+        },
+        {
+          "order_index": 20,
+          "content": "Choose the best option for blank (20).",
+          "options": {
+            "A": "most of them do not own a motorbike",
+            "B": "most of which do not own a motorbike",
+            "C": "most of whom do not own a motorbike",
+            "D": "do not own a motorbike most of them"
+          },
+          "correct_option": "C",
+          "explanation": "Mệnh đề quan hệ chỉ người sau giới từ \"of\" phải dùng \"whom\": most of whom = phần lớn trong số họ."
+        },
+        {
+          "order_index": 21,
+          "content": "Choose the best option for blank (21).",
+          "options": {
+            "A": "cycle next to trucks and buses",
+            "B": "to be cycled next to trucks and buses",
+            "C": "when they cycling next to trucks and buses",
+            "D": "when cycling next to trucks and buses"
+          },
+          "correct_option": "D",
+          "explanation": "Rút gọn mệnh đề thời gian cùng chủ ngữ: when they are cycling → when cycling. \"When they cycling\" thiếu \"are\"."
+        },
+        {
+          "order_index": 22,
+          "content": "Choose the best option for blank (22).",
+          "options": {
+            "A": "Still, they believe that bicycles can make public transport more convenient",
+            "B": "As a result, most bike stations have been closed for good",
+            "C": "In other words, motorbikes are the only solution for big cities",
+            "D": "For instance, trucks are not allowed to enter the city centre"
+          },
+          "correct_option": "A",
+          "explanation": "Câu trước nêu giới hạn của xe đạp, câu sau mô tả lợi ích khi nối với trạm xe buýt, nên cần một ý tương phản nói về giao thông công cộng: Still, they believe..."
+        }
+      ]
+    },
+    {
+      "part_type": "READING_8",
+      "part_name": "Đọc hiểu 8 câu",
+      "recommended_time_seconds": 600,
+      "order_index": 5,
+      "passage_text": "# MORE THAN POCKET MONEY\n\n[1] Every summer, thousands of teenagers look for their first job. Some serve coffee, some give out leaflets, and others help in their family shop. For most of them, the main reason is simple: they want to earn some money of their own. Yet many discover that the experience gives them something more valuable than their wages.\n\n[2] Working with customers teaches lessons that are difficult to learn in a classroom. A shy student who has to greet fifty strangers a day soon becomes more confident. Young workers also learn to arrive on time, to stay calm when someone complains, and to ask for help when they make a mistake. Employers say that these skills are often harder to find than good marks.\n\n[3] There is, however, a less attractive side. Students who work late into the evening may be too exhausted to concentrate in class the next morning. Some accept low pay or do not receive a written contract because they do not know their rights. Before saying yes to a job, teenagers should therefore find out exactly how many hours they will work, how much they will be paid, and when they will receive the money.\n\n[4] Experts do not agree on how many hours are too many, but most of them give similar advice: during the school year, a job should take up a small part of the week and never replace sleep or study. The ideal job, they add, is one that is connected to a student's plans for the future. Helping at a language centre, for example, suits someone who hopes to become a teacher.",
+      "translate": "# HƠN CẢ TIỀN TIÊU VẶT\n\n[1] Mỗi mùa hè, hàng nghìn bạn trẻ đi tìm công việc đầu tiên. Có bạn phục vụ cà phê, có bạn phát tờ rơi, có bạn phụ cửa hàng của gia đình. Với phần lớn các bạn, lý do chính rất đơn giản: muốn tự kiếm chút tiền. Thế nhưng nhiều bạn nhận ra trải nghiệm ấy cho mình thứ còn quý hơn tiền lương.\n\n[2] Làm việc với khách hàng dạy những bài học khó học được trong lớp. Một học sinh nhút nhát phải chào năm mươi người lạ mỗi ngày sẽ sớm tự tin hơn. Các bạn cũng học cách đến đúng giờ, giữ bình tĩnh khi có người phàn nàn, và nhờ giúp đỡ khi làm sai. Các nhà tuyển dụng nói rằng những kỹ năng này thường khó tìm hơn điểm số cao.\n\n[3] Tuy nhiên, cũng có mặt kém hấp dẫn hơn. Học sinh làm việc tới khuya có thể quá mệt để tập trung vào sáng hôm sau. Một số bạn nhận lương thấp hoặc không có hợp đồng bằng văn bản vì không biết quyền của mình. Vì vậy, trước khi nhận việc, các bạn nên hỏi rõ sẽ làm bao nhiêu giờ, được trả bao nhiêu và khi nào nhận tiền.\n\n[4] Các chuyên gia không thống nhất bao nhiêu giờ là quá nhiều, nhưng phần lớn đưa ra lời khuyên giống nhau: trong năm học, công việc chỉ nên chiếm một phần nhỏ của tuần và không bao giờ được thay cho giấc ngủ hay việc học. Họ nói thêm rằng công việc lý tưởng là công việc gắn với dự định tương lai của học sinh. Chẳng hạn, phụ việc ở trung tâm ngoại ngữ hợp với người muốn làm giáo viên.",
+      "questions": [
+        {
+          "order_index": 23,
+          "content": "Which of the following is NOT mentioned in paragraph 1 as a job that teenagers do?",
+          "options": {
+            "A": "serving coffee",
+            "B": "giving out leaflets",
+            "C": "helping in a family shop",
+            "D": "looking after children"
+          },
+          "correct_option": "D",
+          "explanation": "Đoạn 1 nhắc phục vụ cà phê, phát tờ rơi và phụ cửa hàng gia đình; không nhắc trông trẻ."
+        },
+        {
+          "order_index": 24,
+          "content": "The word \"wages\" in paragraph 1 is CLOSEST in meaning to ______.",
+          "options": {
+            "A": "pay",
+            "B": "marks",
+            "C": "hours",
+            "D": "rules"
+          },
+          "correct_option": "A",
+          "explanation": "Wages = tiền công, đồng nghĩa với pay. Câu trước đó nói về việc \"earn some money\"."
+        },
+        {
+          "order_index": 25,
+          "content": "The word \"them\" in paragraph 4 refers to ______.",
+          "options": {
+            "A": "hours",
+            "B": "teenagers",
+            "C": "experts",
+            "D": "jobs"
+          },
+          "correct_option": "C",
+          "explanation": "\"Experts do not agree..., but most of them give similar advice\": người đưa ra lời khuyên là các chuyên gia."
+        },
+        {
+          "order_index": 26,
+          "content": "The word \"exhausted\" in paragraph 3 is OPPOSITE in meaning to ______.",
+          "options": {
+            "A": "sleepy",
+            "B": "energetic",
+            "C": "nervous",
+            "D": "careless"
+          },
+          "correct_option": "B",
+          "explanation": "Exhausted = kiệt sức. Trái nghĩa là energetic = tràn đầy năng lượng."
+        },
+        {
+          "order_index": 27,
+          "content": "Which of the following best paraphrases the sentence \"Employers say that these skills are often harder to find than good marks\" in paragraph 2?",
+          "options": {
+            "A": "Employers believe that good marks are more important than these skills.",
+            "B": "According to employers, students with good marks always have these skills.",
+            "C": "Employers find it difficult to teach these skills to young workers.",
+            "D": "According to employers, fewer young people have these skills than have good marks."
+          },
+          "correct_option": "D",
+          "explanation": "\"Harder to find\" nghĩa là ít người có hơn. Câu gốc không so sánh điều gì quan trọng hơn, cũng không nói về việc dạy kỹ năng."
+        },
+        {
+          "order_index": 28,
+          "content": "Which of the following is TRUE according to the passage?",
+          "options": {
+            "A": "Most teenagers start working because they want to make friends.",
+            "B": "Some young workers are not given a written contract.",
+            "C": "Experts agree on the exact number of hours teenagers should work.",
+            "D": "Shy students should avoid jobs that involve customers."
+          },
+          "correct_option": "B",
+          "explanation": "Đoạn 3: \"Some... do not receive a written contract\". Các ý còn lại trái với đoạn 1, đoạn 4 và đoạn 2."
+        },
+        {
+          "order_index": 29,
+          "content": "In which paragraph does the writer explain what teenagers can learn from dealing with customers?",
+          "options": {
+            "A": "Paragraph 1",
+            "B": "Paragraph 3",
+            "C": "Paragraph 2",
+            "D": "Paragraph 4"
+          },
+          "correct_option": "C",
+          "explanation": "Đoạn 2 mở đầu bằng \"Working with customers teaches lessons...\" rồi liệt kê các kỹ năng."
+        },
+        {
+          "order_index": 30,
+          "content": "In which paragraph does the writer tell teenagers what to check before accepting a job?",
+          "options": {
+            "A": "Paragraph 3",
+            "B": "Paragraph 1",
+            "C": "Paragraph 4",
+            "D": "Paragraph 2"
+          },
+          "correct_option": "A",
+          "explanation": "Câu cuối đoạn 3: trước khi nhận việc cần hỏi rõ số giờ làm, tiền lương và ngày trả lương."
+        }
+      ]
+    },
+    {
+      "part_type": "READING_10",
+      "part_name": "Đọc hiểu 10 câu",
+      "recommended_time_seconds": 900,
+      "order_index": 6,
+      "passage_text": "# THE DISAPPEARING NIGHT\n\n[1] For most of human history, the night sky was one of the great sights of everyday life. Today, many children in large cities have never seen more than a few stars. [I] The cause is light pollution: artificial light that is too bright, points in the wrong direction or stays on when nobody needs it. A study published in 2016 estimated that more than one third of the world's population cannot see the Milky Way from where they live. [II]\n\n[2] Losing the stars may seem like a small price to pay for safe and lively streets. The effects on wildlife, however, are serious. Young sea turtles, which usually leave their nests on beaches at night, find the ocean by moving towards the brightest horizon. [III] Where hotels and roads shine behind the beach, many of them crawl the wrong way and never reach the water. Birds that migrate after dark can be attracted by the lights of tall buildings and crash into the glass.\n\n[3] Humans are affected, too. Our bodies use darkness as a signal to prepare for sleep. Strong light late in the evening, whether it comes from a street lamp outside the window or a phone held close to the face, delays this signal. [IV] People who are regularly exposed to such light tend to sleep less well, and poor sleep is linked to lower concentration and a weaker immune system.\n\n[4] The good news is that, unlike plastic waste or dirty rivers, light pollution can be reduced almost immediately. When a lamp is covered so that it shines only on the ground, the sky above it becomes darker the same evening. Some towns now dim their street lights after midnight, and a few have turned their dark skies into an attraction for visitors who come to watch the stars.\n\n[5] None of this means returning to a world without electricity. It means asking three simple questions before switching on a light: Do we need it? Is it pointing at the right place? Can we turn it off when we leave? If enough households, companies and city councils asked these questions, the next generation might rediscover something that their great-grandparents took for granted.",
+      "translate": "# MÀN ĐÊM ĐANG BIẾN MẤT\n\n[1] Trong phần lớn lịch sử loài người, bầu trời đêm là một trong những cảnh đẹp nhất của đời sống thường ngày. Ngày nay, nhiều trẻ em ở các thành phố lớn chưa từng thấy nhiều hơn vài ngôi sao. [I] Nguyên nhân là ô nhiễm ánh sáng: ánh sáng nhân tạo quá mạnh, chiếu sai hướng hoặc vẫn bật khi không ai cần. Một nghiên cứu công bố năm 2016 ước tính hơn một phần ba dân số thế giới không thể nhìn thấy Dải Ngân Hà từ nơi mình sống. [II]\n\n[2] Không thấy sao có vẻ là cái giá nhỏ để đổi lấy những con phố an toàn và nhộn nhịp. Tuy nhiên, tác động tới động vật hoang dã rất nghiêm trọng. Rùa biển con thường rời tổ trên bãi biển vào ban đêm và tìm ra biển bằng cách bò về phía chân trời sáng nhất. [III] Ở nơi khách sạn và đường sá sáng đèn phía sau bãi biển, nhiều con bò sai hướng và không bao giờ tới được mặt nước. Chim di cư ban đêm có thể bị ánh đèn của các tòa nhà cao thu hút và đâm vào kính.\n\n[3] Con người cũng bị ảnh hưởng. Cơ thể chúng ta dùng bóng tối làm tín hiệu để chuẩn bị đi ngủ. Ánh sáng mạnh vào tối muộn, dù từ đèn đường ngoài cửa sổ hay chiếc điện thoại sát mặt, làm tín hiệu này đến chậm hơn. [IV] Người thường xuyên tiếp xúc với ánh sáng như vậy có xu hướng ngủ kém hơn, mà ngủ kém có liên quan tới giảm tập trung và hệ miễn dịch yếu hơn.\n\n[4] Tin tốt là, khác với rác thải nhựa hay sông ngòi ô nhiễm, ô nhiễm ánh sáng có thể giảm gần như ngay lập tức. Khi một ngọn đèn được che để chỉ chiếu xuống đất, bầu trời phía trên tối hơn ngay trong tối hôm đó. Một số thị trấn giờ giảm độ sáng đèn đường sau nửa đêm, và vài nơi đã biến bầu trời tối thành điểm thu hút khách tới ngắm sao.\n\n[5] Điều này không có nghĩa là quay về một thế giới không có điện. Nó có nghĩa là tự hỏi ba câu đơn giản trước khi bật đèn: Mình có cần không? Đèn có chiếu đúng chỗ không? Có thể tắt khi rời đi không? Nếu đủ nhiều gia đình, công ty và chính quyền thành phố đặt những câu hỏi này, thế hệ sau có thể tìm lại được thứ mà ông bà cố của họ từng coi là đương nhiên.",
+      "questions": [
+        {
+          "order_index": 31,
+          "content": "Where in the passage does the following sentence best fit?\n\"This instinct served them well for millions of years, until people began to build along the coast.\"",
+          "options": {
+            "A": "[I]",
+            "B": "[II]",
+            "C": "[III]",
+            "D": "[IV]"
+          },
+          "correct_option": "C",
+          "explanation": "\"This instinct\" chỉ việc rùa con bò về phía chân trời sáng nhất, và câu sau nói về khách sạn, đường sá ven biển, nên đặt ở [III]."
+        },
+        {
+          "order_index": 32,
+          "content": "The word \"artificial\" in paragraph 1 is OPPOSITE in meaning to ______.",
+          "options": {
+            "A": "bright",
+            "B": "natural",
+            "C": "expensive",
+            "D": "modern"
+          },
+          "correct_option": "B",
+          "explanation": "Artificial = nhân tạo. Trái nghĩa là natural = tự nhiên."
+        },
+        {
+          "order_index": 33,
+          "content": "The word \"them\" in paragraph 2 refers to ______.",
+          "options": {
+            "A": "hotels",
+            "B": "roads",
+            "C": "beaches",
+            "D": "young sea turtles"
+          },
+          "correct_option": "D",
+          "explanation": "\"Many of them crawl the wrong way and never reach the water\": con vật bò ra biển là rùa con."
+        },
+        {
+          "order_index": 34,
+          "content": "According to paragraph 3, strong light late in the evening ______.",
+          "options": {
+            "A": "makes it harder for the body to get ready for sleep",
+            "B": "helps people concentrate the next day",
+            "C": "makes the immune system stronger",
+            "D": "only affects people who live near street lamps"
+          },
+          "correct_option": "A",
+          "explanation": "Đoạn 3: bóng tối là tín hiệu để chuẩn bị ngủ, và ánh sáng mạnh \"delays this signal\" (làm tín hiệu đến chậm)."
+        },
+        {
+          "order_index": 35,
+          "content": "Which of the following best summarises paragraph 4?",
+          "options": {
+            "A": "Tourists are the main reason why towns turn off their lights.",
+            "B": "Light pollution can be reduced faster than many other kinds of pollution.",
+            "C": "Covering street lamps costs more than replacing them.",
+            "D": "Plastic waste and dirty rivers can be cleaned in one evening."
+          },
+          "correct_option": "B",
+          "explanation": "Câu chủ đề của đoạn 4: khác với rác nhựa hay sông bẩn, ô nhiễm ánh sáng giảm được gần như ngay lập tức."
+        },
+        {
+          "order_index": 36,
+          "content": "Which of the following best paraphrases the sentence \"Losing the stars may seem like a small price to pay for safe and lively streets\" in paragraph 2?",
+          "options": {
+            "A": "People have to pay a small amount of money to see the stars.",
+            "B": "Streets can only be safe when people cannot see the stars.",
+            "C": "Some people may think that bright streets are worth giving up the stars for.",
+            "D": "Seeing the stars matters more to most people than having safe streets."
+          },
+          "correct_option": "C",
+          "explanation": "\"A small price to pay for\" = cái giá nhỏ, đáng đổi để lấy thứ khác. Ở đây đổi việc ngắm sao lấy đường phố sáng, an toàn."
+        },
+        {
+          "order_index": 37,
+          "content": "The phrase \"took for granted\" in paragraph 5 is closest in meaning to ______.",
+          "options": {
+            "A": "were afraid of",
+            "B": "had to pay for",
+            "C": "knew nothing about",
+            "D": "thought would always be there"
+          },
+          "correct_option": "D",
+          "explanation": "Take something for granted = coi điều gì là đương nhiên, nghĩ rằng nó luôn có sẵn."
+        },
+        {
+          "order_index": 38,
+          "content": "Which of the following is TRUE according to the passage?",
+          "options": {
+            "A": "The study published in 2016 was about the effects of phones on sleep.",
+            "B": "Some towns use their dark skies to attract visitors.",
+            "C": "Birds that migrate at night avoid tall buildings with lights.",
+            "D": "It takes many years to reduce light pollution."
+          },
+          "correct_option": "B",
+          "explanation": "Đoạn 4: \"a few have turned their dark skies into an attraction for visitors\". Các ý còn lại trái với đoạn 1, đoạn 2 và đoạn 4."
+        },
+        {
+          "order_index": 39,
+          "content": "Which of the following can be inferred from the passage?",
+          "options": {
+            "A": "The writer believes that simple changes in how we use light can bring back the night sky.",
+            "B": "The writer thinks that cities should stop using electricity at night.",
+            "C": "The writer believes that sea turtles will soon get used to bright beaches.",
+            "D": "The writer thinks that only governments can deal with light pollution."
+          },
+          "correct_option": "A",
+          "explanation": "Đoạn 5: chỉ cần tự hỏi ba câu đơn giản, thế hệ sau có thể thấy lại bầu trời sao. Tác giả nói rõ không cần bỏ điện, và kêu gọi cả gia đình, công ty lẫn chính quyền."
+        },
+        {
+          "order_index": 40,
+          "content": "Which of the following best summarises the passage?",
+          "options": {
+            "A": "Modern cities need brighter lights to keep people and animals safe at night.",
+            "B": "Children in cities should visit the countryside more often to study the stars.",
+            "C": "Light pollution hides the stars and harms animals and people, but simple actions can reduce it.",
+            "D": "Sea turtles and birds are disappearing because tourists travel to dark places."
+          },
+          "correct_option": "C",
+          "explanation": "Bài lần lượt nêu hiện tượng, tác hại với động vật và con người, rồi cách giảm đơn giản và nhanh."
+        }
+      ]
+    }
+  ]
+}

@@ -1,149 +1,113 @@
-import { Link } from "react-router-dom";
-import { ArrowIcon } from "../components/ArrowIcon";
-import { useMarketingMotion } from "../hooks/useMarketingMotion";
-import "./AboutPage.css";
+import { WavingMascot } from '../components/Brand'
+import { Icon } from '../components/Icon'
+import { Bubble, Button, FoldEdge } from '../components/ui'
+import { CONTACT, COURSE } from '../config/site'
+import { useMotion } from '../hooks/useMotion'
 
-const principles = [
+const VALUES = [
   {
-    letter: "I",
-    name: "Innovative",
-    meaning: "Liên tục cải tiến",
-    description:
-      "Chúng tôi không ngừng cải tiến công nghệ và hệ thống bài giảng, để mỗi trải nghiệm học tập ngày càng rõ ràng, thuận tiện và phù hợp hơn với học sinh.",
-    detail: "CẢI TIẾN CÔNG NGHỆ · BÀI GIẢNG",
+    letter: 'I',
+    name: 'Innovative',
+    title: 'Liên tục cải tiến',
+    text: 'Cải tiến công nghệ và hệ thống bài giảng không ngừng, để việc học mỗi ngày một rõ ràng, thuận tiện hơn.',
   },
   {
-    letter: "C",
-    name: "Creative",
-    meaning: "Sáng tạo trong cách học",
-    description:
-      "ICE tìm tòi phương pháp giảng dạy và truyền đạt sáng tạo, khuyến khích tư duy khai phóng để học sinh không chỉ ghi nhớ mà còn hiểu và chủ động khám phá.",
-    detail: "PHƯƠNG PHÁP · TƯ DUY KHAI PHÓNG",
+    letter: 'C',
+    name: 'Creative',
+    title: 'Sáng tạo trong cách học',
+    text: 'Tìm cách dạy mới và khuyến khích tư duy khai phóng, để bạn hiểu và chủ động khám phá chứ không chỉ học thuộc.',
   },
   {
-    letter: "E",
-    name: "Effective",
-    meaning: "Hiệu quả thực chất",
-    description:
-      "Hiệu quả được thể hiện qua giá trị mang đến cho học sinh: kiến thức vững hơn, kỹ năng tốt hơn và khả năng nhìn lại sự tiến bộ trên hành trình của mình.",
-    detail: "GIÁ TRỊ · SỰ TIẾN BỘ",
+    letter: 'E',
+    name: 'Effective',
+    title: 'Hiệu quả thực chất',
+    text: 'Đo bằng giá trị mang đến cho học sinh: kiến thức vững hơn, kỹ năng tốt hơn, và bạn nhìn thấy mình tiến bộ.',
   },
-];
+]
+
+function animateAbout({ gsap, scope }) {
+  gsap.from('[data-value-letter]', {
+    scale: 0,
+    rotate: -90,
+    stagger: 0.18,
+    ease: 'back.out(1.6)',
+    duration: 0.8,
+    scrollTrigger: { trigger: scope.querySelector('[data-values]'), start: 'top 70%', once: true },
+  })
+}
 
 export function AboutPage() {
-  const pageRef = useMarketingMotion();
-
+  const pageRef = useMotion(animateAbout)
   return (
-    <div className="about-page" ref={pageRef}>
-      <section aria-labelledby="about-title" className="about-hero">
-        <div className="about-shell about-hero-layout" data-page-hero>
-          <div className="about-hero-copy">
-            <span className="about-kicker"><span aria-hidden="true" /> CÂU CHUYỆN ICE ENGLISH</span>
-            <h1 id="about-title">Vững kiến thức.<br /><em>Vững vàng tâm thế.</em></h1>
-            <p>
-              Chúng tôi tin rằng sự chuẩn bị cho một kỳ thi không chỉ bắt đầu
-              từ những trang sách, mà còn từ sự tự tin của mỗi học sinh.
-            </p>
-            <a className="about-hero-link" href="#cau-chuyen">Câu chuyện của chúng tôi <span aria-hidden="true"><ArrowIcon direction="down" /></span></a>
-          </div>
-          <div className="about-hero-art">
-            <div aria-hidden="true" className="about-hero-ring about-hero-ring--outer" />
-            <div aria-hidden="true" className="about-hero-ring about-hero-ring--inner" />
-            <div className="about-hero-emblem">
-              <img alt="" src="/ice_english_emblem_vector.svg" />
-              <span>INNOVATIVE · CREATIVE · EFFECTIVE</span>
-            </div>
-            <span className="about-hero-note" data-page-float><i aria-hidden="true" /> Lấy học sinh làm trung tâm</span>
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="about-story-title" className="about-story" id="cau-chuyen">
-        <div className="about-shell about-story-layout" data-page-reveal>
+    <div className="overflow-x-clip" ref={pageRef}>
+      <section className="on-navy relative overflow-hidden bg-ice-navy text-white">
+        <div aria-hidden="true" className="absolute inset-0 bg-[url(/brand/bubbles.svg)] bg-[length:22rem] opacity-[0.07] [mask-image:linear-gradient(115deg,transparent_38%,#000)]" />
+        <div className="shell relative grid items-center gap-8 pb-[clamp(6rem,11vw,10rem)] pt-8 sm:pt-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
           <div>
-            <span className="about-eyebrow">ĐIỀU ĐƯA CHÚNG TÔI BẮT ĐẦU</span>
-            <h2 id="about-story-title">Đằng sau mỗi kỳ thi<br /><span>là một con người.</span></h2>
-          </div>
-          <div className="about-story-copy">
-            <p>
-              ICE English là tổ chức giáo dục được thành lập với mục tiêu giúp
-              các bạn thí sinh THPTQG có hành trang vững vàng về kiến thức và
-              tâm lý trước khi bước vào kỳ thi thật.
+            <h1 className="display-1 text-white">Để bạn bước vào phòng thi <span className="text-ice-gold">mà không run.</span></h1>
+            <p className="lead mt-6 max-w-xl text-white/85">
+              ICE English là tổ chức giáo dục được lập ra để giúp thí sinh THPT có hành trang vững vàng về kiến thức và
+              tâm lý trước kỳ thi thật, bắt đầu từ học sinh Bình Dương.
             </p>
-            <p>
-              Chúng tôi lựa chọn một triết lý giáo dục tập trung vào con người,
-              lấy học sinh làm trung tâm. Bởi mỗi bạn có một xuất phát điểm,
-              mục tiêu và cách tiến bộ riêng — điều quan trọng là có một hành
-              trình học tập rõ ràng và sự đồng hành phù hợp.
-            </p>
-            <div className="about-story-signature">
-              <span aria-hidden="true" />
-              <strong>Con người trước tiên.<br />Tiến bộ từng ngày.</strong>
-            </div>
           </div>
+          <WavingMascot className="mx-auto w-[min(78%,24rem)] lg:w-full" />
         </div>
+        <FoldEdge className="text-white" />
       </section>
 
-      <section aria-labelledby="about-values-title" className="about-values">
-        <div className="about-shell">
-          <div className="about-section-heading" data-page-reveal>
-            <span className="about-eyebrow">BA CHỮ CÁI · MỘT ĐỊNH HƯỚNG</span>
-            <h2 id="about-values-title">ICE là điều thúc đẩy<br /><span>chúng tôi tiến về phía trước.</span></h2>
-            <p>Ba giá trị trong tên gọi cũng là cách chúng tôi suy nghĩ, xây dựng và hoàn thiện trải nghiệm học tập mỗi ngày.</p>
-          </div>
-          <div className="about-values-grid">
-            {principles.map((principle) => (
-              <article className="about-value-card" data-page-reveal key={principle.letter}>
-                <span aria-hidden="true" className="about-value-letter">{principle.letter}</span>
-                <div className="about-value-copy">
-                  <span className="about-value-name">{principle.name}</span>
-                  <h3>{principle.meaning}</h3>
-                  <p>{principle.description}</p>
-                  <span className="about-value-detail">{principle.detail}</span>
+      <section aria-labelledby="values-title" className="bg-white py-14 sm:py-24" data-values>
+        <div className="shell">
+          <h2 className="display-2" data-reveal id="values-title">ICE là ba chữ này</h2>
+          <ol className="mt-9 grid gap-10 sm:mt-14 lg:grid-cols-3 lg:gap-14">
+            {VALUES.map((value) => (
+              <li className="grid grid-cols-[auto_1fr] items-start gap-x-5 lg:block" key={value.letter}>
+                <span className="block" data-value-letter><Bubble on="gold" size="clamp(4rem,9vw,7rem)"><strong>{value.letter}</strong></Bubble></span>
+                <div className="lg:mt-6">
+                  <p className="font-semibold text-ice-blue" lang="en">{value.name}</p>
+                  <h3 className="text-2xl font-extrabold">{value.title}</h3>
+                  <p className="mt-2 leading-relaxed">{value.text}</p>
                 </div>
-              </article>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      <section aria-labelledby="about-course-title" className="about-course">
-        <div className="about-shell about-course-layout" data-page-reveal>
-          <div>
-            <span className="about-eyebrow">HÀNH TRÌNH HỌC TẬP CÙNG ICE</span>
-            <h2 id="about-course-title">Từ triết lý<br /><span>đến từng trải nghiệm.</span></h2>
-            <p>
-              Hiện tại, ICE English đồng hành cùng học sinh qua ICE Masterclass:
-              kết nối bài giảng, luyện đề, phòng thi ảo và theo dõi tiến bộ trong
-              một hành trình ôn thi.
+      <section aria-labelledby="promise-title" className="py-16 sm:py-28">
+        <div className="shell grid gap-10 lg:grid-cols-2 lg:gap-20">
+          <div data-reveal>
+            <h2 className="display-2" id="promise-title">Mỗi bạn một điểm xuất phát</h2>
+            <p className="lead mt-5">
+              ICE lấy học sinh làm trung tâm. Bạn 4 điểm và bạn 8 điểm cần hai cách học khác nhau, nên việc đầu tiên khi
+              bạn tìm tới là hỏi điểm hiện tại và mục tiêu, chưa phải bán khóa học.
             </p>
-          </div>
-          <article className="about-course-card">
-            <div className="about-course-card-top"><span>KHÓA HỌC HIỆN CÓ</span><img alt="" src="/ice_english_emblem_vector.svg" /></div>
-            <h3>ICE<br />Masterclass<span>.</span></h3>
-            <p>Học kiến thức trọng tâm. Luyện tập có định hướng. Tự tin tiến đến ngày thi.</p>
-            <Link to="/khoa-hoc/ice-masterclass">Tìm hiểu ICE Masterclass <span aria-hidden="true"><ArrowIcon /></span></Link>
-          </article>
-        </div>
-      </section>
-
-      <section aria-labelledby="about-commitment-title" className="about-commitment mb-40">
-        <div className="about-shell about-commitment-layout" data-page-reveal>
-          <div>
-            <span className="about-kicker"><span aria-hidden="true" /> CAM KẾT CỦA ICE ENGLISH</span>
-            <h2 id="about-commitment-title">Trọn vẹn trong từng<br /><em>bước đồng hành.</em></h2>
-          </div>
-          <div className="about-commitment-copy">
-            <p>
-              ICE English cam kết mang đến trải nghiệm học tập trọn vẹn cho
-              học sinh: từ kiến thức, công cụ luyện tập đến việc nhìn lại tiến
-              bộ. Chúng tôi sẽ tiếp tục lắng nghe, cải tiến và đặt người học
-              ở trung tâm của mọi điều mình xây dựng.
+            <p className="lead mt-4">
+              ICE cam kết mang đến trải nghiệm học tập trọn vẹn: kiến thức, công cụ luyện tập, và luôn cho bạn nhìn lại
+              được tiến bộ của mình.
             </p>
-            <Link to="/#tu-van">Trao đổi cùng ICE English <span aria-hidden="true"><ArrowIcon /></span></Link>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button to={COURSE.path}>Xem {COURSE.name}</Button>
+              <Button to="/vinh-danh" variant="white">Kết quả học viên</Button>
+            </div>
           </div>
+          <address className="panel self-start p-6 not-italic sm:p-9" data-reveal="0.1">
+            <h2 className="text-2xl font-extrabold">Gặp ICE ở đâu?</h2>
+            <ul className="mt-5 grid gap-1">
+              {CONTACT.phones.map((phone) => (
+                <li key={phone.tel}><a className="inline-flex min-h-12 items-center gap-3 text-xl font-extrabold text-ice-navy hover:text-ice-blue" href={`tel:${phone.tel}`}><Icon className="text-ice-gold-700" name="phone" /> {phone.label}</a></li>
+              ))}
+              <li><a className="inline-flex min-h-12 items-center gap-3 font-semibold text-ice-navy hover:text-ice-blue" href={`mailto:${CONTACT.email}`}><Icon className="text-ice-gold-700" name="mail" /> {CONTACT.email}</a></li>
+              {CONTACT.address && <li className="flex min-h-12 items-center gap-3"><Icon className="text-ice-gold-700" name="pin" /> {CONTACT.address}</li>}
+            </ul>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Button href={CONTACT.facebook} rel="noreferrer" size="sm" target="_blank" variant="white">Facebook</Button>
+              <Button href={CONTACT.tiktok} rel="noreferrer" size="sm" target="_blank" variant="white">TikTok</Button>
+              {CONTACT.zalo && <Button href={CONTACT.zalo} rel="noreferrer" size="sm" target="_blank" variant="white">Zalo</Button>}
+              <Button size="sm" to="/#tu-van" variant="navy">Để ICE gọi lại</Button>
+            </div>
+          </address>
         </div>
       </section>
     </div>
-  );
+  )
 }

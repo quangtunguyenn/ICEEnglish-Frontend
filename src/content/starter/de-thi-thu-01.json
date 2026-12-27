@@ -1,0 +1,547 @@
+{
+  "exam": {
+    "title": "ICE thi thử số 01",
+    "duration_minutes": 50,
+    "shuffle_parts": false
+  },
+  "parts": [
+    {
+      "part_type": "CLOZE_TEST",
+      "part_name": "Điền từ: quảng cáo",
+      "recommended_time_seconds": 240,
+      "order_index": 1,
+      "passage_text": "# JOIN THE RIVERSIDE GREEN WEEKEND!\n\nAre you looking for a (1) ______ way to spend your weekend? The Riverside Youth Club is inviting students aged 15 to 18 to join our (2) ______. Volunteers will plant trees, paint old benches and learn how to turn kitchen waste (3) ______ natural fertiliser.\n\n- No experience is needed: every team is led by a guide (4) ______ by our club to show you what to do.\n- Lunch, gloves and tools are provided free of charge.\n- Everyone who completes both days will (5) ______ a certificate of participation.\n\nPlaces are limited, so please register online before Friday. If you have any questions, do not hesitate (6) ______ us at the club office.",
+      "translate": "# THAM GIA CUỐI TUẦN XANH RIVERSIDE!\n\nBạn đang tìm một cách ý nghĩa để trải qua cuối tuần? Câu lạc bộ Thanh niên Riverside mời các bạn học sinh từ 15 đến 18 tuổi tham gia dự án cộng đồng kéo dài hai ngày. Tình nguyện viên sẽ trồng cây, sơn lại ghế cũ và học cách biến rác nhà bếp thành phân bón tự nhiên.\n\n- Không cần kinh nghiệm: mỗi đội có một hướng dẫn viên do câu lạc bộ đào tạo để chỉ cho bạn việc cần làm.\n- Bữa trưa, găng tay và dụng cụ được cung cấp miễn phí.\n- Ai hoàn thành cả hai ngày sẽ nhận giấy chứng nhận tham gia.\n\nSố chỗ có hạn, vui lòng đăng ký trực tuyến trước thứ Sáu. Nếu có thắc mắc, đừng ngần ngại liên hệ văn phòng câu lạc bộ.",
+      "questions": [
+        {
+          "order_index": 1,
+          "content": "Choose the best option for blank (1).",
+          "options": {
+            "A": "meaning",
+            "B": "meaningful",
+            "C": "meaningfully",
+            "D": "meaningless"
+          },
+          "correct_option": "B",
+          "explanation": "Cần một tính từ đứng trước danh từ \"way\". \"Meaningful\" (có ý nghĩa) hợp nghĩa; \"meaningless\" là vô nghĩa, \"meaning\" là danh từ, \"meaningfully\" là trạng từ."
+        },
+        {
+          "order_index": 2,
+          "content": "Choose the best option for blank (2).",
+          "options": {
+            "A": "two-day community project",
+            "B": "community two-day project",
+            "C": "project two-day community",
+            "D": "two-day project community"
+          },
+          "correct_option": "A",
+          "explanation": "Trật tự cụm danh từ: từ ghép chỉ thời lượng (two-day) + danh từ bổ nghĩa (community) + danh từ chính (project)."
+        },
+        {
+          "order_index": 3,
+          "content": "Choose the best option for blank (3).",
+          "options": {
+            "A": "off",
+            "B": "up",
+            "C": "out",
+            "D": "into"
+          },
+          "correct_option": "D",
+          "explanation": "Cấu trúc: turn A into B = biến A thành B."
+        },
+        {
+          "order_index": 4,
+          "content": "Choose the best option for blank (4).",
+          "options": {
+            "A": "trained",
+            "B": "training",
+            "C": "who trained",
+            "D": "is trained"
+          },
+          "correct_option": "A",
+          "explanation": "Rút gọn mệnh đề quan hệ bị động: a guide who is trained by our club → a guide trained by our club. \"Training\" mang nghĩa chủ động, \"who trained\" thiếu \"is\", \"is trained\" làm câu có hai động từ chính."
+        },
+        {
+          "order_index": 5,
+          "content": "Choose the best option for blank (5).",
+          "options": {
+            "A": "reach",
+            "B": "perform",
+            "C": "receive",
+            "D": "deliver"
+          },
+          "correct_option": "C",
+          "explanation": "Receive a certificate = nhận giấy chứng nhận. Các động từ còn lại không kết hợp đúng nghĩa trong câu."
+        },
+        {
+          "order_index": 6,
+          "content": "Choose the best option for blank (6).",
+          "options": {
+            "A": "contacting",
+            "B": "to contact",
+            "C": "contact",
+            "D": "to contacting"
+          },
+          "correct_option": "B",
+          "explanation": "Cấu trúc: hesitate to do something. \"Do not hesitate to contact us\" = đừng ngần ngại liên hệ."
+        }
+      ]
+    },
+    {
+      "part_type": "CLOZE_TEST",
+      "part_name": "Điền từ: tờ rơi",
+      "recommended_time_seconds": 240,
+      "order_index": 2,
+      "passage_text": "# SLEEP BETTER, STUDY BETTER\n\nMany teenagers stay up late to revise, but going without sleep can do more harm than (7) ______. Here are some simple ways to get the rest you need.\n\n- Put your phone away: Screens keep your brain active. Try to switch (8) ______ all devices at least thirty minutes before bedtime.\n- Keep a routine: Go to bed and wake up at the same time every day, (9) ______ at weekends.\n- Watch what you drink: Coffee and energy drinks contain a large (10) ______ of caffeine, which stays in your body for hours.\n- Create a calm space: A dark, quiet room makes it easier to (11) ______ asleep.\n\nIf you still feel exhausted after following these tips, talk to a doctor or a school nurse. (12) ______ help early can prevent more serious health problems later.",
+      "translate": "# NGỦ NGON HƠN, HỌC TỐT HƠN\n\nNhiều bạn tuổi teen thức khuya ôn bài, nhưng thiếu ngủ có thể gây hại nhiều hơn là có lợi. Dưới đây là vài cách đơn giản để bạn được nghỉ ngơi đủ.\n\n- Cất điện thoại đi: Màn hình khiến não bạn luôn hoạt động. Hãy tắt mọi thiết bị ít nhất ba mươi phút trước giờ ngủ.\n- Giữ thói quen: Đi ngủ và thức dậy cùng một giờ mỗi ngày, kể cả cuối tuần.\n- Để ý thức uống: Cà phê và nước tăng lực chứa một lượng lớn caffeine, chất này ở lại trong cơ thể nhiều giờ.\n- Tạo không gian yên tĩnh: Phòng tối và yên tĩnh giúp dễ ngủ hơn.\n\nNếu vẫn thấy kiệt sức sau khi làm theo, hãy nói chuyện với bác sĩ hoặc nhân viên y tế trường. Tìm sự giúp đỡ sớm có thể ngăn những vấn đề sức khỏe nghiêm trọng hơn về sau.",
+      "questions": [
+        {
+          "order_index": 7,
+          "content": "Choose the best option for blank (7).",
+          "options": {
+            "A": "well",
+            "B": "better",
+            "C": "good",
+            "D": "goodness"
+          },
+          "correct_option": "C",
+          "explanation": "Thành ngữ: do more harm than good = hại nhiều hơn lợi."
+        },
+        {
+          "order_index": 8,
+          "content": "Choose the best option for blank (8).",
+          "options": {
+            "A": "on",
+            "B": "over",
+            "C": "in",
+            "D": "off"
+          },
+          "correct_option": "D",
+          "explanation": "Switch off = tắt (thiết bị). Ngữ cảnh là nghỉ dùng màn hình trước khi ngủ."
+        },
+        {
+          "order_index": 9,
+          "content": "Choose the best option for blank (9).",
+          "options": {
+            "A": "even",
+            "B": "only",
+            "C": "ever",
+            "D": "too"
+          },
+          "correct_option": "A",
+          "explanation": "\"Even at weekends\" = kể cả cuối tuần, nhấn mạnh rằng thói quen được giữ mỗi ngày."
+        },
+        {
+          "order_index": 10,
+          "content": "Choose the best option for blank (10).",
+          "options": {
+            "A": "number",
+            "B": "amount",
+            "C": "crowd",
+            "D": "pair"
+          },
+          "correct_option": "B",
+          "explanation": "\"Caffeine\" không đếm được nên dùng \"a large amount of\". \"A number of\" đi với danh từ đếm được số nhiều."
+        },
+        {
+          "order_index": 11,
+          "content": "Choose the best option for blank (11).",
+          "options": {
+            "A": "fall",
+            "B": "put",
+            "C": "make",
+            "D": "take"
+          },
+          "correct_option": "A",
+          "explanation": "Fall asleep = chìm vào giấc ngủ."
+        },
+        {
+          "order_index": 12,
+          "content": "Choose the best option for blank (12).",
+          "options": {
+            "A": "Seek",
+            "B": "Sought",
+            "C": "Being sought",
+            "D": "Seeking"
+          },
+          "correct_option": "D",
+          "explanation": "Cần danh động từ làm chủ ngữ của \"can prevent\": Seeking help early = việc tìm giúp đỡ sớm."
+        }
+      ]
+    },
+    {
+      "part_type": "ARRANGEMENT",
+      "part_name": "Sắp xếp câu",
+      "recommended_time_seconds": 300,
+      "order_index": 3,
+      "questions": [
+        {
+          "order_index": 13,
+          "content": "Choose the best arrangement to make a meaningful exchange.\na. Nam: That's great! How did you manage to do that?\nb. Linh: I've just got 9 points in the English mock test.\nc. Linh: I practised with past papers every weekend.",
+          "options": {
+            "A": "c – a – b",
+            "B": "b – a – c",
+            "C": "a – b – c",
+            "D": "b – c – a"
+          },
+          "correct_option": "B",
+          "explanation": "Linh báo tin (b), Nam khen và hỏi cách làm (a), Linh trả lời (c)."
+        },
+        {
+          "order_index": 14,
+          "content": "Choose the best arrangement to make a meaningful exchange.\na. Mai: Have you visited either of them yet?\nb. Tuan: I'm still deciding between two schools in Ho Chi Minh City.\nc. Mai: Good idea. Seeing the campus will help you make up your mind.\nd. Mai: Which university are you going to apply to?\ne. Tuan: Only one. I'm going to see the other next Saturday.",
+          "options": {
+            "A": "d – a – b – e – c",
+            "B": "a – e – d – b – c",
+            "C": "d – b – a – e – c",
+            "D": "d – b – c – a – e"
+          },
+          "correct_option": "C",
+          "explanation": "Mở đầu bằng câu hỏi về trường (d), Tuấn trả lời còn phân vân giữa hai trường (b), \"either of them\" nối tiếp hai trường đó (a), rồi trả lời (e) và nhận xét (c)."
+        },
+        {
+          "order_index": 15,
+          "content": "Choose the best arrangement to make a complete letter.\nHi Ben,\na. Thank you so much for sending me the book about coral reefs.\nb. I especially enjoyed the chapter on how divers grow new coral.\nc. It arrived yesterday, and I have already read half of it.\nd. Perhaps we could visit the marine museum together when you come in July.\ne. My science teacher was so interested that she asked to borrow it next week.\nWrite back soon,\nLan",
+          "options": {
+            "A": "a – c – b – e – d",
+            "B": "a – b – e – c – d",
+            "C": "c – a – b – d – e",
+            "D": "a – e – d – c – b"
+          },
+          "correct_option": "A",
+          "explanation": "Lời cảm ơn (a), \"It\" chỉ cuốn sách vừa nhắc (c), chi tiết thích nhất (b), phản ứng của cô giáo (e), rồi lời rủ cuối thư (d)."
+        },
+        {
+          "order_index": 16,
+          "content": "Choose the best arrangement to make a complete paragraph.\na. At first, I could only make instant noodles and fried eggs.\nb. Learning to cook has changed the way I spend my evenings.\nc. These days, my parents even let me prepare dinner for the whole family twice a week.\nd. Then my grandmother started teaching me one simple recipe every Sunday.\ne. After a few months of these lessons, I felt confident enough to try new dishes on my own.",
+          "options": {
+            "A": "a – b – d – c – e",
+            "B": "b – d – a – e – c",
+            "C": "b – a – e – d – c",
+            "D": "b – a – d – e – c"
+          },
+          "correct_option": "D",
+          "explanation": "Câu chủ đề (b), rồi theo trình tự thời gian: At first (a), Then (d), After a few months (e), These days (c)."
+        },
+        {
+          "order_index": 17,
+          "content": "Choose the best arrangement to make a complete paragraph.\na. As a result, the number of young visitors has doubled since last year.\nb. The public library in my town used to be almost empty in the afternoons.\nc. It also began to stay open until nine in the evening during the exam season.\nd. In short, a few small changes have brought the place back to life.\ne. To attract more teenagers, the library set up a quiet study area with free Wi-Fi.",
+          "options": {
+            "A": "b – c – e – a – d",
+            "B": "e – c – b – a – d",
+            "C": "b – e – c – a – d",
+            "D": "b – a – e – c – d"
+          },
+          "correct_option": "C",
+          "explanation": "Bối cảnh (b), giải pháp thứ nhất (e), giải pháp thứ hai với \"also\" (c), kết quả (a), kết luận \"In short\" (d)."
+        }
+      ]
+    },
+    {
+      "part_type": "FILLIN_CLOZE",
+      "part_name": "Điền câu và mệnh đề",
+      "recommended_time_seconds": 300,
+      "order_index": 4,
+      "passage_text": "# URBAN FARMING IN SMALL SPACES\n\nIn many crowded cities, people are discovering that they do not need a large piece of land to grow food. Balconies, rooftops and even empty car parks (18) ______. The idea is simple: use any space that gets enough sunlight to produce vegetables close to the people who eat them.\n\nUrban farming brings several benefits. Fresh produce does not have to travel hundreds of kilometres, (19) ______. Urban farming also gives neighbours a reason to meet and work together. In some districts, residents (20) ______ now share tools, seeds and advice every weekend.\n\nThere are, however, some difficulties. Water can be expensive, and not every roof is strong enough to carry heavy soil. (21) ______, experts recommend starting with light containers and plants that need little care, such as herbs and lettuce.\n\nUrban farms will probably never replace traditional agriculture. (22) ______. When children see how long it takes for a tomato to ripen, they begin to think twice before throwing food away.",
+      "translate": "# TRỒNG TRỌT TRONG KHÔNG GIAN NHỎ Ở THÀNH PHỐ\n\nỞ nhiều thành phố đông đúc, người dân nhận ra rằng không cần một mảnh đất lớn mới trồng được thực phẩm. Ban công, sân thượng và cả bãi đỗ xe bỏ trống đã được biến thành những khu vườn nhỏ. Ý tưởng rất đơn giản: tận dụng mọi nơi đủ nắng để trồng rau gần người ăn.\n\nNông nghiệp đô thị mang lại nhiều lợi ích. Thực phẩm tươi không phải đi hàng trăm ki-lô-mét, điều này giảm cả chi phí vận chuyển lẫn ô nhiễm. Trồng trọt ở thành phố cũng cho hàng xóm một lý do để gặp gỡ và cùng làm việc. Ở vài khu phố, những cư dân trước đây hầu như chưa từng nói chuyện với nhau giờ chia sẻ dụng cụ, hạt giống và kinh nghiệm mỗi cuối tuần.\n\nTuy vậy vẫn có khó khăn. Nước có thể đắt, và không phải mái nhà nào cũng đủ chắc để chịu lớp đất nặng. Để giải quyết những vấn đề này, các chuyên gia khuyên nên bắt đầu với chậu nhẹ và loại cây ít cần chăm sóc như rau thơm và xà lách.\n\nVườn đô thị có lẽ sẽ không bao giờ thay thế nông nghiệp truyền thống. Tuy nhiên, chúng có thể dạy người thành phố biết quý thực phẩm hơn. Khi trẻ em thấy một quả cà chua mất bao lâu để chín, các em bắt đầu nghĩ kỹ trước khi bỏ phí đồ ăn.",
+      "questions": [
+        {
+          "order_index": 18,
+          "content": "Choose the best option for blank (18).",
+          "options": {
+            "A": "have been turned into small gardens",
+            "B": "which have been turned into small gardens",
+            "C": "having been turned into small gardens",
+            "D": "turning into small gardens"
+          },
+          "correct_option": "A",
+          "explanation": "Câu đã có chủ ngữ nhưng chưa có động từ chính, nên cần động từ chia thì: have been turned (hiện tại hoàn thành, bị động)."
+        },
+        {
+          "order_index": 19,
+          "content": "Choose the best option for blank (19).",
+          "options": {
+            "A": "that reduces both transport costs and pollution",
+            "B": "reduces both transport costs and pollution",
+            "C": "which reduces both transport costs and pollution",
+            "D": "it reduces both transport costs and pollution"
+          },
+          "correct_option": "C",
+          "explanation": "Mệnh đề quan hệ \"which\" sau dấu phẩy thay cho cả mệnh đề trước. \"That\" không dùng sau dấu phẩy; thêm \"it\" sẽ nối hai câu bằng dấu phẩy là sai."
+        },
+        {
+          "order_index": 20,
+          "content": "Choose the best option for blank (20).",
+          "options": {
+            "A": "had barely spoken to one another",
+            "B": "who had barely spoken to one another",
+            "C": "whose barely spoken to one another",
+            "D": "they had barely spoken to one another"
+          },
+          "correct_option": "B",
+          "explanation": "Động từ chính là \"share\", nên chỗ trống cần mệnh đề quan hệ bổ nghĩa cho \"residents\": who + V."
+        },
+        {
+          "order_index": 21,
+          "content": "Choose the best option for blank (21).",
+          "options": {
+            "A": "These problems were dealt with",
+            "B": "That these problems are dealt with",
+            "C": "Having dealt with by these problems",
+            "D": "To deal with these problems"
+          },
+          "correct_option": "D",
+          "explanation": "Cụm \"to + V\" chỉ mục đích, chủ ngữ ngầm là \"experts\": để giải quyết những vấn đề này."
+        },
+        {
+          "order_index": 22,
+          "content": "Choose the best option for blank (22).",
+          "options": {
+            "A": "Nevertheless, they can teach city people to value food more",
+            "B": "Therefore, they should be closed before they become too popular",
+            "C": "For example, farmers in the countryside grow rice in large fields",
+            "D": "In addition, traditional agriculture has already disappeared"
+          },
+          "correct_option": "A",
+          "explanation": "Câu trước nêu giới hạn, câu sau nói trẻ em biết quý đồ ăn, nên cần một ý tương phản nêu giá trị giáo dục: Nevertheless, they can teach..."
+        }
+      ]
+    },
+    {
+      "part_type": "READING_8",
+      "part_name": "Đọc hiểu 8 câu",
+      "recommended_time_seconds": 600,
+      "order_index": 5,
+      "passage_text": "# REPAIR CAFÉS\n\n[1] When a toaster stops working, most people simply throw it away and buy a new one. In 2009, Martine Postma, a journalist from the Netherlands, decided to challenge this habit. She organised an event in Amsterdam where volunteers helped visitors mend their broken belongings free of charge. She called it a Repair Café, and the idea soon spread to other countries.\n\n[2] A typical Repair Café opens once a month in a library, a school or a community centre. Visitors bring lamps, clothes, bicycles or toys and sit down with a volunteer who knows how to fix them. They are not expected to hand over the item and leave. Instead, they watch, ask questions and often do part of the work themselves. While they wait for their turn, they can enjoy a cup of coffee and chat with others.\n\n[3] The benefits go beyond saving money. Every object that is repaired is one that does not end up in a landfill, and fewer new products have to be made. Older volunteers, whose practical skills are rarely valued in a throwaway society, have a chance to pass them on. Many visitors also say that they feel less lonely because the cafés bring together people who would not normally meet.\n\n[4] Not everything can be saved, of course. Some modern devices are glued together or need parts that are no longer sold. For this reason, many supporters of the movement are asking governments to make companies design products that last longer and are easier to repair. Several countries have already passed such laws, and campaigners hope that others will follow.",
+      "translate": "# QUÁN CÀ PHÊ SỬA CHỮA\n\n[1] Khi máy nướng bánh mì hỏng, hầu hết mọi người chỉ vứt đi và mua cái mới. Năm 2009, Martine Postma, một nhà báo người Hà Lan, quyết định thách thức thói quen này. Bà tổ chức một sự kiện ở Amsterdam, nơi tình nguyện viên giúp khách sửa đồ hỏng miễn phí. Bà gọi đó là Repair Café, và ý tưởng nhanh chóng lan sang các nước khác.\n\n[2] Một Repair Café điển hình mở mỗi tháng một lần tại thư viện, trường học hoặc nhà văn hóa. Khách mang đèn, quần áo, xe đạp hoặc đồ chơi tới và ngồi cùng một tình nguyện viên biết cách sửa chúng. Họ không phải đưa món đồ rồi ra về. Thay vào đó, họ quan sát, đặt câu hỏi và thường tự làm một phần. Trong lúc chờ tới lượt, họ có thể uống cà phê và trò chuyện với người khác.\n\n[3] Lợi ích không chỉ là tiết kiệm tiền. Mỗi món đồ được sửa là một món không bị đưa ra bãi rác, và ít sản phẩm mới phải sản xuất hơn. Những tình nguyện viên lớn tuổi, với kỹ năng thực tế hiếm khi được coi trọng trong xã hội dùng rồi vứt, có cơ hội truyền lại kỹ năng ấy. Nhiều khách cũng nói họ bớt cô đơn vì các quán này kết nối những người bình thường sẽ không gặp nhau.\n\n[4] Tất nhiên không phải thứ gì cũng cứu được. Một số thiết bị hiện đại được dán liền hoặc cần linh kiện không còn bán. Vì vậy, nhiều người ủng hộ phong trào đề nghị chính phủ buộc các công ty thiết kế sản phẩm bền hơn và dễ sửa hơn. Một số nước đã thông qua luật như thế, và các nhà vận động hy vọng nước khác sẽ làm theo.",
+      "questions": [
+        {
+          "order_index": 23,
+          "content": "Which of the following is NOT mentioned as a place where a Repair Café may be held?",
+          "options": {
+            "A": "a library",
+            "B": "a school",
+            "C": "a supermarket",
+            "D": "a community centre"
+          },
+          "correct_option": "C",
+          "explanation": "Đoạn 2 nhắc thư viện, trường học và nhà văn hóa; không nhắc siêu thị."
+        },
+        {
+          "order_index": 24,
+          "content": "The word \"mend\" in paragraph 1 is OPPOSITE in meaning to ______.",
+          "options": {
+            "A": "damage",
+            "B": "repair",
+            "C": "borrow",
+            "D": "clean"
+          },
+          "correct_option": "A",
+          "explanation": "Mend = sửa chữa. Trái nghĩa là damage = làm hỏng."
+        },
+        {
+          "order_index": 25,
+          "content": "The word \"them\" in paragraph 2 refers to ______.",
+          "options": {
+            "A": "the volunteers",
+            "B": "the visitors",
+            "C": "the questions",
+            "D": "the items brought by visitors"
+          },
+          "correct_option": "D",
+          "explanation": "\"Who knows how to fix them\": them là đèn, quần áo, xe đạp, đồ chơi mà khách mang tới."
+        },
+        {
+          "order_index": 26,
+          "content": "The word \"valued\" in paragraph 3 is CLOSEST in meaning to ______.",
+          "options": {
+            "A": "priced",
+            "B": "appreciated",
+            "C": "taught",
+            "D": "hidden"
+          },
+          "correct_option": "B",
+          "explanation": "Valued ở đây nghĩa là được coi trọng, gần nghĩa với appreciated."
+        },
+        {
+          "order_index": 27,
+          "content": "Which of the following best paraphrases the sentence \"They are not expected to hand over the item and leave\" in paragraph 2?",
+          "options": {
+            "A": "Visitors must leave the item behind until it is fixed.",
+            "B": "Visitors are not allowed to bring more than one item.",
+            "C": "Visitors are supposed to stay and take part in the repair.",
+            "D": "Visitors should not expect the repair to be free."
+          },
+          "correct_option": "C",
+          "explanation": "Không phải đưa đồ rồi ra về, nghĩa là khách ở lại và cùng tham gia sửa. Câu sau (\"Instead, they watch...\") xác nhận ý này."
+        },
+        {
+          "order_index": 28,
+          "content": "Which of the following is TRUE according to the passage?",
+          "options": {
+            "A": "The first Repair Café took place in a school.",
+            "B": "All modern devices can be fixed with the right tools.",
+            "C": "A Repair Café usually opens every day.",
+            "D": "Repair Cafés may help visitors feel less isolated."
+          },
+          "correct_option": "D",
+          "explanation": "Đoạn 3: \"they feel less lonely\". Các ý còn lại không được nêu hoặc trái với bài."
+        },
+        {
+          "order_index": 29,
+          "content": "In which paragraph does the writer mention a demand for changes in the way products are designed?",
+          "options": {
+            "A": "Paragraph 1",
+            "B": "Paragraph 4",
+            "C": "Paragraph 2",
+            "D": "Paragraph 3"
+          },
+          "correct_option": "B",
+          "explanation": "Đoạn 4: đề nghị buộc công ty thiết kế sản phẩm bền hơn và dễ sửa hơn."
+        },
+        {
+          "order_index": 30,
+          "content": "In which paragraph does the writer describe how an event usually takes place?",
+          "options": {
+            "A": "Paragraph 2",
+            "B": "Paragraph 1",
+            "C": "Paragraph 3",
+            "D": "Paragraph 4"
+          },
+          "correct_option": "A",
+          "explanation": "Đoạn 2 mô tả một buổi Repair Café điển hình."
+        }
+      ]
+    },
+    {
+      "part_type": "READING_10",
+      "part_name": "Đọc hiểu 10 câu",
+      "recommended_time_seconds": 900,
+      "order_index": 6,
+      "passage_text": "# WHY WE FORGET, AND WHAT TO DO ABOUT IT\n\n[1] Most students know the feeling: you read a chapter three times, close the book with confidence, and find the next morning that almost nothing has stayed in your head. [I] According to psychologists, the problem is usually not a poor memory but a poor method. Reading something again and again makes it look familiar, and we easily mistake this familiarity for real knowledge. [II]\n\n[2] The study of forgetting began in the 1880s, when the German psychologist Hermann Ebbinghaus tested his own memory with lists of meaningless syllables. [III] He found that he forgot most of a list within a day, but that each review slowed the process down. His results suggested that several short sessions spread over time are more effective than one long session. Researchers now call this the spacing effect. [IV]\n\n[3] A second discovery is just as useful. When people try to recall information without looking at their notes, they strengthen the memory itself. In one well-known experiment, students who read a text once and then tested themselves several times remembered more a week later than students who had simply read the text again and again, even though the second group had felt more certain of success. In other words, a test is not only a way to measure learning; it is also a way to learn.\n\n[4] Why, then, do so few learners use these techniques? One reason is that they feel uncomfortable. Struggling to remember an answer seems like failure, while rereading a page feels smooth and pleasant. Yet it is exactly this effort that makes the memory last. Psychologists describe it as a \"desirable difficulty\".\n\n[5] The lesson for anyone preparing for an important exam is encouraging. You do not need to study for longer; you need to study differently. Close the book, write down what you remember, check it, and come back to it a few days later. It may be less comfortable than highlighting every line, but the results will speak for themselves.",
+      "translate": "# VÌ SAO TA QUÊN, VÀ NÊN LÀM GÌ\n\n[1] Hầu hết học sinh đều biết cảm giác này: đọc một chương ba lần, gấp sách đầy tự tin, rồi sáng hôm sau thấy gần như không còn gì trong đầu. Theo các nhà tâm lý học, vấn đề thường không phải trí nhớ kém mà là phương pháp kém. Đọc đi đọc lại khiến nội dung trông quen thuộc, và ta dễ nhầm sự quen thuộc ấy với hiểu biết thật.\n\n[2] Việc nghiên cứu sự quên bắt đầu vào thập niên 1880, khi nhà tâm lý học người Đức Hermann Ebbinghaus tự kiểm tra trí nhớ của mình bằng những danh sách âm tiết vô nghĩa. Ông nhận thấy mình quên phần lớn danh sách trong vòng một ngày, nhưng mỗi lần ôn lại làm quá trình ấy chậm đi. Kết quả gợi ý rằng nhiều buổi ngắn trải đều theo thời gian hiệu quả hơn một buổi dài. Ngày nay các nhà nghiên cứu gọi đó là hiệu ứng giãn cách.\n\n[3] Phát hiện thứ hai cũng hữu ích không kém. Khi cố nhớ lại thông tin mà không nhìn ghi chép, người ta củng cố chính ký ức đó. Trong một thí nghiệm nổi tiếng, những sinh viên đọc bài một lần rồi tự kiểm tra nhiều lần nhớ được nhiều hơn sau một tuần so với những người chỉ đọc đi đọc lại, dù nhóm thứ hai cảm thấy chắc chắn hơn về kết quả của mình. Nói cách khác, bài kiểm tra không chỉ để đo việc học; nó cũng là một cách học.\n\n[4] Vậy tại sao ít người học dùng những kỹ thuật này? Một lý do là chúng gây khó chịu. Vật lộn để nhớ ra đáp án có vẻ như thất bại, còn đọc lại một trang thì trơn tru và dễ chịu. Nhưng chính sự cố gắng đó khiến ký ức bền lâu. Các nhà tâm lý học gọi đó là \"khó khăn đáng có\".\n\n[5] Bài học cho ai đang chuẩn bị một kỳ thi quan trọng rất đáng khích lệ. Bạn không cần học lâu hơn; bạn cần học khác đi. Gấp sách lại, viết ra những gì mình nhớ, kiểm tra, rồi vài ngày sau quay lại. Cách này có thể kém dễ chịu hơn việc tô màu từng dòng, nhưng kết quả sẽ tự lên tiếng.",
+      "questions": [
+        {
+          "order_index": 31,
+          "content": "Where in the passage does the following sentence best fit? \"Yet recognising a page is not the same as being able to explain it.\"",
+          "options": {
+            "A": "[I]",
+            "B": "[II]",
+            "C": "[III]",
+            "D": "[IV]"
+          },
+          "correct_option": "B",
+          "explanation": "Câu này nối tiếp ý nhầm sự quen thuộc với hiểu biết thật ở cuối đoạn 1, nên đặt ở [II]."
+        },
+        {
+          "order_index": 32,
+          "content": "The word \"recall\" in paragraph 3 could be best replaced by ______.",
+          "options": {
+            "A": "remember",
+            "B": "repeat",
+            "C": "record",
+            "D": "remove"
+          },
+          "correct_option": "A",
+          "explanation": "Recall = nhớ lại, đồng nghĩa với remember."
+        },
+        {
+          "order_index": 33,
+          "content": "The word \"it\" in the last sentence of paragraph 4 refers to ______.",
+          "options": {
+            "A": "the feeling of failure",
+            "B": "the page",
+            "C": "the exam",
+            "D": "the effort to remember"
+          },
+          "correct_option": "D",
+          "explanation": "\"Yet it is exactly this effort that makes the memory last. Psychologists describe it as...\": it là sự cố gắng để nhớ lại."
+        },
+        {
+          "order_index": 34,
+          "content": "According to paragraph 2, Ebbinghaus found that ______.",
+          "options": {
+            "A": "one long session was the best way to learn",
+            "B": "meaningless syllables were easy to remember",
+            "C": "reviewing a list made him forget it more slowly",
+            "D": "other people had better memories than he did"
+          },
+          "correct_option": "C",
+          "explanation": "Đoạn 2: \"each review slowed the process down\", tức là mỗi lần ôn làm việc quên chậm lại."
+        },
+        {
+          "order_index": 35,
+          "content": "Which of the following best summarises paragraph 3?",
+          "options": {
+            "A": "Testing yourself helps you learn, not only check what you know.",
+            "B": "Reading a text many times makes students feel less certain.",
+            "C": "Tests are the only reliable way to measure learning.",
+            "D": "Reading a text once is enough to remember it for a week."
+          },
+          "correct_option": "A",
+          "explanation": "Ý chính đoạn 3 nằm ở câu cuối: bài kiểm tra cũng là một cách học."
+        },
+        {
+          "order_index": 36,
+          "content": "Which of the following best paraphrases \"You do not need to study for longer; you need to study differently\" in paragraph 5?",
+          "options": {
+            "A": "Studying for longer always leads to different results.",
+            "B": "You should study different subjects instead of one.",
+            "C": "Changing how you study matters more than adding hours.",
+            "D": "The longer you study, the less you need to change."
+          },
+          "correct_option": "C",
+          "explanation": "Câu gốc nhấn mạnh thay đổi cách học, không phải tăng thời gian."
+        },
+        {
+          "order_index": 37,
+          "content": "According to paragraph 4, many learners avoid these techniques because the techniques ______.",
+          "options": {
+            "A": "cost too much money",
+            "B": "were proved to be wrong",
+            "C": "only work for children",
+            "D": "do not feel comfortable"
+          },
+          "correct_option": "D",
+          "explanation": "Đoạn 4: \"One reason is that they feel uncomfortable\"."
+        },
+        {
+          "order_index": 38,
+          "content": "Which of the following is TRUE according to the passage?",
+          "options": {
+            "A": "Ebbinghaus tested the memory of a large group of students.",
+            "B": "Students who only reread a text were too confident about how much they would remember.",
+            "C": "The spacing effect means studying in one long session.",
+            "D": "Psychologists believe most students have a poor memory."
+          },
+          "correct_option": "B",
+          "explanation": "Đoạn 3: nhóm chỉ đọc lại thấy chắc chắn hơn nhưng nhớ ít hơn, tức là quá tự tin."
+        },
+        {
+          "order_index": 39,
+          "content": "Which of the following can be inferred from the passage?",
+          "options": {
+            "A": "Highlighting every line may give learners a false sense of progress.",
+            "B": "Testing yourself is useful only on the day before an exam.",
+            "C": "People with a poor memory cannot improve their results.",
+            "D": "Rereading is the most difficult way to study."
+          },
+          "correct_option": "A",
+          "explanation": "Tô màu và đọc lại tạo cảm giác quen thuộc, dễ chịu, nhưng bài cho thấy điều đó không đồng nghĩa với nhớ thật."
+        },
+        {
+          "order_index": 40,
+          "content": "Which of the following best summarises the passage?",
+          "options": {
+            "A": "Rereading a chapter three times is the most effective way to prepare for an exam.",
+            "B": "Ebbinghaus proved that students should avoid tests because they cause stress.",
+            "C": "Spacing out reviews and testing yourself are less comfortable than rereading, but they make learning last longer.",
+            "D": "Memory problems are mainly caused by a lack of time, so students should study longer."
+          },
+          "correct_option": "C",
+          "explanation": "Bài nêu hai phương pháp (giãn cách và tự kiểm tra), lý do ít người dùng, và kết luận rằng chúng hiệu quả hơn."
+        }
+      ]
+    }
+  ]
+}

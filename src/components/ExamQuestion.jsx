@@ -1,4 +1,6 @@
+import { Icon } from './Icon'
 import { HighlightableContent } from './PassageViewer'
+import { Bubble } from './ui'
 import { formatInlineText, questionToHtml } from '../utils/textFormatting'
 
 const options = ['A', 'B', 'C', 'D']
@@ -15,49 +17,51 @@ export function ExamQuestion({
   allowHighlight = true,
   disabled = false,
 }) {
+  const number = question.displayNumber ?? question.orderIndex
   return (
-    <article className="border-b border-slate-200 px-5 py-5 last:border-0" ref={questionRef}>
-      <div className="flex items-start justify-between gap-3">
+    <article className="border-b border-ice-line px-4 py-6 last:border-0 sm:px-8" ref={questionRef}>
+      <div className="flex items-start gap-3">
         <HighlightableContent
           allowHighlight={allowHighlight}
-          className="min-w-0 text-[14px] font-semibold leading-6 text-slate-800"
-          content={questionToHtml(question.displayNumber ?? question.orderIndex, question.content)}
+          className="min-w-0 flex-1 px-1 pt-1.5 font-paper text-[1.12rem] font-bold leading-relaxed text-[#17171c]"
+          content={questionToHtml(number, question.content)}
           onContentChange={(content) => onContentChange(content, 'stem')}
           savedContent={highlightedContent?.stem}
         />
         <button
-          aria-label={`Đánh dấu câu ${question.displayNumber ?? question.orderIndex}`}
-          className={`shrink-0 text-xl ${marked ? 'text-orange-500' : 'text-slate-400 hover:text-slate-700'}`}
-          onClick={() => onToggleMark(question.id)}
+          aria-label={`Đánh dấu câu ${number}`}
+          aria-pressed={Boolean(marked)}
+          className={`grid size-11 shrink-0 place-items-center rounded-full transition-colors ${marked ? 'bg-ice-gold text-ice-navy' : 'text-ice-muted hover:bg-ice-sky'}`}
           disabled={disabled}
+          onClick={() => onToggleMark(question.id)}
+          title={marked ? 'Bỏ đánh dấu' : 'Đánh dấu để xem lại sau'}
           type="button"
         >
-          ⚑
+          <Icon name="flag" />
         </button>
       </div>
-      <div className="mt-3 grid gap-2">
+      <div className="mt-2 grid gap-1">
         {options.map((option) => (
           <label
-            className={`flex items-start gap-2 rounded-md px-1 py-1 text-[13px] transition ${disabled ? 'cursor-not-allowed' : 'cursor-pointer'} ${
-              answer === option
-                ? 'font-semibold text-blue-800'
-                : 'text-slate-600 hover:bg-slate-50'
+            className={`flex items-start gap-3.5 rounded-xl px-1 py-2 transition-colors has-focus-visible:outline-3 has-focus-visible:outline-ice-blue sm:px-2 ${disabled ? 'cursor-not-allowed' : 'cursor-pointer'} ${
+              answer === option ? 'bg-ice-gold-100' : disabled ? '' : 'hover:bg-ice-mist'
             }`}
             key={option}
           >
             <input
               checked={answer === option}
               disabled={disabled}
-              className="mt-0.5 h-3.5 w-3.5 accent-blue-700"
+              className="sr-only"
               name={question.id}
               onChange={() => onAnswer(question.id, option)}
               type="radio"
               value={option}
             />
+            <Bubble on={answer === option ? 'navy' : undefined} size="2.1rem">{option}</Bubble>
             <HighlightableContent
               allowHighlight={allowHighlight}
-              className="min-w-0 text-[14px]"
-              content={`<p><strong>${option}.</strong> ${formatInlineText(question[`opt${option}`])}</p>`}
+              className="min-w-0 pt-0.5 font-paper text-[1.12rem] leading-relaxed text-[#17171c]"
+              content={`<p>${formatInlineText(question[`opt${option}`])}</p>`}
               onContentChange={(content) => onContentChange(content, option)}
               savedContent={highlightedContent?.[option]}
             />

@@ -1,0 +1,60 @@
+{
+  "video": {
+    "type": "practice",
+    "title": "Rút gọn mệnh đề quan hệ",
+    "position": "1"
+  },
+  "homework": {
+    "exam": { "title": "Bài tập: Rút gọn mệnh đề quan hệ" },
+    "questions": [
+      {
+        "orderIndex": 1,
+        "content": "Students _______ near the school can walk to class in ten minutes.",
+        "optA": "live", "optB": "living", "optC": "lived", "optD": "to live",
+        "correctOpt": "B",
+        "explanation": "Mệnh đề đầy đủ: Students who live near the school. Động từ ở thể chủ động nên rút gọn thành V-ing: living."
+      },
+      {
+        "orderIndex": 2,
+        "content": "The poster _______ by class 12A5 won first prize in the green school contest.",
+        "optA": "designing", "optB": "designs", "optC": "designed", "optD": "to design",
+        "correctOpt": "C",
+        "explanation": "Mệnh đề đầy đủ: The poster which was designed by class 12A5. Động từ ở thể bị động nên rút gọn thành quá khứ phân từ: designed."
+      },
+      {
+        "orderIndex": 3,
+        "content": "She was the first student _______ her answer sheet.",
+        "optA": "handing in", "optB": "handed in", "optC": "hands in", "optD": "to hand in",
+        "correctOpt": "D",
+        "explanation": "Sau the first, the last, the only, the second... ta rút gọn mệnh đề quan hệ bằng to V: to hand in."
+      },
+      {
+        "orderIndex": 4,
+        "content": "Anyone _______ to join the English club should sign up before Friday.",
+        "optA": "wishing", "optB": "wished", "optC": "wishes", "optD": "is wishing",
+        "correctOpt": "A",
+        "explanation": "Mệnh đề đầy đủ: Anyone who wishes to join. Chủ động nên rút gọn thành wishing. Động từ chính của câu là should sign up."
+      },
+      {
+        "orderIndex": 5,
+        "content": "The books _______ on the top shelf are for grade 12 students only.",
+        "optA": "keeping", "optB": "kept", "optC": "are kept", "optD": "to keeping",
+        "correctOpt": "B",
+        "explanation": "Mệnh đề đầy đủ: The books which are kept on the top shelf. Bị động nên rút gọn thành kept. Động từ chính của câu là are."
+      },
+      {
+        "orderIndex": 6,
+        "content": "Passengers _______ at Suoi Tien station can change to a bus to Binh Duong.",
+        "optA": "arrive", "optB": "arrived", "optC": "arriving", "optD": "to arrive",
+        "correctOpt": "C",
+        "explanation": "Mệnh đề đầy đủ: Passengers who arrive at Suoi Tien station. Chủ động nên rút gọn thành arriving."
+      }
+    ]
+  },
+  "vocabularies": [
+    { "word": "hand in", "meaning": "nộp (bài)", "phonetic": "/hænd ɪn/", "example_sentence": "Please hand in your homework before the bell.", "example_sentence_translate": "Hãy nộp bài tập trước khi chuông reo." },
+    { "word": "sign up", "meaning": "đăng ký tham gia", "phonetic": "/saɪn ʌp/", "example_sentence": "Thirty students signed up for the club.", "example_sentence_translate": "Ba mươi học sinh đã đăng ký tham gia câu lạc bộ." },
+    { "word": "contest", "meaning": "cuộc thi", "phonetic": "/ˈkɒn.test/", "example_sentence": "Our class won the poster contest.", "example_sentence_translate": "Lớp chúng tôi thắng cuộc thi vẽ áp phích." },
+    { "word": "passenger", "meaning": "hành khách", "phonetic": "/ˈpæs.ən.dʒər/", "example_sentence": "Every passenger must have a ticket.", "example_sentence_translate": "Mỗi hành khách đều phải có vé." }
+  ]
+}

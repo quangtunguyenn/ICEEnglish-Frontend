@@ -1,0 +1,105 @@
+// Chạy sau `vite build`: dựng sẵn HTML cho các trang công khai để điện thoại yếu thấy nội dung ngay,
+// Google và Zalo, Facebook đọc được tiêu đề, mô tả của từng trang. Đồng thời sinh sitemap.xml.
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { dirname } from 'node:path'
+import { createElement } from 'react'
+import { prerender } from 'react-dom/static'
+import { StaticRouter } from 'react-router-dom'
+import { createServer } from 'vite'
+
+const PAGE_MODULES = {
+  '/': 'HomePage',
+  '/khoa-hoc/ice-masterclass': 'MasterclassPage',
+  '/vinh-danh': 'HonorsPage',
+  '/luyen-de': 'PracticePage',
+  '/thi-thu': 'MockExamPage',
+  '/tu-vung': 'VocabularyPage',
+  '/doc-hieu': 'ReadingPage',
+  '/ve-chung-toi': 'AboutPage',
+  '/chinh-sach-bao-mat': 'PrivacyPage',
+}
+
+// Bản dựng sẵn luôn là của khách chưa đăng nhập.
+const emptyStorage = { getItem: () => null, setItem() {}, removeItem() {} }
+for (const name of ['localStorage', 'sessionStorage']) {
+  Object.defineProperty(globalThis, name, { configurable: true, value: emptyStorage })
+}
+
+const escapeHtml = (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+const inlineJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c')
+
+function getHead({ title, canonical, meta }, structuredData) {
+  return [
+    `<title>${escapeHtml(title)}</title>`,
+    ...meta.map(([attribute, key, content]) => `<meta ${attribute}="${key}" content="${escapeHtml(content)}" />`),
+    canonical && `<link rel="canonical" href="${escapeHtml(canonical)}" />`,
+    `<script type="application/ld+json">${inlineJson(structuredData)}</script>`,
+  ].filter(Boolean).join('\n    ')
+}
+
+/** Tệp JavaScript của một trang cùng các tệp nó cần, để trình duyệt tải song song thay vì chờ nhau. */
+function collectChunks(manifest, key, files = new Set()) {
+  const chunk = manifest[key]
+  if (!chunk || files.has(chunk.file)) return files
+  files.add(chunk.file)
+  chunk.imports?.forEach((item) => collectChunks(manifest, item, files))
+  return files
+}
+
+/**
+ * Cloudflare trả index.html cho mọi đường dẫn không có tệp riêng. Đường dẫn khác, học viên đã đăng nhập
+ * hoặc link mở thẳng một bài thì bỏ bản dựng sẵn và để ứng dụng tự vẽ, tránh nháy nội dung sai.
+ */
+const getGuard = (route) => `<script>(function(d,l){var t;try{t=localStorage.getItem('accessToken')}catch(e){}`
+  + `if(t||(l.pathname.replace(/(.)\\/+$/,'$1')!==${JSON.stringify(route)})||/[?&](bai|muc)=/.test(l.search))d.className='app-only'})(document.documentElement,location)</script>`
+  + '<style>.app-only #root{display:none}</style>'
+const CLEAR_ROOT = `<script>if(document.documentElement.className==='app-only'){document.getElementById('root').textContent='';document.documentElement.className=''}</script>`
+
+const template = await readFile('dist/index.html', 'utf8')
+const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'))
+const fonts = (await readdir('dist/assets')).filter((file) => /^lexend-(latin|vietnamese)-wght-normal.*\.woff2$/.test(file))
+const server = await createServer({ server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', logLevel: 'error' })
+
+try {
+  const { AppRoutes } = await server.ssrLoadModule('/src/App.jsx')
+  const { getPageMeta, getRouteSeo, getStructuredData, publicPages, SITE_URL } = await server.ssrLoadModule('/src/utils/seo.js')
+  const { COURSE_FAQ, FAQ } = await server.ssrLoadModule('/src/pages/home/Faq.jsx')
+  const faqs = { '/': FAQ, '/khoa-hoc/ice-masterclass': COURSE_FAQ }
+  const routes = Object.keys(publicPages)
+  const missing = routes.filter((route) => !PAGE_MODULES[route])
+  if (missing.length) throw new Error(`Thiếu trang trong PAGE_MODULES: ${missing.join(', ')}`)
+
+  for (const route of routes) {
+    const errors = []
+    const { prelude } = await prerender(createElement(StaticRouter, { location: route }, createElement(AppRoutes)), {
+      progressiveChunkSize: Number.POSITIVE_INFINITY,
+      onError: (error) => { errors.push(error) },
+    })
+    const body = await new Response(prelude).text()
+    if (errors.length) throw errors[0]
+    if (!body.includes('<h1')) throw new Error(`Trang ${route} dựng ra không có tiêu đề.`)
+
+    const loaded = new Set([...template.matchAll(/(?:src|href)="\/([^"]+\.js)"/g)].map((match) => match[1]))
+    const preload = [
+      ...fonts.map((file) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/${file}" />`),
+      ...[...collectChunks(manifest, `src/pages/${PAGE_MODULES[route]}.jsx`)].filter((file) => !loaded.has(file))
+        .map((file) => `<link rel="modulepreload" crossorigin href="/${file}" />`),
+    ].join('\n    ')
+    const head = getHead(getPageMeta(route, getRouteSeo(route)), getStructuredData(route, faqs[route]))
+    const html = template
+      .replace(/<!--seo-->[\s\S]*<!--\/seo-->/, () => `${head}\n    ${preload}\n    ${getGuard(route)}`)
+      .replace('<div id="root"></div>', () => `<div id="root">${body}</div>${CLEAR_ROOT}`)
+    if (!html.includes(CLEAR_ROOT)) throw new Error('Không tìm thấy vị trí chèn nội dung trong index.html.')
+
+    const file = route === '/' ? 'dist/index.html' : `dist${route}.html`
+    await mkdir(dirname(file), { recursive: true })
+    await writeFile(file, html)
+    console.log(`${file}  ${Math.round(html.length / 1024)} KB`)
+  }
+
+  const urls = routes.map((route) => `  <url><loc>${SITE_URL}${route}</loc></url>`).join('\n')
+  await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
+  await rm('dist/.vite', { recursive: true })
+} finally {
+  await server.close()
+}

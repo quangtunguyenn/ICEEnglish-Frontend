@@ -1,7 +1,9 @@
-﻿import { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import { createContext, useCallback, useContext, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-
-const CONSULTATION_PATH = '/#tu-van'
+import { COURSE, formatPrice } from '../config/site'
+import { Mascot } from './Brand'
+import { Icon } from './Icon'
+import { Button } from './ui'
 
 const InviteContext = createContext(() => {})
 
@@ -9,103 +11,56 @@ export function useConsultationInvite() {
   return useContext(InviteContext)
 }
 
-function scrollToConsultation() {
-  let attempts = 0
-  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-  const tick = () => {
-    const target = document.getElementById('tu-van')
-    if (target) {
-      target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
-    } else if (attempts++ < 30) {
-      setTimeout(tick, 100)
-    }
-  }
-  tick()
-}
-
+/** Hộp thoại khi khách bấm vào nội dung chỉ dành cho học viên. */
 export function ConsultationInviteProvider({ children }) {
   const navigate = useNavigate()
-  const [invite, setInvite] = useState(null)
+  const dialogRef = useRef(null)
+  const [subject, setSubject] = useState('')
 
-  const proceed = useCallback(() => {
-    setInvite(null)
-    navigate(CONSULTATION_PATH)
-    scrollToConsultation()
-  }, [navigate])
-
-  const close = useCallback(() => setInvite(null), [])
-
-  const open = useCallback((subject) => {
-    setInvite({ subject: subject || '', id: Date.now() })
+  const open = useCallback((nextSubject) => {
+    setSubject(typeof nextSubject === 'string' ? nextSubject : '')
+    if (!dialogRef.current?.open) dialogRef.current?.showModal()
   }, [])
 
-  useEffect(() => {
-    if (!invite) return undefined
-    const onKey = (event) => { if (event.key === 'Escape') close() }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [invite, close])
+  function go(path) {
+    dialogRef.current?.close()
+    navigate(path)
+  }
 
   return (
     <InviteContext.Provider value={open}>
       {children}
-      {invite && (
-        <div
-          className="fixed inset-0 z-[100] grid place-items-center overflow-hidden bg-[#081a33]/55 p-4 backdrop-blur-[2px] motion-safe:animate-[invite-fade_.25s_ease-out]"
-          key={invite.id}
-          onClick={(event) => { if (event.target === event.currentTarget) close() }}
-        >
-          <style>{`
-            @keyframes invite-fade { from { opacity: 0 } to { opacity: 1 } }
-            @keyframes invite-rise { from { opacity: 0; transform: translateY(14px) scale(.97) } to { opacity: 1; transform: none } }
-          `}</style>
-          <div
-            aria-labelledby="invite-title"
-            aria-live="polite"
-            className="relative w-full max-w-md overflow-hidden rounded-3xl bg-white text-center shadow-[0_30px_70px_-20px_rgba(8,26,51,0.65)] motion-safe:animate-[invite-rise_.35s_cubic-bezier(.2,.8,.2,1)]"
-            role="alertdialog"
+      <dialog
+        aria-labelledby="invite-title"
+        className="m-auto w-[min(27rem,calc(100%-2rem))] overflow-visible rounded-3xl bg-white p-0 text-center text-ice-text backdrop:bg-ice-ink/65 open:animate-pop"
+        onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close() }}
+        ref={dialogRef}
+      >
+        <div className="relative px-6 pb-6 pt-24 sm:px-8 sm:pb-8">
+          <Mascot className="absolute -top-16 left-1/2 h-36 w-auto max-w-none -translate-x-1/2" pose="chitay" sizes="14rem" />
+          <button
+            aria-label="Đóng"
+            className="absolute right-3 top-3 grid size-11 place-items-center rounded-xl text-ice-muted hover:bg-ice-sky"
+            onClick={() => dialogRef.current?.close()}
+            type="button"
           >
-            <div className="bg-gradient-to-br from-[#163867] to-[#081a33] px-6 pb-6 pt-9">
-              <img
-                alt="ICE English"
-                className="mx-auto h-24 w-auto brightness-0 invert sm:h-28"
-                src="/ice_english_emblem_vector.svg"
-              />
-              <p className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-ice-gold">
-                Dành riêng cho học viên
-              </p>
-            </div>
-            <div className="px-6 pb-6 pt-5">
-              <h2 className="font-gf text-xl font-bold leading-snug text-slate-900" id="invite-title">
-                Trở thành học viên ICE English
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                {invite.subject
-                  ? `“${invite.subject}” là nội dung dành cho học viên của ICE English. `
-                  : 'Nội dung này dành cho học viên của ICE English. '}
-                Hãy đăng ký tư vấn để được đồng hành cùng đội ngũ giáo viên và trải nghiệm trọn vẹn mọi tính năng.
-              </p>
-              <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-center">
-                <button
-                  className="rounded-full px-5 py-2.5 font-gf text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400"
-                  onClick={close}
-                  type="button"
-                >
-                  Để sau
-                </button>
-                <button
-                  autoFocus
-                  className="rounded-full bg-ice-gold px-6 py-2.5 font-gf text-sm font-bold text-slate-900 transition-colors hover:bg-ice-gold-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ice-gold"
-                  onClick={proceed}
-                  type="button"
-                >
-                  Đăng ký tư vấn ngay
-                </button>
-              </div>
-            </div>
+            <Icon name="close" />
+          </button>
+          <h2 className="text-2xl font-extrabold" id="invite-title">Phần này dành cho học viên ICE</h2>
+          <p className="mt-3 leading-relaxed">
+            {subject && <><strong className="text-ice-navy">{subject}</strong> nằm trong kho của lớp. </>}
+            Học {COURSE.name} {formatPrice(COURSE.price)} là mở được toàn bộ đề, từ vựng và bài đọc.
+          </p>
+          <div className="mt-6 grid gap-3">
+            <Button autoFocus onClick={() => go('/#tu-van')}>Nhận tư vấn</Button>
+            <Button onClick={() => go(COURSE.path)} variant="white">Xem khóa học có gì</Button>
           </div>
+          <p className="mt-4">
+            Đã là học viên?{' '}
+            <button className="link min-h-11" onClick={() => go('/dang-nhap')} type="button">Đăng nhập</button>
+          </p>
         </div>
-      )}
+      </dialog>
     </InviteContext.Provider>
   )
 }

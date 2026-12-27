@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
+import { Button, ErrorNote, PageLoading } from '../components/ui'
 import { getApiErrorMessage, getPracticeSubmissionReview } from '../services/api'
 import { ExamResultPage } from './ExamResultPage'
 
@@ -22,13 +23,12 @@ export function PracticeReviewPage() {
     return () => { active = false }
   }, [submissionId, requestKey])
 
-  if (!current) return <div className="p-12 text-center text-slate-600">Đang tải chi tiết bài làm...</div>
+  if (!current) return <PageLoading />
   if (current.error) {
     return (
-      <div className="mx-auto max-w-3xl px-6 py-20 text-center">
-        <p className="text-red-600" role="alert">{current.error}</p>
-        <button className="mt-4 font-bold text-cyan-800 underline" onClick={() => setRetry((value) => value + 1)} type="button">Thử lại</button>
-        <Link className="mt-6 block font-semibold text-slate-700 underline" to="/luyen-de">Về danh sách luyện đề</Link>
+      <div className="shell py-10">
+        <ErrorNote message={current.error} onRetry={() => setRetry((value) => value + 1)} title="Chưa mở được bài làm" />
+        <p className="mt-6 text-center"><Button to="/luyen-de" variant="white">Về danh sách luyện đề</Button></p>
       </div>
     )
   }
@@ -36,7 +36,7 @@ export function PracticeReviewPage() {
   return (
     <ExamResultPage
       resultOverride={current.result}
-      returnLabel="Quay lại danh sách bài đã làm"
+      returnLabel="Về các lần làm đề này"
       returnTo={`/luyen-de/${encodeURIComponent(current.result.examId)}/lich-su`}
     />
   )

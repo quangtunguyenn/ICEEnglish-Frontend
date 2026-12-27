@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "blog": {
+    "title": "The Study Room at the End of the Alley",
+    "topic": {
+      "slug": "community",
+      "name": "Cộng đồng"
+    },
+    "content_type": "ARTICLE",
+    "difficulty": "MEDIUM",
+    "summary": "Một phòng tự học miễn phí do người dân trong khu trọ cùng dựng lên.",
+    "estimated_reading_minutes": 5,
+    "guest_accessible": false,
+    "cover_image_url": null,
+    "source_name": "ICE English biên soạn",
+    "source_url": null
+  },
+  "passage_blocks": [
+    {
+      "id": "p1",
+      "text": "At the end of a narrow alley near an industrial park, there is a room with a blue door. During the day it looks empty. After six in the evening, however, it fills with students who live in the rented rooms nearby and have nowhere quiet to study.",
+      "translation": "Ở cuối một con hẻm nhỏ gần khu công nghiệp có một căn phòng cửa xanh. Ban ngày nơi đó trông như không có ai. Nhưng sau sáu giờ tối, căn phòng đầy ắp học sinh sống ở những phòng trọ gần đó, vốn không có chỗ yên tĩnh để học."
+    },
+    {
+      "id": "p2",
+      "text": "The idea came from Mr Hai, a retired mechanic. He noticed that his neighbours' children were doing their homework on the stairs because their parents, who worked night shifts, were sleeping inside. He cleared out his old workshop, fixed the lights and put up a sign that said, \"Free. Please close the door gently.\"",
+      "translation": "Ý tưởng đến từ ông Hải, một thợ máy đã nghỉ hưu. Ông để ý thấy con của hàng xóm phải làm bài tập ở cầu thang vì ba mẹ các em làm ca đêm và đang ngủ trong phòng. Ông dọn xưởng cũ, sửa lại đèn và treo tấm bảng ghi: \"Miễn phí. Vui lòng khép cửa nhẹ tay.\""
+    },
+    {
+      "id": "p3",
+      "text": "What began with four plastic tables has grown steadily. A local shop donated fans, a university student offers to explain maths on Tuesdays, and parents take turns to clean the room. Nobody is paid. When a reporter asked Mr Hai who was in charge, he laughed and pointed at a list of names on the wall, which now includes some of the students themselves.",
+      "translation": "Khởi đầu với bốn chiếc bàn nhựa, căn phòng lớn dần lên đều đặn. Một cửa hàng trong vùng tặng quạt, một sinh viên nhận giảng Toán vào thứ Ba, còn các phụ huynh thay phiên nhau dọn dẹp. Không ai nhận tiền công. Khi một phóng viên hỏi ai là người phụ trách, ông Hải cười và chỉ vào danh sách tên trên tường, nơi giờ có cả tên của vài học sinh."
+    },
+    {
+      "id": "p4",
+      "text": "The room is not perfect. It gets hot in April, and on busy nights some students have to share a chair. Yet very few of them complain. As one twelfth grader put it, \"At home I study because I have to. Here I study because everyone else is studying.\"",
+      "translation": "Căn phòng không hoàn hảo. Tháng Tư ở đó khá nóng, và những tối đông người có bạn phải ngồi chung ghế. Thế nhưng rất ít em phàn nàn. Như lời một học sinh lớp 12: \"Ở nhà em học vì phải học. Ở đây em học vì ai cũng đang học.\""
+    }
+  ],
+  "vocabularies": [
+    {
+      "order_index": 1,
+      "word": "narrow",
+      "phonetic": "/ˈnær.əʊ/",
+      "meaning": "hẹp",
+      "example_sentence": "The road is too narrow for cars.",
+      "example_translation": "Con đường quá hẹp để ô tô đi.",
+      "passage_block_id": "p1"
+    },
+    {
+      "order_index": 2,
+      "word": "rented",
+      "phonetic": "/ˈren.tɪd/",
+      "meaning": "thuê, cho thuê",
+      "example_sentence": "They live in a rented room near the factory.",
+      "example_translation": "Họ sống trong một phòng trọ gần nhà máy.",
+      "passage_block_id": "p1"
+    },
+    {
+      "order_index": 3,
+      "word": "retired",
+      "phonetic": "/rɪˈtaɪəd/",
+      "meaning": "đã nghỉ hưu",
+      "example_sentence": "A retired teacher helps us on Sundays.",
+      "example_translation": "Một giáo viên về hưu giúp chúng tôi vào Chủ nhật.",
+      "passage_block_id": "p2"
+    },
+    {
+      "order_index": 4,
+      "word": "night shift",
+      "phonetic": "/ˈnaɪt ʃɪft/",
+      "meaning": "ca đêm",
+      "example_sentence": "My father works the night shift this month.",
+      "example_translation": "Tháng này ba tôi làm ca đêm.",
+      "passage_block_id": "p2"
+    },
+    {
+      "order_index": 5,
+      "word": "donate",
+      "phonetic": "/dəʊˈneɪt/",
+      "meaning": "quyên tặng",
+      "example_sentence": "The shop donated books to our school.",
+      "example_translation": "Cửa hàng tặng sách cho trường chúng tôi.",
+      "passage_block_id": "p3"
+    },
+    {
+      "order_index": 6,
+      "word": "take turns",
+      "phonetic": "/teɪk tɜːnz/",
+      "meaning": "thay phiên nhau",
+      "example_sentence": "We take turns to water the plants.",
+      "example_translation": "Chúng tôi thay phiên nhau tưới cây.",
+      "passage_block_id": "p3"
+    },
+    {
+      "order_index": 7,
+      "word": "in charge",
+      "phonetic": "/ɪn ˈtʃɑːdʒ/",
+      "meaning": "phụ trách",
+      "example_sentence": "Who is in charge of this project?",
+      "example_translation": "Ai phụ trách dự án này?",
+      "passage_block_id": "p3"
+    },
+    {
+      "order_index": 8,
+      "word": "complain",
+      "phonetic": "/kəmˈpleɪn/",
+      "meaning": "phàn nàn",
+      "example_sentence": "He never complains about the homework.",
+      "example_translation": "Cậu ấy không bao giờ phàn nàn về bài tập.",
+      "passage_block_id": "p4"
+    }
+  ],
+  "questions": [
+    {
+      "order_index": 1,
+      "content": "Which of the following best describes the main idea of the passage?",
+      "skill_type": "SKIMMING",
+      "evidence_block_ids": [
+        "p2",
+        "p3"
+      ],
+      "explanation": "Bài nói về phòng tự học do cộng đồng cùng xây dựng và duy trì.",
+      "answers": [
+        {
+          "option_key": "A",
+          "content": "A company opened a study centre for its workers.",
+          "is_correct": false,
+          "explanation": "Không có công ty nào mở phòng này."
+        },
+        {
+          "option_key": "B",
+          "content": "A community created and shares a free study room.",
+          "is_correct": true,
+          "explanation": "Đúng: bao quát cả bài."
+        },
+        {
+          "option_key": "C",
+          "content": "A mechanic became a maths teacher after retiring.",
+          "is_correct": false,
+          "explanation": "Người giảng Toán là một sinh viên."
+        },
+        {
+          "option_key": "D",
+          "content": "Students are asking for better housing.",
+          "is_correct": false,
+          "explanation": "Bài không nói đến yêu cầu này."
+        }
+      ]
+    },
+    {
+      "order_index": 2,
+      "content": "Why were some children doing their homework on the stairs?",
+      "skill_type": "SCANNING",
+      "evidence_block_ids": [
+        "p2"
+      ],
+      "explanation": "Đoạn 2: ba mẹ làm ca đêm nên ban ngày ngủ trong phòng.",
+      "answers": [
+        {
+          "option_key": "A",
+          "content": "Their parents were sleeping after night shifts.",
+          "is_correct": true,
+          "explanation": "Đúng theo đoạn 2."
+        },
+        {
+          "option_key": "B",
+          "content": "Their rooms had no electricity.",
+          "is_correct": false,
+          "explanation": "Bài không nói điều này."
+        },
+        {
+          "option_key": "C",
+          "content": "They wanted to be near Mr Hai.",
+          "is_correct": false,
+          "explanation": "Bài không nói điều này."
+        },
+        {
+          "option_key": "D",
+          "content": "The study room was closed.",
+          "is_correct": false,
+          "explanation": "Lúc đó phòng tự học chưa có."
+        }
+      ]
+    },
+    {
+      "order_index": 3,
+      "content": "The word \"steadily\" in paragraph 3 is OPPOSITE in meaning to ______.",
+      "skill_type": "VOCABULARY_IN_CONTEXT",
+      "evidence_block_ids": [
+        "p3"
+      ],
+      "explanation": "Steadily là đều đặn; trái nghĩa là irregularly (thất thường).",
+      "answers": [
+        {
+          "option_key": "A",
+          "content": "gradually",
+          "is_correct": false,
+          "explanation": "Gần nghĩa với steadily."
+        },
+        {
+          "option_key": "B",
+          "content": "constantly",
+          "is_correct": false,
+          "explanation": "Gần nghĩa với steadily."
+        },
+        {
+          "option_key": "C",
+          "content": "irregularly",
+          "is_correct": true,
+          "explanation": "Đúng: thất thường, trái nghĩa với đều đặn."
+        },
+        {
+          "option_key": "D",
+          "content": "quietly",
+          "is_correct": false,
+          "explanation": "Không liên quan về nghĩa."
+        }
+      ]
+    },
+    {
+      "order_index": 4,
+      "content": "What does Mr Hai's reaction to the reporter suggest?",
+      "skill_type": "INFERENCE",
+      "evidence_block_ids": [
+        "p3"
+      ],
+      "explanation": "Ông chỉ vào danh sách tên trên tường, ý nói mọi người cùng phụ trách.",
+      "answers": [
+        {
+          "option_key": "A",
+          "content": "He did not understand the question.",
+          "is_correct": false,
+          "explanation": "Ông cười và trả lời bằng hành động rõ ràng."
+        },
+        {
+          "option_key": "B",
+          "content": "He wants to be paid for his work.",
+          "is_correct": false,
+          "explanation": "Đoạn 3 nói không ai nhận tiền."
+        },
+        {
+          "option_key": "C",
+          "content": "He plans to close the room soon.",
+          "is_correct": false,
+          "explanation": "Bài không nói điều này."
+        },
+        {
+          "option_key": "D",
+          "content": "He sees the room as everyone's responsibility.",
+          "is_correct": true,
+          "explanation": "Đúng: danh sách nhiều người cùng phụ trách."
+        }
+      ]
+    }
+  ]
+}

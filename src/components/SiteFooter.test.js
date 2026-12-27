@@ -17,17 +17,18 @@ after(async () => {
   await server?.close()
 })
 
-test('footer shows honest contact and social placeholders without dead links', () => {
+test('footer shows real contacts only and links to every public page', () => {
   const html = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(SiteFooter)))
 
-  assert.equal((html.match(/Số điện thoại/g) ?? []).length, 1)
-  assert.match(html, /href="tel:0327357150">0327 357 150<\/a>/)
-  assert.match(html, /Email \/ Gmail/)
-  assert.equal((html.match(/Chưa cập nhật/g) ?? []).length, 2)
-  assert.match(html, /Facebook: chưa cập nhật liên kết/)
-  assert.match(html, /TikTok: chưa cập nhật liên kết/)
-  assert.doesNotMatch(html, /href="(?:#|mailto:|tel:)"/)
-  for (const route of ['/ve-chung-toi', '/khoa-hoc/ice-masterclass', '/vinh-danh', '/luyen-de', '/thi-thu', '/video', '/tu-vung', '/doc-hieu']) {
+  assert.match(html, /href="tel:0356002416"[^>]*>[\s\S]*?0356 002 416<\/a>/)
+  assert.match(html, /href="tel:0327357150"[^>]*>[\s\S]*?0327 357 150<\/a>/)
+  assert.match(html, /href="mailto:contact@iceenglish\.com"/)
+  assert.match(html, /href="https:\/\/www\.tiktok\.com\/@ice\.english2"/)
+  assert.match(html, /href="https:\/\/www\.facebook\.com\/website\.iceenglish\.vn"/)
+  // Thông tin chưa có thì ẩn hẳn, không hiện chữ giữ chỗ hay liên kết rỗng.
+  assert.doesNotMatch(html, /[Cc]hưa cập nhật|undefined|null/)
+  assert.doesNotMatch(html, /href="(?:#|mailto:|tel:|)"/)
+  for (const route of ['/ve-chung-toi', '/khoa-hoc/ice-masterclass', '/vinh-danh', '/luyen-de', '/thi-thu', '/tu-vung', '/doc-hieu', '/chinh-sach-bao-mat']) {
     assert.ok(html.includes(`href="${route}"`), `Missing footer link: ${route}`)
   }
 })

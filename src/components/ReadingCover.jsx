@@ -1,17 +1,14 @@
 import { useState } from 'react'
 
+/** Ảnh bìa bài đọc; không có ảnh hoặc ảnh hỏng thì không chiếm chỗ. */
 export function ReadingCover({ url, className = '' }) {
   const [failedUrl, setFailedUrl] = useState('')
   const src = typeof url === 'string' ? url.trim() : ''
-  if (!src) return null
+  if (!src || failedUrl === src) return null
 
   return (
-    <span className={`flex items-center justify-center overflow-hidden bg-slate-100 ${className}`}>
-      {failedUrl === src ? (
-        <span className="px-4 text-center text-sm text-slate-500">Không thể tải ảnh bìa</span>
-      ) : (
-        <img alt="" className="h-full w-full object-cover" decoding="async" loading="lazy" onError={() => setFailedUrl(src)} src={src} />
-      )}
+    <span className={`block overflow-hidden bg-ice-sky ${className}`}>
+      <img alt="" className="size-full object-cover" decoding="async" loading="lazy" onError={() => setFailedUrl(src)} src={src} />
     </span>
   )
 }

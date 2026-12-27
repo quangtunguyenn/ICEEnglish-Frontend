@@ -1,0 +1,148 @@
+{
+  "video": {
+    "title": "Trí tuệ nhân tạo",
+    "position": "6.1"
+  },
+  "vocabularies": [
+    {
+      "word": "artificial intelligence",
+      "phonetic": "/ˌɑː.tɪ.fɪʃ.əl ɪnˈtel.ɪ.dʒəns/",
+      "meaning": "trí tuệ nhân tạo",
+      "example_sentence": "Artificial intelligence is changing the way we learn.",
+      "example_sentence_translate": "Trí tuệ nhân tạo đang thay đổi cách chúng ta học."
+    },
+    {
+      "word": "algorithm",
+      "phonetic": "/ˈæl.ɡə.rɪ.ðəm/",
+      "meaning": "thuật toán",
+      "example_sentence": "The algorithm suggests videos based on what you watch.",
+      "example_sentence_translate": "Thuật toán gợi ý video dựa trên những gì bạn xem."
+    },
+    {
+      "word": "virtual assistant",
+      "phonetic": "/ˌvɜː.tʃu.əl əˈsɪs.tənt/",
+      "meaning": "trợ lý ảo",
+      "example_sentence": "She asked her virtual assistant to set an alarm.",
+      "example_sentence_translate": "Cô ấy nhờ trợ lý ảo đặt báo thức."
+    },
+    {
+      "word": "facial recognition",
+      "phonetic": "/ˌfeɪ.ʃəl ˌrek.əɡˈnɪʃ.ən/",
+      "meaning": "nhận diện khuôn mặt",
+      "example_sentence": "The phone uses facial recognition to unlock the screen.",
+      "example_sentence_translate": "Điện thoại dùng nhận diện khuôn mặt để mở khoá màn hình."
+    },
+    {
+      "word": "automate",
+      "phonetic": "/ˈɔː.tə.meɪt/",
+      "meaning": "tự động hoá",
+      "example_sentence": "The company plans to automate simple tasks.",
+      "example_sentence_translate": "Công ty dự định tự động hoá các công việc đơn giản."
+    },
+    {
+      "word": "personalised",
+      "phonetic": "/ˈpɜː.sən.əl.aɪzd/",
+      "meaning": "được cá nhân hoá",
+      "example_sentence": "The app creates a personalised study plan for each learner.",
+      "example_sentence_translate": "Ứng dụng tạo kế hoạch học tập riêng cho từng người học."
+    },
+    {
+      "word": "accurate",
+      "phonetic": "/ˈæk.jə.rət/",
+      "meaning": "chính xác",
+      "example_sentence": "The answers given by chatbots are not always accurate.",
+      "example_sentence_translate": "Câu trả lời của chatbot không phải lúc nào cũng chính xác."
+    },
+    {
+      "word": "rely on",
+      "phonetic": "/rɪˈlaɪ ɒn/",
+      "meaning": "phụ thuộc vào, dựa vào",
+      "example_sentence": "Students should not rely on AI to write their essays.",
+      "example_sentence_translate": "Học sinh không nên dựa vào AI để viết bài luận."
+    },
+    {
+      "word": "privacy",
+      "phonetic": "/ˈprɪv.ə.si/",
+      "meaning": "quyền riêng tư",
+      "example_sentence": "Many people are concerned about their online privacy.",
+      "example_sentence_translate": "Nhiều người lo lắng về quyền riêng tư trên mạng."
+    },
+    {
+      "word": "data breach",
+      "phonetic": "/ˈdeɪ.tə briːtʃ/",
+      "meaning": "sự rò rỉ dữ liệu",
+      "example_sentence": "The data breach affected thousands of users.",
+      "example_sentence_translate": "Vụ rò rỉ dữ liệu ảnh hưởng đến hàng nghìn người dùng."
+    },
+    {
+      "word": "replace",
+      "phonetic": "/rɪˈpleɪs/",
+      "meaning": "thay thế",
+      "example_sentence": "Will robots replace teachers in the future?",
+      "example_sentence_translate": "Liệu robot có thay thế giáo viên trong tương lai không?"
+    },
+    {
+      "word": "interact",
+      "phonetic": "/ˌɪn.təˈrækt/",
+      "meaning": "tương tác",
+      "example_sentence": "Children learn faster when they interact with others.",
+      "example_sentence_translate": "Trẻ em học nhanh hơn khi tương tác với người khác."
+    },
+    {
+      "word": "analyse",
+      "phonetic": "/ˈæn.əl.aɪz/",
+      "meaning": "phân tích",
+      "example_sentence": "The program can analyse large amounts of data in seconds.",
+      "example_sentence_translate": "Chương trình có thể phân tích lượng lớn dữ liệu trong vài giây."
+    },
+    {
+      "word": "imitate",
+      "phonetic": "/ˈɪm.ɪ.teɪt/",
+      "meaning": "bắt chước",
+      "example_sentence": "Some robots can imitate human movements.",
+      "example_sentence_translate": "Một số robot có thể bắt chước cử động của con người."
+    },
+    {
+      "word": "breakthrough",
+      "phonetic": "/ˈbreɪk.θruː/",
+      "meaning": "bước đột phá",
+      "example_sentence": "The discovery was a breakthrough in medicine.",
+      "example_sentence_translate": "Khám phá đó là một bước đột phá trong y học."
+    },
+    {
+      "word": "ethical",
+      "phonetic": "/ˈeθ.ɪ.kəl/",
+      "meaning": "thuộc về đạo đức",
+      "example_sentence": "The use of AI raises ethical questions.",
+      "example_sentence_translate": "Việc sử dụng AI đặt ra những câu hỏi về đạo đức."
+    },
+    {
+      "word": "reliable",
+      "phonetic": "/rɪˈlaɪ.ə.bəl/",
+      "meaning": "đáng tin cậy",
+      "example_sentence": "Always check facts with a reliable source.",
+      "example_sentence_translate": "Hãy luôn kiểm tra thông tin bằng một nguồn đáng tin cậy."
+    },
+    {
+      "word": "upgrade",
+      "phonetic": "/ʌpˈɡreɪd/",
+      "meaning": "nâng cấp",
+      "example_sentence": "The school will upgrade its computer room this year.",
+      "example_sentence_translate": "Năm nay trường sẽ nâng cấp phòng máy tính."
+    },
+    {
+      "word": "take over",
+      "phonetic": "/ˌteɪk ˈəʊ.vər/",
+      "meaning": "đảm nhận thay, tiếp quản",
+      "example_sentence": "Machines have taken over many dangerous jobs.",
+      "example_sentence_translate": "Máy móc đã đảm nhận thay nhiều công việc nguy hiểm."
+    },
+    {
+      "word": "beneficial",
+      "phonetic": "/ˌben.ɪˈfɪʃ.əl/",
+      "meaning": "có lợi",
+      "example_sentence": "Used wisely, technology is beneficial to learners.",
+      "example_sentence_translate": "Nếu dùng khôn ngoan, công nghệ có lợi cho người học."
+    }
+  ]
+}

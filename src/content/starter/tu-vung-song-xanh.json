@@ -1,0 +1,148 @@
+{
+  "video": {
+    "title": "Sống xanh",
+    "position": "3.1"
+  },
+  "vocabularies": [
+    {
+      "word": "sustainable",
+      "phonetic": "/səˈsteɪ.nə.bəl/",
+      "meaning": "bền vững",
+      "example_sentence": "Riding a bicycle to school is a sustainable choice.",
+      "example_sentence_translate": "Đi học bằng xe đạp là một lựa chọn bền vững."
+    },
+    {
+      "word": "carbon footprint",
+      "phonetic": "/ˌkɑː.bən ˈfʊt.prɪnt/",
+      "meaning": "dấu chân carbon, lượng khí thải carbon tạo ra",
+      "example_sentence": "Taking the bus helps you reduce your carbon footprint.",
+      "example_sentence_translate": "Đi xe buýt giúp bạn giảm lượng khí thải carbon của mình."
+    },
+    {
+      "word": "single-use",
+      "phonetic": "/ˌsɪŋ.ɡəl ˈjuːs/",
+      "meaning": "dùng một lần",
+      "example_sentence": "The canteen has stopped selling drinks in single-use cups.",
+      "example_sentence_translate": "Căng tin đã ngừng bán đồ uống trong cốc dùng một lần."
+    },
+    {
+      "word": "landfill",
+      "phonetic": "/ˈlænd.fɪl/",
+      "meaning": "bãi chôn lấp rác",
+      "example_sentence": "Most of the city's waste still ends up in landfill.",
+      "example_sentence_translate": "Phần lớn rác của thành phố vẫn bị đưa ra bãi chôn lấp."
+    },
+    {
+      "word": "decompose",
+      "phonetic": "/ˌdiː.kəmˈpəʊz/",
+      "meaning": "phân huỷ",
+      "example_sentence": "Plastic bags take hundreds of years to decompose.",
+      "example_sentence_translate": "Túi ni lông mất hàng trăm năm để phân huỷ."
+    },
+    {
+      "word": "eco-friendly",
+      "phonetic": "/ˈiː.kəʊˌfrend.li/",
+      "meaning": "thân thiện với môi trường",
+      "example_sentence": "More shops are switching to eco-friendly packaging.",
+      "example_sentence_translate": "Ngày càng nhiều cửa hàng chuyển sang bao bì thân thiện với môi trường."
+    },
+    {
+      "word": "renewable",
+      "phonetic": "/rɪˈnjuː.ə.bəl/",
+      "meaning": "tái tạo được",
+      "example_sentence": "Solar power is a renewable source of energy.",
+      "example_sentence_translate": "Điện mặt trời là một nguồn năng lượng tái tạo."
+    },
+    {
+      "word": "household waste",
+      "phonetic": "/ˈhaʊs.həʊld weɪst/",
+      "meaning": "rác thải sinh hoạt",
+      "example_sentence": "Families are asked to sort their household waste.",
+      "example_sentence_translate": "Các gia đình được yêu cầu phân loại rác thải sinh hoạt."
+    },
+    {
+      "word": "compost",
+      "phonetic": "/ˈkɒm.pɒst/",
+      "meaning": "phân ủ hữu cơ",
+      "example_sentence": "We turn fruit peels into compost for the garden.",
+      "example_sentence_translate": "Chúng tôi ủ vỏ trái cây thành phân bón cho khu vườn."
+    },
+    {
+      "word": "deplete",
+      "phonetic": "/dɪˈpliːt/",
+      "meaning": "làm cạn kiệt",
+      "example_sentence": "Overfishing has depleted fish stocks in the area.",
+      "example_sentence_translate": "Việc đánh bắt quá mức đã làm cạn kiệt nguồn cá trong khu vực."
+    },
+    {
+      "word": "awareness",
+      "phonetic": "/əˈweə.nəs/",
+      "meaning": "nhận thức",
+      "example_sentence": "The campaign aims to raise awareness of plastic pollution.",
+      "example_sentence_translate": "Chiến dịch nhằm nâng cao nhận thức về ô nhiễm nhựa."
+    },
+    {
+      "word": "contaminate",
+      "phonetic": "/kənˈtæm.ɪ.neɪt/",
+      "meaning": "làm nhiễm bẩn",
+      "example_sentence": "Chemicals from the factory contaminated the river.",
+      "example_sentence_translate": "Hoá chất từ nhà máy đã làm nhiễm bẩn con sông."
+    },
+    {
+      "word": "cut down on",
+      "phonetic": "/kʌt daʊn ɒn/",
+      "meaning": "cắt giảm",
+      "example_sentence": "We should cut down on the amount of plastic we use.",
+      "example_sentence_translate": "Chúng ta nên cắt giảm lượng nhựa mình dùng."
+    },
+    {
+      "word": "throw away",
+      "phonetic": "/ˌθrəʊ əˈweɪ/",
+      "meaning": "vứt đi",
+      "example_sentence": "Don't throw away glass jars; you can reuse them.",
+      "example_sentence_translate": "Đừng vứt lọ thuỷ tinh, bạn có thể dùng lại chúng."
+    },
+    {
+      "word": "adopt",
+      "phonetic": "/əˈdɒpt/",
+      "meaning": "áp dụng, bắt đầu làm theo",
+      "example_sentence": "Many students have adopted a greener lifestyle.",
+      "example_sentence_translate": "Nhiều học sinh đã bắt đầu theo lối sống xanh hơn."
+    },
+    {
+      "word": "initiative",
+      "phonetic": "/ɪˈnɪʃ.ə.tɪv/",
+      "meaning": "sáng kiến",
+      "example_sentence": "The recycling initiative was started by Grade 12 students.",
+      "example_sentence_translate": "Sáng kiến tái chế do học sinh lớp 12 khởi xướng."
+    },
+    {
+      "word": "efficient",
+      "phonetic": "/ɪˈfɪʃ.ənt/",
+      "meaning": "hiệu quả, ít hao phí",
+      "example_sentence": "LED bulbs are far more efficient than old ones.",
+      "example_sentence_translate": "Bóng đèn LED tiết kiệm điện hơn nhiều so với bóng cũ."
+    },
+    {
+      "word": "conserve",
+      "phonetic": "/kənˈsɜːv/",
+      "meaning": "bảo tồn, tiết kiệm",
+      "example_sentence": "Turning off the tap helps to conserve water.",
+      "example_sentence_translate": "Khoá vòi nước giúp tiết kiệm nước."
+    },
+    {
+      "word": "biodegradable",
+      "phonetic": "/ˌbaɪ.əʊ.dɪˈɡreɪ.də.bəl/",
+      "meaning": "có thể phân huỷ sinh học",
+      "example_sentence": "These bags are biodegradable and safe for the soil.",
+      "example_sentence_translate": "Những chiếc túi này phân huỷ sinh học được và an toàn cho đất."
+    },
+    {
+      "word": "long-lasting",
+      "phonetic": "/ˌlɒŋˈlɑː.stɪŋ/",
+      "meaning": "lâu dài, bền lâu",
+      "example_sentence": "Small habits can have a long-lasting effect.",
+      "example_sentence_translate": "Những thói quen nhỏ có thể tạo ra tác động lâu dài."
+    }
+  ]
+}

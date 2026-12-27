@@ -1,11 +1,14 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
-import { ArrowIcon } from '../components/ArrowIcon'
-import { ExamQuestion } from '../components/ExamQuestion'
+import { ExamGate } from '../components/exam/ExamGate'
+import { ExamRoomState } from '../components/exam/ExamRoomState'
+import { ExamWorkspace } from '../components/exam/ExamWorkspace'
+import { getQuestionStatus, QuestionReview } from '../components/exam/QuestionReview'
 import { ExamIdentityBar } from '../components/ExamIdentityBar'
+import { Icon } from '../components/Icon'
 import { ResultOverview } from '../components/ResultOverview'
-import { PassageViewer } from '../components/PassageViewer'
-import { SubmitConfirmationDialog } from '../components/SubmitConfirmationDialog'
+import { ConfirmDialog, SubmitConfirmationDialog } from '../components/SubmitConfirmationDialog'
+import { Button } from '../components/ui'
 import { useExamTimer } from '../hooks/useExamTimer'
 import { useExamFullscreen } from '../hooks/useExamFullscreen'
 import { useGuestMode } from '../hooks/useGuestMode'
@@ -22,8 +25,8 @@ import {
   submitVideoHomework,
 } from '../services/api'
 import { exitFullscreenIfNeeded } from '../utils/fullscreen'
-import { getExamCandidate, getExamStartedAt } from '../utils/examHeader'
-import { scrollExamQuestionIntoView } from '../utils/navigationScroll'
+import { getExamStartedAt } from '../utils/examHeader'
+import { scrollExamQuestionIntoView, scrollToElement } from '../utils/navigationScroll'
 
 function getHomeworkParts(homework) {
   const source = Array.isArray(homework)
@@ -70,22 +73,19 @@ export function HomeworkPage() {
   const [submission, setSubmission] = useState(null)
   const [answers, setAnswers] = useState({})
   const [markedQuestions, setMarkedQuestions] = useState({})
-  const [highlightedContent, setHighlightedContent] = useState({})
   const [partIndex, setPartIndex] = useState(0)
   const [activeQuestionIndex, setActiveQuestionIndex] = useState(0)
   const [loading, setLoading] = useState(() => guest || !location.state?.homework)
   const [submitting, setSubmitting] = useState(false)
-  const [submitConfirmationOpen, setSubmitConfirmationOpen] = useState(false)
+  const [dialog, setDialog] = useState('')
   const [error, setError] = useState('')
   const [result, setResult] = useState(null)
   const [answerUrl, setAnswerUrl] = useState('')
   const [answerLoading, setAnswerLoading] = useState(false)
   const [answerError, setAnswerError] = useState('')
-  const [examStartedAt, setExamStartedAt] = useState('')
   const { enterExam, fullscreenError, fullscreenUnavailable, hasStarted, securityWarning } = useExamFullscreen()
   const startRequestedForRef = useRef(null)
   const questionRefs = useRef({})
-  const candidate = useMemo(() => getExamCandidate(guest), [guest])
 
   useLayoutEffect(() => {
     if (result) window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
@@ -120,7 +120,6 @@ export function HomeworkPage() {
         }
         const startedAt = getExamStartedAt(startedSubmission.startedAt)
         setSubmission({ ...startedSubmission, submissionId, examId, startedAt })
-        setExamStartedAt(startedAt)
       })
       .catch((requestError) => setError(
         getApiErrorMessage(requestError, 'Không thể bắt đầu bài tập. Vui lòng thử lại.'),
@@ -177,7 +176,7 @@ export function HomeworkPage() {
       try {
         sessionStorage.setItem(completionKey, submittedAnswerUrl || 'completed')
       } catch {
-        setAnswerError('Đã nộp bài nhưng không thể lưu trạng thái hoàn thành trên trình duyệt.')
+        setAnswerError('Đã nộp bài nhưng trình duyệt không lưu được trạng thái hoàn thành.')
       }
       setAnswerUrl(submittedAnswerUrl)
       setAnswerLoading(true)
@@ -187,9 +186,6 @@ export function HomeworkPage() {
       answerRequest
         .then((answerResponse) => {
           const fetchedAnswerUrl = getVideoHomeworkAnswerUrl(answerResponse)
-          if (!fetchedAnswerUrl && !guest) {
-            throw new Error('Bài tập này chưa có file đáp án chi tiết.')
-          }
           setAnswerUrl(fetchedAnswerUrl)
           try {
             sessionStorage.setItem(completionKey, fetchedAnswerUrl || 'completed')
@@ -198,7 +194,8 @@ export function HomeworkPage() {
           }
         })
         .catch((requestError) => {
-          if (!submittedAnswerUrl) {
+          // 404 nghĩa là bài không có file đáp án riêng; lời giải từng câu vẫn ở bên dưới.
+          if (!submittedAnswerUrl && requestError.response?.status !== 404) {
             setAnswerError(getApiErrorMessage(requestError, 'Không thể tải đáp án chi tiết.'))
           }
         })
@@ -219,232 +216,134 @@ export function HomeworkPage() {
     }
   }
 
-  if (error && !submission && !result) {
-    return (
-      <div className="mx-auto max-w-3xl p-8">
-        <p className="rounded-lg bg-red-50 p-4 text-red-700" role="alert">{error}</p>
-        <button className="mt-4 rounded bg-blue-600 px-4 py-2 font-semibold text-white" onClick={() => navigate('/video', { state: { selectedTitle: location.state?.title } })} type="button">
-          Quay lại video
-        </button>
-      </div>
-    )
-  }
+  const lessonPath = `/bai-hoc?bai=${encodeURIComponent(videoId)}`
+  const title = location.state?.title || homework?.title || 'Bài tập'
 
-  if (loading || (getExamId(homework) && !submission)) {
-    return <div className="p-12 text-center text-slate-600">Đang tải bài tập...</div>
-  }
-
-  if (error && !activePart && !result) {
-    return (
-      <div className="mx-auto max-w-3xl p-8">
-        <p className="rounded-lg bg-red-50 p-4 text-red-700">{error}</p>
-        <button className="mt-4 rounded bg-blue-600 px-4 py-2 font-semibold text-white" onClick={() => navigate('/video', { state: { selectedTitle: location.state?.title } })} type="button">
-          Quay lại video
-        </button>
-      </div>
-    )
-  }
-
-  if (!loading && homework && !getExamId(homework)) {
-    return (
-      <div className="mx-auto max-w-3xl p-8">
-        <p className="rounded-lg bg-red-50 p-4 text-red-700">Bài tập chưa có exam_id để bắt đầu.</p>
-        <button className="mt-4 rounded bg-blue-600 px-4 py-2 font-semibold text-white" onClick={() => navigate('/video', { state: { selectedTitle: location.state?.title } })} type="button">
-          Quay lại video
-        </button>
-      </div>
-    )
+  async function leaveHomework() {
+    try {
+      await exitFullscreenIfNeeded()
+    } catch {
+      // Trình duyệt không cho thoát toàn màn hình thì vẫn rời trang bình thường.
+    }
+    navigate(lessonPath)
   }
 
   if (result) {
+    const details = result.details || []
+    const missed = details.filter((detail) => detail.isCorrect !== true)
     return (
-      <main className="mx-auto max-w-[1400px] px-4 pb-24 pt-6 sm:px-6 lg:py-8">
+      <div className="shell pb-16 lg:pb-24">
         <ResultOverview
-          backLabel="Quay lại video"
-          backState={{ selectedTitle: location.state?.title }}
-          backTo="/video"
-          description={location.state?.title || homework?.title || 'Xem lại kết quả và đáp án bài tập của bạn.'}
-          eyebrow="Bài tập video"
-          stats={[
-            ...(result.score != null ? [{ label: 'Điểm số', value: result.score, primary: true }] : []),
-            { label: 'Tổng số câu', value: result.totalQuestions ?? questionItems.length },
-            { label: 'Câu đúng', value: result.totalCorrect ?? 0, valueClass: 'text-emerald-700' },
-            { label: 'Câu sai', value: result.totalIncorrect ?? 0, valueClass: 'text-red-700' },
-          ]}
-          title="KẾT QUẢ BÀI TẬP"
+          backLabel="Quay lại bài học"
+          backTo={lessonPath}
+          blank={details.filter((detail) => !detail.selectedOpt).length}
+          correct={result.totalCorrect ?? 0}
+          dots={details.map((detail, index) => ({
+            id: `cau-${detail.questionId || index}`,
+            number: detail.orderIndex || index + 1,
+            status: getQuestionStatus(detail),
+          }))}
+          incorrect={result.totalIncorrect ?? missed.length}
+          onSelect={(dot) => scrollToElement(dot.id, { smooth: true })}
+          score={result.score}
+          subtitle={title}
+          title="Kết quả bài tập"
+          total={result.totalQuestions ?? questionItems.length}
         />
-        <section className="mt-8 rounded-2xl border border-ice-gold/40 bg-ice-gold-50 p-5">
-          <h2 className="font-gf text-xl font-bold text-ice-navy">Đáp án chi tiết</h2>
-          {answerLoading && <p className="mt-2 text-sm text-slate-600">Đang tải liên kết đáp án...</p>}
-          {answerUrl && (
-            <a className="mt-3 inline-flex rounded-lg bg-ice-navy px-4 py-2 font-bold text-white hover:bg-ice-navy/90" href={answerUrl} rel="noreferrer" target="_blank">
-              Xem đáp án chi tiết
-            </a>
+        {(answerUrl || answerLoading) && (
+          <p className="mt-6">
+            {answerUrl
+              ? <Button href={answerUrl} rel="noreferrer" target="_blank" variant="white">Xem file đáp án chi tiết <Icon name="external" /></Button>
+              : <span className="text-ice-muted" role="status">Đang tải đáp án...</span>}
+          </p>
+        )}
+        {answerError && <p className="mt-6 rounded-2xl bg-ice-gold-100 px-5 py-4 text-ice-gold-800" role="alert">{answerError}</p>}
+        <section className="mt-12">
+          <h2 className="display-3">Đáp án chi tiết</h2>
+          {!details.length && <p className="mt-3 text-ice-muted">Chưa có chi tiết câu trả lời.</p>}
+          {details.length > 0 && (
+            <div className="panel mt-6 px-5 py-2 sm:px-8">
+              {details.map((detail, index) => (
+                <QuestionReview
+                  id={`cau-${detail.questionId || index}`}
+                  key={detail.questionId || index}
+                  number={detail.orderIndex || index + 1}
+                  question={detail}
+                  showAnswer
+                />
+              ))}
+            </div>
           )}
-          {answerError && <p className="mt-2 text-sm font-semibold text-red-700">{answerError}</p>}
-          {!answerLoading && !answerUrl && !answerError && <p className="mt-2 text-sm text-slate-600">Chưa có liên kết đáp án cho bài tập này.</p>}
         </section>
-        <section className="mt-10 space-y-5">
-          <h2 className="font-gf text-2xl font-bold text-ice-navy">Chi tiết câu trả lời</h2>
-          {!result.details?.length && <p className="text-sm text-slate-500">Chưa có chi tiết câu trả lời.</p>}
-          <div className="space-y-3">
-            {(result.details || []).map((detail, index) => (
-              <article className="rounded-xl border border-slate-200 bg-white p-4" key={detail.questionId || index}>
-                <p className="font-bold text-slate-900">{detail.orderIndex || index + 1}. {detail.content}</p>
-                <ul className="mt-3 grid gap-2">
-                  {['A', 'B', 'C', 'D'].map((key) => {
-                    const text = detail[`opt${key}`]
-                    if (text == null || text === '') return null
-                    const selected = detail.selectedOpt === key
-                    const correct = detail.correctOpt === key
-                    const tone = correct
-                      ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
-                      : selected
-                        ? 'border-red-300 bg-red-50 text-red-900'
-                        : 'border-slate-200 text-slate-700'
-
-                    return (
-                      <li className={`flex flex-wrap items-start gap-2 rounded-lg border px-3 py-2 text-sm ${tone}`} key={key}>
-                        <span className="min-w-0 flex-1"><strong>{key}.</strong> {text}</span>
-                        {selected && <span className="text-xs font-bold">Bạn chọn</span>}
-                        {correct && <span className="text-xs font-bold">Đáp án đúng</span>}
-                      </li>
-                    )
-                  })}
-                </ul>
-                <p className="mt-2 text-sm text-slate-600">
-                  Bạn chọn: <strong>{detail.selectedOpt || 'Chưa chọn'}</strong> · Đáp án đúng: <strong>{detail.correctOpt || '—'}</strong>
-                </p>
-                <p className={`mt-2 text-sm font-bold ${detail.isCorrect ? 'text-emerald-700' : 'text-red-700'}`}>
-                  {detail.isCorrect ? 'Đúng' : 'Sai'}
-                </p>
-                {detail.explanation && <p className="mt-2 whitespace-pre-wrap rounded-lg bg-slate-50 p-3 text-sm text-slate-600"><strong>Giải thích:</strong> {detail.explanation}</p>}
-              </article>
-            ))}
-          </div>
-        </section>
-      </main>
+      </div>
     )
   }
 
-  if (!activePart) {
-    return <div className="p-12 text-center text-slate-600">Bài tập này chưa có câu hỏi.</div>
+  if (loading || (getExamId(homework) && !submission && !error)) return <ExamRoomState message="Đang mở bài tập..." />
+
+  if (!submission || !activePart?.questions.length) {
+    return (
+      <ExamRoomState
+        backLabel="Quay lại bài học"
+        backTo={lessonPath}
+        error={error || 'Bài tập này chưa có câu hỏi.'}
+        onRetry={error ? () => window.location.reload() : undefined}
+      />
+    )
   }
 
   return (
-    <div className="flex h-[calc(100vh-73px)] min-h-155 flex-col overflow-hidden bg-white text-slate-700 [:fullscreen_&]:h-screen">
-      <ExamIdentityBar candidateName={candidate.fullName} candidateSbd={candidate.studentIrn} examStartedAt={examStartedAt} showIdentity={false}>
-        <span className="whitespace-nowrap font-bold font-google-sans text-[17px] text-white">
-          Số câu đã trả lời: <b className="text-yellow-500 font-google-sans text-[17px]">{answeredCount}</b> / {questionItems.length}
-        </span>
+    <div className="flex h-dvh flex-col overflow-hidden bg-white">
+      <ExamIdentityBar exitLabel="Rời bài tập" onExit={() => setDialog('exit')} showIdentity={false} title={title}>
         <HomeworkPartTimer partId={activePart.id} />
-        <button
-          className="rounded bg-white px-4 py-1.5 font-semibold text-[#102b5c] hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-40"
-          disabled={!questionItems.length || submitting || !submission}
-          onClick={() => setSubmitConfirmationOpen(true)}
-          type="button"
-        >
-          {submitting ? 'ĐANG NỘP...' : 'NỘP BÀI'}
-        </button>
+        <Button disabled={submitting} onClick={() => setDialog('submit')} size="sm">{submitting ? 'Đang nộp...' : 'Nộp bài'}</Button>
       </ExamIdentityBar>
-      <div className="flex min-h-11 shrink-0 items-center border-b border-slate-200 bg-white px-4 py-2 text-xs [:fullscreen_&]:hidden">
-        <button className="font-semibold text-blue-700 hover:underline" onClick={() => navigate('/video', { state: { selectedTitle: location.state?.title } })} type="button">
-          <ArrowIcon direction="left" /> Video bài giảng
-        </button>
-      </div>
-      <main className="grid min-h-0 flex-1 grid-cols-1 divide-y divide-slate-300 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:divide-x lg:divide-y-0">
-        <PassageViewer
-          key={activePart.id}
-          text={activePart.passageText}
-          title={activePart.title}
-        />
-        <section className="min-h-0 overflow-y-auto bg-white">
-          {activePart.questions.map((question) => (
-            <ExamQuestion
-              answer={answers[question.id]}
-              key={question.id}
-              marked={markedQuestions[question.id]}
-              onAnswer={(questionId, selectedOpt) => setAnswers((current) => ({ ...current, [questionId]: selectedOpt }))}
-              onToggleMark={(questionId) => setMarkedQuestions((current) => ({ ...current, [questionId]: !current[questionId] }))}
-              question={question}
-              highlightedContent={highlightedContent[question.id] || {}}
-              onContentChange={(content, contentKey) => {
-                setHighlightedContent((current) => ({
-                  ...current,
-                  [question.id]: {
-                    ...(current[question.id] || {}),
-                    [contentKey]: content,
-                  },
-                }))
-              }}
-              questionRef={(element) => { questionRefs.current[question.id] = element }}
-            />
-          ))}
-        </section>
-      </main>
-      <footer className="flex min-h-12 shrink-0 items-center gap-0 overflow-x-auto border-t border-slate-200 bg-white px-3 py-2">
-        {questionItems.map((question, index) => (
-          <span className="flex min-w-8 flex-1 justify-center" key={question.id}>
-            <button
-              className={`exam-question-dot flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border px-0 text-[11px] font-semibold transition ${
-                markedQuestions[question.id]
-                  ? 'border-orange-500 bg-orange-500 text-white'
-                  : answers[question.id]
-                    ? 'border-green-500 bg-green-500 text-white'
-                    : 'border-slate-200 bg-slate-100 text-slate-600 hover:bg-slate-200'
-              } ${question.partIndex === partIndex ? 'border-blue-500!' : ''}`}
-              onClick={() => {
-                goToQuestion(
-                  question.partIndex,
-                  parts[question.partIndex].questions.findIndex((item) => item.id === question.id),
-                )
-              }}
-              title={`Câu ${index + 1}`}
-              type="button"
-            >
-              {index + 1}
-            </button>
-          </span>
-        ))}
-        {error && <p className="col-span-full text-xs text-red-600">{error}</p>}
-      </footer>
-      {submitConfirmationOpen && (
+      {error && <p className="shrink-0 bg-ice-wrong-soft px-4 py-2 font-medium text-ice-wrong" role="alert">{error}</p>}
+      <ExamWorkspace
+        answers={answers}
+        disabled={submitting}
+        markedQuestions={markedQuestions}
+        onAnswer={(questionId, selectedOpt) => setAnswers((current) => ({ ...current, [questionId]: selectedOpt }))}
+        onGoToQuestion={goToQuestion}
+        onNextPart={() => goToQuestion(partIndex + 1, 0)}
+        onPreviousPart={() => goToQuestion(partIndex - 1, 0)}
+        onSubmit={() => setDialog('submit')}
+        onToggleMark={(questionId) => setMarkedQuestions((current) => ({ ...current, [questionId]: !current[questionId] }))}
+        partIndex={partIndex}
+        parts={parts}
+        questionRefs={questionRefs}
+      />
+      {dialog === 'submit' && (
         <SubmitConfirmationDialog
-          onCancel={() => setSubmitConfirmationOpen(false)}
+          onCancel={() => setDialog('')}
           onConfirm={() => {
-            setSubmitConfirmationOpen(false)
+            setDialog('')
             handleSubmit()
           }}
           unansweredCount={Math.max(0, questionItems.length - answeredCount)}
         />
       )}
-      {!submitting && (!hasStarted || securityWarning || fullscreenError) && (
-        <div aria-modal="true" className="fixed inset-0 z-60 flex items-center justify-center bg-slate-950/75 p-6 backdrop-blur-sm" role="dialog">
-          <div className="w-full max-w-md rounded-xl bg-white p-6 text-center shadow-2xl">
-            <h2 className="text-lg font-bold text-slate-900">
-              {fullscreenError ? 'Không thể bật toàn màn hình' : securityWarning ? 'Vui lòng quay lại chế độ làm bài' : 'Bắt đầu làm bài tập'}
-            </h2>
-            <p className="mt-2 text-sm text-slate-600">
-              {fullscreenError
-                ? 'Trình duyệt không thể bật toàn màn hình. Vui lòng kiểm tra quyền của trình duyệt và thử lại.'
-                : fullscreenUnavailable
-                  ? securityWarning
-                    ? 'Bạn đã rời khỏi trang làm bài. Hãy tiếp tục khi bạn đã sẵn sàng.'
-                    : 'Trình duyệt không hỗ trợ toàn màn hình. Bạn có thể làm bài bình thường; hệ thống sẽ cảnh báo nếu bạn rời khỏi trang.'
-                  : securityWarning
-                    ? 'Bạn đã thoát khỏi chế độ khóa màn hình hoặc chuyển tab. Hãy quay lại toàn màn hình để tiếp tục làm bài.'
-                    : 'Bài tập yêu cầu chế độ toàn màn hình. Nhấn nút bên dưới để bắt đầu.'}
-            </p>
-            <button
-              autoFocus
-              className="mt-5 rounded bg-blue-600 px-5 py-2 font-semibold text-white transition hover:bg-blue-700"
-              onClick={enterExam}
-              type="button"
-            >
-              {securityWarning ? 'Tiếp tục làm bài' : fullscreenUnavailable ? 'Bắt đầu làm bài tập' : 'Bắt đầu toàn màn hình'}
-            </button>
-          </div>
-        </div>
+      {dialog === 'exit' && (
+        <ConfirmDialog
+          cancelLabel="Làm tiếp"
+          confirmLabel="Rời đi"
+          onCancel={() => setDialog('')}
+          onConfirm={leaveHomework}
+          stay
+          title="Rời bài tập?"
+        >
+          Bài tập chưa nộp sẽ <strong className="text-ice-wrong">không được lưu lại</strong>.
+        </ConfirmDialog>
+      )}
+      {!submitting && !dialog && (!hasStarted || securityWarning || fullscreenError) && (
+        <ExamGate
+          facts={`${questionItems.length} câu`}
+          fullscreenError={fullscreenError}
+          fullscreenUnavailable={fullscreenUnavailable}
+          onEnter={enterExam}
+          onExit={hasStarted ? undefined : leaveHomework}
+          securityWarning={securityWarning}
+        />
       )}
     </div>
   )
@@ -455,11 +354,8 @@ function HomeworkPartTimer({ partId }) {
   const seconds = partTimes[partId] || 0
 
   return (
-    <span aria-label="Thời gian làm bài" className="flex items-center gap-1.5 whitespace-nowrap font-google-sans text-2xl font-bold  text-white" role="timer">
-      <svg aria-hidden="true" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 7v5l3 2" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
+    <span aria-label="Thời gian làm phần này" className="flex items-center gap-1.5 text-lg font-bold tabular-nums sm:text-xl" role="timer">
+      <Icon className="max-sm:hidden" name="clock" />
       {Math.floor(seconds / 60).toString().padStart(2, '0')}:{(seconds % 60).toString().padStart(2, '0')}
     </span>
   )

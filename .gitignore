@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 
 .wrangler
+
+# Bộ nhận diện gốc (27 MB: ảnh gốc, giọng mẫu, mã dựng). Bản đã nén dùng cho web nằm trong public/.
+brand-source/
