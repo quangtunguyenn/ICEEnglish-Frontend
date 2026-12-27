@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { estimateScore, formatScore, getMark, MIN_ANSWERED } from '../../campaign/score'
+import { estimateScore, formatScore, getMark, gradeAnswers, MIN_ANSWERED } from '../../campaign/score'
 import { track } from '../../services/analytics'
 import { getMySchool, getRun, isWeekly, saveMySchool, saveRun, sendEntry } from '../../services/campaign'
 import { getQuizMistakes } from '../../study/pack'
@@ -131,7 +131,8 @@ export function WeekQuiz({ round, schools }) {
     if (!isWeekly(round)) track('mini_test_finished')
     // Bạn vào bằng link lớp thì đã biết trường rồi, không hỏi lại.
     const known = getMySchool().school
-    update({ answers: finalAnswers, seconds, step: isWeekly(round) && !known ? 'school' : 'score' })
+    const { answered: total, correct } = gradeAnswers(round.questions, finalAnswers)
+    update({ answers: finalAnswers, seconds, result: { answered: total, correct }, step: isWeekly(round) && !known ? 'school' : 'score' })
     if (isWeekly(round) && known) sendInBackground({ answers: finalAnswers, seconds })
   }
 

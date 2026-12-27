@@ -12,7 +12,8 @@ import { getApiErrorMessage, getAuthProfile, logout } from '../services/api'
 import { getStats } from '../study/srs'
 import { pushStudy } from '../study/store'
 import { scrollCurrentPageLinkToTop } from '../utils/navigationScroll'
-import { getProfileInitial } from '../utils/profile'
+import { Avatar } from '../components/account/Avatar'
+import { PROFILE_CHANGED } from '../services/account'
 
 const TRIAL = '/giu-cho'
 // Trang mở đầu bằng khối xanh đậm thì thanh đầu trang cùng màu cho liền.
@@ -167,6 +168,12 @@ function AccountMenu({ onLogout, session }) {
     return () => document.removeEventListener('pointerdown', handlePointerDown)
   }, [open])
 
+  useEffect(() => {
+    const reload = () => setAttempt((value) => value + 1)
+    window.addEventListener(PROFILE_CHANGED, reload)
+    return () => window.removeEventListener(PROFILE_CHANGED, reload)
+  }, [])
+
   const current = profileState.token === token ? profileState : null
   const fullName = current?.profile?.fullName?.trim()
   const itemClass = 'flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left font-semibold text-ice-navy hover:bg-ice-sky'
@@ -187,12 +194,12 @@ function AccountMenu({ onLogout, session }) {
         aria-controls="account-menu"
         aria-expanded={open}
         aria-label="Tài khoản"
-        className="grid size-11 place-items-center rounded-full bg-ice-gold text-lg font-extrabold text-ice-navy"
+        className="rounded-full"
         onClick={() => setOpen(!open)}
         ref={buttonRef}
         type="button"
       >
-        {getProfileInitial(fullName) || <Icon name="user" />}
+        <Avatar avatar={current?.profile?.avatar} fullName={fullName} />
       </button>
       {open && (
         <div className="panel animate-pop absolute right-0 top-full z-50 mt-3 w-72 origin-top-right p-3 text-ice-text" id="account-menu">

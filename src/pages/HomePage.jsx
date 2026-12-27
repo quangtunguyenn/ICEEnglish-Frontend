@@ -12,6 +12,7 @@ import { Hero } from './home/Hero'
 import { AskParents, Offer } from './home/Offer'
 import { Results } from './home/Results'
 import { Signup } from './home/Signup'
+import { Teacher } from './home/Teacher'
 import { LessonVideo, Weekend } from './home/Weekend'
 
 const StudentHome = lazy(() => import('./home/StudentHome').then((module) => ({ default: module.StudentHome })))
@@ -34,6 +35,7 @@ function GuestHome() {
       <Hero campaign={campaign} />
       {isWeekly(campaign.round) ? <SchoolBoard campaign={campaign} compact /> : null}
       <Weekend campaign={campaign} />
+      <Teacher />
       <LessonVideo />
       <Results />
       <FreeTools />

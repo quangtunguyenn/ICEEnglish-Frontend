@@ -35,8 +35,12 @@ export const redeemLink = (form) => openSession(api.post('/api/v1/auth/links/use
 export const verifyEmail = (token) => api.post('/api/v1/auth/verify-email', { token }, guestCall)
 export const unsubscribe = (token) => api.post('/api/v1/auth/unsubscribe', { token }, guestCall)
 
+export const PROFILE_CHANGED = 'ice-profile-changed'
+
 export async function updateAccount(changes) {
   await api.patch('/api/v1/account', changes)
+  // Thanh đầu trang đang hiện tên và ảnh đại diện cũ.
+  window.dispatchEvent(new Event(PROFILE_CHANGED))
   return getAuthProfile()
 }
 

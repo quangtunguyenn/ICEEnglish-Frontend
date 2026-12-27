@@ -1,10 +1,11 @@
-import { useId, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import { useSubmit } from '../../hooks/useSubmit'
 import { changeEmail, changePassword, closeReportLink, deleteAccount, openReportLink, requestPasswordReset, resendVerification, updateAccount } from '../../services/account'
 import { track } from '../../services/analytics'
 import { logout } from '../../services/api'
 import { Icon } from '../Icon'
 import { Button } from '../ui'
+import { Avatar, AVATARS } from './Avatar'
 import { getReportUrl, hasOwnUsername, isDeleteConfirmed } from './accountRules'
 import { copyText } from './clipboard'
 import { PhoneLinks } from './ContactIce'
@@ -20,12 +21,37 @@ function Section({ title, children }) {
   )
 }
 
+/** Bấm là lưu ngay, bấm lại hình đang chọn thì về chữ cái đầu của tên. */
+function AvatarPicker({ profile, onChange }) {
+  const choice = useRef('')
+  const { sending, error, submit } = useSubmit(async () => {
+    onChange(await updateAccount({ avatar: choice.current }))
+  }, { fallback: 'Chưa đổi được ảnh đại diện. Bạn thử lại nhé.' })
+  return (
+    <fieldset className="mt-5" disabled={sending}>
+      <legend className="font-semibold text-ice-navy">Ảnh đại diện</legend>
+      <div className="mt-2 flex flex-wrap gap-2.5">
+        {Object.entries(AVATARS).map(([id, name]) => {
+          const chosen = profile.avatar === id
+          return (
+            <button aria-label={name} aria-pressed={chosen} className={`rounded-full border-3 p-0.5 transition-transform hover:scale-105 ${chosen ? 'border-ice-blue' : 'border-transparent'}`} key={id} onClick={() => { choice.current = chosen ? '' : id; submit() }} title={name} type="button">
+              <Avatar avatar={id} className="size-14" />
+            </button>
+          )
+        })}
+      </div>
+      <FormMessage error={error} />
+    </fieldset>
+  )
+}
+
 export function ProfileSection({ profile, onChange }) {
   const { sending, error, done, submit, clear } = useSubmit(async ({ fullName, phone }) => {
     onChange(await updateAccount({ fullName: fullName.trim(), phone: phone.trim() }))
   }, { fallback: 'Chưa lưu được. Bạn thử lại nhé.', done: 'Đã lưu.' })
   return (
     <Section title="Thông tin của bạn">
+      <AvatarPicker onChange={onChange} profile={profile} />
       <form className="mt-5 grid gap-5" onChange={clear} onSubmit={submit}>
         <TextField autoComplete="name" defaultValue={profile.fullName ?? ''} label="Họ và tên" maxLength={100} name="fullName" required />
         <TextField {...PHONE_INPUT} defaultValue={profile.phone ?? ''} hint="Để trống cũng được." label="Số điện thoại" name="phone" />

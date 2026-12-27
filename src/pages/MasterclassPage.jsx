@@ -2,15 +2,15 @@ import { Mascot } from '../components/Brand'
 import { Icon } from '../components/Icon'
 import { animateScoreRails } from '../components/ScoreRail'
 import { Bubble, Button, FoldEdge } from '../components/ui'
-import { CLASS_WEEK, COURSE, EXAM } from '../config/site'
+import { CLASS_WEEK, COURSE, EXAM, formatPrice } from '../config/site'
 import { COURSE_FAQ } from '../config/faq'
-import { useSite } from '../services/site'
 import { useMotion } from '../hooks/useMotion'
 import { Faq } from './home/Faq'
 import { AskParents, COURSE_STAGES, CoursePriceCard, CourseRoadmap, JoinButton } from './home/Offer'
 import { Results } from './home/Results'
 import { Signup } from './home/Signup'
 import { StartDate } from './home/StartDate'
+import { Teacher } from './home/Teacher'
 import { LessonVideo } from './home/Weekend'
 
 // Trích đoạn minh họa cho ba buổi extra class; mẹo trong đó là mẹo làm bài thật.
@@ -20,15 +20,22 @@ const SESSIONS = [
   { type: 'Mở rộng', ask: 'Câu suy luận em toàn sai.', reply: 'Đáp án đúng luôn có dẫn chứng trong bài. Chỉ được dòng nào thì mới chọn.' },
 ]
 
+const PLANS = ['Tự luyện', 'Giữ chỗ', 'Học viên']
 const COMPARISON = [
-  ['Đề luyện và đề thi thử', 'Các đề mở miễn phí', 'Mở toàn bộ kho đề'],
-  ['Chấm điểm ngay khi nộp', true, true],
-  ['Gói ôn sau đề, sổ câu sai, 1.240 từ', true, true],
-  ['Đề ACA do ICE biên soạn', false, `${COURSE.examsPerWeek} đề mỗi tuần`],
-  ['Giảng viên chữa đề online', '1 buổi học thử', 'Mỗi tuần'],
-  ['Extra class online', false, `${COURSE.extraClassesPerWeek} buổi mỗi tuần`],
-  ['Hệ thống bài giảng, bài tập về nhà', false, true],
-  ['Đề nước rút trước ngày thi', false, `Khoảng ${COURSE.sprintExams} đề`],
+  ['Học phí', '0đ', '0đ, một lần', formatPrice(COURSE.price)],
+  ['Đề luyện và đề thi thử', 'Đề mở miễn phí', 'Thêm đề của tuần', 'Toàn bộ kho đề'],
+  ['Chấm điểm, gói ôn, sổ câu sai', true, true, true],
+  ['Giảng viên chữa đề online', false, '1 buổi', 'Mỗi tuần'],
+  [`Đề ${COURSE.examSet} do ICE biên soạn`, false, false, `${COURSE.examsPerWeek} đề mỗi tuần`],
+  ['Extra class online', false, false, `${COURSE.extraClassesPerWeek} buổi mỗi tuần`],
+  ['Hệ thống bài giảng, bài tập về nhà', false, false, true],
+  ['Đề nước rút trước ngày thi', false, false, `Khoảng ${COURSE.sprintExams} đề`],
+]
+
+const JOIN_STEPS = [
+  ['Giữ chỗ', 'Điền tên và số điện thoại. Bước này chưa mất tiền.'],
+  ['Xem rồi mới đóng', `Em và ba mẹ xem thông tin học phí ${formatPrice(COURSE.price)}. Đồng ý thì chuyển khoản một lần, học tới ngày thi.`],
+  ['Vào học', 'ICE xác nhận xong là tài khoản học viên mở. ICE liên hệ qua số em để lại để đưa em vào lớp.'],
 ]
 
 function animateCourse({ gsap, scope }) {
@@ -188,43 +195,36 @@ function Comparison() {
   return (
     <section aria-labelledby="compare-title" className="bg-white pb-14 pt-2 sm:pb-24">
       <div className="shell">
-        <h2 className="display-2 max-w-3xl" data-reveal id="compare-title">Dùng thử miễn phí và học viên khác nhau chỗ nào?</h2>
+        <h2 className="display-2 max-w-3xl" data-reveal id="compare-title">Miễn phí tới đâu, học phí mua thêm gì?</h2>
         <div className="mt-8 overflow-hidden rounded-3xl shadow-panel sm:mt-10" data-reveal>
-          <table className="w-full table-fixed border-collapse text-left leading-snug max-sm:text-[0.95rem]">
-            <caption className="sr-only">So sánh quyền lợi khi dùng thử và khi là học viên</caption>
+          <table className="w-full table-fixed border-collapse text-left leading-snug max-sm:text-[0.86rem]">
+            <caption className="sr-only">So sánh quyền lợi khi tự luyện, khi giữ chỗ cuối tuần và khi là học viên</caption>
             <thead>
               <tr className="text-ice-navy">
-                <td className="w-[40%]" />
-                <th className="px-2 py-4 text-center font-bold sm:py-5 sm:text-lg" scope="col">Dùng thử</th>
-                <th className="bg-ice-gold px-2 py-4 text-center font-extrabold sm:py-5 sm:text-lg" scope="col">Học viên</th>
+                <td className="w-[31%] sm:w-[34%]" />
+                {PLANS.map((plan, index) => <th className={`px-1 py-4 text-center font-extrabold sm:px-2 sm:py-5 sm:text-lg ${index === 2 ? 'bg-ice-gold' : ''}`} key={plan} scope="col">{plan}</th>)}
               </tr>
             </thead>
             <tbody>
-              {COMPARISON.map(([label, guest, student]) => (
+              {COMPARISON.map(([label, ...values]) => (
                 <tr className="border-t border-ice-line" key={label}>
-                  <th className="px-4 py-4 font-semibold text-ice-navy sm:px-8" scope="row">{label}</th>
-                  <td className="px-2 py-4 text-center"><ComparisonCell value={guest} /></td>
-                  <td className="bg-ice-gold-50 px-2 py-4 text-center font-bold text-ice-navy"><ComparisonCell strong value={student} /></td>
+                  <th className="py-4 pl-3.5 pr-1 font-semibold text-ice-navy sm:px-8" scope="row">{label}</th>
+                  {values.map((value, index) => <td className={`px-1 py-4 text-center sm:px-2 ${index === 2 ? 'bg-ice-gold-50 font-bold text-ice-navy' : ''}`} key={PLANS[index]}><ComparisonCell strong={index === 2} value={value} /></td>)}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      </div>
-    </section>
-  )
-}
-
-/** Chỉ hiện khi quản trị viên đã điền giảng viên trong mục Cài đặt website. */
-function Teacher() {
-  const { info: { teacher }, teacherPhoto } = useSite()
-  if (!teacher?.name) return null
-  return (
-    <section aria-labelledby="teacher-title" className="shell grid items-center gap-8 py-16 sm:grid-cols-[auto_1fr] sm:gap-14 sm:py-24" data-reveal>
-      {teacherPhoto && <img alt={teacher.name} className="size-56 rounded-3xl object-cover sm:size-72" height="576" loading="lazy" src={teacherPhoto} width="576" />}
-      <div>
-        <h2 className="display-2" id="teacher-title">Người chữa bài cho em: {teacher.name}</h2>
-        {teacher.bio && <p className="lead mt-4 max-w-2xl whitespace-pre-line">{teacher.bio}</p>}
+        <h2 className="display-3 mt-16 sm:mt-20" data-reveal>Vào lớp thế nào?</h2>
+        <ol className="mt-7 grid gap-7 lg:grid-cols-3 lg:gap-12" data-reveal>
+          {JOIN_STEPS.map(([title, text], index) => (
+            <li className="flex gap-4" key={title}>
+              <Bubble on="gold" size="2.9rem">{index + 1}</Bubble>
+              <div><h3 className="text-xl font-extrabold leading-snug">{title}</h3><p className="mt-1 leading-relaxed">{text}</p></div>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-8 flex flex-col gap-3.5 sm:flex-row" data-reveal><JoinButton>Giữ chỗ trong lớp</JoinButton><Button className="sm:min-h-15 sm:px-7" to="/giu-cho" variant="white">Dự thử một buổi trước</Button></div>
       </div>
     </section>
   )

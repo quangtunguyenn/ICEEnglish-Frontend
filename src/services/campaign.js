@@ -137,6 +137,12 @@ export function getRun(round) {
 }
 export const saveRun = (round, run) => write(runKey(round), run)
 
+/** Kết quả đã làm của các tuần, cũ trước mới sau. */
+export const getWeekScores = (weeks) => weeks
+  .map((week) => ({ week, ...read(`${RUN_KEY}${week}`)?.result }))
+  .filter((item) => item.answered)
+  .sort((a, b) => a.week - b.week)
+
 export const getMySchool = () => read(SCHOOL_KEY) ?? { school: '', takesExam: '', classCode: '' }
 export const saveMySchool = (changes) => write(SCHOOL_KEY, { ...getMySchool(), ...changes })
 export const getSeatId = () => read(SEAT_KEY)

@@ -6,12 +6,13 @@ import { Character, getCharacter, getCharacterRatio } from '../components/campai
 import { ClassInvite } from '../components/campaign/ClassInvite'
 import { Popup } from '../components/campaign/Popup'
 import { SchoolBoard } from '../components/campaign/SchoolBoard'
+import { WeekScores } from '../components/campaign/WeekScores'
 import { QuizLoading, WeekQuiz } from '../components/campaign/WeekQuiz'
 import { Icon } from '../components/Icon'
 import { Bubble, Button, FoldEdge } from '../components/ui'
 import { COURSE } from '../config/site'
 import { useMotion } from '../hooks/useMotion'
-import { DEFAULT_SCHOOLS, getRun, isWeekly, useCampaign } from '../services/campaign'
+import { DEFAULT_SCHOOLS, getRun, getWeekScores, isWeekly, useCampaign } from '../services/campaign'
 
 const FRIENDS = DEFAULT_SCHOOLS.map((school) => ({ school, id: getCharacter(school) }))
 
@@ -168,6 +169,7 @@ export function CampaignPage() {
   const [inviting, setInviting] = useState(false)
   const { round, status, schools } = campaign
   const weekly = isWeekly(round)
+  const scores = getWeekScores([...campaign.past.map((item) => item.week), ...(weekly ? [round.week] : [])])
   return (
     <div className="overflow-x-clip" ref={pageRef}>
       <Opening campaign={campaign} onInvite={() => setInviting(true)} />
@@ -175,6 +177,7 @@ export function CampaignPage() {
         <div className="shell"><div className="mx-auto max-w-2xl">{status === 'ready' ? <WeekQuiz key={round.week} round={round} schools={schools} /> : <QuizLoading />}</div></div>
       </section>
       {weekly && <SchoolBoard campaign={campaign} />}
+      <WeekScores scores={scores} />
       <WeekPlan sessionAt={campaign.nextSessionAt} />
       <Rules />
       <Friends />
