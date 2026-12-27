@@ -1,13 +1,17 @@
 {
   // Cloudflare Workers phục vụ trang tĩnh trong dist; mọi đường dẫn không phải file sẽ trả index.html cho React Router.
   "name": "iceenglish-frontend",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "routes": [
     { "pattern": "iceenglish.vn", "custom_domain": true },
     { "pattern": "www.iceenglish.vn", "custom_domain": true }
   ],
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "vars": { "BACKEND_URL": "https://iceenglish-api.onrender.com" },
   "assets": {
+    "binding": "ASSETS",
     "directory": "./dist",
     "not_found_handling": "single-page-application"
   }

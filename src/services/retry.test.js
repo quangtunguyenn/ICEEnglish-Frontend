@@ -10,7 +10,8 @@ const failure = (method, status, config = {}) => ({
 test('retries reads on temporary failures with growing delays, then gives up', () => {
   assert.equal(getRetryDelay(failure('get', 503)), 1000)
   assert.equal(getRetryDelay(failure('get', undefined, { retryCount: 1 })), 3000)
-  assert.equal(getRetryDelay(failure('get', 503, { retryCount: 3 })), null)
+  assert.equal(getRetryDelay(failure('get', 503, { retryCount: 4 })), 30000)
+  assert.equal(getRetryDelay(failure('get', 503, { retryCount: 5 })), null)
 })
 
 test('never retries permanent errors or cancelled requests', () => {
