@@ -9,10 +9,10 @@ export function CourseStrip({ title = 'Tự làm thì biết sai. Có người c
       <div className="relative z-10 sm:max-w-[66%]">
         <h2 className="display-3 text-white">{title}</h2>
         <p className="mt-3 leading-relaxed text-white/85">
-          {COURSE.name} {formatPrice(COURSE.price)}: mở toàn bộ đề, mỗi tuần {COURSE.sessionsPerWeek} buổi chữa đề online cùng giảng viên.
+          {COURSE.name} {formatPrice(COURSE.price)} tới ngày thi: mỗi tuần {COURSE.examsPerWeek} đề được giảng viên chữa và {COURSE.extraClassesPerWeek} buổi extra class, tất cả online.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Button to="/#tu-van">Nhận tư vấn</Button>
+          <Button to="/giu-cho">Học thử một buổi miễn phí</Button>
           <Button to={COURSE.path} variant="line">Xem khóa học</Button>
         </div>
       </div>

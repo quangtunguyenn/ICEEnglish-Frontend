@@ -1,21 +1,22 @@
 import { Suspense, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Link, matchPath, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Logo } from '../components/Brand'
+import { ChatWidget } from '../components/chat/ChatWidget'
 import { Icon } from '../components/Icon'
 import { SiteFooter } from '../components/SiteFooter'
 import { Button, PageLoading } from '../components/ui'
 import { CONTACT, COURSE } from '../config/site'
-import { useGuestMode } from '../hooks/useGuestMode'
+import { useSession } from '../hooks/useSession'
+import { useStudy } from '../hooks/useStudy'
 import { getApiErrorMessage, getAuthProfile, logout } from '../services/api'
+import { getStats } from '../study/srs'
+import { pushStudy } from '../study/store'
 import { scrollCurrentPageLinkToTop } from '../utils/navigationScroll'
 import { getProfileInitial } from '../utils/profile'
 
-const CONSULT = '/#tu-van'
-// Trang có sẵn biểu mẫu thì cuộn xuống tại chỗ, không đẩy về trang chủ.
-const PAGES_WITH_FORM = [COURSE.path, '/vinh-danh']
+const TRIAL = '/giu-cho'
 // Trang mở đầu bằng khối xanh đậm thì thanh đầu trang cùng màu cho liền.
 const NAVY_PAGES = ['/', COURSE.path, '/ve-chung-toi']
-const getConsultPath = (pathname) => (PAGES_WITH_FORM.includes(pathname) ? `${pathname}#tu-van` : CONSULT)
 
 const guestNavigation = [
   { label: 'Luyện đề', to: '/luyen-de', icon: 'paper' },
@@ -26,20 +27,33 @@ const guestNavigation = [
   { label: 'Kết quả', to: '/vinh-danh', icon: 'target' },
 ]
 
-const studentNavigation = [
+const learnerNavigation = [
   { label: 'Góc học tập', to: '/', icon: 'home', end: true },
-  ...guestNavigation.slice(0, 4),
+  guestNavigation[0],
+  { label: 'Ôn tập', to: '/on-tap', icon: 'refresh', due: true },
+  guestNavigation[2],
+  guestNavigation[1],
+  guestNavigation[3],
+]
+
+const moreLinks = [
+  { label: 'Bài mỗi tuần', to: '/gia-su', icon: 'calendar' },
+  { label: 'Ôn tập', to: '/on-tap', icon: 'refresh', due: true },
+  { label: 'Cách làm bài', to: '/cach-lam-bai', icon: 'check' },
+  { label: 'Lộ trình', to: '/lo-trinh', icon: 'flag' },
+  { label: 'Dành cho phụ huynh', to: '/phu-huynh', icon: 'users' },
+  { label: 'Về ICE English', to: '/ve-chung-toi', icon: 'user' },
 ]
 
 const guestTabs = [
   { label: 'Trang chủ', to: '/', icon: 'home', end: true },
   guestNavigation[0],
-  guestNavigation[1],
+  guestNavigation[2],
   guestNavigation[4],
-  { label: 'Tư vấn', to: CONSULT, icon: 'phone', plain: true },
+  { label: 'Học thử', to: TRIAL, icon: 'calendar' },
 ]
 
-const studentTabs = studentNavigation.map((item) => (item.to === '/' ? { ...item, label: 'Góc học' } : item))
+const learnerTabs = learnerNavigation.slice(0, 5).map((item) => (item.to === '/' ? { ...item, label: 'Góc học' } : item))
 
 // Các trang làm bài chiếm trọn màn hình, có thanh công cụ riêng.
 const IMMERSIVE_PATHS = ['/luyen-de/:examId', '/thi-thu/:examId', '/thi-thu/:examId/vao-phong', '/bai-hoc/:videoId/bai-tap']
@@ -55,6 +69,14 @@ function subscribeAuth(callback) {
 
 function getAuthToken() {
   return typeof localStorage === 'undefined' ? null : localStorage.getItem('accessToken')
+}
+
+/** Số thẻ tới hạn ôn hôm nay. */
+function DueBadge({ className = '' }) {
+  const { words, mistakes } = useStudy()
+  const due = getStats(words).due + getStats(mistakes.items).due
+  if (!due) return null
+  return <span className={`grid h-5 min-w-5 place-items-center rounded-full bg-ice-wrong px-1 text-xs font-bold tabular-nums text-white ${className}`}>{due > 99 ? '99+' : due}<span className="sr-only"> thẻ tới hạn</span></span>
 }
 
 /** Ẩn thanh đầu trang khi cuộn xuống, hiện lại khi cuộn lên hoặc đưa chuột lên mép trên. */
@@ -98,7 +120,7 @@ function useHeaderVisible() {
   return [visible, () => setVisible(true)]
 }
 
-function AccountMenu({ onLogout }) {
+function AccountMenu({ onLogout, session }) {
   const token = useSyncExternalStore(subscribeAuth, getAuthToken, getAuthToken)
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
@@ -194,6 +216,11 @@ function AccountMenu({ onLogout }) {
             )}
           </div>
           <nav aria-label="Trang khác" className="border-t border-ice-line pt-2">
+            {session.isLearner && <Link className={itemClass} to="/tai-khoan"><Icon className="text-ice-blue" name="settings" /> Tài khoản</Link>}
+            {session.role === 'ADMIN' && <Link className={itemClass} to="/quan-tri"><Icon className="text-ice-blue" name="settings" /> Trang quản trị</Link>}
+            {session.role === 'TEACHER' && <Link className={itemClass} to="/giao-vien"><Icon className="text-ice-blue" name="settings" /> Trang giáo viên</Link>}
+            {session.isMember && <Link className={itemClass} to="/ghi-danh"><Icon className="text-ice-blue" name="cap" /> Vào lớp ICE</Link>}
+            {session.isLearner && <Link className={itemClass} to="/lo-trinh"><Icon className="text-ice-blue" name="flag" /> Lộ trình</Link>}
             <Link className={itemClass} to={COURSE.path}><Icon className="text-ice-blue" name="cap" /> Khóa học</Link>
             <Link className={itemClass} to="/vinh-danh"><Icon className="text-ice-blue" name="target" /> Kết quả học viên</Link>
             <Link className={itemClass} to="/ve-chung-toi"><Icon className="text-ice-blue" name="user" /> Về ICE English</Link>
@@ -209,7 +236,7 @@ function AccountMenu({ onLogout }) {
   )
 }
 
-function MobileMenu({ dialogRef, pathname }) {
+function MobileMenu({ dialogRef }) {
   const close = () => dialogRef.current?.close()
   return (
     <dialog
@@ -228,19 +255,20 @@ function MobileMenu({ dialogRef, pathname }) {
           </button>
         </div>
         <nav aria-label="Menu" className="mt-4 grid">
-          {[...guestNavigation, { label: 'Về ICE English', to: '/ve-chung-toi', icon: 'user' }].map((item) => (
+          {[...guestNavigation, ...moreLinks].map((item) => (
             <NavLink
-              className={({ isActive }) => `flex min-h-13 items-center gap-4 rounded-2xl px-3 text-lg font-bold text-ice-navy ${isActive ? 'bg-ice-gold-100' : 'hover:bg-ice-mist'}`}
+              className={({ isActive }) => `flex min-h-12 items-center gap-4 rounded-2xl px-3 text-lg font-bold text-ice-navy ${isActive ? 'bg-ice-gold-100' : 'hover:bg-ice-mist'}`}
               key={item.to}
               to={item.to}
             >
-              <Icon className="text-ice-blue" name={item.icon} /> {item.label}
+              <Icon className="text-ice-blue" name={item.icon} /> {item.label} {item.due && <DueBadge className="ml-auto" />}
             </NavLink>
           ))}
         </nav>
         <div className="mt-6 grid gap-3">
-          <Button to={getConsultPath(pathname)}>Nhận tư vấn</Button>
-          <Button to="/dang-nhap" variant="white">Đăng nhập học viên</Button>
+          <Button to={TRIAL}>Học thử miễn phí</Button>
+          <Button to="/dang-ky" variant="white">Tạo tài khoản</Button>
+          <Button to="/ghi-danh" variant="white">Ghi danh vào lớp</Button>
         </div>
         <div className="mt-auto pt-8">
           <p className="text-ice-muted">Hỏi trực tiếp ICE</p>
@@ -255,7 +283,7 @@ function MobileMenu({ dialogRef, pathname }) {
   )
 }
 
-function SiteHeader({ guest, navy, visible, onReveal, headerRef, onLogout }) {
+function SiteHeader({ session, navy, visible, onReveal, headerRef, onLogout }) {
   const menuRef = useRef(null)
   const { pathname, hash } = useLocation()
 
@@ -273,7 +301,7 @@ function SiteHeader({ guest, navy, visible, onReveal, headerRef, onLogout }) {
           <Logo className="h-[1.55rem] w-auto lg:h-[1.85rem]" height={30} tone={navy ? 'white' : 'navy'} />
         </Link>
         <nav aria-label="Điều hướng chính" className="hidden items-stretch self-stretch lg:flex">
-          {(guest ? guestNavigation : studentNavigation).map((item) => (
+          {(session?.isLearner ? learnerNavigation : guestNavigation).map((item) => (
             <NavLink
               className={({ isActive }) => `relative flex items-center px-3 font-semibold transition-colors xl:px-4 ${
                 isActive
@@ -284,19 +312,19 @@ function SiteHeader({ guest, navy, visible, onReveal, headerRef, onLogout }) {
               key={item.to}
               to={item.to}
             >
-              {item.label}
+              {item.label}{item.due && <DueBadge className="ml-1.5" />}
             </NavLink>
           ))}
         </nav>
-        {guest ? (
+        {!session ? (
           <div className="flex items-center gap-1 lg:ml-3 lg:gap-3">
             <Link
-              className={`flex min-h-11 items-center rounded-xl px-3 font-semibold ${navy ? 'text-white hover:bg-white/12' : 'text-ice-navy hover:bg-ice-sky'}`}
+              className={`flex min-h-11 items-center whitespace-nowrap rounded-xl px-3 font-semibold ${navy ? 'text-white hover:bg-white/12' : 'text-ice-navy hover:bg-ice-sky'}`}
               to="/dang-nhap"
             >
               Đăng nhập
             </Link>
-            <Button className="max-lg:hidden" size="sm" to={getConsultPath(pathname)}>Nhận tư vấn</Button>
+            <Button className="max-lg:hidden" size="sm" to={TRIAL}>Học thử miễn phí</Button>
             <button
               aria-label="Mở menu"
               className="-mr-2 grid size-12 place-items-center rounded-xl lg:hidden"
@@ -305,10 +333,10 @@ function SiteHeader({ guest, navy, visible, onReveal, headerRef, onLogout }) {
             >
               <Icon name="menu" size="1.6rem" />
             </button>
-            <MobileMenu dialogRef={menuRef} pathname={pathname} />
+            <MobileMenu dialogRef={menuRef} />
           </div>
         ) : (
-          <div className="lg:ml-4"><AccountMenu onLogout={onLogout} /></div>
+          <div className="lg:ml-4"><AccountMenu onLogout={onLogout} session={session} /></div>
         )}
       </div>
     </header>
@@ -317,8 +345,6 @@ function SiteHeader({ guest, navy, visible, onReveal, headerRef, onLogout }) {
 
 /** Thanh tab dưới cho điện thoại; ẩn khi đang gõ để không bị bàn phím đẩy lên che ô nhập. */
 function TabBar({ tabs }) {
-  const { pathname, hash } = useLocation()
-  const atForm = hash === '#tu-van'
   const [typing, setTyping] = useState(false)
 
   useEffect(() => {
@@ -342,18 +368,15 @@ function TabBar({ tabs }) {
     >
       <div className="mx-auto grid h-17 max-w-lg grid-cols-5">
         {tabs.map((tab) => (
-          <NavLink className="group grid content-center justify-items-center gap-1" end={tab.end} key={tab.to} to={tab.plain ? getConsultPath(pathname) : tab.to}>
-            {({ isActive }) => {
-              const active = tab.plain ? atForm : isActive && !atForm
-              return (
+          <NavLink className="group grid content-center justify-items-center gap-1" end={tab.end} key={tab.to} to={tab.to}>
+            {({ isActive: active }) => (
                 <>
-                  <span className={`grid h-8 w-12 place-items-center rounded-full transition-colors ${active ? 'bg-ice-gold text-ice-navy' : 'text-ice-muted'}`}>
-                    <Icon name={tab.icon} size="1.4rem" />
+                  <span className={`grid h-8 w-12 relative place-items-center rounded-full transition-colors ${active ? 'bg-ice-gold text-ice-navy' : 'text-ice-muted'}`}>
+                    <Icon name={tab.icon} size="1.4rem" />{tab.due && <DueBadge className="absolute -right-0.5 -top-1" />}
                   </span>
                   <span className={`text-xs ${active ? 'font-bold text-ice-navy' : 'font-medium text-ice-muted'}`}>{tab.label}</span>
                 </>
-              )
-            }}
+            )}
           </NavLink>
         ))}
       </div>
@@ -362,7 +385,7 @@ function TabBar({ tabs }) {
 }
 
 export function MainLayout() {
-  const guest = useGuestMode()
+  const session = useSession()
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const [logoutError, setLogoutError] = useState('')
@@ -380,7 +403,9 @@ export function MainLayout() {
     return () => window.removeEventListener('resize', updateHeight)
   }, [immersive])
 
-  function handleLogout() {
+  async function handleLogout() {
+    // Lưu nốt phần vừa học lên tài khoản, nhưng mạng chậm thì không bắt chờ.
+    await Promise.race([pushStudy(), new Promise((resolve) => setTimeout(resolve, 1500))])
     try {
       logout()
       navigate('/', { replace: true })
@@ -400,17 +425,18 @@ export function MainLayout() {
     >
       <a className="skip-link" href="#noi-dung">Tới nội dung chính</a>
       <SiteHeader
-        guest={guest}
+        session={session}
         headerRef={headerRef}
-        navy={NAVY_PAGES.includes(pathname) && (guest || pathname !== '/')}
+        navy={NAVY_PAGES.includes(pathname) && !(session?.isLearner && pathname === '/')}
         onLogout={handleLogout}
         onReveal={showHeader}
         visible={headerVisible}
       />
       {logoutError && <p className="bg-ice-wrong-soft px-5 py-3 text-center font-semibold text-ice-wrong" role="alert">{logoutError}</p>}
       <main className="flex-1" id="noi-dung" tabIndex={-1}>{content}</main>
-      <SiteFooter guest={guest} />
-      <TabBar tabs={guest ? guestTabs : studentTabs} />
+      <SiteFooter guest={!session?.isLearner || session.isMember} />
+      <TabBar tabs={session?.isLearner ? learnerTabs : guestTabs} />
+      <ChatWidget raised />
     </div>
   )
 }

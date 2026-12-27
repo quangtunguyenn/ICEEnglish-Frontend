@@ -2,12 +2,18 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Mascot } from '../../components/Brand'
 import { Icon } from '../../components/Icon'
+import { WeekStreak } from '../../components/study/StudyBits'
 import { ScoreChart } from '../../components/ScoreChart'
 import { Bubble, Button, ErrorNote } from '../../components/ui'
 import { COURSE, EXAM, formatScore } from '../../config/site'
 import { useMockReview } from '../../hooks/useMockReview'
 import { useNow } from '../../hooks/useNow'
+import { useSession } from '../../hooks/useSession'
+import { useStudy } from '../../hooks/useStudy'
 import { getApiErrorMessage, getStudentProgress, getVideoTitles } from '../../services/api'
+import { getRun, isWeekly, useCampaign } from '../../services/campaign'
+import { toStudentProgress } from '../../study/progress'
+import { getStats } from '../../study/srs'
 import { getPartLabel } from '../../utils/examList'
 import { formatDate } from '../../utils/mockScoreFormat'
 import { getScoreTone } from '../../utils/scoreTone'
@@ -20,16 +26,9 @@ const TOOLS = [
   { to: '/thi-thu', icon: 'clock', title: 'Thi thử', text: `${EXAM.minutes} phút như thi thật` },
   { to: '/tu-vung', icon: 'cards', title: 'Từ vựng', text: 'Thẻ lật và kiểm tra nhanh' },
   { to: '/doc-hieu', icon: 'book', title: 'Đọc hiểu', text: 'Đọc bài, trả lời, xem dẫn chứng' },
+  { to: '/lo-trinh', icon: 'flag', title: 'Lộ trình', text: 'Kế hoạch từng tuần tới ngày thi' },
+  { to: '/cach-lam-bai', icon: 'check', title: 'Cách làm bài', text: 'Mẹo và bẫy của từng dạng' },
 ]
-
-function getFirstName() {
-  try {
-    const profile = JSON.parse(localStorage.getItem('currentUser') || 'null')
-    return profile?.fullName?.trim().split(/\s+/).at(-1) || ''
-  } catch {
-    return ''
-  }
-}
 
 const isMock = (item) => String(item.mode).toUpperCase() === 'MOCK'
 
@@ -107,7 +106,7 @@ function PartFocus({ parts }) {
   )
 }
 
-function RecentItem({ item }) {
+function RecentItem({ item, still = false }) {
   return (
     <>
       <Bubble on={getScoreTone(item.score).bubble} size="2.9rem"><span className="font-bold">{formatScore(item.score)}</span></Bubble>
@@ -115,12 +114,12 @@ function RecentItem({ item }) {
         <span className="block truncate font-bold text-ice-navy">{item.examTitle}</span>
         <span className="text-ice-muted">{item.totalCorrect}/{item.totalQuestions} câu đúng, {formatDate(item.submittedAt)}</span>
       </span>
-      <Icon className="text-ice-muted" name="chevronRight" />
+      {!still && <Icon className="text-ice-muted" name="chevronRight" />}
     </>
   )
 }
 
-function RecentList({ items }) {
+function RecentList({ items, isMember }) {
   const { openReview, reviewingId, reviewError } = useMockReview()
   const rowClass = 'flex w-full items-center gap-4 rounded-xl py-3 text-left hover:text-ice-blue disabled:opacity-60'
   return (
@@ -129,7 +128,7 @@ function RecentList({ items }) {
       <ul className="mt-3">
         {items.slice(0, 5).map((item) => (
           <li className="border-b border-ice-line last:border-0" key={item.submissionId}>
-            {isMock(item) ? (
+            {isMember ? <div className="flex items-center gap-4 py-3"><RecentItem item={item} still /></div> : isMock(item) ? (
               <button className={rowClass} disabled={reviewingId === item.examId} onClick={() => openReview(item.examId)} type="button">
                 <RecentItem item={item} />
               </button>
@@ -177,27 +176,73 @@ function HomeworkList() {
   )
 }
 
+/** Hai việc ngắn trong ngày: bài của tuần và thẻ tới hạn ôn. */
+function Today() {
+  const { round } = useCampaign()
+  const { words, mistakes } = useStudy()
+  const due = getStats(words).due + getStats(mistakes.items).due
+  const weekly = isWeekly(round)
+  const isDone = weekly && getRun(round)?.step === 'score'
+  const rowClass = 'panel flex min-h-20 items-center gap-4 p-4 hover:bg-ice-gold-50 sm:px-6'
+  return (
+    <div className="mt-5 grid gap-3 sm:gap-5 lg:grid-cols-2" id="de-tuan">
+      <Link className={rowClass} to={weekly ? `/gia-su/${round.week}` : '/gia-su'}>
+        <Bubble on={isDone ? 'right' : 'gold'} size="2.9rem"><Icon name={isDone ? 'check' : 'paper'} /></Bubble>
+        <span className="min-w-0 flex-1">
+          <span className="block text-lg font-bold leading-snug text-ice-navy">{weekly ? round.title : 'Giả sử mai thi'}</span>
+          <span className="text-ice-muted">{!weekly ? 'Bài mới mở mỗi thứ Hai' : isDone ? 'Xong bài tuần này, xem lại lời giải' : `Bài tuần này, ${round.questions.length} câu, ${round.minutes} phút`}</span>
+        </span>
+        <Icon className="text-ice-muted" name="chevronRight" />
+      </Link>
+      <Link className={rowClass} to="/on-tap">
+        <Bubble on={due ? 'gold' : undefined} size="2.9rem"><Icon name="refresh" /></Bubble>
+        <span className="min-w-0 flex-1">
+          <span className="block text-lg font-bold leading-snug text-ice-navy">{due ? `${due} thẻ cần ôn hôm nay` : 'Ôn tập'}</span>
+          <span className="text-ice-muted">{due ? 'Từ sắp quên và câu từng sai' : 'Hôm nay chưa có thẻ nào tới hạn'}</span>
+        </span>
+        <Icon className="text-ice-muted" name="chevronRight" />
+      </Link>
+    </div>
+  )
+}
+
+/** Tài khoản miễn phí thấy lớp học khác phần tự học ở đâu. */
+function JoinClass() {
+  return (
+    <aside className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-4 rounded-3xl bg-ice-gold-100 p-6 sm:p-8">
+      <div className="min-w-60 flex-1">
+        <p className="text-xl font-bold leading-snug text-ice-navy">Câu sai của bạn, ai sửa cho bạn?</p>
+        <p className="mt-1 leading-relaxed">Trong lớp, mỗi tuần {COURSE.examsPerWeek} đề được giảng viên chữa và {COURSE.extraClassesPerWeek} buổi extra class, tới ngày thi.</p>
+      </div>
+      <div className="flex flex-wrap gap-3"><Button to="/giu-cho">Học thử miễn phí</Button><Button to={COURSE.path} variant="white">Xem lớp học</Button></div>
+    </aside>
+  )
+}
+
 /** Trang chủ của học viên: việc nên làm tiếp nằm trên cùng, tiến bộ nằm dưới. */
 export function StudentHome() {
   const now = useNow()
   const [state, setState] = useState({ progress: null, error: '', loading: true })
   const [attempt, setAttempt] = useState(0)
-  const [name, setName] = useState(getFirstName)
+  const session = useSession()
+  const study = useStudy()
+  const isMember = session?.isMember === true
+  const name = session?.firstName
   const days = now === null ? null : Math.floor(Math.max(0, EXAM.startsAt - now) / 86400000)
 
   useEffect(() => {
+    if (isMember) return undefined
     let active = true
     getStudentProgress()
       .then((progress) => { if (active) setState({ progress, error: '', loading: false }) })
       .catch((error) => {
         if (active) setState({ progress: null, error: getApiErrorMessage(error, 'Không thể tải tiến độ học.'), loading: false })
       })
-      // Hồ sơ được thanh đầu trang tải song song, tới lúc này thường đã có tên.
-      .finally(() => { if (active) setName(getFirstName()) })
     return () => { active = false }
-  }, [attempt])
+  }, [attempt, isMember])
 
-  const { progress, error, loading } = state
+  // Tài khoản miễn phí không có bài trên hệ thống lớp học: tính từ dữ liệu tự học.
+  const { progress, error, loading } = isMember ? { progress: toStudentProgress(study.progress), error: '', loading: false } : state
   const points = (progress?.recent ?? [])
     .map((item) => ({ id: item.submissionId, score: item.score, title: item.examTitle, at: item.submittedAt }))
     .reverse()
@@ -216,10 +261,12 @@ export function StudentHome() {
             : <div className="relative z-10 sm:max-w-[62%]"><NextStep progress={progress} /></div>}
           <Mascot className="absolute -bottom-3 right-1 h-32 w-auto sm:-bottom-5 sm:right-5 sm:h-56" eager pose={progress?.inProgress.length ? 'chitay' : 'chao'} sizes="20rem" />
         </section>
-        <WeekGoal count={progress?.submissionsThisWeek ?? 0} />
+        {isMember ? <WeekStreak days={study.progress.days} /> : <WeekGoal count={progress?.submissionsThisWeek ?? 0} />}
       </div>
 
-      <nav aria-label="Công cụ học" className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+      <Today />
+
+      <nav aria-label="Công cụ học" className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
         {TOOLS.map((tool) => (
           <Link className="panel group flex flex-col gap-3 p-4 transition-transform hover:-translate-y-1 sm:p-6" key={tool.to} to={tool.to}>
             <span className="grid size-12 place-items-center rounded-full bg-ice-gold-100 text-ice-navy transition-colors group-hover:bg-ice-gold"><Icon name={tool.icon} size="1.5rem" /></span>
@@ -231,7 +278,7 @@ export function StudentHome() {
         ))}
       </nav>
 
-      <HomeworkList />
+      {isMember ? <JoinClass /> : <HomeworkList />}
 
       {error && <div className="mt-5"><ErrorNote message={error} onRetry={() => { setState({ progress: null, error: '', loading: true }); setAttempt((value) => value + 1) }} title="Chưa tải được tiến độ học" /></div>}
 
@@ -244,7 +291,7 @@ export function StudentHome() {
             </section>
             <PartFocus parts={progress.partAccuracy} />
           </div>
-          <RecentList items={progress.recent} />
+          <RecentList isMember={isMember} items={progress.recent} />
         </div>
       )}
     </div>

@@ -84,14 +84,15 @@ test('consultation validates names, years, scores and ten-digit phone numbers', 
 
 test('login keeps a labeled password field and an accessible visibility control', () => {
   const html = render(LoginPage)
-  assert.match(html, /<label[^>]*for="login-password"[^>]*>Mật khẩu<\/label>/)
-  assert.match(html, /<input(?=[^>]*id="login-password")(?=[^>]*type="password")[^>]*>/)
+  const id = html.match(/<label[^>]*for="([^"]+)"[^>]*>Mật khẩu<\/label>/)?.[1]
+  assert.ok(id)
+  assert.match(html, new RegExp(`<input(?=[^>]*id="${id}")(?=[^>]*type="password")[^>]*>`))
   assert.match(html, /<button(?=[^>]*aria-label="Hiện mật khẩu")(?=[^>]*aria-pressed="false")(?=[^>]*type="button")[^>]*>/)
 })
 
-test('login sends people without an account to the free exams or the consultation form', () => {
+test('login sends people without an account to a free account or the free exams', () => {
   const html = render(LoginPage)
   assert.doesNotMatch(html, /class="consultation-form"/)
   assert.match(html, /href="\/luyen-de"/)
-  assert.match(html, /href="\/#tu-van"/)
+  assert.match(html, /href="\/dang-ky"/)
 })

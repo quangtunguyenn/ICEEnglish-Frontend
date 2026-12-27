@@ -10,13 +10,13 @@ const byGain = [...improvedStudents].sort((a, b) => (b.after - b.before) - (a.af
 
 export function Results() {
   return (
-    <section aria-labelledby="results-title" className="bg-white pb-16 sm:pb-28" id="ket-qua">
+    <section aria-labelledby="results-title" className="bg-white py-16 sm:py-28" id="ket-qua">
       <div className="shell">
         <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end" data-reveal>
           <div className="max-w-2xl">
             <h2 className="display-2" id="results-title">Các bạn này làm được rồi</h2>
             <p className="lead mt-4">
-              Tên thật, điểm thật. Chấm trắng là điểm trước khi học ICE, chấm xanh là điểm {RESULTS_PERIOD}.
+              Tên thật, điểm thật của {students.length} bạn. Chấm trắng là điểm trước khi học ICE, chấm xanh là điểm {RESULTS_PERIOD}.
             </p>
           </div>
           <p className="flex items-center gap-4 lg:text-right">

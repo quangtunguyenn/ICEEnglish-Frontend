@@ -29,7 +29,7 @@ export function ForgotPasswordPage() {
     return (
       <AuthPage title="Xem hộp thư nhé">
         <p className="mt-3 leading-relaxed">
-          Nếu <strong className="break-all text-ice-navy">{sentTo}</strong> có tài khoản ở ICE, đường dẫn đặt lại mật khẩu sẽ tới trong vài phút. Không thấy thì xem cả mục Thư rác.
+          Nếu <strong className="break-all text-ice-navy">{sentTo}</strong> có tài khoản ở ICE, đường dẫn đặt lại mật khẩu sẽ tới trong vài phút. Không thấy thì xem cả mục Thư rác. Học viên chưa xác nhận email thì <CallIce /> để lấy đường dẫn.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
           <Button to="/dang-nhap" variant="navy">Về trang đăng nhập</Button>

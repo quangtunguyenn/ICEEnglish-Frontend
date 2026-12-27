@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { CONTACT, COURSE, EXAM } from '../config/site'
+import { useSite } from '../services/site'
 import { scrollCurrentPageLinkToTop } from '../utils/navigationScroll'
 import { Logo } from './Brand'
 import { Icon } from './Icon'
@@ -17,25 +18,29 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'Zalo',
-    href: CONTACT.zalo,
     path: 'M12 2C6.2 2 1.5 6 1.5 11c0 2.900 1.600 5.400 4 7.100L4.700 22l4.400-2.300c.9.2 1.900.3 2.900.3 5.800 0 10.500-4 10.500-9S17.800 2 12 2z',
   },
-].filter((item) => item.href)
+]
 
 const NAV_GROUPS = [
   {
     title: 'Luyện thi',
     links: [
+      { to: '/gia-su', label: 'Giả sử mai thi' },
       { to: '/luyen-de', label: 'Luyện đề' },
       { to: '/thi-thu', label: 'Thi thử' },
       { to: '/tu-vung', label: 'Từ vựng' },
       { to: '/doc-hieu', label: 'Đọc hiểu' },
+      { to: '/cach-lam-bai', label: 'Cách làm bài' },
+      { to: '/lo-trinh', label: 'Lộ trình' },
     ],
   },
   {
     title: 'ICE English',
     links: [
       { to: COURSE.path, label: COURSE.name },
+      { to: '/giu-cho', label: 'Học thử miễn phí' },
+      { to: '/phu-huynh', label: 'Dành cho phụ huynh' },
       { to: '/vinh-danh', label: 'Kết quả học viên' },
       { to: '/ve-chung-toi', label: 'Về ICE English' },
       { to: '/chinh-sach-bao-mat', label: 'Chính sách bảo mật' },
@@ -44,6 +49,9 @@ const NAV_GROUPS = [
 ]
 
 export function SiteFooter() {
+  const { info } = useSite()
+  const zalo = info.zalo && (/^https:/.test(info.zalo) ? info.zalo : `https://zalo.me/${info.zalo}`)
+  const socialLinks = SOCIAL_LINKS.map((item) => ({ ...item, href: item.href ?? zalo })).filter((item) => item.href)
   return (
     <footer className="on-navy bg-ice-ink text-white/75" onClickCapture={scrollCurrentPageLinkToTop}>
       <div className="shell grid grid-cols-2 gap-x-6 gap-y-9 py-12 lg:grid-cols-[1.5fr_1fr_1fr_1.4fr] lg:py-16">
@@ -76,19 +84,14 @@ export function SiteFooter() {
                 </a>
               </li>
             ))}
-            <li>
-              <a className="inline-flex min-h-11 items-center gap-2 break-all hover:text-ice-gold" href={`mailto:${CONTACT.email}`}>
-                <Icon className="text-ice-gold" name="mail" /> {CONTACT.email}
-              </a>
-            </li>
-            {CONTACT.address && (
+            {info.address && (
               <li className="flex min-h-11 items-start gap-2 py-2">
-                <Icon className="mt-0.5 text-ice-gold" name="pin" /> {CONTACT.address}
+                <Icon className="mt-0.5 text-ice-gold" name="pin" /> {info.address}
               </li>
             )}
           </ul>
           <ul className="mt-3 flex flex-wrap gap-3">
-            {SOCIAL_LINKS.map((item) => (
+            {socialLinks.map((item) => (
               <li key={item.name}>
                 <a
                   className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white/10 px-4 font-semibold text-white hover:bg-ice-gold hover:text-ice-navy"
@@ -105,7 +108,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="shell flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-white/12 py-6 text-sm">
-        <p>© {new Date().getFullYear()} ICE English{CONTACT.legalName && `. ${CONTACT.legalName}`}</p>
+        <p>© {new Date().getFullYear()} ICE English{info.legalName && `. ${info.legalName}`}</p>
         <p>Lịch thi {EXAM.dateLabel} là lịch dự kiến của Bộ GD&amp;ĐT.</p>
       </div>
     </footer>

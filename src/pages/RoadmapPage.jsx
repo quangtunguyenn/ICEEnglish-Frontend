@@ -36,7 +36,7 @@ function GoalForm({ initial, latestScore, onSave, onCancel }) {
   const set = (changes) => setForm((current) => ({ ...current, ...changes }))
   return (
     <form
-      className="panel grid max-w-2xl gap-8 p-5 sm:p-8"
+      className="panel grid max-w-2xl gap-8 p-5 *:min-w-0 sm:p-8"
       onSubmit={(event) => { event.preventDefault(); onSave(form) }}
     >
       <div>
@@ -48,7 +48,7 @@ function GoalForm({ initial, latestScore, onSave, onCancel }) {
         <legend className="mb-3 font-bold text-ice-navy">Mỗi ngày bạn dành được bao lâu?</legend>
         <div className="grid grid-cols-3 gap-2 sm:gap-3">
           {PACES.map((pace) => (
-            <label className="flex min-h-14 items-center justify-center rounded-2xl border-2 border-ice-line px-3 text-center font-bold text-ice-navy has-checked:border-ice-gold has-checked:bg-ice-gold-100 has-focus-visible:outline-3 has-focus-visible:outline-ice-blue hover:border-ice-gold" key={pace.minutes}>
+            <label className="flex min-h-14 items-center justify-center rounded-2xl border-2 border-ice-line px-2 text-center font-bold text-ice-navy has-checked:border-ice-gold has-checked:bg-ice-gold-100 has-focus-visible:outline-3 has-focus-visible:outline-ice-blue hover:border-ice-gold" key={pace.minutes}>
               <input checked={form.minutes === pace.minutes} className="sr-only" name="roadmap-minutes" onChange={() => set({ minutes: pace.minutes })} type="radio" value={pace.minutes} />
               {pace.label}
             </label>
@@ -177,7 +177,8 @@ export function RoadmapPage() {
   const [params, setParams] = useSearchParams()
   const study = useStudy()
   const [editing, setEditing] = useState(false)
-  if (now === null) return <PageLoading />
+  const intro = <PageHeader description={`Trả lời ba câu, ICE chia sẵn việc từng tuần từ hôm nay tới ngày thi ${EXAM.dateLabel}.`} title="Lộ trình của riêng bạn" />
+  if (now === null) return <div className="shell pb-16">{intro}<PageLoading /></div>
 
   const { goal, history } = study.progress
   const today = toDay(now)
@@ -195,7 +196,7 @@ export function RoadmapPage() {
     const latest = listHistory(history)[0]?.score
     return (
       <div className="shell pb-16">
-        <PageHeader description={`Trả lời ba câu, ICE chia sẵn việc từng tuần từ hôm nay tới ngày thi ${EXAM.dateLabel}.`} title="Lộ trình của riêng bạn" />
+        {intro}
         <GoalForm initial={getStartingPoint(params, goal, history)} latestScore={latest} onCancel={goal?.start != null ? () => { setEditing(false); setParams({}, { replace: true }) } : undefined} onSave={save} />
       </div>
     )

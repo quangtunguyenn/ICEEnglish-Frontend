@@ -15,10 +15,10 @@ export function Signup({ target }) {
         <div className="lg:sticky lg:top-24">
           <h2 className="display-2 text-white" id="signup-title">
             {days ? <>Còn {days} ngày.<br /></> : null}
-            <span className="text-ice-gold">Để ICE gọi cho bạn.</span>
+            <span className="text-ice-gold">Còn lấn cấn thì hỏi ICE.</span>
           </h2>
           <p className="lead mt-5 max-w-lg text-white/85">
-            Kể điểm hiện tại và mục tiêu, ICE nói thẳng bạn nên học gì trước. Hỏi xong chưa muốn học cũng không sao.
+            Kể điểm hiện tại và mục tiêu, ICE nói thẳng em nên học gì trước. Hỏi xong chưa muốn học cũng không sao.
           </p>
           <ul className="mt-6 grid gap-1 sm:mt-8">
             {CONTACT.phones.map((phone) => (

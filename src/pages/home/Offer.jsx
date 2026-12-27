@@ -1,34 +1,45 @@
 import { useState } from 'react'
 import { Icon } from '../../components/Icon'
 import { Bubble, Button } from '../../components/ui'
-import { CONTACT, COURSE, EXAM, formatPrice } from '../../config/site'
+import { CONTACT, countExtraClasses, COURSE, EXAM, formatPrice } from '../../config/site'
+import { useNow } from '../../hooks/useNow'
 import { track } from '../../services/analytics'
+import { useSite } from '../../services/site'
+import { shareLink } from '../../utils/share'
 
 export const COURSE_STAGES = [
   { title: 'Củng cố ngữ pháp', text: 'Lấp chỗ hổng căn bản trước khi vào đề.' },
   { title: 'Rèn luyện không giới hạn', text: 'Luyện từng dạng bài trên website, lúc nào cũng làm được.' },
-  { title: 'Giải đề xuyên suốt', text: `Mỗi tuần ${COURSE.examsPerWeek} đề, có giảng viên chữa cùng.` },
+  { title: 'Giải đề xuyên suốt', text: `Mỗi tuần ${COURSE.examsPerWeek} đề ${COURSE.examSet}, giảng viên ICE chữa.` },
   { title: 'Tăng tốc đúng thời điểm', text: `Khoảng ${COURSE.sprintExams} đề nước rút, có đề từ các Sở GD&ĐT.` },
 ]
 
-export const COURSE_INCLUDES = [
-  `${COURSE.examsPerWeek} đề luyện mới mỗi tuần`,
-  `${COURSE.sessionsPerWeek} buổi chữa đề online mỗi tuần cùng giảng viên`,
-  '1 đề đánh giá năng lực thường xuyên',
+const COURSE_INCLUDES = [
+  `${COURSE.examsPerWeek} đề ${COURSE.examSet} mỗi tuần, được giảng viên ICE chữa online`,
+  `${COURSE.extraClassesPerWeek} buổi extra class online mỗi tuần: củng cố, giải đáp, mở rộng`,
   `Khoảng ${COURSE.sprintExams} đề nước rút, có đề từ các Sở GD&ĐT`,
-  'Toàn bộ kho đề, phòng thi thử, từ vựng và bài đọc trên website',
+  'Hệ thống bài giảng, kho đề, từ vựng và bài đọc trên website',
 ]
 
+/** Chia học phí theo số buổi extra class còn lại, tính từ hôm nay; chưa tính các đề được chữa. */
+function PricePerClass() {
+  const now = useNow()
+  const classes = now === null ? 0 : countExtraClasses(now)
+  if (classes < 12) return <p className="mt-3 min-h-12">Đóng một lần, học tới ngày thi.</p>
+  const each = Math.ceil(COURSE.price / classes / 1000) * 1000
+  return <p className="mt-3 min-h-12">Đóng một lần, học tới ngày thi. Vào tuần này còn khoảng {classes} buổi extra class, chưa tới {formatPrice(each)} một buổi, chưa kể các đề được chữa.</p>
+}
+
 export function CoursePriceCard({ children }) {
+  const { info } = useSite()
+  const details = [['Lịch học', info.schedule], ['Khai giảng', info.openingDate], ['Học thử', info.trial]].filter(([, value]) => value)
   return (
     <div className="relative">
       <div aria-hidden="true" className="sheet absolute inset-0 -rotate-2 bg-ice-gold-200" />
-      <div className="sheet px-6 py-7 sm:p-9">
+      <div className="sheet px-6 py-7 text-ice-text sm:p-9">
         <p className="text-lg font-bold">{COURSE.name}</p>
-        <p className="mt-3 text-[clamp(2.9rem,1.9rem+4vw,4.2rem)] font-extrabold leading-none tracking-tight">{formatPrice(COURSE.price)}</p>
-        <p className="mt-3 text-ice-text">
-          Học phí cả khóa. Chia cho {COURSE.sprintExams} đề nước rút là chưa tới 17.500đ một đề, rẻ hơn ly trà sữa.
-        </p>
+        <p className="mt-3 text-[clamp(2.9rem,1.9rem+4vw,4.2rem)] font-extrabold leading-none tracking-tight text-ice-navy">{formatPrice(COURSE.price)}</p>
+        <PricePerClass />
         <ul className="mt-6 grid gap-3.5 border-t-2 border-dashed border-ice-line pt-6">
           {COURSE_INCLUDES.map((item) => (
             <li className="flex gap-3 font-medium leading-snug" key={item}>
@@ -36,18 +47,24 @@ export function CoursePriceCard({ children }) {
             </li>
           ))}
         </ul>
-        {(COURSE.schedule || COURSE.openingDate || COURSE.trial) && (
+        {details.length > 0 && (
           <dl className="mt-6 grid gap-2 border-t-2 border-dashed border-ice-line pt-6">
-            {[['Lịch học', COURSE.schedule], ['Khai giảng', COURSE.openingDate], ['Học thử', COURSE.trial]].filter(([, value]) => value).map(([label, value]) => (
-              <div className="flex justify-between gap-4" key={label}><dt>{label}</dt><dd className="text-right font-bold">{value}</dd></div>
+            {details.map(([label, value]) => (
+              <div className="flex justify-between gap-4" key={label}><dt className="shrink-0">{label}</dt><dd className="text-right font-bold text-ice-navy">{value}</dd></div>
             ))}
           </dl>
         )}
-        <div className="mt-7 grid gap-4">{children}</div>
+        {info.notice && <p className="mt-5 rounded-xl bg-ice-gold-100 px-4 py-3 font-semibold text-ice-navy">{info.notice}</p>}
+        <div className="mt-7 grid gap-3">{children}</div>
+        <p className="mt-4 text-center text-[0.95rem] text-ice-muted">Vào sớm học được nhiều buổi hơn, học phí như nhau.</p>
       </div>
     </div>
   )
 }
+
+export const JoinButton = ({ children = 'Vào lớp tuần này', ...props }) => (
+  <Button onClick={() => track('join_tapped')} size="lg" to="/ghi-danh" {...props}>{children}</Button>
+)
 
 export function CourseRoadmap() {
   return (
@@ -65,7 +82,7 @@ export function CourseRoadmap() {
       ))}
       <li className="relative flex items-center gap-5">
         <Bubble on="navy" size="2.9rem"><Icon name="flag" size="1.3rem" /></Bubble>
-        <p className="text-xl font-bold text-ice-navy">Ngày thi {EXAM.dateLabel}</p>
+        <p className="text-xl font-bold text-ice-navy">Ngày thi {EXAM.dateLabel} <span className="font-medium">(dự kiến)</span></p>
       </li>
     </ol>
   )
@@ -73,21 +90,21 @@ export function CourseRoadmap() {
 
 export function Offer() {
   return (
-    <section aria-labelledby="offer-title" className="py-16 sm:py-28" id="khoa-hoc">
+    <section aria-labelledby="offer-title" className="bg-white py-16 sm:py-28" id="khoa-hoc">
       <div className="shell grid items-start gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
         <div>
           <div data-reveal>
-            <h2 className="display-2" id="offer-title">{COURSE.name}: có người kèm tới ngày thi</h2>
+            <h2 className="display-2" id="offer-title">Tuần nào cũng thi, tuần nào cũng được chữa</h2>
             <p className="lead mt-4 max-w-xl">
-              Tự làm đề thì biết mình sai. Có giảng viên chữa thì biết vì sao sai và lần sau làm thế nào.
+              Tuần nào cũng thi thử, thì ngày thi thật chỉ là một tuần bình thường.
             </p>
           </div>
           <div className="mt-10" data-reveal><CourseRoadmap /></div>
         </div>
         <div data-reveal="0.1">
           <CoursePriceCard>
-            <Button size="lg" to="/#tu-van">Nhận tư vấn</Button>
-            <Button to={COURSE.path} variant="white">Xem chi tiết khóa học</Button>
+            <JoinButton />
+            <Button to={COURSE.path} variant="white">Xem một tuần học có gì</Button>
           </CoursePriceCard>
         </div>
       </div>
@@ -95,43 +112,32 @@ export function Offer() {
   )
 }
 
-const PARENT_MESSAGE = `Ba mẹ ơi, con muốn học khóa tiếng Anh này để thi THPT ${EXAM.year}: ${COURSE.name}, học phí ${formatPrice(COURSE.price)} cả khóa, mỗi tuần ${COURSE.examsPerWeek} đề và ${COURSE.sessionsPerWeek} buổi chữa đề online. Ba mẹ xem giúp con nhé!`
+const PARENT_MESSAGE = `Ba mẹ ơi, con muốn học lớp tiếng Anh này để thi THPT ${EXAM.year}: ${COURSE.name}, học phí ${formatPrice(COURSE.price)} tới ngày thi. Mỗi tuần ${COURSE.examsPerWeek} đề được chữa và ${COURSE.extraClassesPerWeek} buổi học thêm online. Ba mẹ xem giúp con nha!`
 
 /** Học sinh thường phải xin ba mẹ: soạn sẵn tin nhắn để gửi đi trong một chạm. */
-export function AskParents({ tone = 'white' }) {
+export function AskParents({ tone = 'mist' }) {
   const [status, setStatus] = useState('')
 
   async function share() {
-    const url = `${window.location.origin}${COURSE.path}`
+    const url = `${window.location.origin}/phu-huynh`
     track('parent_share_clicked')
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: COURSE.name, text: PARENT_MESSAGE, url })
-        return
-      } catch (error) {
-        if (error?.name === 'AbortError') return
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(`${PARENT_MESSAGE} ${url}`)
-      setStatus('Đã chép tin nhắn, dán vào Zalo gửi ba mẹ nhé.')
-    } catch {
-      setStatus(`Máy không cho chép tự động. Bạn gửi ba mẹ đường dẫn này: ${url}`)
-    }
+    const result = await shareLink({ title: COURSE.name, text: PARENT_MESSAGE, url })
+    if (result === 'copied') setStatus('Đã chép tin nhắn, dán vào Zalo gửi ba mẹ nhé.')
+    if (result === 'failed') setStatus(`Máy không cho chép tự động. Em gửi ba mẹ đường dẫn này: ${url}`)
   }
 
   return (
     <section aria-labelledby="parents-title" className={`py-16 sm:py-24 ${tone === 'white' ? 'bg-white' : ''}`}>
       <div className="shell grid items-center gap-8 lg:grid-cols-2 lg:gap-20">
         <div data-reveal>
-          <h2 className="display-2" id="parents-title">Phải hỏi ba mẹ?<br />Tin nhắn đây.</h2>
-          <p className="lead mt-4 max-w-md">Bấm một cái là gửi qua Zalo hay Messenger, kèm trang giới thiệu khóa học.</p>
+          <h2 className="display-2" id="parents-title">Để em hỏi ba mẹ?<br />Tin nhắn đây.</h2>
+          <p className="lead mt-4 max-w-md">Bấm một cái là gửi qua Zalo, kèm trang ICE viết riêng cho phụ huynh.</p>
           <Button className="mt-7" onClick={share} size="lg" variant="navy"><Icon name="share" /> Gửi cho ba mẹ</Button>
           <p aria-live="polite" className="font-semibold text-ice-right empty:hidden mt-4">{status}</p>
         </div>
         <div className="grid gap-4" data-reveal="0.1">
           <p className="ml-auto max-w-md rounded-3xl rounded-br-md bg-ice-blue px-5 py-4 leading-relaxed text-white sm:px-6 sm:py-5 sm:text-lg">{PARENT_MESSAGE}</p>
-          <p className="max-w-md rounded-3xl rounded-bl-md px-5 py-4 leading-relaxed sm:px-6 sm:py-5 sm:text-lg">
+          <p className="max-w-md rounded-3xl rounded-bl-md bg-white px-5 py-4 leading-relaxed shadow-panel sm:px-6 sm:py-5 sm:text-lg">
             Ba mẹ muốn hỏi thêm thì gọi ICE:{' '}
             {CONTACT.phones.map((phone, index) => (
               <span key={phone.tel}>{index > 0 && ' hoặc '}<a className="link whitespace-nowrap" href={`tel:${phone.tel}`}>{phone.label}</a></span>

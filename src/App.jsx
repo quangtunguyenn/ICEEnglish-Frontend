@@ -4,6 +4,7 @@ import { ConsultationInviteProvider } from './components/ConsultationInvite'
 import { RouteSeo } from './components/RouteSeo'
 import { PageLoading } from './components/ui'
 import { useGuestMode } from './hooks/useGuestMode'
+import { useSession } from './hooks/useSession'
 import { MainLayout } from './layouts/MainLayout'
 import { scrollToElement } from './utils/navigationScroll'
 
@@ -11,10 +12,15 @@ import { scrollToElement } from './utils/navigationScroll'
 function page(load, name) {
   let ready = null
   const Page = lazy(() => (ready ? { then: (resolve) => resolve(ready) } : load().then((module) => ({ default: module[name] }))))
-  Page.preload = () => load().then((module) => { ready = { default: module[name] } })
+  Page.preload = () => load().then((module) => {
+    ready = { default: module[name] }
+    return module
+  })
   return Page
 }
 const readingPages = () => import('./pages/ReadingPage')
+const campaignPages = () => import('./pages/CampaignPages')
+const accountLinkPages = () => import('./pages/AccountLinkPages')
 
 const HomePage = page(() => import('./pages/HomePage'), 'HomePage')
 const MasterclassPage = page(() => import('./pages/MasterclassPage'), 'MasterclassPage')
@@ -39,6 +45,26 @@ const ReadingListPage = page(readingPages, 'ReadingListPage')
 const ReadingDetailPage = page(readingPages, 'ReadingDetailPage')
 const ReadingVocabularyPage = page(readingPages, 'ReadingVocabularyPage')
 
+const VocabularyTopicPage = page(() => import('./pages/VocabularyTopicPage'), 'VocabularyTopicPage')
+const ReviewPage = page(() => import('./pages/ReviewPage'), 'ReviewPage')
+const RoadmapPage = page(() => import('./pages/RoadmapPage'), 'RoadmapPage')
+const StrategiesPage = page(() => import('./pages/StrategiesPage'), 'StrategiesPage')
+const WeeksPage = page(campaignPages, 'WeeksPage')
+const PastWeekPage = page(campaignPages, 'PastWeekPage')
+const ReservePage = page(campaignPages, 'ReservePage')
+const SeatPage = page(campaignPages, 'SeatPage')
+const ClassPage = page(campaignPages, 'ClassPage')
+const SlipPage = page(campaignPages, 'SlipPage')
+const RegisterPage = page(() => import('./pages/RegisterPage'), 'RegisterPage')
+const ForgotPasswordPage = page(accountLinkPages, 'ForgotPasswordPage')
+const ActivatePage = page(accountLinkPages, 'ActivatePage')
+const VerifyEmailPage = page(accountLinkPages, 'VerifyEmailPage')
+const UnsubscribePage = page(accountLinkPages, 'UnsubscribePage')
+const AccountPage = page(() => import('./pages/AccountPage'), 'AccountPage')
+const EnrollPage = page(() => import('./pages/EnrollPage'), 'EnrollPage')
+const ParentsPage = page(() => import('./pages/ParentsPage'), 'ParentsPage')
+const ReportPage = page(() => import('./pages/ReportPage'), 'ReportPage')
+
 export const PRERENDERED_PAGES = {
   '/': HomePage,
   '/khoa-hoc/ice-masterclass': MasterclassPage,
@@ -49,11 +75,19 @@ export const PRERENDERED_PAGES = {
   '/thi-thu': MockExamPage,
   '/tu-vung': VocabularyPage,
   '/doc-hieu': ReadingListPage,
+  '/gia-su': WeeksPage,
+  '/giu-cho': ReservePage,
+  '/cach-lam-bai': StrategiesPage,
+  '/lo-trinh': RoadmapPage,
+  '/phu-huynh': ParentsPage,
 }
 
 /** Tải sẵn mã của trang đang mở, để lúc gắn sự kiện vào HTML dựng sẵn thì nội dung không bị nháy. */
 export function preloadPage(pathname) {
-  return PRERENDERED_PAGES[pathname.replace(/(.)\/+$/, '$1')]?.preload() ?? Promise.resolve()
+  const path = pathname.replace(/(.)\/+$/, '$1')
+  const topic = /^\/tu-vung\/([\w-]+)$/.exec(path)?.[1]
+  if (topic) return VocabularyTopicPage.preload().then((module) => module.preloadTopic(topic))
+  return PRERENDERED_PAGES[path]?.preload() ?? Promise.resolve()
 }
 
 export function AppRoutes() {
@@ -65,6 +99,11 @@ export function AppRoutes() {
         <Suspense fallback={<PageLoading />}>
           <Routes>
             <Route path="/dang-nhap" element={<LoginPage />} />
+            <Route path="/dang-ky" element={<RegisterPage />} />
+            <Route path="/quen-mat-khau" element={<ForgotPasswordPage />} />
+            <Route path="/kich-hoat" element={<ActivatePage />} />
+            <Route path="/xac-nhan-email" element={<VerifyEmailPage />} />
+            <Route path="/tat-thu" element={<UnsubscribePage />} />
             <Route path="/quan-tri" element={<AdminPage />} />
             <Route path="/giao-vien" element={<TeacherPage />} />
             <Route element={<MainLayout />}>
@@ -85,6 +124,20 @@ export function AppRoutes() {
               <Route path="/bai-hoc/:videoId/bai-tap" element={<HomeworkPage />} />
               <Route path="/video/*" element={<Navigate replace to="/bai-hoc" />} />
               <Route path="/tu-vung" element={<VocabularyPage />} />
+              <Route path="/tu-vung/:topicId" element={<VocabularyTopicPage />} />
+              <Route path="/on-tap" element={<ReviewPage />} />
+              <Route path="/lo-trinh" element={<RoadmapPage />} />
+              <Route path="/cach-lam-bai" element={<StrategiesPage />} />
+              <Route path="/gia-su" element={<WeeksPage />} />
+              <Route path="/gia-su/:week" element={<PastWeekPage />} />
+              <Route path="/giu-cho" element={<ReservePage />} />
+              <Route path="/ve" element={<SeatPage />} />
+              <Route path="/lop/:code" element={<ClassPage />} />
+              <Route path="/phieu" element={<SlipPage />} />
+              <Route path="/ghi-danh" element={<EnrollPage />} />
+              <Route path="/phu-huynh" element={<ParentsPage />} />
+              <Route path="/bao-cao/:token" element={<ReportPage />} />
+              <Route path="/tai-khoan" element={<AccountPage />} />
               <Route path="/doc-hieu" element={<ReadingListPage />} />
               <Route path="/doc-hieu/:blogId" element={<ReadingDetailPage />} />
               <Route path="/doc-hieu/:blogId/tu-vung" element={<ReadingVocabularyPage />} />
@@ -132,6 +185,9 @@ function ExamEntryPage() {
 function StudentOnlyPage({ children }) {
   const location = useLocation()
   const isGuest = useGuestMode()
+  const session = useSession()
+  // Tài khoản miễn phí đã đăng nhập rồi, đưa về trang đăng nhập nữa là đi vòng.
+  if (session?.isMember) return <Navigate replace to="/" />
   return isGuest
     ? <Navigate replace to="/dang-nhap" state={{ from: { pathname: location.pathname, search: location.search } }} />
     : children

@@ -2,27 +2,32 @@ import { Mascot } from '../components/Brand'
 import { Icon } from '../components/Icon'
 import { animateScoreRails } from '../components/ScoreRail'
 import { Bubble, Button, FoldEdge } from '../components/ui'
-import { CONTACT, COURSE, EXAM } from '../config/site'
+import { CLASS_WEEK, COURSE, EXAM } from '../config/site'
+import { COURSE_FAQ } from '../config/faq'
+import { useSite } from '../services/site'
 import { useMotion } from '../hooks/useMotion'
-import { COURSE_FAQ, Faq } from './home/Faq'
-import { AskParents, COURSE_STAGES, CoursePriceCard, CourseRoadmap } from './home/Offer'
+import { Faq } from './home/Faq'
+import { AskParents, COURSE_STAGES, CoursePriceCard, CourseRoadmap, JoinButton } from './home/Offer'
 import { Results } from './home/Results'
 import { Signup } from './home/Signup'
+import { StartDate } from './home/StartDate'
+import { LessonVideo } from './home/Weekend'
 
-// Trích đoạn minh họa cho ba buổi chữa đề; mẹo trong đó là mẹo làm bài thật.
+// Trích đoạn minh họa cho ba buổi extra class; mẹo trong đó là mẹo làm bài thật.
 const SESSIONS = [
-  { type: 'Điền từ', ask: 'Câu 17 sao chọn led mà không phải leading?', reply: 'Buổi học được dẫn dắt, nên là bị động: which is led.' },
-  { type: 'Sắp xếp câu', ask: 'Làm sao nhận ra câu mở đoạn?', reply: 'Bỏ các câu có However, This, They. Câu còn lại thường là câu mở.' },
-  { type: 'Đọc hiểu', ask: 'Câu suy luận em toàn sai.', reply: 'Đáp án đúng luôn có dẫn chứng trong bài. Chỉ được dòng nào thì mới chọn.' },
+  { type: 'Củng cố', ask: 'Câu 17 sao chọn led mà không phải leading?', reply: 'Buổi học được dẫn dắt, nên là bị động: which is led.' },
+  { type: 'Giải đáp', ask: 'Làm sao nhận ra câu mở đoạn?', reply: 'Bỏ các câu có However, This, They. Câu còn lại thường là câu mở.' },
+  { type: 'Mở rộng', ask: 'Câu suy luận em toàn sai.', reply: 'Đáp án đúng luôn có dẫn chứng trong bài. Chỉ được dòng nào thì mới chọn.' },
 ]
 
 const COMPARISON = [
   ['Đề luyện và đề thi thử', 'Các đề mở miễn phí', 'Mở toàn bộ kho đề'],
   ['Chấm điểm ngay khi nộp', true, true],
-  ['Lưu lịch sử, biểu đồ lên điểm', false, true],
-  ['Chỉ ra dạng bài yếu nhất', false, true],
-  ['Bài tập về nhà theo buổi học', false, true],
-  ['Chữa đề online cùng giảng viên', false, `${COURSE.sessionsPerWeek} buổi mỗi tuần`],
+  ['Gói ôn sau đề, sổ câu sai, 1.240 từ', true, true],
+  ['Đề ACA do ICE biên soạn', false, `${COURSE.examsPerWeek} đề mỗi tuần`],
+  ['Giảng viên chữa đề online', '1 buổi học thử', 'Mỗi tuần'],
+  ['Extra class online', false, `${COURSE.extraClassesPerWeek} buổi mỗi tuần`],
+  ['Hệ thống bài giảng, bài tập về nhà', false, true],
   ['Đề nước rút trước ngày thi', false, `Khoảng ${COURSE.sprintExams} đề`],
 ]
 
@@ -60,20 +65,21 @@ function CourseHero() {
           <h1 className="text-white">
             <span className="block text-lg font-semibold leading-snug text-ice-gold sm:text-xl">{COURSE.name}, luyện thi tiếng Anh THPT {EXAM.year}</span>
             <span className="display-1 mt-3 block sm:mt-5">
-              Mỗi tuần {COURSE.examsPerWeek} đề, {COURSE.sessionsPerWeek} buổi chữa.
-              <span className="block text-ice-gold">Vào phòng thi là quen tay.</span>
+              Tuần nào cũng thi,
+              <span className="block text-ice-gold">tuần nào cũng được chữa.</span>
             </span>
           </h1>
           <p className="lead mt-6 max-w-lg text-white/85">
-            Củng cố ngữ pháp trước, giải đề đều mỗi tuần, có giảng viên chữa cùng cho tới sát ngày thi {EXAM.dateLabel}.
+            Mỗi tuần {COURSE.examsPerWeek} đề được giảng viên ICE chữa và {COURSE.extraClassesPerWeek} buổi extra class. Học online hoàn toàn, tới sát ngày thi {EXAM.dateLabel}.
           </p>
           <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center sm:gap-4">
-            <Button size="lg" to="#tu-van">Nhận tư vấn</Button>
-            <Button className="sm:min-h-15 sm:px-7" href={`tel:${CONTACT.phones[0].tel}`} variant="line"><Icon name="phone" /> {CONTACT.phones[0].label}</Button>
+            <JoinButton />
+            <Button className="sm:min-h-15 sm:px-7" to="/giu-cho" variant="line">Học thử một buổi miễn phí</Button>
           </div>
         </div>
         <CoursePriceCard>
-          <Button size="lg" to="#tu-van">Nhận tư vấn</Button>
+          <JoinButton />
+          <Button to="#tu-van" variant="white">Hỏi trước đã</Button>
         </CoursePriceCard>
       </div>
       <FoldEdge className="text-white" />
@@ -105,13 +111,16 @@ function Week() {
       <div className="shell">
         <div className="max-w-2xl" data-reveal>
           <h2 className="display-2" id="week-title">Một tuần học ở ICE</h2>
-          <p className="lead mt-4">Tự làm trước, rồi mang câu sai vào buổi chữa. Trích đoạn trong hình là ví dụ.</p>
+          <p className="lead mt-4">{COURSE.classesPerWeek} buổi online: {COURSE.examsPerWeek} buổi làm đề và {COURSE.extraClassesPerWeek} buổi extra class. Trích đoạn trong hình là ví dụ.</p>
         </div>
         <div className="mt-10 grid gap-14 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
           <div data-reveal>
             <ExamStack />
-            <h3 className="display-3 mt-9">{COURSE.examsPerWeek} đề, tự chọn giờ làm</h3>
-            <p className="mt-2 leading-relaxed">Làm trên website, nộp là có điểm. Kèm đề đánh giá năng lực thường xuyên để biết mình đang ở đâu.</p>
+            <h3 className="display-3 mt-9">{COURSE.examsPerWeek} đề {COURSE.examSet}, đề nào cũng được chữa</h3>
+            <ul className="mt-3 grid gap-3">
+              {CLASS_WEEK.exams.map((item) => <li className="leading-relaxed" key={item.title}><strong className="text-ice-navy">{item.title}.</strong> {item.text}</li>)}
+            </ul>
+            <p className="mt-3 leading-relaxed">{COURSE.examSet} là bộ đề ICE tự biên soạn, trọn bộ chỉ có trong lớp.</p>
           </div>
           <div data-reveal="0.1">
             <ul className="grid gap-4 sm:grid-cols-3">
@@ -125,8 +134,8 @@ function Week() {
                 </li>
               ))}
             </ul>
-            <h3 className="display-3 mt-9">{COURSE.sessionsPerWeek} buổi chữa đề online cùng giảng viên</h3>
-            <p className="mt-2 leading-relaxed">Đi vào bản chất từng dạng câu hỏi và mẹo làm nhanh, để lần sau gặp lại là làm đúng.</p>
+            <h3 className="display-3 mt-9">{COURSE.extraClassesPerWeek} buổi extra class online</h3>
+            <p className="mt-2 leading-relaxed">{CLASS_WEEK.extras.text} Nghe thì hiểu mà làm thì sai, ba buổi này gỡ đúng chỗ đó.</p>
           </div>
         </div>
       </div>
@@ -206,16 +215,16 @@ function Comparison() {
   )
 }
 
-/** Chỉ hiện khi đã điền `COURSE.teacher` trong config/site.js. */
+/** Chỉ hiện khi quản trị viên đã điền giảng viên trong mục Cài đặt website. */
 function Teacher() {
-  const { teacher } = COURSE
-  if (!teacher) return null
+  const { info: { teacher }, teacherPhoto } = useSite()
+  if (!teacher?.name) return null
   return (
     <section aria-labelledby="teacher-title" className="shell grid items-center gap-8 py-16 sm:grid-cols-[auto_1fr] sm:gap-14 sm:py-24" data-reveal>
-      {teacher.photo && <img alt={teacher.name} className="size-56 rounded-3xl object-cover sm:size-72" height="576" loading="lazy" src={teacher.photo} width="576" />}
+      {teacherPhoto && <img alt={teacher.name} className="size-56 rounded-3xl object-cover sm:size-72" height="576" loading="lazy" src={teacherPhoto} width="576" />}
       <div>
-        <h2 className="display-2" id="teacher-title">Người chữa bài cho bạn: {teacher.name}</h2>
-        <p className="lead mt-4 max-w-2xl">{teacher.bio}</p>
+        <h2 className="display-2" id="teacher-title">Người chữa bài cho em: {teacher.name}</h2>
+        {teacher.bio && <p className="lead mt-4 max-w-2xl whitespace-pre-line">{teacher.bio}</p>}
       </div>
     </section>
   )
@@ -229,10 +238,12 @@ export function MasterclassPage() {
       <Week />
       <Road />
       <Teacher />
-      <div className="bg-white pt-16 sm:pt-28"><Results /></div>
+      <LessonVideo />
+      <Results />
       <Comparison />
+      <StartDate />
       <AskParents tone="mist" />
-      <div className="bg-white pt-14 sm:pt-24"><Faq items={COURSE_FAQ} title="Học sinh và ba mẹ hay hỏi" /></div>
+      <Faq items={COURSE_FAQ} title="Học sinh và ba mẹ hay hỏi" />
       <Signup />
     </div>
   )

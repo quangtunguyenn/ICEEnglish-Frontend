@@ -75,6 +75,23 @@ export function getMistakes(parts, { examTitle }) {
   return { mistakes, passages }
 }
 
+/** Câu sai của bài hằng tuần, cùng định dạng với câu sai trong đề. Câu bỏ trống không tính. */
+export function getQuizMistakes(round, answers) {
+  const passages = {}
+  const from = round.title || round.source || 'Bài của tuần'
+  const mistakes = round.questions.flatMap((question, index) => {
+    if (!answers[index] || answers[index] === question.answer) return []
+    const pid = question.passage ? `tuan-${round.week}-${question.passage}` : ''
+    if (pid) passages[pid] = round.passages?.[question.passage] ?? ''
+    const shape = { content: question.text, ...Object.fromEntries(LETTERS.map((letter, at) => [`opt${letter}`, question.options[at]])) }
+    return [{
+      id: `tuan-${round.week ?? 'thu'}-${index + 1}`, q: question.text, o: question.options, a: question.answer, c: answers[index],
+      x: question.explanation, ...(pid && { pid }), n: index + 1, pt: question.type ?? null, sk: classifyQuestion(shape, question.type), from,
+    }]
+  })
+  return { mistakes, passages }
+}
+
 const FUNCTION_TOPICS = new Set(['tu-noi', 'tu-chi-so-luong'])
 
 /** Bài đọc với chỗ trống đã điền đáp án đúng, để câu ví dụ lấy từ đề là câu trọn vẹn. */

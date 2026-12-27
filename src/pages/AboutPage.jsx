@@ -2,6 +2,7 @@ import { WavingMascot } from '../components/Brand'
 import { Icon } from '../components/Icon'
 import { Bubble, Button, FoldEdge } from '../components/ui'
 import { CONTACT, COURSE } from '../config/site'
+import { useSite } from '../services/site'
 import { useMotion } from '../hooks/useMotion'
 
 const VALUES = [
@@ -37,6 +38,7 @@ function animateAbout({ gsap, scope }) {
 }
 
 export function AboutPage() {
+  const { info } = useSite()
   const pageRef = useMotion(animateAbout)
   return (
     <div className="overflow-x-clip" ref={pageRef}>
@@ -96,13 +98,12 @@ export function AboutPage() {
               {CONTACT.phones.map((phone) => (
                 <li key={phone.tel}><a className="inline-flex min-h-12 items-center gap-3 text-xl font-extrabold text-ice-navy hover:text-ice-blue" href={`tel:${phone.tel}`}><Icon className="text-ice-gold-700" name="phone" /> {phone.label}</a></li>
               ))}
-              <li><a className="inline-flex min-h-12 items-center gap-3 font-semibold text-ice-navy hover:text-ice-blue" href={`mailto:${CONTACT.email}`}><Icon className="text-ice-gold-700" name="mail" /> {CONTACT.email}</a></li>
-              {CONTACT.address && <li className="flex min-h-12 items-center gap-3"><Icon className="text-ice-gold-700" name="pin" /> {CONTACT.address}</li>}
+              {info.address && <li className="flex min-h-12 items-center gap-3"><Icon className="text-ice-gold-700" name="pin" /> {info.address}</li>}
             </ul>
             <div className="mt-5 flex flex-wrap gap-3">
               <Button href={CONTACT.facebook} rel="noreferrer" size="sm" target="_blank" variant="white">Facebook</Button>
               <Button href={CONTACT.tiktok} rel="noreferrer" size="sm" target="_blank" variant="white">TikTok</Button>
-              {CONTACT.zalo && <Button href={CONTACT.zalo} rel="noreferrer" size="sm" target="_blank" variant="white">Zalo</Button>}
+              {info.zalo && <Button href={/^https:/.test(info.zalo) ? info.zalo : `https://zalo.me/${info.zalo}`} rel="noreferrer" size="sm" target="_blank" variant="white">Zalo</Button>}
               <Button size="sm" to="/#tu-van" variant="navy">Để ICE gọi lại</Button>
             </div>
           </address>

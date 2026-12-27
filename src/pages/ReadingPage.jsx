@@ -10,7 +10,7 @@ import { TryInstead } from '../components/TryInstead'
 import { BackLink, Bubble, Button, ErrorNote, PageHeader, SearchField, SkeletonRows, StateNote } from '../components/ui'
 import { WordDeck } from '../components/vocabulary/WordDeck'
 import { useDebouncedValue } from '../hooks/useDebouncedValue'
-import { useFavoriteWords } from '../hooks/useFavoriteWords'
+import { useSaveWords } from '../hooks/useSaveWords'
 import { useGuestMode } from '../hooks/useGuestMode'
 import {
   answerReadingQuestion,
@@ -430,7 +430,7 @@ function ReadingVocabulary({ blogId, guest }) {
   const [words, setWords] = useState(null)
   const [error, setError] = useState('')
   const [attempt, setAttempt] = useState(0)
-  const { saveWord, saving, toast, error: saveError } = useFavoriteWords(guest)
+  const { toast, isSaved, toggle } = useSaveWords('Bài đọc')
   const back = <Button to={readingPath(blogId)} variant="navy">Quay lại bài đọc</Button>
 
   useEffect(() => {
@@ -457,7 +457,7 @@ function ReadingVocabulary({ blogId, guest }) {
       {error && <ErrorNote message={error} onRetry={() => { setError(''); setWords(null); setAttempt((value) => value + 1) }} />}
       {!words && !error && <div className="mx-auto max-w-3xl"><SkeletonRows className="h-96" rows={1} /></div>}
       {words?.length === 0 && <StateNote action={back} title="Bài đọc này chưa có từ vựng" />}
-      {words?.length > 0 && <WordDeck nextAction={back} onSave={saveWord} saveError={saveError} saving={saving} words={words} />}
+      {words?.length > 0 && <WordDeck nextAction={back} isSaved={isSaved} onSave={toggle} words={words} />}
     </div>
   )
 }

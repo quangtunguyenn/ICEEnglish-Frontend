@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ExplainMore } from '../chat/ExplainMore'
 import { Icon } from '../Icon'
 import { Bubble } from '../ui'
 import { formatInlineText, questionToHtml, textToHtml } from '../../utils/textFormatting'
@@ -66,6 +67,7 @@ export function QuestionReview({ question, number, showAnswer, id, children }) {
               className="mt-1.5 break-words leading-relaxed"
               dangerouslySetInnerHTML={{ __html: formatInlineText(question.explanation).replace(/\n/g, '<br>') }}
             />
+            <ExplainMore className="mt-3" correct={question.correctOpt} official={question.explanation} options={{ A: question.optA, B: question.optB, C: question.optC, D: question.optD }} picked={question.selectedOpt} question={question.content} />
           </div>
         )}
         {children}

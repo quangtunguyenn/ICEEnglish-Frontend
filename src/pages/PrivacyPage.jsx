@@ -1,4 +1,5 @@
 import { CONTACT } from '../config/site'
+import { useSite } from '../services/site'
 
 const UPDATED = '27/12/2026'
 
@@ -6,38 +7,51 @@ const SECTIONS = [
   {
     title: 'ICE lưu những gì',
     items: [
-      'Khi bạn xin tư vấn: họ tên, số điện thoại, năm sinh và điểm mục tiêu.',
-      'Khi bạn là học viên: tài khoản, họ tên, thông tin dự thi thử (số báo danh, ngày sinh, giới tính), bài làm, điểm và danh sách từ bạn đã lưu.',
-      'Khi bạn làm thử không cần tài khoản: câu trả lời và điểm của lần làm đó, không gắn với tên hay số điện thoại.',
-      'Trên máy của bạn: phiên đăng nhập và bài đang làm dở, để tải lại trang không bị mất bài.',
+      'Làm bài của tuần: máy chủ chỉ nhận mã ngẫu nhiên của trình duyệt, tên trường bạn chọn, đáp án và thời gian làm. Không có tên, không có số điện thoại. Câu bạn gửi cho thầy cũng gắn với mã đó.',
+      'Giữ chỗ thi thử và xem buổi chữa đề: tên gọi, số Zalo, trường, điểm bài vừa làm.',
+      'Xin tư vấn hoặc ghi danh: họ tên, số điện thoại, email nếu bạn điền, năm sinh, điểm mục tiêu và trạng thái học phí.',
+      'Tạo tài khoản: họ tên, email, mật khẩu đã mã hóa một chiều, và dữ liệu học của bạn (từ đã lưu, câu sai, lịch sử làm bài, lộ trình) để đổi máy không mất.',
+      'Học viên của lớp: thêm thông tin dự thi thử (số báo danh, ngày sinh, giới tính), bài làm và điểm.',
+      'Trên máy của bạn: phiên đăng nhập, bài làm dở, sổ từ và sổ câu sai. Xóa dữ liệu trình duyệt là mất.',
     ],
   },
   {
     title: 'Dùng để làm gì',
     items: [
-      'Gọi lại tư vấn đúng nhu cầu, chấm bài, lưu tiến bộ và hỗ trợ khi bạn gặp lỗi.',
+      'Chấm bài, nhắc lịch ôn, xếp chỗ, gọi hoặc nhắn đúng việc bạn đã nhờ.',
+      'Bảng thi đua giữa các trường chỉ đếm số bạn tham gia, không hiện tên và điểm của ai.',
+      'Email chỉ dùng để đăng nhập, lấy lại mật khẩu và báo tình trạng ghi danh. Thư tóm tắt hằng tuần chỉ gửi khi bạn tự bật, bấm một lần là tắt.',
       'ICE không bán và không trao đổi thông tin của bạn với bên quảng cáo.',
-      'Nếu ICE bật công cụ đo lượt truy cập, công cụ đó chỉ nhận số liệu ẩn danh, không nhận tên, số điện thoại hay bài làm.',
     ],
   },
   {
-    title: 'Ai xem được, lưu ở đâu',
+    title: 'Trợ lý AI',
     items: [
-      'Chỉ người phụ trách của ICE được xem thông tin tư vấn và điểm của học viên.',
-      'Dữ liệu nằm trên máy chủ đặt tại Singapore, đường truyền được mã hóa.',
-      'Điểm và chia sẻ của học viên chỉ được đăng công khai khi bạn đó đồng ý.',
+      'Câu bạn hỏi được gửi tới dịch vụ AI của Cloudflare để tạo câu trả lời. ICE không lưu nội dung đó. Lịch sử chat chỉ nằm trong thẻ trình duyệt bạn đang mở.',
+      'Số điện thoại và email bạn lỡ gõ vào sẽ được che trước khi gửi đi. Đừng gửi mật khẩu hay chuyện riêng vào khung chat.',
+    ],
+  },
+  {
+    title: 'Ai xem được, giữ bao lâu',
+    items: [
+      'Chỉ người phụ trách của ICE xem được thông tin liên lạc và điểm của bạn. Phụ huynh xem được báo cáo học tập khi bạn tự gửi đường dẫn; bạn đổi hoặc tắt đường dẫn đó lúc nào cũng được.',
+      'Dữ liệu nằm trên máy chủ tại Singapore, đường truyền được mã hóa. Các bên giúp website chạy: Cloudflare (trang web và AI), Render và Neon (máy chủ, dữ liệu), Resend (gửi email).',
+      'Thông tin giữ chỗ tự xóa sau 270 ngày, bài làm của khách sau 180 ngày. Tài khoản giữ tới khi bạn xóa.',
+      'Phiếu điểm gửi ba mẹ nằm trọn trong đường dẫn, ICE không giữ bản nào.',
+      'Điểm và lời kể của học viên chỉ được đăng công khai khi bạn đó đồng ý.',
     ],
   },
   {
     title: 'Quyền của bạn',
     items: [
-      'Bạn có thể yêu cầu xem, sửa, xóa thông tin hoặc ngừng nhận cuộc gọi bất cứ lúc nào.',
-      'Bạn chưa đủ 18 tuổi thì nên hỏi ba mẹ trước khi để lại số. Phụ huynh cũng có thể yêu cầu xóa thông tin của con.',
+      'Bạn tự hủy chỗ đã giữ ngay trên trang vé, tự xóa tài khoản trong mục Tài khoản, hoặc gọi ICE để xem, sửa, xóa thông tin và ngừng nhận cuộc gọi.',
+      'Bạn chưa đủ 18 tuổi thì hỏi ba mẹ trước khi để lại số. Phụ huynh cũng có thể yêu cầu xóa thông tin của con.',
     ],
   },
 ]
 
 export function PrivacyPage() {
+  const { info } = useSite()
   return (
     <article className="shell max-w-3xl pb-20 pt-8 sm:pb-28 sm:pt-14">
       <h1 className="display-2">Chính sách bảo mật</h1>
@@ -53,8 +67,7 @@ export function PrivacyPage() {
       <section className="mt-10">
         <h2 className="text-2xl font-extrabold">Liên hệ</h2>
         <p className="mt-4 leading-relaxed">
-          Gọi <a className="link whitespace-nowrap" href={`tel:${CONTACT.phones[0].tel}`}>{CONTACT.phones[0].label}</a> hoặc
-          viết tới <a className="link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>{CONTACT.legalName && `, đơn vị chịu trách nhiệm: ${CONTACT.legalName}`}.
+          Gọi <a className="link whitespace-nowrap" href={`tel:${CONTACT.phones[0].tel}`}>{CONTACT.phones[0].label}</a>{info.zalo ? ' hoặc nhắn Zalo của ICE' : ''}{info.legalName && `. Đơn vị chịu trách nhiệm: ${info.legalName}`}.
         </p>
       </section>
     </article>

@@ -22,13 +22,14 @@ test('footer shows real contacts only and links to every public page', () => {
 
   assert.match(html, /href="tel:0356002416"[^>]*>[\s\S]*?0356 002 416<\/a>/)
   assert.match(html, /href="tel:0327357150"[^>]*>[\s\S]*?0327 357 150<\/a>/)
-  assert.match(html, /href="mailto:contact@iceenglish\.com"/)
+  // Tên miền chưa có hộp thư nên không hiện địa chỉ email mà khách viết tới sẽ mất.
+  assert.doesNotMatch(html, /mailto:|@iceenglish/)
   assert.match(html, /href="https:\/\/www\.tiktok\.com\/@ice\.english2"/)
   assert.match(html, /href="https:\/\/www\.facebook\.com\/website\.iceenglish\.vn"/)
   // Thông tin chưa có thì ẩn hẳn, không hiện chữ giữ chỗ hay liên kết rỗng.
   assert.doesNotMatch(html, /[Cc]hưa cập nhật|undefined|null/)
   assert.doesNotMatch(html, /href="(?:#|mailto:|tel:|)"/)
-  for (const route of ['/ve-chung-toi', '/khoa-hoc/ice-masterclass', '/vinh-danh', '/luyen-de', '/thi-thu', '/tu-vung', '/doc-hieu', '/chinh-sach-bao-mat']) {
+  for (const route of ['/ve-chung-toi', '/khoa-hoc/ice-masterclass', '/vinh-danh', '/luyen-de', '/thi-thu', '/tu-vung', '/doc-hieu', '/gia-su', '/giu-cho', '/cach-lam-bai', '/lo-trinh', '/phu-huynh', '/chinh-sach-bao-mat']) {
     assert.ok(html.includes(`href="${route}"`), `Missing footer link: ${route}`)
   }
 })

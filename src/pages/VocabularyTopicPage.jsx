@@ -12,7 +12,8 @@ import { useGuestMode } from '../hooks/useGuestMode'
 import { useSaveWords } from '../hooks/useSaveWords'
 import { speak } from '../utils/speech'
 
-export { loadTopic }
+/** Nạp trước từ của chủ đề để HTML dựng sẵn không bị nháy lúc gắn sự kiện. */
+export const preloadTopic = (id) => (getTopic(id) ? loadTopic(id) : null)
 
 function WordTable({ words, isSaved, onToggle }) {
   return (

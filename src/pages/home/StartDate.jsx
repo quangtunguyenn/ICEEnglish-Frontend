@@ -60,9 +60,9 @@ export function StartDate() {
           <p aria-live="polite" className="mt-8 text-2xl font-extrabold leading-snug sm:text-3xl">
             {start
               ? <>Chờ {start.phrase} là mất {lost} đề,<br />chỉ còn {left} đề để luyện.</>
-              : <>Bắt đầu tuần này,<br />bạn kịp luyện đủ {total} đề.</>}
+              : <>Bắt đầu tuần này,<br />em kịp luyện đủ {total} đề.</>}
           </p>
-          <Button className="mt-8" size="lg" to="/#tu-van" variant="navy">Bắt đầu từ tuần này</Button>
+          <Button className="mt-8" size="lg" to="/ghi-danh" variant="navy">Bắt đầu từ tuần này</Button>
         </div>
         <div aria-hidden="true" className="grid grid-cols-8 gap-2 sm:grid-cols-10 sm:gap-3 lg:grid-cols-8" data-reveal="0.1">
           {Array.from({ length: total }, (_, index) => (

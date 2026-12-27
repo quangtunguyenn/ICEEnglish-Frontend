@@ -6,7 +6,6 @@ export const CONTACT = {
     { label: '0356 002 416', tel: '0356002416' },
     { label: '0327 357 150', tel: '0327357150' },
   ],
-  email: 'contact@iceenglish.com',
   facebook: 'https://www.facebook.com/website.iceenglish.vn',
   tiktok: 'https://www.tiktok.com/@ice.english2',
 }
@@ -15,7 +14,7 @@ export const COURSE = {
   name: 'ICE Masterclass',
   path: '/khoa-hoc/ice-masterclass',
   price: 699000,
-  examSet: 'ACA', // Bộ đề ICE tự biên soạn, chỉ dùng trong lớp
+  examSet: 'ACA', // Bộ đề ICE tự biên soạn, trọn bộ chỉ có trong lớp
   examsPerWeek: 2,
   extraClassesPerWeek: 3,
   classesPerWeek: 5, // 2 buổi làm đề và 3 buổi extra class, tất cả online
@@ -56,6 +55,11 @@ export function getExamCountdown(now = Date.now()) {
 /** Số đề còn kịp luyện nếu bắt đầu vào thời điểm `from`, theo nhịp đề mỗi tuần của Masterclass. */
 export function countExamsLeft(from) {
   return Math.max(0, Math.floor(((EXAM.startsAt - from) / (7 * DAY)) * COURSE.examsPerWeek))
+}
+
+/** Số buổi extra class từ `from` tới ngày thi, đã trừ một tuần nghỉ Tết. */
+export function countExtraClasses(from) {
+  return Math.max(0, Math.floor((EXAM.startsAt - from) / (7 * DAY)) - 1) * COURSE.extraClassesPerWeek
 }
 
 export const formatPrice = (value) => `${value.toLocaleString('vi-VN')}đ`

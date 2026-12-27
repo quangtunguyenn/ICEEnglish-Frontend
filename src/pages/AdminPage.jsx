@@ -22,6 +22,11 @@ import { ReadingAdminSection } from '../components/ReadingAdminSection'
 import { VideoGuestAccessSection } from '../components/VideoGuestAccessSection'
 import { ConsultationAdminSection } from '../components/ConsultationAdminSection'
 import { StarterContentCard } from '../components/StarterContentCard'
+import { CampaignAdminSection } from '../components/admin/CampaignAdminSection'
+import { EnrollmentAdminSection } from '../components/admin/EnrollmentAdminSection'
+import { GrowthOverview } from '../components/admin/GrowthOverview'
+import { MemberAdminSection } from '../components/admin/MemberAdminSection'
+import { SiteSettingsSection } from '../components/admin/SiteSettingsSection'
 import { StudentAdminList } from '../components/StudentAdminList'
 import { formatInlineText, questionToHtml, textToHtml } from '../utils/textFormatting'
 import { getUserRoles } from '../utils/authRoles'
@@ -38,12 +43,17 @@ const FILE_ACCEPT = 'application/json,.json,text/plain,.txt'
 
 const navigation = [
   { id: 'overview', label: 'Tổng quan', icon: 'dashboard' },
+  { id: 'growth', label: 'Số liệu', icon: 'chart', adminOnly: true, description: 'Khách rơi ở bước nào, tới từ đâu.' },
+  { id: 'campaign', label: 'Chiến dịch', icon: 'send', adminOnly: true, description: 'Soạn bài từng tuần, nhắn các bạn giữ chỗ, đọc số thứ Hai.' },
+  { id: 'enrollments', label: 'Ghi danh', icon: 'wallet', adminOnly: true, description: 'Đối chiếu học phí và mở tài khoản học viên.' },
   { id: 'consultations', label: 'Khách tư vấn', icon: 'message', description: 'Gọi lại những bạn vừa để lại số.' },
   { id: 'students', label: 'Học viên', icon: 'users', adminOnly: true, description: 'Tạo tài khoản, khóa hoặc mở lại tài khoản.' },
+  { id: 'members', label: 'Tài khoản', icon: 'users', adminOnly: true, description: 'Xem kết quả tự học, mời người mới, cấp lại đường dẫn.' },
   { id: 'exams', label: 'Đề thi', icon: 'fileText', description: 'Tải đề lên, xem trước, đăng, mở miễn phí cho khách.' },
   { id: 'bundle', label: 'Thêm bài học', icon: 'upload', description: 'Từ vựng, bài tập về nhà, tài liệu của một buổi học.' },
   { id: 'videos', label: 'Danh sách bài học', icon: 'layers', adminOnly: true, description: 'Xếp thứ tự, mở miễn phí hoặc xóa bài học.' },
   { id: 'reading', label: 'Bài đọc hiểu', icon: 'book', adminOnly: true, description: 'Tải bài đọc lên, xem trước và đăng.' },
+  { id: 'settings', label: 'Cài đặt website', icon: 'settings', adminOnly: true, description: 'Giảng viên, lịch học, liên hệ, tài khoản nhận học phí.' },
 ]
 
 const examWorkflow = [
@@ -117,6 +127,9 @@ const iconPaths = {
   book: <><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></>,
   message: <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />,
   logout: <><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="m16 17 5-5-5-5" /><path d="M21 12H9" /></>,
+  chart: <path d="M5 19.5V12M12 19.5V5M19 19.5V9" />,
+  wallet: <path d="M4.5 8.5h15v10h-15zM4.5 8.5l11-4v4M15.5 13.5H17" />,
+  settings: <path d="M4 7h8.5M17.5 7H20M4 17h2.5M11.5 17H20M15 9.5a2.5 2.5 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM9 19.5a2.5 2.5 0 1 0 0-5 2.500 2.500 0 0 0 0 5z" />,
   upload: <><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m17 8-5-5-5 5" /><path d="M12 3v12" /></>,
   search: <><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></>,
   x: <><path d="M18 6 6 18" /><path d="m6 6 12 12" /></>,
@@ -415,6 +428,8 @@ export function AdminPage() {
   const [guestOverrides, setGuestOverrides] = useState({})
   const [confirmAction, setConfirmAction] = useState(null)
   const [pendingLeads, setPendingLeads] = useState(null)
+  const [pendingOrders, setPendingOrders] = useState(0)
+  const [sectionDirty, setSectionDirty] = useState(false)
   const deletingDrafts = useRef(false)
   const busy = busyKey !== ''
 
@@ -502,6 +517,8 @@ export function AdminPage() {
   }
 
   function changeSection(id) {
+    if (sectionDirty && !window.confirm('Có thay đổi chưa lưu. Rời mục này là mất. Bạn vẫn muốn rời?')) return
+    setSectionDirty(false)
     setSection(id)
     setMenuOpen(false)
     setError('')
@@ -755,6 +772,9 @@ export function AdminPage() {
                 {active && <span aria-hidden="true" className="absolute -left-3 bottom-2 top-2 w-1 rounded-r-full bg-ice-gold" />}
                 <Icon className={`h-[1.15rem] w-[1.15rem] ${active ? 'text-ice-navy' : 'text-slate-400'}`} name={item.icon} />
                 {item.label}
+                {item.id === 'enrollments' && pendingOrders > 0 && (
+                  <span className="ml-auto rounded-full bg-ice-gold px-2 py-0.5 text-xs font-extrabold text-ice-navy">{pendingOrders}<span className="sr-only"> đơn chờ xử lý</span></span>
+                )}
                 {item.id === 'consultations' && pendingLeads > 0 && (
                   <span className="ml-auto rounded-full bg-ice-gold px-2 py-0.5 text-xs font-extrabold text-ice-navy">{pendingLeads}<span className="sr-only"> khách chờ gọi</span></span>
                 )}
@@ -866,6 +886,11 @@ export function AdminPage() {
             await refreshExamList({ strict: true })
           }} />}
           {activeSection === 'reading' && isAdmin && <ReadingAdminSection />}
+          {activeSection === 'growth' && isAdmin && <GrowthOverview onOpen={changeSection} />}
+          {activeSection === 'campaign' && isAdmin && <CampaignAdminSection onDirtyChange={setSectionDirty} />}
+          {activeSection === 'enrollments' && isAdmin && <EnrollmentAdminSection onPendingChange={setPendingOrders} />}
+          {activeSection === 'members' && isAdmin && <MemberAdminSection />}
+          {activeSection === 'settings' && isAdmin && <SiteSettingsSection onDirtyChange={setSectionDirty} />}
           {activeSection === 'consultations' && <ConsultationAdminSection onPendingChange={setPendingLeads} />}
           {activeSection === 'students' && isAdmin && (
             <StudentsSection

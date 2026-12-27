@@ -1,6 +1,13 @@
-// Trang tĩnh do Cloudflare phục vụ trực tiếp; Worker chỉ chạy cho đường dẫn không có file và cho lịch ping.
+// Trang tĩnh do Cloudflare phục vụ trực tiếp; Worker chỉ chạy cho trợ lý AI, hai bản sao dữ liệu,
+// đường dẫn không có file và lịch ping.
+import { handleAi } from './ai.js'
+import { FEEDS, serveFeed } from './edge.js'
+
 export default {
-  fetch(request, env) {
+  fetch(request, env, ctx) {
+    const { pathname } = new URL(request.url)
+    if (Object.hasOwn(FEEDS, pathname)) return serveFeed(pathname, request, env, ctx)
+    if (pathname.startsWith('/ai/')) return handleAi(request, env, ctx)
     return env.ASSETS.fetch(request)
   },
 

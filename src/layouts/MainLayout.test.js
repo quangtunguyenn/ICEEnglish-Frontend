@@ -9,6 +9,7 @@ let server
 let MainLayout
 let getProfileInitial
 let token = null
+const STUDENT = `x.${Buffer.from(JSON.stringify({ role: 'STUDENT', userId: '1' })).toString('base64url')}.x`
 const originalStorage = globalThis.localStorage
 
 before(async () => {
@@ -50,29 +51,30 @@ test('every page has exactly one main landmark and a skip link to it', () => {
   assert.match(renderLayout('/'), /href="#noi-dung"/)
 })
 
-test('guest sees login and consultation instead of logout', () => {
+test('guest sees login and the free trial instead of logout', () => {
   token = null
   const html = renderLayout()
   assert.match(html, />Đăng nhập</)
-  assert.match(html, />Nhận tư vấn</)
-  assert.match(html, /href="\/#tu-van"/)
+  assert.match(html, />Học thử miễn phí</)
+  assert.match(html, /href="\/giu-cho"/)
+  assert.match(html, /href="\/dang-ky"/)
   assert.doesNotMatch(html, /Đăng xuất/)
   assert.doesNotMatch(html, /aria-label="Tài khoản"/)
 })
 
-test('consultation link stays on pages that already contain the form', () => {
+test('the assistant is offered on browsing pages and never during an exam', () => {
   token = null
-  assert.match(renderLayout('/khoa-hoc/ice-masterclass'), /href="\/khoa-hoc\/ice-masterclass#tu-van"/)
-  assert.match(renderLayout('/vinh-danh'), /href="\/vinh-danh#tu-van"/)
+  assert.match(renderLayout('/'), /[Tt]rợ lý/)
+  assert.doesNotMatch(renderLayout('/luyen-de/123'), /[Tt]rợ lý/)
 })
 
-test('signed-in user sees a closed account menu instead of login and consultation', () => {
-  token = 'student-token'
+test('signed-in user sees a closed account menu instead of login and the trial', () => {
+  token = STUDENT
   const html = renderLayout()
   assert.match(html, /aria-expanded="false" aria-label="Tài khoản"/)
   assert.doesNotMatch(html, /Đăng xuất/)
   assert.doesNotMatch(html, />Đăng nhập</)
-  assert.doesNotMatch(html.slice(0, html.indexOf('<main')), /Nhận tư vấn/)
+  assert.doesNotMatch(html.slice(0, html.indexOf('<main')), /Học thử miễn phí/)
 })
 
 test('avatar uses the first letter of the last name component, preserving Vietnamese accents', () => {
@@ -101,12 +103,13 @@ test('guest navigation puts free practice first and the course next to the resul
 })
 
 test('student navigation starts from the study corner and has no sales links', () => {
-  token = 'student-token'
+  token = STUDENT
   assert.deepEqual(getMainNav(renderLayout()), [
     ['Góc học tập', '/'],
     ['Luyện đề', '/luyen-de'],
-    ['Thi thử', '/thi-thu'],
+    ['Ôn tập', '/on-tap'],
     ['Từ vựng', '/tu-vung'],
+    ['Thi thử', '/thi-thu'],
     ['Đọc hiểu', '/doc-hieu'],
   ])
 })

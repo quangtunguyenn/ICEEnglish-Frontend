@@ -1,6 +1,7 @@
 // Đo mức độ hưởng ứng bằng PostHog. Người dùng là học sinh nên chỉ gửi sự kiện ẩn danh: không gửi tên,
 // số điện thoại, tài khoản, nội dung bài làm; không tự ghi thao tác và không quay màn hình.
-import { getSession } from './session'
+import { getSession } from './session.js'
+import { rememberSource } from './source.js'
 
 const key = import.meta.env.VITE_POSTHOG_KEY
 const host = import.meta.env.VITE_POSTHOG_HOST || 'https://us.i.posthog.com'
@@ -70,6 +71,13 @@ const COUNTERS = {
   parent_share_clicked: 'parent_share',
   report_viewed: 'report_viewed',
   phone_tapped: 'phone_tapped',
+  week_started: 'week_started',
+  class_visited: 'class_visited',
+  score_shared: 'score_shared',
+  parents_sent: 'parents_sent',
+  slip_viewed: 'slip_viewed',
+  seat_viewed: 'seat_viewed',
+  join_tapped: 'join_tapped',
 }
 const COUNTER_URL = `${import.meta.env.VITE_API_BASE_URL || ''}/api/v1/events`
 const COUNTER_DELAY = 12000
@@ -90,7 +98,12 @@ function sendCounts() {
 }
 
 function count(event) {
-  const name = COUNTERS[event]
+  add(COUNTERS[event])
+}
+
+export const countSource = (name) => add(name)
+
+function add(name) {
   if (!name || typeof window === 'undefined' || !navigator.sendBeacon || navigator.webdriver) return
   // Không tính lượt dùng của người quản trị và giáo viên.
   const session = getSession()
@@ -102,6 +115,7 @@ function count(event) {
 /** Mỗi lần mở website chỉ tính một lượt ghé. */
 export function countVisit() {
   if (typeof window === 'undefined') return
+  rememberSource()
   try {
     if (!sessionStorage.getItem('ice-visit')) {
       sessionStorage.setItem('ice-visit', '1')

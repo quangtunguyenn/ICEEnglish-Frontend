@@ -17,7 +17,14 @@ const PAGE_MODULES = {
   '/doc-hieu': 'ReadingPage',
   '/ve-chung-toi': 'AboutPage',
   '/chinh-sach-bao-mat': 'PrivacyPage',
+  '/gia-su': 'CampaignPages',
+  '/giu-cho': 'CampaignPages',
+  '/cach-lam-bai': 'StrategiesPage',
+  '/lo-trinh': 'RoadmapPage',
+  '/phu-huynh': 'ParentsPage',
 }
+const getTopicId = (route) => /^\/tu-vung\/([\w-]+)$/.exec(route)?.[1]
+const getModule = (route) => (getTopicId(route) ? 'VocabularyTopicPage' : PAGE_MODULES[route])
 
 // Bản dựng sẵn luôn là của khách chưa đăng nhập.
 const emptyStorage = { getItem: () => null, setItem() {}, removeItem() {} }
@@ -46,12 +53,15 @@ function collectChunks(manifest, key, files = new Set()) {
   return files
 }
 
+// Câu hỏi của tuần nằm ngay màn hình đầu nên tải song song với mã trang, chỉ khi đúng là khách mở trang chủ.
+const PRELOAD_WEEK = ";else{var k=document.createElement('link');k.rel='preload';k.as='fetch';k.crossOrigin='anonymous';k.href='/gia-su.json';document.head.append(k)}"
+
 /**
  * Cloudflare trả index.html cho mọi đường dẫn không có tệp riêng. Đường dẫn khác, học viên đã đăng nhập
  * hoặc link mở thẳng một bài thì bỏ bản dựng sẵn và để ứng dụng tự vẽ, tránh nháy nội dung sai.
  */
 const getGuard = (route) => `<script>(function(d,l){var t;try{t=localStorage.getItem('accessToken')}catch(e){}`
-  + `if(t||(l.pathname.replace(/(.)\\/+$/,'$1')!==${JSON.stringify(route)})||/[?&](bai|muc)=/.test(l.search))d.className='app-only'})(document.documentElement,location)</script>`
+  + `if(t||(l.pathname.replace(/(.)\\/+$/,'$1')!==${JSON.stringify(route)})||/[?&](bai|muc)=/.test(l.search))d.className='app-only'${route === '/' ? PRELOAD_WEEK : ''}})(document.documentElement,location)</script>`
   + '<style>.app-only #root{display:none}</style>'
 const CLEAR_ROOT = `<script>if(document.documentElement.className==='app-only'){document.getElementById('root').textContent='';document.documentElement.className=''}</script>`
 
@@ -63,10 +73,11 @@ const server = await createServer({ server: { middlewareMode: true, hmr: false, 
 try {
   const { AppRoutes, PRERENDERED_PAGES } = await server.ssrLoadModule('/src/App.jsx')
   const { getPageMeta, getRouteSeo, getStructuredData, publicPages, SITE_URL } = await server.ssrLoadModule('/src/utils/seo.js')
-  const { COURSE_FAQ, FAQ } = await server.ssrLoadModule('/src/pages/home/Faq.jsx')
-  const faqs = { '/': FAQ, '/khoa-hoc/ice-masterclass': COURSE_FAQ }
+  const { COURSE_FAQ, FAQ } = await server.ssrLoadModule('/src/config/faq.js')
+  const { PARENT_FAQ } = await server.ssrLoadModule('/src/components/account/parentFaq.js')
+  const faqs = { '/': FAQ, '/khoa-hoc/ice-masterclass': COURSE_FAQ, '/phu-huynh': PARENT_FAQ }
   const routes = Object.keys(publicPages)
-  const missing = routes.filter((route) => !PAGE_MODULES[route] || !PRERENDERED_PAGES[route])
+  const missing = routes.filter((route) => !getTopicId(route) && (!PAGE_MODULES[route] || !PRERENDERED_PAGES[route]))
   if (missing.length) throw new Error(`Thiếu trang trong PAGE_MODULES hoặc PRERENDERED_PAGES (App.jsx): ${missing.join(', ')}`)
 
   for (const route of routes) {
@@ -80,9 +91,12 @@ try {
     if (!body.includes('<h1')) throw new Error(`Trang ${route} dựng ra không có tiêu đề.`)
 
     const loaded = new Set([...template.matchAll(/(?:src|href)="\/([^"]+\.js)"/g)].map((match) => match[1]))
+    const topic = getTopicId(route)
+    const chunks = [`src/pages/${getModule(route)}.jsx`, topic && `src/content/vocabulary/${topic}.json`].filter(Boolean)
+      .reduce((files, key) => collectChunks(manifest, key, files), new Set())
     const preload = [
       ...fonts.map((file) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/${file}" />`),
-      ...[...collectChunks(manifest, `src/pages/${PAGE_MODULES[route]}.jsx`)].filter((file) => !loaded.has(file))
+      ...[...chunks].filter((file) => !loaded.has(file))
         .map((file) => `<link rel="modulepreload" crossorigin href="/${file}" />`),
     ].join('\n    ')
     const head = getHead(getPageMeta(route, getRouteSeo(route)), getStructuredData(route, faqs[route]))

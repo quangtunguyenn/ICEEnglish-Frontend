@@ -13,6 +13,8 @@ export function logout() {
   localStorage.removeItem('accessToken')
   localStorage.removeItem('refreshToken')
   localStorage.removeItem('currentUser')
+  // Đơn ghi danh có tên và số điện thoại, không để lại trên máy dùng chung.
+  localStorage.removeItem('ice-enrollment')
   notifyAuthChange()
 }
 
@@ -408,6 +410,16 @@ function guestAttemptConfig(submissionId) {
   }
 }
 
+/** Vé giữ chỗ cuối tuần mở được đề của tuần dù đề không mở cho khách. */
+function withSeat(config) {
+  try {
+    const seat = JSON.parse(localStorage.getItem('ice-seat'))
+    return seat ? { ...config, headers: { ...config.headers, 'X-Seat': seat } } : config
+  } catch {
+    return config
+  }
+}
+
 export async function getGuestExams(mode) {
   const { data } = await api.get('/api/v1/guest/exams', {
     params: { mode },
@@ -420,7 +432,7 @@ export async function startGuestExam(examId, submissionId) {
   const { data } = await api.post(
     `/api/v1/guest/exams/${encodeURIComponent(examId)}/start`,
     null,
-    guestAttemptConfig(submissionId),
+    withSeat(guestAttemptConfig(submissionId)),
   )
   if (!submissionId) track('guest_exam_started', { examId })
   return unwrapApiData(data)

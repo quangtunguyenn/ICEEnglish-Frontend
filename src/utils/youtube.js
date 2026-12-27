@@ -20,3 +20,5 @@ export function getYoutubeEmbedUrl(videoUrl) {
     return ''
   }
 }
+
+export const getYouTubeId = (url) => /\/embed\/([\w-]+)/.exec(getYoutubeEmbedUrl(url))?.[1] ?? ''

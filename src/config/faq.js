@@ -10,19 +10,19 @@ export const FAQ = [
   },
   {
     question: 'Học online hay phải tới lớp?',
-    answer: `Học online hoàn toàn. Lớp có ${WEEK}. Bạn ở nhà vẫn học được, không mất công đi lại buổi tối.`,
+    answer: `Học online hoàn toàn. Lớp có ${WEEK}. Em ở nhà vẫn học được, không mất công đi lại buổi tối.`,
   },
   {
     question: `${formatPrice(COURSE.price)} gồm những gì?`,
-    answer: `Học phí cả khóa gồm ${WEEK}. Bạn làm ${COURSE.examsPerWeek} đề ${COURSE.examSet} mỗi tuần và được giảng viên sửa, có hệ thống bài giảng, khoảng ${COURSE.sprintExams} đề nước rút, cùng tài khoản mở toàn bộ kho đề, từ vựng và bài đọc trên website.`,
+    answer: `Học phí cả khóa gồm ${WEEK}. Em làm ${COURSE.examsPerWeek} đề ${COURSE.examSet} mỗi tuần và được giảng viên sửa, có hệ thống bài giảng, khoảng ${COURSE.sprintExams} đề nước rút, cùng tài khoản mở toàn bộ kho đề, từ vựng và bài đọc trên website.`,
   },
   {
     question: `Đề ${COURSE.examSet} là đề gì?`,
-    answer: `${COURSE.examSet} là bộ đề ICE tự biên soạn và chỉ dùng trong lớp ICE. Mỗi tuần bạn làm ${COURSE.examsPerWeek} đề: một đề luyện, một đề khảo sát chất lượng.`,
+    answer: `${COURSE.examSet} là bộ đề ICE tự biên soạn, trọn bộ chỉ có trong lớp ICE. Mỗi tuần em làm ${COURSE.examsPerWeek} đề: một đề luyện, một đề khảo sát chất lượng.`,
   },
   {
     question: 'Để lại số điện thoại rồi sao nữa?',
-    answer: 'ICE gọi lại, hỏi điểm hiện tại và mục tiêu của bạn để tư vấn. Để lại số không có nghĩa là phải đăng ký. Bạn quyết định học thì mới đóng học phí.',
+    answer: 'ICE gọi lại, hỏi điểm hiện tại và mục tiêu của em để tư vấn. Để lại số không có nghĩa là phải đăng ký. Em quyết định học thì mới đóng học phí.',
   },
   {
     question: 'Chưa đăng ký khóa học thì dùng website được không?',
@@ -30,7 +30,7 @@ export const FAQ = [
   },
   {
     question: `Năm ${EXAM.year} thi trên giấy hay trên máy?`,
-    answer: 'Bộ GD&ĐT chưa công bố phương án cuối cùng cho từng nơi thi. Cấu trúc đề giống nhau dù thi cách nào, và phòng thi thử của ICE giúp bạn quen luôn việc đọc và chọn đáp án trên máy.',
+    answer: 'Bộ GD&ĐT chưa công bố phương án cuối cùng cho từng nơi thi. Cấu trúc đề giống nhau dù thi cách nào, và phòng thi thử của ICE giúp em quen luôn việc đọc và chọn đáp án trên máy.',
   },
 ]
 
@@ -50,7 +50,7 @@ export const COURSE_FAQ = [
   },
   {
     question: 'Trợ lý AI có thay giảng viên không?',
-    answer: 'Không. Trợ lý trả lời nhanh lúc bạn tự học ở nhà và vẫn có thể nhầm. Câu nào còn lấn cấn thì mang vào buổi extra class hỏi giảng viên.',
+    answer: 'Không. Trợ lý trả lời nhanh lúc em tự học ở nhà và vẫn có thể nhầm. Câu nào còn lấn cấn thì mang vào buổi extra class hỏi giảng viên.',
   },
   FAQ[4],
   FAQ[6],

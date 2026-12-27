@@ -2,9 +2,13 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
+// Kiểm thử chỉ dựng trang phía máy chủ, không cần gom thư viện cho trình duyệt (rất tốn RAM khi chạy nhiều tệp).
+const testing = process.argv[1]?.endsWith('.test.js') ?? false
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  ...(testing && { optimizeDeps: { noDiscovery: true, include: [] } }),
   build: {
     manifest: true, // scripts/prerender.mjs cần biết tệp của từng trang
     rolldownOptions: {
@@ -20,6 +24,7 @@ export default defineConfig({
     },
   },
   server: {
+    ...(testing && { ws: false }),
     proxy: {
       '/api': {
         target: 'http://localhost:8080',

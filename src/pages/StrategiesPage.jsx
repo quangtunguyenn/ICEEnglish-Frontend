@@ -17,7 +17,7 @@ function TimeBudget() {
       <ol className="mt-5 grid gap-2 sm:flex sm:gap-1">
         {STRATEGIES.map((item, index) => (
           <li className={`flex items-center justify-between gap-3 rounded-xl px-4 py-3 sm:flex-col sm:items-start sm:justify-start sm:gap-0 sm:px-3 ${TONES[index]}`} key={item.id} style={{ flexGrow: item.minutes, flexBasis: 0 }}>
-            <strong className="text-lg tabular-nums sm:order-first">{item.minutes} phút</strong>
+            <strong className="whitespace-nowrap text-lg tabular-nums sm:order-first">{item.minutes} phút</strong>
             <a className="leading-snug underline decoration-transparent underline-offset-4 hover:decoration-current" href={`#${item.id}`}>{item.title}</a>
             <span className="text-sm opacity-85 sm:mt-1">{item.questions} câu</span>
           </li>

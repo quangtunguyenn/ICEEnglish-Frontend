@@ -230,6 +230,12 @@ function saveMistakes(mistakes, passages = {}) {
   }))
 }
 
+/** Làm xong bài của tuần: cất câu sai và tính hôm nay có học. */
+export function saveQuiz(mistakes, passages) {
+  saveMistakes(mistakes, passages)
+  logDay('e')
+}
+
 export function removeMistake(key) {
   update('mistakes', (doc) => ({ ...doc, items: { ...doc.items, [key]: { del: 1, upd: Date.now() } } }))
 }

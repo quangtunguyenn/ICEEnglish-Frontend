@@ -1,4 +1,5 @@
 import { CONTACT, COURSE, EXAM, formatPrice } from '../config/site.js'
+import { TOPICS, TOTAL_WORDS } from '../content/vocabulary/topics.js'
 
 export const SITE_URL = (import.meta.env?.VITE_SITE_URL || 'https://iceenglish.vn').replace(/\/+$/, '')
 const SITE_NAME = 'ICE English'
@@ -10,15 +11,15 @@ const DEFAULT_DESCRIPTION =
 export const publicPages = {
   '/': {
     title: `Luyện thi tiếng Anh THPT ${EXAM.year} Bình Dương | ${SITE_NAME}`,
-    description: `${DEFAULT_DESCRIPTION} Làm thử miễn phí, không cần tài khoản.`,
+    description: `Giả sử mai thi, em được mấy điểm? Làm bài của tuần, biết điểm ước lượng ngay, không cần đăng nhập. Luyện đề, từ vựng và chữa đề cùng giảng viên cho học sinh lớp 12 Bình Dương.`,
   },
   [COURSE.path]: {
     title: `${COURSE.name}: khóa luyện thi tiếng Anh THPT ${EXAM.year}, ${formatPrice(COURSE.price)}`,
-    description: `Mỗi tuần ${COURSE.examsPerWeek} đề và ${COURSE.sessionsPerWeek} buổi chữa đề online cùng giảng viên, khoảng ${COURSE.sprintExams} đề nước rút trước ngày thi. Học phí ${formatPrice(COURSE.price)} cả khóa.`,
+    description: `Mỗi tuần ${COURSE.examsPerWeek} đề được giảng viên chữa và ${COURSE.extraClassesPerWeek} buổi extra class online, khoảng ${COURSE.sprintExams} đề nước rút trước ngày thi. Học phí ${formatPrice(COURSE.price)} cả khóa.`,
   },
   '/vinh-danh': {
     title: `Bảng điểm học viên ${SITE_NAME}: 4,6 lên 7, 6,5 lên 9`,
-    description: 'Điểm tiếng Anh trước và sau khi học ICE của 11 học viên, kèm lời các bạn kể lại nguyên văn.',
+    description: 'Điểm tiếng Anh trước và sau khi học của học viên ICE, kèm lời các bạn kể lại nguyên văn.',
   },
   '/luyen-de': {
     title: `Luyện đề tiếng Anh THPT ${EXAM.year} online, có đáp án | ${SITE_NAME}`,
@@ -30,7 +31,31 @@ export const publicPages = {
   },
   '/tu-vung': {
     title: `Từ vựng tiếng Anh THPT theo chủ đề | ${SITE_NAME}`,
-    description: 'Học từ vựng theo chủ đề thi THPT bằng thẻ lật có phát âm, nghĩa và ví dụ, rồi làm trắc nghiệm để tự kiểm tra.',
+    description: `${TOTAL_WORDS.toLocaleString('vi-VN')} từ và cụm từ theo ${TOPICS.length} chủ đề, có phiên âm, nghĩa, câu ví dụ và lịch ôn nhắc đúng lúc sắp quên.`,
+  },
+  ...Object.fromEntries(TOPICS.map((topic) => [`/tu-vung/${topic.id}`, {
+    title: `Từ vựng ${topic.title}: ${topic.count} từ có ví dụ | ${SITE_NAME}`,
+    description: `${topic.count} từ và cụm từ tiếng Anh chủ đề ${topic.title.toLocaleLowerCase('vi-VN')} (${topic.english}) có phiên âm, nghĩa, ví dụ dịch sẵn: ${topic.sample}... Lưu để ôn theo lịch, miễn phí.`,
+  }])),
+  '/gia-su': {
+    title: `Giả sử mai thi: bài tiếng Anh mỗi tuần cho học sinh 12 | ${SITE_NAME}`,
+    description: 'Mỗi thứ Hai một bài mới theo cấu trúc đề THPT. Làm xong biết điểm ước lượng và dạng mình hay sai, không cần đăng nhập.',
+  },
+  '/giu-cho': {
+    title: `Thi thử cuối tuần, thầy chữa tối Chủ nhật, miễn phí | ${SITE_NAME}`,
+    description: 'Giữ một chỗ thi trọn đề có bấm giờ và dự một buổi giảng viên ICE chữa đề online. Chỉ cần tên gọi và số Zalo.',
+  },
+  '/cach-lam-bai': {
+    title: `Cách làm từng dạng bài đề tiếng Anh THPT ${EXAM.year} | ${SITE_NAME}`,
+    description: `Thứ tự làm, bẫy hay gặp và cách chia ${EXAM.minutes} phút cho ${EXAM.questions} câu: điền từ, sắp xếp câu, điền cụm từ, đọc hiểu.`,
+  },
+  '/lo-trinh': {
+    title: `Lộ trình tự học tiếng Anh tới ngày thi THPT ${EXAM.year} | ${SITE_NAME}`,
+    description: 'Nhập điểm hiện tại, điểm muốn đạt và số phút mỗi ngày, nhận kế hoạch từng tuần tới ngày thi. Miễn phí.',
+  },
+  '/phu-huynh': {
+    title: `Dành cho phụ huynh có con thi THPT ${EXAM.year} | ${SITE_NAME}`,
+    description: `Con học gì mỗi tuần, ai chữa bài, ba mẹ theo dõi bằng cách nào và học phí ${formatPrice(COURSE.price)} gồm những gì.`,
   },
   '/doc-hieu': {
     title: `Luyện đọc hiểu tiếng Anh THPT có giải thích | ${SITE_NAME}`,
@@ -47,7 +72,20 @@ export const publicPages = {
 }
 
 const PRIVATE_TITLES = [
-  [/^\/dang-nhap/, 'Đăng nhập học viên'],
+  [/^\/dang-nhap/, 'Đăng nhập'],
+  [/^\/dang-ky/, 'Tạo tài khoản miễn phí'],
+  [/^\/quen-mat-khau/, 'Quên mật khẩu'],
+  [/^\/kich-hoat/, 'Đặt mật khẩu'],
+  [/^\/xac-nhan-email/, 'Xác nhận email'],
+  [/^\/tat-thu/, 'Tắt thư hằng tuần'],
+  [/^\/on-tap/, 'Ôn tập'],
+  [/^\/gia-su\/./, 'Giả sử mai thi'],
+  [/^\/ve$/, 'Vé của em'],
+  [/^\/lop\//, 'Giả sử mai thi, lớp em được mấy điểm?'],
+  [/^\/phieu/, 'Phiếu Điểm giả sử'],
+  [/^\/tai-khoan/, 'Tài khoản'],
+  [/^\/ghi-danh/, `Ghi danh ${COURSE.name}`],
+  [/^\/bao-cao/, 'Báo cáo học tập'],
   [/^\/quan-tri/, 'Quản trị'],
   [/^\/giao-vien/, 'Giáo viên'],
   [/^\/bai-hoc/, 'Bài học'],
@@ -98,11 +136,9 @@ export function getStructuredData(pathname, faq = []) {
       name: SITE_NAME,
       url: SITE_URL,
       logo: `${SITE_URL}/icon-512.png`,
-      email: CONTACT.email,
       telephone: CONTACT.phones.map((phone) => `+84${phone.tel.slice(1)}`),
       areaServed: 'Bình Dương, Việt Nam',
       sameAs: [CONTACT.facebook, CONTACT.tiktok],
-      ...(CONTACT.address && { address: CONTACT.address }),
     },
     { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: SITE_NAME, url: SITE_URL, inLanguage: 'vi-VN', publisher: organization },
   ]

@@ -17,17 +17,20 @@ after(async () => {
   await server?.close()
 })
 
-test('masterclass page presents the price, course benefits and a working consultation link', () => {
+test('masterclass page presents the price, the real class week and ways to join, try or ask', () => {
   const html = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(MasterclassPage)))
   for (const text of [
-    '699.000đ', '2 đề luyện mới mỗi tuần', '1 đề đánh giá năng lực thường xuyên',
-    '3 buổi chữa đề online mỗi tuần', 'Khoảng 40 đề', 'Sở GD&amp;ĐT', 'Bài tập về nhà',
+    '699.000đ', '2 đề ACA mỗi tuần, được giảng viên ICE chữa online', '3 buổi extra class online',
+    'Khoảng 40 đề', 'Sở GD&amp;ĐT', 'học phí như nhau',
     'Củng cố ngữ pháp', 'Rèn luyện không giới hạn', 'Giải đề xuyên suốt', 'Tăng tốc đúng thời điểm',
   ]) {
     assert.ok(html.includes(text), `Missing course information: ${text}`)
   }
+  assert.match(html, /href="\/ghi-danh"/)
+  assert.match(html, /href="\/giu-cho"/)
   assert.match(html, /href="[^"]*#tu-van"/)
   assert.match(html, /id="tu-van"/)
   assert.match(html, /href="tel:0356002416"/)
-  assert.doesNotMatch(html, /undefined|NaN/)
+  // Lớp chỉ dạy online, không mời tới lớp.
+  assert.doesNotMatch(html, /undefined|NaN|buổi chữa đề online mỗi tuần|tới lớp học thử/)
 })
