@@ -17,8 +17,9 @@ export function Hero({ campaign }) {
   const facts = round && [`${round.questions.length} câu`, `${round.minutes} phút`].filter(Boolean).join(' · ')
 
   return (
-    <section className="on-navy relative bg-ice-navy text-white" id="de-tuan">
-      <div aria-hidden="true" className="absolute inset-0 bg-[url(/brand/bubbles.svg)] bg-[length:22rem] opacity-[0.07] [mask-image:linear-gradient(115deg,transparent_38%,#000)]" />
+    // Điện thoại: phủ kín màn hình đầu, để bảng trường tải xong chèn vào bên dưới mà trang không giật.
+    <section className="on-navy relative bg-ice-navy text-white max-lg:min-h-[calc(100svh-4rem)]" id="de-tuan">
+      <div aria-hidden="true" className="absolute inset-0 bg-bubbles bg-[length:22rem] opacity-[0.07] [mask-image:linear-gradient(115deg,transparent_38%,#000)]" />
       <div className="shell relative grid gap-x-14 gap-y-4 pb-[clamp(4.5rem,10vw,9rem)] pt-2 max-sm:w-[calc(100%-1.5rem)] sm:pt-10 lg:grid-cols-[0.92fr_1.08fr] lg:pt-12">
         <div className="flex flex-col max-sm:px-1.5">
           <h1 className="text-white">
@@ -31,7 +32,7 @@ export function Hero({ campaign }) {
           {isWeekly(round) && round.title && <p className="mt-5 hidden text-lg lg:block">Tuần này: <strong className="text-ice-gold">{round.title}</strong>{round.source && `. ${round.source}`}.</p>}
           {days ? <p className="mt-3 hidden text-lg lg:block">Còn <strong className="text-ice-gold">{days} ngày</strong> tới kỳ thi (dự kiến {EXAM.dateLabel}).</p> : null}
           <div aria-hidden="true" className="mt-auto hidden items-end justify-start pt-10 lg:flex">
-            {GROUP.map((id, index) => <span className="character-hop -mr-5 shrink-0" key={id} style={{ animationDelay: `${index * 0.35}s` }}><Character className="h-48 w-auto xl:h-56" eager id={id} /></span>)}
+            {GROUP.map((id, index) => <span className="character-hop -mr-5 shrink-0" key={id} style={{ animationDelay: `${index * 0.35}s` }}><Character className="h-48 w-auto xl:h-56" id={id} /></span>)}
           </div>
         </div>
         <div className="min-w-0 self-start">

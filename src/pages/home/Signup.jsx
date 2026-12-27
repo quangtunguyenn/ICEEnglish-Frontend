@@ -10,7 +10,7 @@ export function Signup({ target }) {
 
   return (
     <section aria-labelledby="signup-title" className="on-navy relative scroll-mt-4 overflow-hidden bg-ice-navy pb-16 pt-14 text-white sm:pb-28 sm:pt-28" id="tu-van">
-      <div aria-hidden="true" className="absolute inset-0 bg-[url(/brand/bubbles.svg)] bg-[length:22rem] opacity-[0.06] [mask-image:linear-gradient(65deg,#000,transparent_60%)]" />
+      <div aria-hidden="true" className="absolute inset-0 bg-bubbles bg-[length:22rem] opacity-[0.06] [mask-image:linear-gradient(65deg,#000,transparent_60%)]" />
       <div className="shell relative grid items-start gap-8 lg:grid-cols-[1fr_0.92fr] lg:gap-20">
         <div className="lg:sticky lg:top-24">
           <h2 className="display-2 text-white" id="signup-title">

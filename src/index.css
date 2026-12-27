@@ -531,4 +531,7 @@
   animation: fade-in 0.25s ease-out both;
 }
 
-
+/* Nền ô tròn phiếu trả lời (public/brand/bubbles.svg). Nhúng thẳng vào CSS để màn hình đầu không phải chờ thêm một lần tải. */
+@utility bg-bubbles {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 352 264' fill='none' stroke='%23fff' stroke-width='3' font-family='Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle'%3E%3Cg%3E%3Ccircle cx='44' cy='44' r='25'/%3E%3Ccircle cx='132' cy='44' r='25' fill='%23fff'/%3E%3Ccircle cx='220' cy='44' r='25'/%3E%3Ccircle cx='308' cy='44' r='25'/%3E%3Ccircle cx='44' cy='132' r='25'/%3E%3Ccircle cx='132' cy='132' r='25'/%3E%3Ccircle cx='220' cy='132' r='25'/%3E%3Ccircle cx='308' cy='132' r='25' fill='%23fff'/%3E%3Ccircle cx='44' cy='220' r='25' fill='%23fff'/%3E%3Ccircle cx='132' cy='220' r='25'/%3E%3Ccircle cx='220' cy='220' r='25'/%3E%3Ccircle cx='308' cy='220' r='25'/%3E%3C/g%3E%3Cg fill='%23fff' stroke='none'%3E%3Ctext x='44' y='53'%3EA%3C/text%3E%3Ctext x='220' y='53'%3EC%3C/text%3E%3Ctext x='308' y='53'%3ED%3C/text%3E%3Ctext x='44' y='141'%3EA%3C/text%3E%3Ctext x='132' y='141'%3EB%3C/text%3E%3Ctext x='220' y='141'%3EC%3C/text%3E%3Ctext x='132' y='229'%3EB%3C/text%3E%3Ctext x='220' y='229'%3EC%3C/text%3E%3Ctext x='308' y='229'%3ED%3C/text%3E%3C/g%3E%3C/svg%3E");
+}

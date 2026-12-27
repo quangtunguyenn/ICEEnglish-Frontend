@@ -43,7 +43,7 @@ export function AboutPage() {
   return (
     <div className="overflow-x-clip" ref={pageRef}>
       <section className="on-navy relative overflow-hidden bg-ice-navy text-white">
-        <div aria-hidden="true" className="absolute inset-0 bg-[url(/brand/bubbles.svg)] bg-[length:22rem] opacity-[0.07] [mask-image:linear-gradient(115deg,transparent_38%,#000)]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-bubbles bg-[length:22rem] opacity-[0.07] [mask-image:linear-gradient(115deg,transparent_38%,#000)]" />
         <div className="shell relative grid items-center gap-8 pb-[clamp(6rem,11vw,10rem)] pt-8 sm:pt-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
           <div>
             <h1 className="display-1 text-white">Để bạn bước vào phòng thi <span className="text-ice-gold">mà không run.</span></h1>

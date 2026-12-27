@@ -66,7 +66,7 @@ function animateCourse({ gsap, scope }) {
 function CourseHero() {
   return (
     <section className="on-navy relative overflow-hidden bg-ice-navy text-white">
-      <div aria-hidden="true" className="absolute inset-0 bg-[url(/brand/bubbles.svg)] bg-[length:22rem] opacity-[0.07] [mask-image:linear-gradient(115deg,transparent_38%,#000)]" />
+      <div aria-hidden="true" className="absolute inset-0 bg-bubbles bg-[length:22rem] opacity-[0.07] [mask-image:linear-gradient(115deg,transparent_38%,#000)]" />
       <div className="shell relative grid items-center gap-12 pb-[clamp(6rem,11vw,10rem)] pt-8 sm:pt-14 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16">
         <div>
           <h1 className="text-white">

@@ -18,7 +18,7 @@ export function AuthPage({ title, description, slogan, note, children }) {
       </section>
 
       <section aria-hidden="true" className="relative hidden overflow-hidden bg-ice-navy text-white lg:flex lg:flex-col lg:justify-end">
-        <div className="absolute inset-0 bg-[url(/brand/bubbles.svg)] bg-[length:22rem] opacity-[0.07]" />
+        <div className="absolute inset-0 bg-bubbles bg-[length:22rem] opacity-[0.07]" />
         <div className="relative px-14 pt-16 xl:px-20">
           <p className="display-2 text-white">{slogan ?? <>Hôm nay<br />mình <span className="text-ice-gold">gỡ thêm một câu</span> nhé.</>}</p>
           <p className="lead mt-5 flex items-center gap-3 text-white/85"><Icon className="text-ice-gold" name="target" /> {note ?? '4 câu đúng là lên 1 điểm.'}</p>

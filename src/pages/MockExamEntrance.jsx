@@ -157,7 +157,7 @@ function EntranceContent({ examId, guest }) {
 
   return (
     <div className="on-navy relative flex min-h-dvh flex-col overflow-hidden bg-ice-navy text-white">
-      <div aria-hidden="true" className="absolute inset-0 bg-[url(/brand/bubbles.svg)] bg-[length:22rem] opacity-[0.06] [mask-image:linear-gradient(115deg,#000,transparent_75%)]" />
+      <div aria-hidden="true" className="absolute inset-0 bg-bubbles bg-[length:22rem] opacity-[0.06] [mask-image:linear-gradient(115deg,#000,transparent_75%)]" />
       <div className="shell relative flex min-h-16 items-center py-3">
         <Link className="-ml-2 inline-flex min-h-11 items-center gap-2 rounded-xl px-2 font-semibold hover:text-ice-gold" to="/thi-thu">
           <Icon name="arrowLeft" /> Về danh sách thi thử

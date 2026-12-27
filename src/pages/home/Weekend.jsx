@@ -35,7 +35,7 @@ export function LessonVideo() {
   const boxClass = 'group relative grid aspect-video w-full place-items-center overflow-hidden rounded-3xl bg-ice-navy text-white'
   const cover = (
     <>
-      <span aria-hidden="true" className="absolute inset-0 bg-[url(/brand/bubbles.svg)] bg-[length:16rem] opacity-10" />
+      <span aria-hidden="true" className="absolute inset-0 bg-bubbles bg-[length:16rem] opacity-10" />
       <span className="relative grid justify-items-center gap-3 text-lg font-bold">
         <span className="grid size-18 place-items-center rounded-full bg-ice-gold text-ice-navy transition-transform group-hover:scale-105"><Icon name="play" size="1.9rem" /></span>
         Xem thầy chữa một câu

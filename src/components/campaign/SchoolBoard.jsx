@@ -28,7 +28,7 @@ export function SchoolBoard({ campaign, compact = false }) {
           {winner && <p className="sticker mt-5 text-xl font-extrabold">Trường của tuần: {winner}</p>}
           {resting && <p className="mt-4 leading-relaxed">{resting} vừa thắng tuần trước nên tuần này nghỉ, nhường trường khác.</p>}
           <div className="mt-6"><Button onClick={() => setInviting(true)} size="lg" variant="navy"><Icon name="users" /> Lấy link cho lớp em</Button></div>
-          {compact && <Link className="link mt-3 inline-flex min-h-11 items-center gap-2" to="/gia-su">Bảng trường, luật chơi và các tuần trước <Icon name="arrowRight" size="1rem" /></Link>}
+          {compact && <Link className="link mt-3 inline-flex min-h-11 items-center gap-2" to="/gia-su">Xem bảng trường và luật chơi <Icon name="arrowRight" size="1rem" /></Link>}
           <p className="mt-3 max-w-md leading-relaxed">Lớp nào đủ 20 bạn, thầy ICE chữa riêng cho lớp đó 30 phút online.</p>
         </div>
         <div data-reveal="0.1">

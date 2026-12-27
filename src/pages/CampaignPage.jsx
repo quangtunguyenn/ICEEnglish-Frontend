@@ -36,7 +36,7 @@ function Opening({ campaign, onInvite }) {
   const weekly = isWeekly(round)
   return (
     <section className="on-navy relative overflow-hidden bg-ice-navy text-white">
-      <div aria-hidden="true" className="absolute inset-0 bg-[url(/brand/bubbles.svg)] bg-[length:22rem] opacity-[0.07]" />
+      <div aria-hidden="true" className="absolute inset-0 bg-bubbles bg-[length:22rem] opacity-[0.07]" />
       <div className="shell relative grid items-end gap-x-12 gap-y-8 pb-[clamp(3.5rem,8vw,7rem)] pt-7 sm:pt-12 lg:grid-cols-[0.95fr_1.05fr]">
         <div className="lg:pb-10">
           <h1 className="display-1 text-white">Giả sử <span className="block text-ice-gold">mai thi…</span></h1>
@@ -183,7 +183,7 @@ export function CampaignPage() {
       <Friends />
       <Weeks campaign={campaign} />
       <section aria-labelledby="join-title" className="on-navy relative overflow-hidden bg-ice-navy py-14 text-white sm:py-20">
-        <div aria-hidden="true" className="absolute inset-0 bg-[url(/brand/bubbles.svg)] bg-[length:22rem] opacity-[0.07]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-bubbles bg-[length:22rem] opacity-[0.07]" />
         <div className="shell relative flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between" data-reveal>
           <div>
             <h2 className="display-2 text-white" id="join-title">Muốn tuần nào cũng có thầy chữa?</h2>
