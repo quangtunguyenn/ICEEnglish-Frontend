@@ -65,7 +65,22 @@ const getGuard = (route) => `<script>(function(d,l){var t;try{t=localStorage.get
   + '<style>.app-only #root{display:none}</style>'
 const CLEAR_ROOT = `<script>if(document.documentElement.className==='app-only'){document.getElementById('root').textContent='';document.documentElement.className=''}</script>`
 
-const template = await readFile('dist/index.html', 'utf8')
+/**
+ * Nội dung đã có sẵn trong HTML nên trên điện thoại chậm, thứ quyết định lúc hiện chữ là tệp định dạng. Nhúng thẳng
+ * vào trang để khỏi chờ thêm một lượt tải, và xếp JavaScript xuống sau phông chữ.
+ */
+async function getFastTemplate() {
+  let html = await readFile('dist/index.html', 'utf8')
+  for (const [tag, file] of html.matchAll(/<link rel="stylesheet"[^>]*href="\/([^"]+\.css)"[^>]*>/g)) {
+    const css = await readFile(`dist/${file}`, 'utf8')
+    if (css.includes('</style')) throw new Error(`Không nhúng được ${file}.`)
+    html = html.replace(tag, () => `<style>${css}</style>`)
+  }
+  if (html.includes('rel="stylesheet"')) throw new Error('Còn tệp định dạng chưa nhúng vào trang.')
+  return html.replace(/<(script type="module"|link rel="modulepreload")/g, '<$1 fetchpriority="low"')
+}
+
+const template = await getFastTemplate()
 const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'))
 const fonts = (await readdir('dist/assets')).filter((file) => /^lexend-(latin|vietnamese)-wght-normal.*\.woff2$/.test(file))
 const server = await createServer({ server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', logLevel: 'error' })
@@ -97,7 +112,7 @@ try {
     const preload = [
       ...fonts.map((file) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/${file}" />`),
       ...[...chunks].filter((file) => !loaded.has(file))
-        .map((file) => `<link rel="modulepreload" crossorigin href="/${file}" />`),
+        .map((file) => `<link rel="modulepreload" fetchpriority="low" crossorigin href="/${file}" />`),
     ].join('\n    ')
     const head = getHead(getPageMeta(route, getRouteSeo(route)), getStructuredData(route, faqs[route]))
     const html = template
