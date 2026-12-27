@@ -5,7 +5,7 @@ const BY_SCHOOL = { 'Lý Thái Tổ': 'huy', 'Trịnh Hoài Đức': 'mai', 'Dĩ
 
 export const getCharacter = (school) => BY_SCHOOL[school] ?? null
 
-/** Năm bạn trong chuỗi video. Ảnh không có logo trường vì các trường chưa cho phép dùng. */
+/** Năm bạn trong chuỗi video. Logo trường trên áo dùng theo xác nhận của ICE ngày 28/12/2026 là đã hỏi ý kiến các trường. */
 export function Character({ id, className = '', eager = false, decorative = true }) {
   const [width, height] = SIZES[id]
   return (
@@ -15,7 +15,7 @@ export function Character({ id, className = '', eager = false, decorative = true
       decoding="async"
       height={height}
       loading={eager ? 'eager' : 'lazy'}
-      src={`/brand/ban-hoc/${id}.webp`}
+      src={`/brand/nhan-vat/${id}.webp`}
       width={width}
     />
   )
