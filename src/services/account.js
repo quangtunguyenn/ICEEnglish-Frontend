@@ -26,7 +26,7 @@ export async function loginWithGoogle(credential) {
 export const requestPasswordReset = (email) => api.post('/api/v1/auth/forgot-password', { email }, guestCall)
 
 export async function inspectLink(token) {
-  const { data } = await api.post('/api/v1/auth/links/inspect', { token }, guestCall)
+  const { data } = await api.post('/api/v1/auth/links/inspect', { token }, { ...guestCall, retryable: true })
   return data
 }
 

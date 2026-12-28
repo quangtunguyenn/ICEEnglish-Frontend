@@ -1,5 +1,5 @@
 // Soạn một buổi ôn: chọn thẻ tới hạn và ra câu hỏi khó dần theo mức đã nhớ.
-import { shuffleItems } from '../utils/wordDeck.js'
+import { shuffleItems, splitMeaning } from '../utils/wordDeck.js'
 import { toDay } from './dates.js'
 import { lemmas } from './lemma.js'
 import { getDue } from './srs.js'
@@ -39,8 +39,6 @@ export function splitExample(sentence, word) {
   }
   return null
 }
-
-const splitMeaning = (meaning) => meaning.toLocaleLowerCase('vi-VN').split(/[,;()]/).map((part) => part.trim()).filter(Boolean)
 
 /** Đáp án nhiễu: cùng loại từ, không trùng hay gần trùng nghĩa với đáp án đúng. */
 export function pickChoices(card, pool, field) {

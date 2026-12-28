@@ -11,6 +11,8 @@ const STORAGE_KEY = 'ice-study'
 const GUEST = 'guest'
 const PUSH_DELAY = 3000
 const RETRY_DELAY = 45000
+const isEmptyDoc = (kind, data) => JSON.stringify(data) === JSON.stringify(emptyDoc(kind))
+const parkedKey = (owner) => `${STORAGE_KEY}:${owner}`
 
 const newState = (owner) => ({
   owner,
@@ -23,6 +25,7 @@ let snapshot = toSnapshot(state)
 let pushTimer = 0
 let pushing = null
 let connecting = null
+let connectTimer = 0
 const EMPTY_SNAPSHOT = toSnapshot(newState(GUEST))
 const listeners = new Set()
 
@@ -100,24 +103,61 @@ export function pushStudy() {
   return pushing
 }
 
+/** Đăng xuất khi còn phần chưa lưu lên tài khoản: cất riêng theo chủ, lần đăng nhập sau trên máy này gộp lại. */
+function park() {
+  if (state.owner === GUEST || !KINDS.some((kind) => state.docs[kind].dirty)) return
+  try { localStorage.setItem(parkedKey(state.owner), JSON.stringify(state.docs)) } catch { /* Hết chỗ thì đành bỏ. */ }
+}
+
+function readParked(owner) {
+  try {
+    const docs = JSON.parse(localStorage.getItem(parkedKey(owner)))
+    return KINDS.every((kind) => docs?.[kind]?.data) ? docs : null
+  } catch { return null }
+}
+
+/**
+ * Gắn dữ liệu trên máy với tài khoản ngay lúc đăng nhập, không chờ mạng. Nhờ vậy mất mạng giữa chừng thì phần học
+ * của bạn này không bị tính cho bạn đăng nhập sau trên cùng máy.
+ */
+function claim(userId) {
+  const parked = readParked(userId)
+  if (state.owner === userId && !parked) return
+  if (state.owner !== userId) park()
+  const local = state.owner === GUEST || state.owner === userId ? state : newState(userId)
+  commit({
+    owner: userId,
+    docs: Object.fromEntries(KINDS.map((kind) => {
+      const doc = local.docs[kind]
+      const data = parked ? mergeDocs(kind, doc.data, parked[kind].data) : doc.data
+      const sameOwner = local.owner === userId
+      return [kind, { version: sameOwner ? doc.version : 0, dirty: (sameOwner && doc.dirty) || Boolean(parked) || (!sameOwner && !isEmptyDoc(kind, data)), data }]
+    })),
+  })
+  try { localStorage.removeItem(parkedKey(userId)) } catch { /* Còn sót thì lần sau gộp lại, không tính trùng. */ }
+}
+
 async function connect() {
   const session = getSession()
   pull()
   if (!session?.isLearner || !session.userId) {
     // Đăng xuất: dữ liệu đã nằm trên tài khoản, không để lại trên máy dùng chung.
-    if (state.owner !== GUEST) commit(newState(GUEST))
+    if (state.owner !== GUEST) {
+      park()
+      commit(newState(GUEST))
+    }
     return
   }
   const { userId } = session
+  claim(userId)
   const remote = await getStudyDocs()
   if (getSession()?.userId !== userId) return
   pull()
-  // Dữ liệu lúc còn là khách được gộp vào tài khoản; dữ liệu của tài khoản khác thì không.
-  const local = state.owner === GUEST || state.owner === userId ? state : newState(userId)
+  if (state.owner !== userId) return
   const docs = Object.fromEntries(KINDS.map((kind) => {
     const { version, data } = remote?.[kind] ?? { version: 0, data: null }
-    const mine = local.docs[kind].data
-    if (!data) return [kind, { version: 0, dirty: JSON.stringify(mine) !== JSON.stringify(emptyDoc(kind)), data: mine }]
+    const mine = state.docs[kind].data
+    if (!data) return [kind, { version: 0, dirty: !isEmptyDoc(kind, mine), data: mine }]
     const base = { ...emptyDoc(kind), ...data }
     const merged = mergeDocs(kind, base, mine)
     return [kind, { version, dirty: JSON.stringify(merged) !== JSON.stringify(tidyDoc(kind, base)), data: merged }]
@@ -128,7 +168,11 @@ async function connect() {
 
 function syncStudy() {
   connecting ??= connect()
-    .catch(() => { /* Chưa có mạng: dùng bản trên máy, lần mở sau sẽ gộp. */ })
+    .catch(() => {
+      // Chưa có mạng: dùng bản trên máy, lát nữa tự gộp với bản trên tài khoản.
+      clearTimeout(connectTimer)
+      connectTimer = setTimeout(syncStudy, RETRY_DELAY)
+    })
     .finally(() => { connecting = null })
   return connecting
 }
@@ -150,7 +194,7 @@ export function startStudySync() {
     pull()
     listeners.forEach((listener) => listener())
   })
-  window.addEventListener('online', () => schedulePush(1000))
+  window.addEventListener('online', () => syncStudy())
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && isSynced() && KINDS.some((kind) => state.docs[kind].dirty)) pushStudy()
   })

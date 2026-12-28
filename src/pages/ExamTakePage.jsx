@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useMatch, useNavigate, useParams } from "react-router-dom";
 import { ExamRoomState } from "../components/exam/ExamRoomState";
 import { ExamTakeView } from "../components/ExamTakeView";
-import { useExamTimer } from "../hooks/useExamTimer";
+import { toPartLogs, useExamTimer } from "../hooks/useExamTimer";
 import { useActivePartTracking } from "../hooks/useActivePartTracking";
 import {
   getApiErrorMessage,
@@ -19,7 +19,7 @@ import {
   removeMockDraft,
   writeMockDraft,
 } from "../utils/mockDraft";
-import { getServerRemainingMs } from "../utils/serverTime";
+import { createDeadline, getServerRemainingMs } from "../utils/serverTime";
 import { scrollExamQuestionIntoView } from "../utils/navigationScroll";
 
 function getCurrentAccountId() {
@@ -53,7 +53,7 @@ export function ExamTakePage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [attemptUsed, setAttemptUsed] = useState(false);
-  const [timerUnavailable, setTimerUnavailable] = useState(false);
+  const [submitClosed, setSubmitClosed] = useState(false);
   const [saveStatus, setSaveStatus] = useState(null);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [timerStorageContext, setTimerStorageContext] = useState(null);
@@ -75,7 +75,7 @@ export function ExamTakePage() {
     (partId) => setActivePart(submissionIdForTracking, partId),
     [submissionIdForTracking],
   );
-  const { trackingError, trackingUnavailable, retryTracking } = useActivePartTracking(
+  const { trackingError, retryTracking } = useActivePartTracking(
     submissionIdForTracking ? activePartId : null,
     sendActivePart,
   );
@@ -91,12 +91,11 @@ export function ExamTakePage() {
     isMockRoute || String(exam?.mode || "").toUpperCase() === "MOCK";
   const isGeneralExam = !isMock;
 
-  // timerDeadlineRef holds a performance.now() based deadline derived from the server's serverNow/expiresAt.
+  // timerDeadlineRef giữ hàm trả về số mili giây còn lại, tính từ giờ máy chủ.
   useEffect(() => {
     if (!isMock || !mockDraft) return;
     const updateRemaining = () => {
-      const remainingMs = timerDeadlineRef.current - performance.now();
-      setRemainingSeconds(Math.max(0, Math.ceil(remainingMs / 1000)));
+      setRemainingSeconds(Math.ceil(timerDeadlineRef.current() / 1000));
     };
 
     updateRemaining();
@@ -123,7 +122,6 @@ export function ExamTakePage() {
           savedMock = readMockDraft(localStorage, accountId, examId);
         }
         const submission = await startExam(examId);
-        const receivedAt = performance.now();
         const submissionId =
           submission.submissionId ||
           submission.submission_id ||
@@ -139,7 +137,7 @@ export function ExamTakePage() {
         if (isMockRoute && (!Number.isFinite(Date.parse(submission.serverNow)) || !Number.isFinite(Date.parse(submission.expiresAt)))) {
           throw new Error("Không thể xác định thời hạn thi từ hệ thống. Vui lòng thử lại.");
         }
-        const deadlineAt = isMockRoute ? receivedAt + getServerRemainingMs(submission) : null;
+        const deadlineAt = isMockRoute ? createDeadline(getServerRemainingMs(submission)) : null;
 
         // submissionId makes the backend return parts in this attempt's saved (possibly shuffled) order.
         const examDetail = await getExam(examId, submissionId);
@@ -196,9 +194,7 @@ export function ExamTakePage() {
           restorePartTimes(draft.partTimes);
           timerDeadlineRef.current = deadlineAt;
           setMockDraft(draft);
-          setRemainingSeconds(
-            Math.max(0, Math.ceil((deadlineAt - performance.now()) / 1000)),
-          );
+          setRemainingSeconds(Math.ceil(deadlineAt() / 1000));
           if (restored)
             setSaveStatus({
               error: false,
@@ -552,6 +548,7 @@ export function ExamTakePage() {
         selectedOpt,
       })),
       exam_id: exam.examId || exam.exam_id || exam.id,
+      partLogs: toPartLogs(getPartTimes()),
     };
 
     let result;
@@ -560,9 +557,12 @@ export function ExamTakePage() {
       if (!result || typeof result !== "object")
         throw new Error("Chưa thể hiển thị kết quả bài thi. Vui lòng thử lại.");
     } catch (requestError) {
-      if (requestError?.response?.status >= 500) setTimerUnavailable(true);
+      const closed = isMock && requestError?.response?.status === 409;
+      if (closed) setSubmitClosed(true);
       setError(
-        `${getApiErrorMessage(requestError, "Không thể xác nhận nộp bài.")} Bản lưu trên máy được giữ lại; hãy kiểm tra kết quả hoặc thử nộp lại.`,
+        closed
+          ? "Đã quá hạn nộp nên lượt thi này không được tính điểm. Bạn về danh sách, chọn đề khác để thi nhé."
+          : `${getApiErrorMessage(requestError, "Không thể xác nhận nộp bài.")} Bài làm vẫn còn trên máy này, bạn thử nộp lại nhé.`,
       );
       submitInFlightRef.current = false;
       setSubmitting(false);
@@ -617,7 +617,7 @@ export function ExamTakePage() {
     navigate(`/ket-qua/${result.submissionId}`, {
       state: { result, submissionWarnings },
     });
-  }, [answers, exam, isGeneralExam, isMock, mockDraft, navigate]);
+  }, [answers, exam, getPartTimes, isGeneralExam, isMock, mockDraft, navigate]);
 
   if (loading) return <ExamRoomState />;
   if (!exam || !activePart)
@@ -666,7 +666,7 @@ export function ExamTakePage() {
       timerStorageWarning={timerStorageWarning}
       trackingError={trackingError}
       retryTracking={retryTracking}
-      timerUnavailable={timerUnavailable || trackingUnavailable}
+      submitClosed={submitClosed}
       toggleMark={toggleMark}
     />
   );

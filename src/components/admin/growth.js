@@ -244,7 +244,7 @@ export function describeAccountAction(kind, account) {
 
 /* Cài đặt website */
 
-const TEXT_FIELDS = ['schedule', 'openingDate', 'trial', 'notice', 'zalo', 'address', 'legalName', 'googleClientId', 'notifyEmail']
+const TEXT_FIELDS = ['schedule', 'openingDate', 'trial', 'refund', 'notice', 'zalo', 'address', 'legalName', 'googleClientId', 'notifyEmail']
 
 export function settingsToForm(info) {
   return {

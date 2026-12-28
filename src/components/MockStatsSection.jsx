@@ -734,7 +734,8 @@ function MockExamDetail({ exam, onBack }) {
   }, [questions.data, sort]);
 
   const hardest = useMemo(() => {
-    const rows = questions.data?.questions || [];
+    // Câu chưa ai làm không có tỉ lệ, không thể là câu khó nhất.
+    const rows = (questions.data?.questions || []).filter((row) => row.correctPercent != null);
     return rows.reduce(
       (worst, row) =>
         !worst || pct(row.correctPercent) < pct(worst.correctPercent)

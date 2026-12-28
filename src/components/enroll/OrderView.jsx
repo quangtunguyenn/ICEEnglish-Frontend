@@ -105,6 +105,13 @@ export function OrderView({ order, bank, siteReady, zalo, stopped, onChange, onR
 
         {waitingForBank && <div className="skeleton h-80" role="status"><span className="sr-only">Đang tải thông tin chuyển khoản</span></div>}
         {bank && order.status === 'PENDING' && <><BankTransfer bank={bank} order={order} /><Claim onChange={onChange} order={order} /></>}
+        {bank && order.status === 'CLAIMED' && (
+          <details className="panel px-5 sm:px-8">
+            <summary className="flex min-h-14 items-center font-bold text-ice-navy">Xem lại thông tin chuyển khoản</summary>
+            <p className="pb-4 leading-relaxed">Lỡ bấm báo trước khi chuyển thì bạn vẫn chuyển theo thông tin này, không cần tạo đơn khác.</p>
+            <div className="pb-5"><BankTransfer bank={bank} order={order} /></div>
+          </details>
+        )}
 
         {open && bank && (
           <section aria-labelledby="order-help" className="px-1">

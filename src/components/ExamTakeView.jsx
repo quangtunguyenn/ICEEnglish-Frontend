@@ -9,6 +9,8 @@ import { Button } from './ui'
 import { useExamFullscreen } from '../hooks/useExamFullscreen'
 import { exitFullscreenIfNeeded } from '../utils/fullscreen'
 
+const RESUBMIT_DELAY = 4000
+
 function formatTime(seconds) {
   return `${Math.floor(seconds / 60).toString().padStart(2, '0')}:${(seconds % 60).toString().padStart(2, '0')}`
 }
@@ -25,21 +27,26 @@ export function ExamTakeView({
   questionCount, answeredCount, questionRefs, chooseAnswer, toggleMark,
   handleSaveDraft, handleSubmit, goToQuestion, goToNextPart, goToPreviousPart,
   candidateName = 'Thí sinh', candidateSbd = '—', examStartedAt,
-  trackingError, retryTracking, timerUnavailable,
+  trackingError, retryTracking, submitClosed = false,
   saveStatus, hasUnsavedChanges, timerStorageWarning,
 }) {
   const navigate = useNavigate()
   const [dialog, setDialog] = useState('')
   const { enterExam, fullscreenError, fullscreenUnavailable, hasStarted, securityWarning } = useExamFullscreen()
   const autoSubmitStartedRef = useRef(false)
+  const timeUp = isMock && remainingSeconds === 0
 
+  // Hết giờ thì nộp ngay. Mất mạng đúng lúc đó thì cứ vài giây thử lại, tới khi máy chủ nhận hoặc báo quá hạn.
   useEffect(() => {
-    if (!isMock || remainingSeconds > 0 || submitting || autoSubmitStartedRef.current) return
-    autoSubmitStartedRef.current = true
-    // oxlint-disable-next-line react-hooks/set-state-in-effect
-    setDialog('')
-    void handleSubmit()
-  }, [handleSubmit, isMock, remainingSeconds, submitting])
+    if (!timeUp || submitting || submitClosed) return undefined
+    const wait = autoSubmitStartedRef.current ? RESUBMIT_DELAY : 0
+    const timer = window.setTimeout(() => {
+      autoSubmitStartedRef.current = true
+      setDialog('')
+      void handleSubmit()
+    }, wait)
+    return () => window.clearTimeout(timer)
+  }, [handleSubmit, submitClosed, submitting, timeUp])
 
   async function leaveExam() {
     handleSaveDraft()
@@ -61,7 +68,7 @@ export function ExamTakeView({
             role="timer"
           >
             <Icon className="max-sm:hidden" name="clock" />
-            {timerUnavailable ? 'Không khả dụng' : formatTime(remainingSeconds)}
+            {formatTime(remainingSeconds)}
           </span>
         )}
         <Button disabled={submitting} onClick={() => setDialog('submit')} size="sm">{submitting ? 'Đang nộp...' : 'Nộp bài'}</Button>
@@ -75,15 +82,15 @@ export function ExamTakeView({
       {timerStorageWarning && <p className="shrink-0 bg-ice-gold-100 px-4 py-2 text-ice-gold-800" role="alert">{timerStorageWarning}</p>}
       {saveStatus?.error && <p className="shrink-0 bg-ice-gold-100 px-4 py-2 text-ice-gold-800" role="alert">{saveStatus.message}</p>}
       {error && <p className="shrink-0 bg-ice-wrong-soft px-4 py-2 font-medium text-ice-wrong" role="alert">{error}</p>}
-      {isMock && !timerUnavailable && remainingSeconds === 0 && (
-        <p className="shrink-0 bg-ice-gold-100 px-4 py-2 text-ice-gold-800">
-          Hết giờ. Bài thi đang được tự động nộp; hệ thống sẽ kiểm tra thời hạn.
+      {timeUp && !submitClosed && (
+        <p className="shrink-0 bg-ice-gold-100 px-4 py-2 text-ice-gold-800" role="status">
+          Hết giờ. Bài đang được nộp, bạn giữ nguyên trang này nhé.
         </p>
       )}
       <ExamWorkspace
         allowHighlight={!isMock}
         answers={answers}
-        disabled={submitting}
+        disabled={submitting || timeUp}
         markedQuestions={markedQuestions}
         onAnswer={chooseAnswer}
         onGoToQuestion={goToQuestion}
@@ -117,16 +124,17 @@ export function ExamTakeView({
           title="Rời phòng thi?"
         >
           Bài làm được lưu trên máy này, vào lại đề là làm tiếp được.
-          {isMock && <strong className="text-ice-wrong"> Đồng hồ vẫn chạy khi bạn rời đi.</strong>}
+          {isMock && <strong className="text-ice-wrong"> Đồng hồ vẫn chạy khi bạn rời đi, hết giờ mà chưa nộp là mất lượt thi này.</strong>}
         </ConfirmDialog>
       )}
-      {!submitting && !dialog && (!hasStarted || securityWarning || fullscreenError) && (
+      {!submitting && !dialog && !timeUp && (!hasStarted || securityWarning || fullscreenError) && (
         <ExamGate
-          facts={`${questionCount} câu${isMock && !timerUnavailable ? `, còn ${formatTime(remainingSeconds)}` : ', không giới hạn giờ'}`}
+          facts={`${questionCount} câu${isMock ? `, còn ${formatTime(remainingSeconds)}` : ', không giới hạn giờ'}`}
           fullscreenError={fullscreenError}
           fullscreenUnavailable={fullscreenUnavailable}
           onEnter={enterExam}
-          onExit={hasStarted ? undefined : leaveExam}
+          exitLabel={isMock ? 'Rời phòng thi' : undefined}
+          onExit={hasStarted ? undefined : isMock ? () => setDialog('exit') : leaveExam}
           securityWarning={securityWarning}
         />
       )}

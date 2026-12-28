@@ -1,29 +1,7 @@
 import { useState } from 'react'
-import { ReserveForm, SeatSteps } from '../../components/campaign/ReserveForm'
 import { Icon } from '../../components/Icon'
-import { Mascot } from '../../components/Brand'
 import { useSite } from '../../services/site'
 import { getYouTubeId } from '../../utils/youtube'
-
-/** Thi trọn đề rồi gặp thầy: bước nối giữa làm bài miễn phí và vào lớp. */
-export function Weekend({ campaign }) {
-  return (
-    <section aria-labelledby="weekend-title" className="scroll-mt-4 py-14 sm:py-24" id="giu-cho">
-      <div className="shell grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
-        <div data-reveal>
-          <h2 className="display-2" id="weekend-title">Thi thử cuối tuần, có thầy chữa</h2>
-          <p className="lead mb-7 mt-4 max-w-xl">Đề thì ở đâu cũng có. Người chữa đúng câu em sai mới khó tìm. Thử một tuần, miễn phí.</p>
-          <SeatSteps sessionAt={campaign.nextSessionAt} />
-          <Mascot className="mt-8 hidden h-60 w-auto lg:block" pose="chitay" sizes="22rem" />
-        </div>
-        <div className="panel p-5 sm:p-8" data-reveal="0.1">
-          <h3 className="text-2xl font-extrabold">Giữ chỗ của em</h3>
-          <ReserveForm compact={false} />
-        </div>
-      </div>
-    </section>
-  )
-}
 
 /** Đoạn thầy chữa bài thật; chỉ hiện khi ICE đã dán đường dẫn, và chỉ tải trình phát khi em bấm xem. */
 export function LessonVideo() {

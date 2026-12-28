@@ -52,7 +52,7 @@ function renderExam(guest, isMock, submitting = false, overrides = {}) {
   })))
 }
 
-test('shows tracking and submission errors for mock exams without treating the countdown as server expiry', () => {
+test('shows tracking and submission errors for mock exams and keeps submitting after the countdown ends', () => {
   const html = renderExam(false, true, false, {
     trackingError: 'Không thể kết nối.',
     error: 'Không thể nộp bài.',
@@ -61,12 +61,11 @@ test('shows tracking and submission errors for mock exams without treating the c
   assert.match(html, /Không thể ghi nhận thời gian phần đang làm/)
   assert.match(html, /Thử lại/)
   assert.match(html, /Không thể nộp bài/)
-  assert.match(html, /hệ thống sẽ kiểm tra thời hạn/)
-  assert.match(html, /đang được tự động nộp/)
-  assert.doesNotMatch(html, /disabled=""[^>]*>Lưu/)
-  const unavailable = renderExam(false, true, false, { timerUnavailable: true, remainingSeconds: 0 })
-  assert.match(unavailable, /Không khả dụng/)
-  assert.doesNotMatch(unavailable, /Đồng hồ tham khảo đã về 0/)
+  assert.match(html, /Hết giờ\. Bài đang được nộp/)
+  assert.match(html, />00:00</)
+  const closed = renderExam(false, true, false, { submitClosed: true, error: 'Đã quá hạn nộp.', remainingSeconds: 0 })
+  assert.match(closed, /Đã quá hạn nộp/)
+  assert.doesNotMatch(closed, /đang được nộp/)
 })
 
 test('shows the server start date in Vietnam time', () => {

@@ -207,6 +207,7 @@ export function SiteSettingsForm({ view, onSaved, onDirtyChange }) {
         <PhotoPicker disabled={busy} inCloud={view.services?.images} onPick={(next) => { setPhoto(next === '' && !getTeacherPhotoUrl(view) ? null : next); setNotice('') }} src={photo ?? getTeacherPhotoUrl(view)} />
         <Field label="Khai giảng" maxLength={100} {...bind('openingDate')} />
         <Field label="Học thử" maxLength={200} {...bind('trial')} />
+        <div className="sm:col-span-2"><Field hint="Phụ huynh hỏi câu này nhiều nhất. Ví dụ: Trong 7 ngày đầu, em thấy không hợp thì ICE hoàn lại toàn bộ học phí. Đây là lời hứa về tiền, chỉ ghi khi ICE chắc chắn làm." label="Hoàn học phí" long maxLength={300} {...bind('refund')} /></div>
       </Group>
 
       <Group empty="Để trống thì website không có dòng thông báo nào." title="Thông báo trên website">

@@ -52,6 +52,11 @@ export function getExamCountdown(now = Date.now()) {
   }
 }
 
+const toVietnamDay = (time) => Math.floor((time + 7 * 3600000) / DAY)
+
+/** Số ngày trên lịch từ hôm nay tới ngày thi, giống cách em đếm lịch: sáng hay tối cùng ngày đều ra một số. */
+export const getDaysToExam = (now) => Math.max(0, toVietnamDay(EXAM.startsAt) - toVietnamDay(now))
+
 /** Số đề còn kịp luyện nếu bắt đầu vào thời điểm `from`, theo nhịp đề mỗi tuần của Masterclass. */
 export function countExamsLeft(from) {
   return Math.max(0, Math.floor(((EXAM.startsAt - from) / (7 * DAY)) * COURSE.examsPerWeek))

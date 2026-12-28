@@ -108,11 +108,11 @@ export function EnrollmentAdminSection({ onPendingChange }) {
     setAttempt((value) => value + 1)
   }
 
-  function showConfirmation(order, { enrollment, link }) {
+  function showConfirmation(order, { enrollment, link, separateAccount }) {
     const received = order.status === 'PAID' ? '' : `Đã nhận ${formatPrice(enrollment.amount)} của ${enrollment.fullName}. `
     setIssued(link && { name: enrollment.fullName, phone: enrollment.phone, role: 'STUDENT', paid: true, link })
     setNotice(link
-      ? `${received}Gửi đường dẫn bên dưới để người học đặt mật khẩu.`
+      ? `${received}Gửi đường dẫn bên dưới để người học đặt mật khẩu.${separateAccount ? ' Email trong đơn đã có một tài khoản miễn phí, nhưng đơn gửi lúc chưa đăng nhập nên website tạo tài khoản học viên riêng. Nhắc người học dùng tài khoản mới này.' : ''}`
       : enrollment.userId
         ? `${received}${enrollment.fullName} đã có mật khẩu, đăng nhập như bình thường là vào học được.`
         : `${received}Tài khoản gắn với đơn này không còn. Bạn mời lại ở mục Tài khoản.`)

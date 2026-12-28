@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Link, matchPath, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Logo } from '../components/Brand'
 import { ChatWidget } from '../components/chat/ChatWidget'
@@ -80,47 +80,6 @@ function DueBadge({ className = '' }) {
   const due = getStats(words).due + getStats(mistakes.items).due
   if (!due) return null
   return <span className={`grid h-5 min-w-5 place-items-center rounded-full bg-ice-wrong px-1 text-xs font-bold tabular-nums text-white ${className}`}>{due > 99 ? '99+' : due}<span className="sr-only"> thẻ tới hạn</span></span>
-}
-
-/** Ẩn thanh đầu trang khi cuộn xuống, hiện lại khi cuộn lên hoặc đưa chuột lên mép trên. */
-function useHeaderVisible() {
-  const { pathname, search } = useLocation()
-  const [visible, setVisible] = useState(true)
-
-  useEffect(() => {
-    // oxlint-disable-next-line react-hooks/set-state-in-effect
-    setVisible(true)
-  }, [pathname, search])
-
-  useEffect(() => {
-    let previousY = Math.max(0, window.scrollY)
-    let frame = 0
-
-    function update() {
-      frame = 0
-      const y = Math.max(0, window.scrollY)
-      const difference = y - previousY
-      if (y > 0 && Math.abs(difference) <= 8) return
-      setVisible(y <= 0 || difference < 0)
-      previousY = y
-    }
-    function handleScroll() {
-      if (!frame) frame = window.requestAnimationFrame(update)
-    }
-    function handlePointerMove(event) {
-      if (event.pointerType === 'mouse' && event.clientY <= 20) setVisible(true)
-    }
-
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    window.addEventListener('pointermove', handlePointerMove, { passive: true })
-    return () => {
-      window.cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', handleScroll)
-      window.removeEventListener('pointermove', handlePointerMove)
-    }
-  }, [])
-
-  return [visible, () => setVisible(true)]
 }
 
 function AccountMenu({ onLogout, session }) {
@@ -292,7 +251,8 @@ function MobileMenu({ dialogRef }) {
   )
 }
 
-function SiteHeader({ session, navy, visible, onReveal, headerRef, onLogout }) {
+/** Luôn nằm trên cùng khi cuộn, để lúc nào cũng còn đường tới lớp học và học thử. */
+function SiteHeader({ session, navy, onLogout }) {
   const menuRef = useRef(null)
   const { pathname, hash } = useLocation()
 
@@ -300,10 +260,8 @@ function SiteHeader({ session, navy, visible, onReveal, headerRef, onLogout }) {
 
   return (
     <header
-      className={`sticky top-0 z-50 pt-[env(safe-area-inset-top)] transition-transform duration-300 ${navy ? 'on-navy bg-ice-navy text-white' : 'bg-white text-ice-navy shadow-[0_1px_0_var(--color-ice-line)]'} ${visible ? '' : '-translate-y-full'}`}
+      className={`sticky top-0 z-50 pt-[env(safe-area-inset-top)] ${navy ? 'on-navy bg-ice-navy text-white' : 'bg-white text-ice-navy shadow-[0_1px_0_var(--color-ice-line)]'}`}
       onClickCapture={scrollCurrentPageLinkToTop}
-      onFocusCapture={onReveal}
-      ref={headerRef}
     >
       <div className="shell flex h-16 items-center gap-3 lg:h-[4.75rem]">
         <Link aria-label="ICE English, về trang chủ" className="mr-auto shrink-0 rounded-md py-2" to="/">
@@ -352,18 +310,30 @@ function SiteHeader({ session, navy, visible, onReveal, headerRef, onLogout }) {
   )
 }
 
-/** Thanh tab dưới cho điện thoại; ẩn khi đang gõ để không bị bàn phím đẩy lên che ô nhập. */
+/**
+ * Thanh tab dưới cho điện thoại; ẩn khi đang gõ để không bị bàn phím đẩy lên che ô nhập. Gõ xong chờ một nhịp mới
+ * hiện lại, nếu không nó bật lên ngay dưới ngón tay đang chạm ô kế tiếp và kéo em sang trang khác.
+ */
 function TabBar({ tabs }) {
   const [typing, setTyping] = useState(false)
 
   useEffect(() => {
     const isTextField = (target) => target instanceof HTMLElement &&
       target.matches('textarea, select, input:not([type="radio"], [type="checkbox"], [type="button"], [type="submit"], [type="range"])')
-    const handleFocusIn = (event) => setTyping(isTextField(event.target))
-    const handleFocusOut = () => setTyping(false)
+    let timer
+    const handleFocusIn = (event) => {
+      if (!isTextField(event.target)) return
+      window.clearTimeout(timer)
+      setTyping(true)
+    }
+    const handleFocusOut = () => {
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => setTyping(false), 450)
+    }
     document.addEventListener('focusin', handleFocusIn)
     document.addEventListener('focusout', handleFocusOut)
     return () => {
+      window.clearTimeout(timer)
       document.removeEventListener('focusin', handleFocusIn)
       document.removeEventListener('focusout', handleFocusOut)
     }
@@ -398,25 +368,13 @@ export function MainLayout() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const [logoutError, setLogoutError] = useState('')
-  const [headerVisible, showHeader] = useHeaderVisible()
-  const [headerHeight, setHeaderHeight] = useState(0)
-  const headerRef = useRef(null)
   const immersive = IMMERSIVE_PATHS.some((path) => matchPath(path, pathname))
 
-  useLayoutEffect(() => {
-    const header = headerRef.current
-    if (!header) return undefined
-    const updateHeight = () => setHeaderHeight(header.offsetHeight)
-    updateHeight()
-    window.addEventListener('resize', updateHeight)
-    return () => window.removeEventListener('resize', updateHeight)
-  }, [immersive])
-
   async function handleLogout() {
-    // Lưu nốt phần vừa học lên tài khoản, nhưng mạng chậm thì không bắt chờ.
-    await Promise.race([pushStudy(), new Promise((resolve) => setTimeout(resolve, 1500))])
+    // Lưu nốt phần vừa học lên tài khoản, nhưng mạng chậm thì không bắt chờ: phần còn lại được cất chờ lần đăng nhập sau.
+    await Promise.race([pushStudy(), new Promise((resolve) => setTimeout(resolve, 2500))])
     try {
-      logout()
+      logout({ clean: true })
       navigate('/', { replace: true })
       setLogoutError('')
     } catch {
@@ -428,18 +386,12 @@ export function MainLayout() {
   if (immersive) return <main id="noi-dung">{content}</main>
 
   return (
-    <div
-      className="flex min-h-dvh flex-col pb-[calc(4.25rem+env(safe-area-inset-bottom))] lg:pb-0"
-      style={{ '--sticky-header-offset': `${headerVisible ? headerHeight : 0}px` }}
-    >
+    <div className="flex min-h-dvh flex-col pb-[calc(4.25rem+env(safe-area-inset-bottom))] lg:pb-0">
       <a className="skip-link" href="#noi-dung">Tới nội dung chính</a>
       <SiteHeader
         session={session}
-        headerRef={headerRef}
         navy={NAVY_PAGES.includes(pathname) && !(session?.isLearner && pathname === '/')}
         onLogout={handleLogout}
-        onReveal={showHeader}
-        visible={headerVisible}
       />
       {logoutError && <p className="bg-ice-wrong-soft px-5 py-3 text-center font-semibold text-ice-wrong" role="alert">{logoutError}</p>}
       <main className="flex-1" id="noi-dung" tabIndex={-1}>{content}</main>

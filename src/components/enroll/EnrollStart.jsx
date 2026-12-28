@@ -56,7 +56,7 @@ export function EnrollStart({ session, info, onCreated }) {
       </div>
     )
   }
-  const details = [['Lịch học', info.schedule], ['Khai giảng', info.openingDate], ['Học thử', info.trial]].filter(([, value]) => value)
+  const details = [['Lịch học', info.schedule], ['Khai giảng', info.openingDate], ['Học thử', info.trial], ['Hoàn học phí', info.refund]].filter(([, value]) => value)
   return (
     <div className="shell pb-16">
       <PageHeader description={`Lớp online luyện thi tiếng Anh THPT ${EXAM.year}. Điền tên và số điện thoại là giữ được chỗ.`} title={`Ghi danh ${COURSE.name}`} />

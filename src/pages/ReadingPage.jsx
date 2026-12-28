@@ -236,7 +236,7 @@ function ReadingQuestion({ question, number, result, pending, error, disabled, b
         {error && <p className="mt-3 font-medium text-ice-wrong" role="alert">{error}</p>}
         {result && !pending && (
           <div className="animate-fade mt-4 rounded-2xl bg-ice-mist p-4 leading-relaxed sm:p-5">
-            <p className={`font-bold ${result.isCorrect ? 'text-ice-right' : 'text-ice-wrong'}`}>{result.isCorrect ? 'Chính xác!' : 'Chưa đúng, bạn chọn lại nhé.'}</p>
+            <p className={`font-bold ${result.isCorrect ? 'text-ice-right' : 'text-ice-wrong'}`}>{result.isCorrect ? 'Chính xác!' : 'Chưa đúng. Đọc lời giải rồi chọn lại nhé.'}</p>
             {result.optionExplanation && <p className="mt-1.5">{result.optionExplanation}</p>}
             {result.questionExplanation && <p className="mt-1.5">{result.questionExplanation}</p>}
             {result.evidenceBlockIds?.length > 0 && (

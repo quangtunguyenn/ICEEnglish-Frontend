@@ -16,8 +16,12 @@ export function nextDue(stage, day, key = '', examDay = EXAM_DAY) {
   return due > lastCall && lastCall > day ? lastCall : due
 }
 
-/** Kết quả một lần ôn: đúng thì lên một nấc, sai thì học lại từ đầu vào ngày mai. */
+/**
+ * Kết quả một lần ôn: đúng thì lên một nấc, sai thì học lại từ đầu vào ngày mai. Làm đúng khi chưa tới hạn thì giữ
+ * nguyên lịch, vì nhớ lâu là nhớ cách ngày; nếu không, làm đi làm lại trong một buổi là câu sai biến khỏi sổ.
+ */
 export function reviewed(item, correct, { key = '', day = toDay(), now = Date.now() } = {}) {
+  if (correct && (item.due ?? 0) > day) return { ...item, n: (item.n ?? 0) + 1, upd: now }
   const stage = correct ? Math.min((item.s ?? 0) + 1, INTERVALS.length) : 0
   return { ...item, s: stage, n: (item.n ?? 0) + 1, due: correct ? nextDue(stage, day, key) : day + 1, upd: now }
 }

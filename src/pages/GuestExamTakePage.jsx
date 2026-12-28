@@ -3,7 +3,7 @@ import { useMatch, useNavigate, useParams } from 'react-router-dom'
 import { ExamRoomState } from '../components/exam/ExamRoomState'
 import { ExamTakeView } from '../components/ExamTakeView'
 import { useConsultationInvite } from '../components/ConsultationInvite'
-import { useExamTimer } from '../hooks/useExamTimer'
+import { toPartLogs, useExamTimer } from '../hooks/useExamTimer'
 import { useActivePartTracking } from '../hooks/useActivePartTracking'
 import {
   getApiErrorMessage,
@@ -16,25 +16,31 @@ import {
 import { applyDisplayNumbers } from '../utils/examNumbering'
 import { getExamCandidate, getExamStartedAt } from '../utils/examHeader'
 import { exitFullscreenIfNeeded } from '../utils/fullscreen'
-import { getServerRemainingMs } from '../utils/serverTime'
+import { createDeadline, getServerRemainingMs } from '../utils/serverTime'
 import { scrollExamQuestionIntoView } from '../utils/navigationScroll'
 
 function getGuestAttemptKey(examId) {
   return `iceenglish:guest-exam:${encodeURIComponent(String(examId))}`
 }
 
+// Lượt làm của khách sống khoảng một ngày trên máy chủ, giữ bản nháp lâu hơn cũng không nộp được.
+const DRAFT_LIFE = 24 * 3600000
+
+/** Bản nháp ở localStorage nên mở lại bằng thẻ khác, hay lỡ đóng trình duyệt, vẫn làm tiếp được. */
 function readGuestAttempt(examId) {
   const key = getGuestAttemptKey(examId)
-  const saved = sessionStorage.getItem(key)
-  if (!saved) return null
-
   try {
-    const parsed = JSON.parse(saved)
-    if (parsed?.submissionId && parsed.answers && typeof parsed.answers === 'object') return parsed
+    const parsed = JSON.parse(localStorage.getItem(key))
+    if (parsed?.submissionId && parsed.answers && typeof parsed.answers === 'object' && Date.now() - parsed.savedAt < DRAFT_LIFE) return parsed
+    localStorage.removeItem(key)
   } catch {
-    sessionStorage.removeItem(key)
+    try { localStorage.removeItem(key) } catch { /* Trình duyệt chặn bộ nhớ. */ }
   }
   return null
+}
+
+function writeGuestAttempt(examId, draft) {
+  localStorage.setItem(getGuestAttemptKey(examId), JSON.stringify({ ...draft, savedAt: Date.now() }))
 }
 
 export function GuestExamTakePage() {
@@ -49,11 +55,12 @@ export function GuestExamTakePage() {
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
-  const [timerUnavailable, setTimerUnavailable] = useState(false)
+  const [submitClosed, setSubmitClosed] = useState(false)
+  const [attemptLost, setAttemptLost] = useState(false)
   const [warning, setWarning] = useState('')
   const [saveStatus, setSaveStatus] = useState(null)
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false)
-  const [retry, setRetry] = useState(0)
+  const [retry, setRetry] = useState({ count: 0, fresh: false })
   const [remainingSeconds, setRemainingSeconds] = useState(0)
   const [examStartedAt, setExamStartedAt] = useState('')
   const [markedQuestions, setMarkedQuestions] = useState({})
@@ -68,9 +75,9 @@ export function GuestExamTakePage() {
     (partId) => setGuestExamActivePart(examId, partId, submissionId),
     [examId, submissionId],
   )
-  const { trackingError, trackingUnavailable, retryTracking } = useActivePartTracking(submissionId ? activePartId : null, sendActivePart)
+  const { trackingError, retryTracking } = useActivePartTracking(submissionId ? activePartId : null, sendActivePart)
   const activePartKey = activePart?.id || activePart?.partId || String(partIndex)
-  useExamTimer(activePart?.id)
+  const { getPartTimes, restorePartTimes } = useExamTimer(activePart?.id)
   const candidate = useMemo(() => getExamCandidate(true), [])
   const isMock = isMockRoute || String(exam?.mode || '').toUpperCase() === 'MOCK'
 
@@ -85,10 +92,11 @@ export function GuestExamTakePage() {
       setAnswers({})
       timerDeadlineRef.current = null
       try {
-        const saved = retry === 0 ? readGuestAttempt(examId) : null
+        setAttemptLost(false)
+        const saved = retry.fresh ? null : readGuestAttempt(examId)
         let started
         try {
-          const requestKey = `${examId}:${retry}`
+          const requestKey = `${examId}:${retry.count}`
           if (startRequestRef.current?.key !== requestKey) {
             startRequestRef.current = {
               key: requestKey,
@@ -97,9 +105,10 @@ export function GuestExamTakePage() {
           }
           started = await startRequestRef.current.promise
         } catch (requestError) {
-          if (saved && requestError?.response?.status === 404) {
-            sessionStorage.removeItem(getGuestAttemptKey(examId))
-            throw new Error('Phiên làm bài khách không còn tồn tại hoặc đã hết hạn. Hãy bắt đầu lượt mới.')
+          if (saved && [404, 409].includes(requestError?.response?.status)) {
+            localStorage.removeItem(getGuestAttemptKey(examId))
+            if (active) setAttemptLost(true)
+            throw new Error('Lượt làm trước đã hết giờ hoặc đã nộp rồi. Bạn bắt đầu lượt mới nhé.')
           }
           throw requestError
         }
@@ -107,13 +116,12 @@ export function GuestExamTakePage() {
         const attemptId = started?.submissionId || started?.submission_id
         if (!attemptId) throw new Error('Không thể bắt đầu lượt làm bài lúc này. Vui lòng thử lại.')
 
-        const receivedAt = performance.now()
         let deadlineAt = null
         if (isMockRoute || String(started.mode).toUpperCase() === 'MOCK') {
           if (!Number.isFinite(Date.parse(started?.serverNow)) || !Number.isFinite(Date.parse(started?.expiresAt))) {
             throw new Error('Không thể xác định thời hạn thi từ hệ thống. Vui lòng thử lại.')
           }
-          deadlineAt = receivedAt + getServerRemainingMs(started)
+          deadlineAt = createDeadline(getServerRemainingMs(started))
         }
         const detail = await getGuestExam(examId, attemptId)
         if (!active) return
@@ -132,18 +140,17 @@ export function GuestExamTakePage() {
             throw new Error('Đề thi thử không có thời lượng hợp lệ.')
           }
           timerDeadlineRef.current = deadlineAt
-          setRemainingSeconds(Math.max(0, Math.ceil((deadlineAt - performance.now()) / 1000)))
+          setRemainingSeconds(Math.ceil(deadlineAt() / 1000))
         }
         setSubmissionId(attemptId)
         setExam(loadedExam)
         setExamStartedAt(startedAt)
         const restoredAnswers = saved?.submissionId === attemptId ? saved.answers : {}
         setAnswers(restoredAnswers)
+        const restoredTimes = (saved?.submissionId === attemptId && saved.partTimes) || {}
+        restorePartTimes(restoredTimes)
         try {
-          sessionStorage.setItem(
-            getGuestAttemptKey(examId),
-            JSON.stringify({ submissionId: attemptId, answers: restoredAnswers, startedAt }),
-          )
+          writeGuestAttempt(examId, { submissionId: attemptId, answers: restoredAnswers, partTimes: restoredTimes })
           if (saved?.submissionId === attemptId) {
             setSaveStatus({ error: false, message: 'Đã khôi phục bài đang làm dở' })
           }
@@ -162,13 +169,12 @@ export function GuestExamTakePage() {
 
     loadExam()
     return () => { active = false }
-  }, [examId, isMockRoute, retry])
+  }, [examId, isMockRoute, restorePartTimes, retry])
 
   useEffect(() => {
     if (!isMock || !timerDeadlineRef.current) return
     const updateRemaining = () => {
-      const left = Math.max(0, timerDeadlineRef.current - performance.now())
-      setRemainingSeconds(Math.ceil(left / 1000))
+      setRemainingSeconds(Math.ceil(timerDeadlineRef.current() / 1000))
     }
     const timerId = window.setInterval(updateRemaining, 250)
     return () => window.clearInterval(timerId)
@@ -199,6 +205,7 @@ export function GuestExamTakePage() {
           questionId: question.id,
           selectedOpt: answers[question.id] ?? null,
         })),
+        partLogs: toPartLogs(getPartTimes()),
       })
       let answerUrl = ''
       let answerUrlError = ''
@@ -214,7 +221,7 @@ export function GuestExamTakePage() {
       }
       const guestResult = { ...result, examId, submissionId, guest: true, answerUrl, answerUrlError, resultMode: isMock ? 'mock' : 'practice' }
       try {
-        sessionStorage.removeItem(getGuestAttemptKey(examId))
+        localStorage.removeItem(getGuestAttemptKey(examId))
       } catch {
         setWarning('Đã nộp bài nhưng không thể xóa bản làm tạm trên trình duyệt.')
       }
@@ -231,13 +238,16 @@ export function GuestExamTakePage() {
       }
       navigate('/ket-qua/khach', { state: { result: guestResult, guest: true, submissionWarnings } })
     } catch (requestError) {
-      if (requestError?.response?.status >= 500) setTimerUnavailable(true)
-      setError(`${getApiErrorMessage(requestError, 'Không thể nộp bài.')} Phiên làm bài vẫn được giữ để bạn thử lại.`)
+      const closed = isMock && requestError?.response?.status === 409
+      if (closed) setSubmitClosed(true)
+      setError(closed
+        ? 'Đã quá hạn nộp nên lượt này không được chấm. Bạn về danh sách và làm lại đề, hoặc chọn đề khác nhé.'
+        : `${getApiErrorMessage(requestError, 'Không thể nộp bài.')} Bài làm vẫn còn trên máy này, bạn thử nộp lại nhé.`)
     } finally {
       submitInFlightRef.current = false
       setSubmitting(false)
     }
-  }, [answers, exam, examId, isMock, navigate, questionItems, submissionId])
+  }, [answers, exam, examId, getPartTimes, isMock, navigate, questionItems, submissionId])
 
   function goToQuestion(nextPartIndex, questionIndex) {
     const part = exam.parts[nextPartIndex]
@@ -257,10 +267,7 @@ export function GuestExamTakePage() {
     setHasUnsavedChanges(true)
     if (!submissionId) return
     try {
-      sessionStorage.setItem(
-        getGuestAttemptKey(examId),
-        JSON.stringify({ submissionId, answers: nextAnswers }),
-      )
+      writeGuestAttempt(examId, { submissionId, answers: nextAnswers, partTimes: getPartTimes() })
       setHasUnsavedChanges(false)
       setSaveStatus({ error: false, message: 'Đã lưu trên máy này' })
       setWarning('')
@@ -272,7 +279,7 @@ export function GuestExamTakePage() {
   function handleSaveDraft() {
     if (!submissionId || submitting) return
     try {
-      sessionStorage.setItem(getGuestAttemptKey(examId), JSON.stringify({ submissionId, answers }))
+      writeGuestAttempt(examId, { submissionId, answers, partTimes: getPartTimes() })
       setHasUnsavedChanges(false)
       setSaveStatus({ error: false, message: 'Đã lưu trên máy này' })
     } catch {
@@ -298,8 +305,8 @@ export function GuestExamTakePage() {
         backLabel={isMockRoute ? 'Về danh sách thi thử' : 'Về danh sách đề'}
         backTo={isMockRoute ? '/thi-thu' : '/luyen-de'}
         error={error || 'Đề này chưa có câu hỏi. Bạn chọn đề khác nhé.'}
-        onRetry={() => setRetry((value) => value + 1)}
-        retryLabel="Bắt đầu lượt mới"
+        onRetry={() => setRetry(({ count }) => ({ count: count + 1, fresh: attemptLost }))}
+        retryLabel={attemptLost ? 'Bắt đầu lượt mới' : 'Thử lại'}
       />
     )
   }
@@ -318,7 +325,7 @@ export function GuestExamTakePage() {
       questionItems={questionItems} questionRefs={questionRefs} remainingSeconds={remainingSeconds}
       saveStatus={saveStatus} submitting={submitting} timerStorageWarning={warning} toggleMark={toggleMark}
       trackingError={trackingError} retryTracking={retryTracking}
-      timerUnavailable={timerUnavailable || trackingUnavailable}
+      submitClosed={submitClosed}
     />
   )
 }

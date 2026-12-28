@@ -120,14 +120,14 @@ export function ScoreCard({ round, run, onRestart }) {
     TEACHER: canReserve ? { ...seatAction, label: hasSeat ? 'Mở vé của em' : 'Giữ chỗ gặp thầy Chủ nhật' } : { label: 'Xem lớp của ICE', to: '/khoa-hoc/ice-masterclass' },
     CLASS: { label: 'Mời cả lớp vào làm', onClick: () => setPopup('class') },
     PARENTS: { label: 'Gửi phiếu cho ba mẹ', onClick: () => setPopup('parents') },
-    JOIN: { label: 'Vào lớp tuần này', to: ENROLL, onClick: () => track('join_tapped') },
+    JOIN: { label: 'Xem lớp Masterclass', to: ENROLL, onClick: () => track('join_tapped') },
   }
   const mainKey = actions[round.mainButton] ? round.mainButton : 'EXAM'
   const { label, ...main } = actions[mainKey]
 
   async function share() {
     track('score_shared')
-    const result = await shareLink({ title: 'Giả sử mai thi, em được mấy điểm?', text: 'Giả sử mai thi, bạn được mấy điểm? Mình vừa thử xong, vào làm coi ai hơn:', url: `${window.location.origin}/?nguon=ban` })
+    const result = await shareLink({ title: 'Giả sử mai thi, em được mấy điểm?', text: 'Giả sử mai thi, bạn được mấy điểm? Mình vừa thử xong, vào làm coi ai hơn:', url: `${window.location.origin}/gia-su?nguon=ban` })
     setShared(result === 'copied' ? 'Đã chép link, dán gửi bạn nhé.' : result === 'failed' ? 'Máy không cho chép tự động. Em gửi bạn: iceenglish.vn' : '')
   }
 

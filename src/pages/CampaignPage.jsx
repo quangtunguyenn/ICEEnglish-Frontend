@@ -66,7 +66,7 @@ function WeekPlan({ sessionAt }) {
   const steps = [
     ['Thứ Hai', 'Bài mới mở', 'Xem tình huống trên TikTok, vào đây làm bài và biết Điểm giả sử.'],
     ['Trong tuần', 'Rủ trường, rủ lớp', 'Lớp nào đủ 20 bạn, thầy ICE chữa riêng cho lớp đó 30 phút online. Mỗi tuần nhận 3 lớp đủ sớm nhất.'],
-    [sessionAt ? formatSession(sessionAt) : '20:00 Chủ nhật', 'Thầy chữa đề', 'Em thi trọn một đề trước đó, thầy chữa đúng những câu nhiều bạn sai. Miễn phí một lần.'],
+    [sessionAt ? formatSession(sessionAt) : 'Cuối tuần', 'Thầy chữa đề', 'Em thi trọn một đề trước đó, thầy chữa đúng những câu nhiều bạn sai. Miễn phí một lần.'],
   ]
   return (
     <section aria-labelledby="week-plan-title" className="bg-white py-14 sm:py-24">

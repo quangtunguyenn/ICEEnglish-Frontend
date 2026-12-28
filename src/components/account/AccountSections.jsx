@@ -243,7 +243,7 @@ export function DeleteSection({ profile, onDeleted }) {
   const { sending, error, submit, clear } = useSubmit(async () => {
     await deleteAccount()
     onDeleted()
-    logout()
+    logout({ clean: true })
   }, { fallback: 'Chưa xóa được tài khoản. Bạn thử lại nhé.' })
 
   if (profile.role === 'STUDENT') {

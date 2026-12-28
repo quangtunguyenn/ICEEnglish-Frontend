@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { SchoolBoard } from '../components/campaign/SchoolBoard'
 import { animateScoreRails } from '../components/ScoreRail'
 import { PageLoading } from '../components/ui'
@@ -7,17 +7,37 @@ import { useMotion } from '../hooks/useMotion'
 import { useSession } from '../hooks/useSession'
 import { isWeekly, useCampaign } from '../services/campaign'
 import { Faq } from './home/Faq'
-import { FreeTools } from './home/FreeTools'
+import { GoalPlanner } from './home/GoalPlanner'
 import { Hero } from './home/Hero'
+import { Join } from './home/Join'
+import { LessonVideo } from './home/LessonVideo'
 import { AskParents, Offer } from './home/Offer'
+import { Quiz } from './home/Quiz'
 import { Results } from './home/Results'
-import { Signup } from './home/Signup'
+import { SolveDemo } from './home/SolveDemo'
 import { Teacher } from './home/Teacher'
-import { LessonVideo, Weekend } from './home/Weekend'
+import { Tour } from './home/Tour'
 
 const StudentHome = lazy(() => import('./home/StudentHome').then((module) => ({ default: module.StudentHome })))
 
 function animateHome({ gsap, scope }) {
+  const desktop = window.matchMedia('(min-width: 1024px)').matches
+  // Phiếu đếm ngược trôi chậm và nghiêng dần khi rời màn hình đầu.
+  gsap.to('[data-hero-sheet]', {
+    yPercent: desktop ? 16 : 6,
+    rotate: desktop ? -5 : 0,
+    ease: 'none',
+    scrollTrigger: { trigger: '[data-hero-sheet]', start: 'top 20%', end: 'bottom top', scrub: 0.5 },
+  })
+  if (desktop) {
+    gsap.from('[data-tour-device]', {
+      rotateX: 24,
+      scale: 0.86,
+      transformOrigin: '50% 100%',
+      ease: 'none',
+      scrollTrigger: { trigger: '[data-tour-device]', start: 'top 95%', end: 'top 35%', scrub: 0.5 },
+    })
+  }
   gsap.from('[data-roadmap-line]', {
     scaleY: 0,
     ease: 'none',
@@ -26,23 +46,26 @@ function animateHome({ gsap, scope }) {
   animateScoreRails(gsap, scope)
 }
 
-/** Thứ tự theo hành trình: có điểm, rủ trường, gặp thầy, thấy kết quả thật, rồi mới tới học phí. */
+/** Thứ tự theo câu hỏi trong đầu em: có thật không, mình đang ở đâu, chữa kiểu gì, ai làm được rồi, mất bao nhiêu, thử ở đâu. */
 function GuestHome() {
   const campaign = useCampaign()
+  const [target, setTarget] = useState(8)
   const pageRef = useMotion(animateHome)
   return (
     <div className="overflow-x-clip" ref={pageRef}>
-      <Hero campaign={campaign} />
+      <Hero />
+      <Quiz campaign={campaign} />
       {isWeekly(campaign.round) ? <SchoolBoard campaign={campaign} compact /> : null}
-      <Weekend campaign={campaign} />
+      <SolveDemo />
       <Teacher />
       <LessonVideo />
       <Results />
-      <FreeTools />
+      <Tour />
+      <GoalPlanner onTarget={setTarget} target={target} />
       <Offer />
       <AskParents />
       <Faq items={FAQ} />
-      <Signup />
+      <Join campaign={campaign} target={target} />
     </div>
   )
 }

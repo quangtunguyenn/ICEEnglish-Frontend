@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { getAdminError, getOverview } from '../../services/adminSite'
+import { getAdminError, getOverview, getSiteSettings } from '../../services/adminSite'
 import { Icon } from '../Icon'
 import { SkeletonRows } from '../ui'
 import { buildChannels, buildDailyChart, buildFunnel, DAILY_METRICS, formatCount, formatShortDay, NOT_ENOUGH } from './growth'
@@ -192,6 +192,17 @@ function DailyChart({ daily }) {
   )
 }
 
+/** Khách để lại số mà không ai được báo thì mất khách, nên nhắc ở chỗ quản trị viên mở đầu tiên. */
+export function SilentWarning({ settings, onOpen }) {
+  if (!settings || settings.services?.telegram || (settings.services?.email && settings.info?.notifyEmail)) return null
+  return (
+    <p className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-ice-wrong-soft px-5 py-4 font-semibold text-ice-wrong" role="alert">
+      <span className="min-w-60 flex-1">ICE chưa được báo khi có khách để lại số hay ghi danh. Điền email nhận thông báo để không bỏ sót ai.</span>
+      <button className="min-h-11 rounded-xl bg-white px-4 font-bold text-ice-navy" onClick={() => onOpen?.('settings')} type="button">Điền ngay</button>
+    </p>
+  )
+}
+
 export function GrowthReport({ data, onOpen }) {
   const waiting = data.newLeads + data.openEnrollments
   return (
@@ -231,6 +242,13 @@ export function GrowthOverview({ onOpen }) {
   const [data, setData] = useState(null)
   const [error, setError] = useState('')
   const [attempt, setAttempt] = useState(0)
+  const [settings, setSettings] = useState(null)
+
+  useEffect(() => {
+    let active = true
+    getSiteSettings().then((view) => { if (active) setSettings(view) }).catch(() => { /* Không tải được thì thôi nhắc. */ })
+    return () => { active = false }
+  }, [])
 
   useEffect(() => {
     let active = true
@@ -258,6 +276,7 @@ export function GrowthOverview({ onOpen }) {
           {error} <button className="min-h-11 font-bold underline" onClick={() => setAttempt((value) => value + 1)} type="button">Tải lại</button>
         </p>
       )}
+      <SilentWarning onOpen={onOpen} settings={settings} />
       {!data && !error && <SkeletonRows className="h-40" rows={3} />}
       {data && <div aria-busy={stale || undefined} className={stale ? 'opacity-60' : ''}><GrowthReport data={data} onOpen={onOpen} /></div>}
     </section>

@@ -22,6 +22,14 @@ const TARGETS = [5, 6, 7, 8, 9, 10]
 const TOPIC_SIZES = Object.fromEntries(TOPICS.map((topic) => [topic.id, topic.count]))
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value))
 
+/** Mức hiện tại: trung bình ba đề gần nhất sau khi đặt mục tiêu, chưa làm đề nào thì lấy điểm em tự khai. */
+function getLevel(goal, history) {
+  const scores = listHistory(history).filter((item) => Number.isFinite(item.score)).slice(0, 3).map((item) => item.score)
+  return scores.length
+    ? { level: Math.round((scores.reduce((sum, score) => sum + score, 0) / scores.length) * 100) / 100, exams: scores.length }
+    : { level: goal.current, exams: 0 }
+}
+
 function getStartingPoint(params, goal, history) {
   const asked = Number(params.get('tu'))
   const latest = listHistory(history)[0]?.score
@@ -204,16 +212,19 @@ export function RoadmapPage() {
 
   const roadmap = buildRoadmap(goal, { history })
   const currentWeek = clamp(Math.floor((today - roadmap.start) / 7), 0, roadmap.weeks.length - 1)
-  const missing = Math.round((goal.target - goal.current) * 4)
+  const { level, exams } = getLevel(goal, history)
+  const missing = Math.max(0, Math.ceil(Math.round((goal.target - level) * 400) / 100))
   const weeksLeft = Math.max(1, Math.ceil((EXAM_DAY - today) / 7))
 
   return (
     <div className="shell pb-16">
       <PageHeader
-        description={`Đúng thêm ${missing} câu nữa là tới. Còn ${weeksLeft} tuần, trung bình ${missing >= weeksLeft ? `mỗi tuần ${formatScore(Math.ceil((missing / weeksLeft) * 10) / 10)} câu` : `cứ ${Math.floor(weeksLeft / missing)} tuần thêm 1 câu`}.`}
+        description={missing === 0
+          ? `${exams === 1 ? 'Đề gần nhất' : `Trung bình ${exams} đề gần nhất`} của bạn là ${formatScore(level)}, đã chạm mục tiêu. Nâng mục tiêu lên nhé?`
+          : `${exams ? `Bạn đang ở mức ${formatScore(level)}. ` : ''}Đúng thêm ${missing} câu nữa là tới. Còn ${weeksLeft} tuần, trung bình ${missing >= weeksLeft ? `mỗi tuần ${formatScore(Math.ceil((missing / weeksLeft) * 10) / 10)} câu` : `cứ ${Math.floor(weeksLeft / missing)} tuần thêm 1 câu`}.`}
         title={`${session?.firstName ? `${session.firstName} đi` : 'Đi'} từ ${goal.current} lên ${goal.target} điểm`}
       >
-        <Button onClick={() => setEditing(true)} size="sm" variant="white"><Icon name="settings" /> Đổi mục tiêu</Button>
+        <Button onClick={() => setEditing(true)} size="sm" variant="white"><Icon name="settings" /> {missing === 0 ? 'Nâng mục tiêu' : 'Đổi mục tiêu'}</Button>
       </PageHeader>
       <PhaseBar currentWeek={currentWeek} roadmap={roadmap} />
       <div className="mt-8 grid items-start gap-5 lg:grid-cols-[1.6fr_1fr]">

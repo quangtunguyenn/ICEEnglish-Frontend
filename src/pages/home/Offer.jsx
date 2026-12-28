@@ -24,15 +24,17 @@ const COURSE_INCLUDES = [
 /** Chia học phí theo số buổi extra class còn lại, tính từ hôm nay; chưa tính các đề được chữa. */
 function PricePerClass() {
   const now = useNow()
+  const { info } = useSite()
   const classes = now === null ? 0 : countExtraClasses(now)
-  if (classes < 12) return <p className="mt-3 min-h-12">Đóng một lần, học tới ngày thi.</p>
+  // Chưa công bố ngày khai giảng thì chưa biết còn bao nhiêu buổi, nên không chia tiền theo buổi.
+  if (classes < 12 || !info.openingDate) return <p className="mt-3 min-h-12">Đóng một lần, học tới ngày thi.</p>
   const each = Math.ceil(COURSE.price / classes / 1000) * 1000
   return <p className="mt-3 min-h-12">Đóng một lần, học tới ngày thi. Vào tuần này còn khoảng {classes} buổi extra class, chưa tới {formatPrice(each)} một buổi, chưa kể các đề được chữa.</p>
 }
 
 export function CoursePriceCard({ children }) {
   const { info } = useSite()
-  const details = [['Lịch học', info.schedule], ['Khai giảng', info.openingDate], ['Học thử', info.trial]].filter(([, value]) => value)
+  const details = [['Lịch học', info.schedule], ['Khai giảng', info.openingDate], ['Học thử', info.trial], ['Hoàn học phí', info.refund]].filter(([, value]) => value)
   return (
     <div className="relative">
       <div aria-hidden="true" className="sheet absolute inset-0 -rotate-2 bg-ice-gold-200" />
@@ -56,13 +58,13 @@ export function CoursePriceCard({ children }) {
         )}
         {info.notice && <p className="mt-5 rounded-xl bg-ice-gold-100 px-4 py-3 font-semibold text-ice-navy">{info.notice}</p>}
         <div className="mt-7 grid gap-3">{children}</div>
-        <p className="mt-4 text-center text-[0.95rem] text-ice-muted">Vào sớm học được nhiều buổi hơn, học phí như nhau.</p>
+        <p className="mt-4 text-center text-[0.95rem] text-ice-muted">Bấm ghi danh chưa mất tiền. Còn lấn cấn thì hỏi ICE trước khi đóng học phí.</p>
       </div>
     </div>
   )
 }
 
-export const JoinButton = ({ children = 'Vào lớp tuần này', ...props }) => (
+export const JoinButton = ({ children = 'Ghi danh Masterclass', ...props }) => (
   <Button onClick={() => track('join_tapped')} size="lg" to="/ghi-danh" {...props}>{children}</Button>
 )
 

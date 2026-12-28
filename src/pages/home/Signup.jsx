@@ -1,12 +1,12 @@
 import { Mascot } from '../../components/Brand'
 import { ConsultationForm } from '../../components/ConsultationForm'
 import { Icon } from '../../components/Icon'
-import { CONTACT, EXAM } from '../../config/site'
+import { CONTACT, getDaysToExam } from '../../config/site'
 import { useNow } from '../../hooks/useNow'
 
 export function Signup({ target }) {
   const now = useNow()
-  const days = now === null ? null : Math.floor(Math.max(0, EXAM.startsAt - now) / 86400000)
+  const days = now === null ? null : getDaysToExam(now)
 
   return (
     <section aria-labelledby="signup-title" className="on-navy relative scroll-mt-4 overflow-hidden bg-ice-navy pb-16 pt-14 text-white sm:pb-28 sm:pt-28" id="tu-van">

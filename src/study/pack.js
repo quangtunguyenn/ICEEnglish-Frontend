@@ -4,7 +4,6 @@ import { classifyQuestion } from './skills.js'
 import { toPlainText } from '../utils/plainText.js'
 
 const LETTERS = ['A', 'B', 'C', 'D']
-const POINTS_PER_QUESTION = 0.25
 const MAX_FOCUS = 3
 
 const isMissed = (question) => question.isCorrect !== true
@@ -22,6 +21,7 @@ export function getExamParts(parts) {
 
 /** Dạng nên ôn trước: nhiều câu sai và dễ sửa thì đứng đầu. */
 export function getFocus(parts, limit = MAX_FOCUS) {
+  const questionCount = parts.reduce((sum, part) => sum + part.questions.length, 0)
   const groups = new Map()
   for (const part of parts) {
     const strategy = getStrategy(part.partType)
@@ -43,7 +43,7 @@ export function getFocus(parts, limit = MAX_FOCUS) {
       strategy: group.strategy,
       missed: group.missed,
       total: group.total,
-      points: group.missed * POINTS_PER_QUESTION,
+      points: Math.round((group.missed * 1000) / questionCount) / 100,
       skills: [...group.skills].sort((a, b) => b[1] - a[1]).map(([id, count]) => ({ id, count })),
     }))
 }
@@ -65,7 +65,7 @@ export function getMistakes(parts, { examTitle }) {
         ...(question.selectedOpt && { c: question.selectedOpt }),
         ...(question.explanation && { x: question.explanation }),
         ...(part.passageText && { pid: String(part.key) }),
-        n: question.displayNumber ?? question.orderIndex ?? null,
+        no: question.displayNumber ?? question.orderIndex ?? null,
         pt: part.partType,
         sk: classifyQuestion(question, part.partType),
         from: examTitle,
@@ -86,7 +86,7 @@ export function getQuizMistakes(round, answers) {
     const shape = { content: question.text, ...Object.fromEntries(LETTERS.map((letter, at) => [`opt${letter}`, question.options[at]])) }
     return [{
       id: `tuan-${round.week ?? 'thu'}-${index + 1}`, q: question.text, o: question.options, a: question.answer, c: answers[index],
-      x: question.explanation, ...(pid && { pid }), n: index + 1, pt: question.type ?? null, sk: classifyQuestion(shape, question.type), from,
+      x: question.explanation, ...(pid && { pid }), no: index + 1, pt: question.type ?? null, sk: classifyQuestion(shape, question.type), from,
     }]
   })
   return { mistakes, passages }

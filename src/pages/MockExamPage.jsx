@@ -82,7 +82,9 @@ export function MockExamPage() {
       errorMessage="Không thể tải danh sách đề thi. Vui lòng thử lại."
       fallbackTitle="Danh sách đề thi thử"
       mode="MOCK"
-      renderActions={({ exam, title, score, unfinished }) => (score === null ? (
+      renderActions={({ exam, title, score, unfinished, expired }) => (expired ? (
+        <p className="font-semibold text-ice-muted">Đã dùng lượt thi</p>
+      ) : score === null ? (
         <Button
           aria-label={`${unfinished ? 'Vào thi tiếp' : 'Vào phòng thi'}: ${title}`}
           className="max-sm:w-full sm:px-6"

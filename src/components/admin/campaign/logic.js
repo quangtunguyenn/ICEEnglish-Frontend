@@ -22,9 +22,9 @@ export const BUTTONS = [
 ]
 
 export const CHANNELS = [
-  { label: 'TikTok', url: `${SITE}/?nguon=tiktok` },
-  { label: 'Facebook', url: `${SITE}/?nguon=facebook` },
-  { label: 'Zalo', url: `${SITE}/?nguon=zalo` },
+  { label: 'TikTok', url: `${SITE}/gia-su?nguon=tiktok` },
+  { label: 'Facebook', url: `${SITE}/gia-su?nguon=facebook` },
+  { label: 'Zalo', url: `${SITE}/gia-su?nguon=zalo` },
 ]
 
 /* ── Ngày giờ ──

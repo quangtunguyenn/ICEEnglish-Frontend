@@ -17,7 +17,7 @@ export function WeekStreak({ days, className = '' }) {
         {streak ? `${streak} ngày liền` : 'Bắt đầu chuỗi ngày học'}
       </h2>
       <p className="mt-1">
-        {today ? 'Hôm nay xong rồi, giỏi lắm!' : streak ? 'Học một chút hôm nay để giữ chuỗi nhé.' : 'Mỗi ngày 5 phút thôi, đều là được.'}
+        {today ? 'Hôm nay đã có học, giỏi lắm!' : streak ? 'Học một chút hôm nay để giữ chuỗi nhé.' : 'Mỗi ngày 5 phút thôi, đều là được.'}
       </p>
       <ol className="mt-auto flex justify-between gap-1 pt-5">
         {getWeek(days).map(({ day, done }) => (

@@ -80,7 +80,9 @@ test('other order states stop asking for money', () => {
   const paid = renderOrder({ status: 'PAID' }, { bank: BANK })
   assert.match(cancelled, /đừng chuyển khoản/)
   assert.match(paid, /href="\/dang-nhap"/)
-  for (const html of [claimed, cancelled, paid]) assert.doesNotMatch(html, /Tôi đã chuyển khoản|0123456789/)
+  for (const html of [claimed, cancelled, paid]) assert.doesNotMatch(html, /Tôi đã chuyển khoản/)
+  for (const html of [cancelled, paid]) assert.doesNotMatch(html, /0123456789/)
+  assert.match(claimed, /<details[^>]*>[\s\S]*Xem lại thông tin chuyển khoản[\s\S]*0123456789/)
 })
 
 test('report page covers loading, full, empty and closed reports', () => {

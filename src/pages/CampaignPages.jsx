@@ -11,6 +11,7 @@ import { BackLink, Bubble, Button, ErrorNote, PageLoading, StateNote } from '../
 import { CONTACT, COURSE, EXAM, formatPrice } from '../config/site'
 import { track } from '../services/analytics'
 import { getApiErrorMessage } from '../services/api'
+import { describeDay, keyToDay } from '../study/dates'
 import { cancelSeat, getClass, getPastRound, getSeat, getSeatId, saveMySchool, saveSeatId, useCampaign } from '../services/campaign'
 import { useSite } from '../services/site'
 
@@ -35,7 +36,7 @@ function useLoad(load, key) {
 
 const isUuid = (value) => /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(value)
 
-function Ticket({ seat, fresh, onCancelled }) {
+function Ticket({ seat, fresh, onCancelled, onRebook }) {
   const [confirming, setConfirming] = useState(false)
   const [error, setError] = useState('')
   const over = seat.sessionAt && isPast(seat.sessionAt, Date.now() - 2 * 3600000)
@@ -70,7 +71,7 @@ function Ticket({ seat, fresh, onCancelled }) {
             </>
           ) : (
             <>
-              <p className="mt-3 leading-relaxed">Trong lúc chờ đề của tuần, em làm một đề miễn phí trước để có câu hỏi thầy.</p>
+              <p className="mt-3 leading-relaxed">{seat.examOpensOn ? `Đề của em mở ${describeDay(keyToDay(seat.examOpensOn))}, vào lại trang này là thấy.` : 'Đề đang được chuẩn bị, ICE nhắn Zalo cho em khi mở.'} Trong lúc chờ, em làm một đề miễn phí để có câu hỏi thầy.</p>
               <Button className="mt-5" to="/thi-thu">Chọn đề thi thử</Button>
             </>
           )}
@@ -78,7 +79,7 @@ function Ticket({ seat, fresh, onCancelled }) {
         <section aria-labelledby="ticket-session" className="sheet px-5 py-6 sm:p-8">
           <h2 className="flex items-center gap-3 text-xl font-extrabold" id="ticket-session"><Bubble on="gold" size="2.2rem">2</Bubble> Buổi chữa online</h2>
           {seat.sessionAt ? <p className="mt-3 text-2xl font-extrabold text-ice-navy">{formatSession(seat.sessionAt)}</p> : <p className="mt-3 text-lg">ICE sẽ nhắn giờ học qua Zalo cho em.</p>}
-          {over ? <p className="mt-2 leading-relaxed">Buổi này đã xong. Em muốn dự buổi tuần này thì xóa vé cũ rồi giữ chỗ mới nhé.</p> : (
+          {over ? <p className="mt-2 leading-relaxed">Buổi này đã xong. Em lỡ buổi thì <button className="link" onClick={onRebook} type="button">giữ chỗ buổi tới</button> nhé.</p> : (
             <div className="mt-5 flex flex-wrap gap-3">
               {seat.sessionUrl && <Button href={seat.sessionUrl} rel="noreferrer" target="_blank"><Icon name="play" /> Vào lớp</Button>}
               {calendar && <Button href={calendar} rel="noreferrer" target="_blank" variant="white"><Icon name="calendar" /> Thêm vào lịch</Button>}
@@ -118,7 +119,7 @@ export function SeatPage() {
   if (id && loading) return <PageLoading />
   return (
     <div className="shell pb-16 pt-7 sm:pt-10">
-      {data ? <Ticket fresh={Boolean(state?.fresh)} onCancelled={() => navigate('/giu-cho', { replace: true })} seat={data} />
+      {data ? <Ticket fresh={Boolean(state?.fresh)} onCancelled={() => navigate('/giu-cho', { replace: true })} onRebook={() => { saveSeatId(null); navigate('/giu-cho') }} seat={data} />
         : error && !missing ? <ErrorNote message={getApiErrorMessage(error, 'Máy chủ đang bận.')} onRetry={retry} title="Chưa mở được vé" />
           : <StateNote action={<Button to="/giu-cho">Giữ chỗ miễn phí</Button>} title="Em chưa có vé nào trên máy này">Mở lại đường dẫn ICE nhắn qua Zalo, hoặc giữ một chỗ mới.</StateNote>}
     </div>
@@ -244,7 +245,7 @@ function Slip({ slip }) {
       </section>
       <section className="on-navy mt-8 rounded-3xl bg-ice-navy p-6 text-white sm:p-8">
         <h2 className="text-2xl font-extrabold text-white">Mời anh chị xem một buổi thầy chữa đề</h2>
-        <p className="mt-2 text-lg leading-relaxed text-white/85">Online, 20:00 Chủ nhật, miễn phí. Xem lớp dạy thế nào rồi hẵng quyết định.</p>
+        <p className="mt-2 text-lg leading-relaxed text-white/85">Buổi chữa đề online cuối tuần, miễn phí. Xem lớp dạy thế nào rồi hẵng quyết định.</p>
         <div className="mt-5 flex flex-wrap gap-3">
           {zalo && <Button href={zalo} onClick={() => navigator.clipboard?.writeText(CONTACT_TEXT).then(() => setCopied('Đã chép sẵn lời nhắn, anh chị dán vào khung chat.')).catch(() => {})} rel="noreferrer" target="_blank">Nhắn hỏi thầy</Button>}
           <Button href={`tel:${CONTACT.phones[0].tel}`} variant={zalo ? 'line' : 'gold'}><Icon name="phone" /> Gọi {CONTACT.phones[0].label}</Button>

@@ -5,7 +5,7 @@ import { Icon } from '../../components/Icon'
 import { WeekStreak } from '../../components/study/StudyBits'
 import { ScoreChart } from '../../components/ScoreChart'
 import { Bubble, Button, ErrorNote } from '../../components/ui'
-import { COURSE, EXAM, formatScore } from '../../config/site'
+import { COURSE, EXAM, formatScore, getDaysToExam } from '../../config/site'
 import { useMockReview } from '../../hooks/useMockReview'
 import { useNow } from '../../hooks/useNow'
 import { useSession } from '../../hooks/useSession'
@@ -84,11 +84,13 @@ function PartFocus({ parts }) {
     .map((part) => ({ ...part, percent: Math.round((part.correct / part.answered) * 100) }))
     .sort((a, b) => a.percent - b.percent)
   if (!ranked.length) return null
+  // Các dạng ngang nhau hoặc đều đã vững thì không gọi tên dạng nào là yếu.
+  const weakest = ranked.length > 1 && ranked[0].percent < 90 && ranked[0].percent < ranked.at(-1).percent ? ranked[0] : null
 
   return (
     <section aria-labelledby="parts-title" className="panel p-6 sm:p-8">
-      <h2 className="text-xl font-bold" id="parts-title">Nên ôn trước: {getPartLabel(ranked[0].partType)}</h2>
-      <p className="mt-1 text-ice-muted">Tỉ lệ đúng theo dạng bài, tính trên các đề gần đây.</p>
+      <h2 className="text-xl font-bold" id="parts-title">{weakest ? `Nên ôn trước: ${getPartLabel(weakest.partType)}` : 'Tỉ lệ đúng từng dạng bài'}</h2>
+      <p className="mt-1 text-ice-muted">{weakest ? 'Tỉ lệ đúng theo dạng bài, tính trên các đề gần đây.' : 'Tính trên các đề gần đây. Các dạng đang khá đều nhau.'}</p>
       <ul className="mt-6 grid gap-4">
         {ranked.map((part, index) => (
           <li key={part.partType}>
@@ -97,7 +99,7 @@ function PartFocus({ parts }) {
               <span className="tabular-nums">{part.correct}/{part.answered} câu, {part.percent}%</span>
             </p>
             <span aria-hidden="true" className="mt-1.5 block h-3 overflow-hidden rounded-full bg-ice-sky">
-              <span className={`block h-full rounded-r ${index === 0 ? 'bg-ice-gold' : 'bg-ice-blue'}`} style={{ width: `${Math.max(2, part.percent)}%` }} />
+              <span className={`block h-full rounded-r ${weakest && index === 0 ? 'bg-ice-gold' : 'bg-ice-blue'}`} style={{ width: `${Math.max(2, part.percent)}%` }} />
             </span>
           </li>
         ))}
@@ -228,7 +230,7 @@ export function StudentHome() {
   const study = useStudy()
   const isMember = session?.isMember === true
   const name = session?.firstName
-  const days = now === null ? null : Math.floor(Math.max(0, EXAM.startsAt - now) / 86400000)
+  const days = now === null ? null : getDaysToExam(now)
 
   useEffect(() => {
     if (isMember) return undefined

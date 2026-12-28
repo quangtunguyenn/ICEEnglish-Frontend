@@ -15,6 +15,19 @@ import { getLandingPath } from '../utils/authRoles'
 
 const phone = CONTACT.phones[0]
 const CallIce = () => <a className="link whitespace-nowrap" href={`tel:${phone.tel}`}>gọi ICE {phone.label}</a>
+// Chỉ 410 mới là đường dẫn đã dùng hoặc hết hạn. Lỗi khác là mạng hay máy chủ bận, thử lại là được.
+const isDead = (error) => [400, 404, 410].includes(error?.response?.status)
+
+function TryAgain({ title, onRetry }) {
+  return (
+    <AuthPage title={title}>
+      <p className="mt-3 leading-relaxed">Máy chủ đang khởi động hoặc mạng chập chờn. Đường dẫn của bạn vẫn còn dùng được.</p>
+      <Button className="mt-7" onClick={onRetry} variant="navy">Thử lại</Button>
+      <p className="mt-5">Vẫn chưa được thì <CallIce />.</p>
+    </AuthPage>
+  )
+}
+
 const getToken = (hash) => hash.replace(/^#/, '').trim()
 
 export function ForgotPasswordPage() {
@@ -70,6 +83,8 @@ export function ActivatePage() {
   const token = getToken(hash)
   const [link, setLink] = useState(null)
   const [problem, setProblem] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [attempt, setAttempt] = useState(0)
   const [session, setSession] = useState(null)
   const { sending, error, submit, clear } = useSubmit(async ({ username, password }) => {
     setSession(await redeemLink({ token, username: username?.trim(), password }))
@@ -80,11 +95,16 @@ export function ActivatePage() {
     let active = true
     inspectLink(token)
       .then((info) => { if (active) setLink(info) })
-      .catch((requestError) => { if (active) setProblem(getApiErrorMessage(requestError, 'Đường dẫn này không dùng được nữa.')) })
+      .catch((requestError) => {
+        if (!active) return
+        if (isDead(requestError)) setProblem(getApiErrorMessage(requestError, 'Đường dẫn này không dùng được nữa.'))
+        else setBusy(true)
+      })
     return () => { active = false }
-  }, [token])
+  }, [token, attempt])
 
   if (session) return <Navigate replace to={getLandingPath(session)} />
+  if (busy) return <TryAgain onRetry={() => { setBusy(false); setAttempt(attempt + 1) }} title="Chưa mở được đường dẫn" />
   if (!token || problem) {
     return (
       <AuthPage title="Đường dẫn không dùng được">
@@ -131,7 +151,12 @@ export function ActivatePage() {
 // Mã chỉ dùng được một lần, nên mở trang là gọi đúng một lần dù React có gắn lại trang.
 const verifications = new Map()
 const verifyOnce = (token) => {
-  if (!verifications.has(token)) verifications.set(token, verifyEmail(token))
+  if (!verifications.has(token)) {
+    verifications.set(token, verifyEmail(token).catch((error) => {
+      verifications.delete(token)
+      throw error
+    }))
+  }
   return verifications.get(token)
 }
 
@@ -140,17 +165,19 @@ export function VerifyEmailPage() {
   const session = useSession()
   const token = getToken(hash)
   const [state, setState] = useState(token ? 'loading' : 'failed')
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     if (!token) return undefined
     let active = true
     verifyOnce(token)
       .then(() => { if (active) setState('done') })
-      .catch(() => { if (active) setState('failed') })
+      .catch((error) => { if (active) setState(isDead(error) ? 'failed' : 'busy') })
     return () => { active = false }
-  }, [token])
+  }, [token, attempt])
 
   if (state === 'loading') return <AuthPage title="Đang xác nhận email"><div className="skeleton mt-7 h-14" role="status"><span className="sr-only">Đang tải</span></div></AuthPage>
+  if (state === 'busy') return <TryAgain onRetry={() => { setState('loading'); setAttempt(attempt + 1) }} title="Chưa xác nhận được email" />
   if (state === 'failed') {
     return (
       <AuthPage title="Đường dẫn đã dùng hoặc hết hạn">

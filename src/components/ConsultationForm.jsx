@@ -28,7 +28,7 @@ function SuccessPanel({ request, onReset }) {
   return (
     <div className="animate-fade text-center" role="status">
       <Mascot className="animate-pop mx-auto h-40 w-auto" pose="anmung" sizes="16rem" />
-      <h3 className="mt-5 text-2xl font-extrabold outline-none" ref={headingRef} tabIndex={-1}>ICE nhận được rồi, cảm ơn bạn!</h3>
+      <h3 className="mt-5 text-2xl font-extrabold outline-none" ref={headingRef} tabIndex={-1}>ICE nhận được rồi, cảm ơn em!</h3>
       <p className="mt-2 leading-relaxed">
         ICE sẽ gọi vào số <strong className="whitespace-nowrap text-ice-navy">{request.phoneNumberRequest}</strong> để
         tư vấn cho {request.studentFullname}.
@@ -98,12 +98,12 @@ export function ConsultationForm({ target }) {
           {errorFor('studentName')}
         </div>
         <div>
-          <label className="mb-2 block font-bold text-ice-navy" htmlFor={`${formId}-phone`}>Số điện thoại của bạn hoặc phụ huynh</label>
+          <label className="mb-2 block font-bold text-ice-navy" htmlFor={`${formId}-phone`}>Số điện thoại của em hoặc ba mẹ</label>
           <input {...errorProps('phone')} autoComplete="tel" className="field" id={`${formId}-phone`} inputMode="tel" maxLength="16" name="phone" placeholder="0901 234 567" required type="tel" />
           {errorFor('phone')}
         </div>
         <div aria-labelledby={`${formId}-target`} role="radiogroup" {...errorProps('targetScore')}>
-          <p className="mb-2 font-bold text-ice-navy" id={`${formId}-target`}>Điểm tiếng Anh bạn muốn đạt</p>
+          <p className="mb-2 font-bold text-ice-navy" id={`${formId}-target`}>Điểm tiếng Anh em muốn đạt</p>
           <div className="flex justify-between gap-1 sm:justify-start sm:gap-3">
             {TARGETS.map((value) => (
               <label className="bubble hover:bg-ice-gold-100 has-checked:border-ice-gold has-checked:bg-ice-gold has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-ice-blue" key={value} style={{ '--bubble': '2.95rem' }}>
@@ -122,7 +122,7 @@ export function ConsultationForm({ target }) {
           {errorFor('targetScore')}
         </div>
         <div>
-          <label className="mb-2 block font-bold text-ice-navy" htmlFor={`${formId}-year`}>Bạn đang học</label>
+          <label className="mb-2 block font-bold text-ice-navy" htmlFor={`${formId}-year`}>Em đang học</label>
           <select {...errorProps('birthYear')} className="field" defaultValue={GRADES[0].year} id={`${formId}-year`} name="birthYear">
             {GRADES.map((grade) => <option key={grade.year} value={grade.year}>{grade.label}</option>)}
           </select>
@@ -140,7 +140,7 @@ export function ConsultationForm({ target }) {
         {pending ? 'Đang gửi...' : 'Nhận tư vấn'} {!pending && <Icon name="arrowRight" />}
       </Button>
       <p className="mt-4 text-center text-sm leading-relaxed text-ice-muted">
-        Bấm gửi là bạn đồng ý để ICE liên hệ qua số này. ICE chỉ dùng thông tin để tư vấn học,
+        Bấm gửi là em đồng ý để ICE liên hệ qua số này. ICE chỉ dùng thông tin để tư vấn học,
         xem <Link className="link" to="/chinh-sach-bao-mat">chính sách bảo mật</Link>.
       </p>
     </form>

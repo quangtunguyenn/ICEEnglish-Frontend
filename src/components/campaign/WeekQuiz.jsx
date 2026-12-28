@@ -137,7 +137,8 @@ export function WeekQuiz({ round, schools }) {
   }
 
   function sendInBackground(entry) {
-    sendEntry(round, entry).then((receipt) => update({ receipt, sent: true })).catch(() => update({ sent: false }))
+    const classCode = getMySchool().classCode || ''
+    sendEntry(round, entry).then((receipt) => update({ receipt, sent: true, classCode })).catch(() => update({ sent: false }))
   }
 
   // Hết giờ thì chấm luôn; chưa đủ 5 câu thì cho làm tiếp chứ không vứt bài đi.
@@ -146,9 +147,11 @@ export function WeekQuiz({ round, schools }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isTimeOver, answered, step])
 
-  // Lần trước mất mạng thì gửi lại khi mở trang.
+  // Lần trước mất mạng, hoặc đóng trang trước khi gửi xong, thì gửi lại khi mở trang. Vào bằng link lớp sau khi đã
+  // làm bài thì gửi thêm một lần để lớp được tính; máy chủ vẫn chỉ tính mỗi bạn một lượt.
   useEffect(() => {
-    if (run.step === 'score' && run.sent === false) sendInBackground(run)
+    if (!isWeekly(round) || run.step !== 'score') return
+    if (run.sent !== true || (getMySchool().classCode || '') !== (run.classCode || '')) sendInBackground(run)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

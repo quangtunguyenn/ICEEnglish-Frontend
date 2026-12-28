@@ -211,7 +211,7 @@ export function ReviewSession({ session, practice = false, onFinish, onExit }) {
       setLog((current) => ({
         right: current.right + (right ? 1 : 0),
         total: current.total + 1,
-        missed: right ? current.missed : [...current.missed, step.kind === 'word' ? step.card.word : `Câu ${step.item.n ?? ''}`.trim()],
+        missed: right ? current.missed : [...current.missed, step.kind === 'word' ? step.card.word : [step.item.no ? `Câu ${step.item.no}` : 'Một câu', step.item.from].filter(Boolean).join(', ')],
       }))
     }
     if (!right) {

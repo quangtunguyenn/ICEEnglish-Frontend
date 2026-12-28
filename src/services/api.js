@@ -9,7 +9,15 @@ export const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 })
 
-export function logout() {
+// Dấu vết của người vừa dùng máy: bài đang làm dở, trường, đoạn chat, kết quả thi thử lúc còn là khách.
+function clearPersonalTraces() {
+  for (const key of Object.keys(localStorage)) if (key.startsWith('ice-run-') || key === 'ice-school') localStorage.removeItem(key)
+  for (const key of Object.keys(sessionStorage)) if (key === 'ice-chat' || key.startsWith('exam-result:')) sessionStorage.removeItem(key)
+}
+
+/** `clean`: bạn tự bấm đăng xuất. Phiên hết hạn thì chỉ xóa đăng nhập, không xóa bài đang làm. */
+export function logout({ clean = false } = {}) {
+  if (clean) clearPersonalTraces()
   localStorage.removeItem('accessToken')
   localStorage.removeItem('refreshToken')
   localStorage.removeItem('currentUser')
@@ -596,6 +604,14 @@ export async function getStudentProgress() {
 export async function getMockReview(examId) {
   const { data } = await api.get(`/api/v1/submissions/mock/${examId}/review`)
   return unwrapApiData(data)
+}
+
+/** Kết quả của một lượt đã nộp, dùng khi mở lại đường dẫn ở thẻ khác hay máy khác. */
+export async function getSubmissionReview(submissionId) {
+  const { data } = await api.get(`/api/v1/submissions/${encodeURIComponent(submissionId)}/review`)
+  const result = unwrapApiData(data)
+  if (!result?.examId || !Array.isArray(result.details)) throw new Error('Chưa mở được kết quả này. Bạn thử lại nhé.')
+  return { ...result, resultMode: { MOCK: 'mock', HOMEWORK: 'homework' }[result.mode] ?? 'practice' }
 }
 
 export async function getSubmissionPartLogs(submissionId) {

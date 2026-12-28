@@ -56,11 +56,14 @@ function collectChunks(manifest, key, files = new Set()) {
 // Câu hỏi của tuần nằm ngay màn hình đầu nên tải song song với mã trang, chỉ khi đúng là khách mở trang chủ hoặc trang chiến dịch.
 const PRELOAD_WEEK = ";else{var k=document.createElement('link');k.rel='preload';k.as='fetch';k.crossOrigin='anonymous';k.href='/gia-su.json';document.head.append(k)}"
 
+// Bạn bấm từ video TikTok là để làm câu trong video, nên đưa thẳng tới trang của chuỗi video.
+const VIDEO_VISITOR = "if(!t&&l.pathname==='/'&&/[?&]nguon=tiktok(&|$)/.test(l.search)){l.replace('/gia-su'+l.search);return}"
+
 /**
  * Cloudflare trả index.html cho mọi đường dẫn không có tệp riêng. Đường dẫn khác, học viên đã đăng nhập
  * hoặc link mở thẳng một bài thì bỏ bản dựng sẵn và để ứng dụng tự vẽ, tránh nháy nội dung sai.
  */
-const getGuard = (route) => `<script>(function(d,l){var t;try{t=localStorage.getItem('accessToken')}catch(e){}`
+const getGuard = (route) => `<script>(function(d,l){var t;try{t=localStorage.getItem('accessToken')}catch(e){}${route === '/' ? VIDEO_VISITOR : ''}`
   + `if(t||(l.pathname.replace(/(.)\\/+$/,'$1')!==${JSON.stringify(route)})||/[?&](bai|muc)=/.test(l.search))d.className='app-only'${['/', '/gia-su'].includes(route) ? PRELOAD_WEEK : ''}})(document.documentElement,location)</script>`
   + '<style>.app-only #root{display:none}</style>'
 const CLEAR_ROOT = `<script>if(document.documentElement.className==='app-only'){document.getElementById('root').textContent='';document.documentElement.className=''}</script>`

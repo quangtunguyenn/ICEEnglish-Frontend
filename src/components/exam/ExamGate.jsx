@@ -9,12 +9,12 @@ const TIPS = [
 ]
 
 /** Màn chờ trước khi làm bài, và cảnh báo khi rời toàn màn hình hoặc chuyển tab. */
-export function ExamGate({ facts, fullscreenError, fullscreenUnavailable, securityWarning, onEnter, onExit }) {
+export function ExamGate({ facts, fullscreenError, fullscreenUnavailable, securityWarning, onEnter, onExit, exitLabel = 'Để lúc khác' }) {
   const title = fullscreenError
     ? 'Không thể bật toàn màn hình'
     : securityWarning ? 'Quay lại làm bài nào' : 'Bắt đầu làm bài'
   const message = fullscreenError
-    ? 'Trình duyệt chưa cho bật toàn màn hình. Kiểm tra quyền của trình duyệt rồi thử lại.'
+    ? 'Bạn bấm thử lại một lần nữa. Vẫn không được thì bạn sẽ làm bài ở chế độ bình thường.'
     : fullscreenUnavailable
       ? securityWarning
         ? 'Bạn vừa rời khỏi trang làm bài. Sẵn sàng thì bấm để làm tiếp.'
@@ -47,7 +47,7 @@ export function ExamGate({ facts, fullscreenError, fullscreenUnavailable, securi
         <Button autoFocus className="mt-6 w-full" onClick={onEnter} size="lg">
           {securityWarning ? 'Làm tiếp' : fullscreenUnavailable ? 'Bắt đầu làm bài' : 'Bắt đầu toàn màn hình'}
         </Button>
-        {onExit && <button className="link mt-3 min-h-11" onClick={onExit} type="button">Để lúc khác</button>}
+        {onExit && <button className="link mt-3 min-h-11" onClick={onExit} type="button">{exitLabel}</button>}
       </div>
     </div>
   )

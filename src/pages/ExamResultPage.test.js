@@ -282,7 +282,7 @@ test('labels all six shuffled parts consistently without changing their associat
         recommendedTimeSeconds: 60,
       })),
       details: [1, 2, 3, 4, 5, 6].map((number) => ({
-        questionId: `q${number}`, partId: `p${number}`, content: `Nội dung ${number}`,
+        questionId: `q${number}`, partId: `p${number}`, content: `Nội dung ${number}`, selectedOpt: 'A',
       })),
     }
     const html = renderToStaticMarkup(createElement(
@@ -477,7 +477,7 @@ test('compares server part durations in attempt order without treating zero as m
   assert.match(html, /Chậm hơn gợi ý 41 giây</)
   assert.match(html, />0 giây</)
   assert.match(html, /17:42/)
-  assert.match(html, /bao gồm lúc bạn rời hoặc đóng trang/)
+  assert.match(html, /Lúc bạn rời trang hay để máy nghỉ thì không tính/)
 })
 
 test('does not compare missing or invalid durations and excludes homework', () => {
@@ -502,4 +502,31 @@ test('does not compare missing or invalid durations and excludes homework', () =
   assert.equal((html.match(/Vừa đúng thời gian gợi ý/g) || []).length, 1)
   assert.doesNotMatch(html, /(?:Chậm hơn|Nhanh hơn) gợi ý/)
   assert.doesNotMatch(render({ ...result, resultMode: 'homework' }), /Từng phần của bài/)
+})
+
+test('an overnight tab, a skipped part and a rushed part are described honestly', () => {
+  const question = (id, partId, selectedOpt, isCorrect) => ({ questionId: id, partId, content: id, selectedOpt, isCorrect, correctOpt: 'A' })
+  const result = {
+    guest: true,
+    partTimeLogs: [
+      { partId: 'p1', partName: 'Part A', displayIndex: 1, timeSpentSeconds: 26464, recommendedTimeSeconds: 240 },
+      { partId: 'p2', partName: 'Part B', displayIndex: 2, timeSpentSeconds: 5, recommendedTimeSeconds: 240 },
+      { partId: 'p3', partName: 'Part C', displayIndex: 3, timeSpentSeconds: 12, recommendedTimeSeconds: 240 },
+    ],
+    details: [
+      question('q1', 'p1', 'A', true),
+      question('q2', 'p2', 'B', false), question('q3', 'p2', 'B', false), question('q4', 'p2', 'A', true),
+      question('q5', 'p3', null, false),
+    ],
+  }
+  const html = renderToStaticMarkup(createElement(
+    MemoryRouter,
+    { initialEntries: [{ pathname: '/ket-qua/khach', state: { result } }] },
+    createElement(Routes, null, createElement(Route, { path: '/ket-qua/:submissionId', element: createElement(ExamResultPage) })),
+  ))
+  assert.match(html, /Không tính được thời gian/)
+  assert.doesNotMatch(html, /441 phút|Chậm hơn/)
+  assert.match(html, /Sớm hơn gợi ý 3 phút 55 giây nhưng sai nhiều/)
+  assert.doesNotMatch(html, /Nhanh hơn/)
+  assert.match(html, /Chưa làm phần này/)
 })

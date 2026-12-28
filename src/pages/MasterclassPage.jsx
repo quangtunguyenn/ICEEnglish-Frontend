@@ -11,7 +11,7 @@ import { Results } from './home/Results'
 import { Signup } from './home/Signup'
 import { StartDate } from './home/StartDate'
 import { Teacher } from './home/Teacher'
-import { LessonVideo } from './home/Weekend'
+import { LessonVideo } from './home/LessonVideo'
 
 // Trích đoạn minh họa cho ba buổi extra class; mẹo trong đó là mẹo làm bài thật.
 const SESSIONS = [
@@ -154,7 +154,7 @@ function Week() {
 function Road() {
   return (
     <section aria-labelledby="road-title" className="relative lg:h-[240vh]" data-road>
-      <div className="overflow-hidden py-16 sm:py-24 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:justify-center lg:py-0">
+      <div className="overflow-hidden py-16 sm:py-24 lg:sticky lg:top-19 lg:flex lg:h-[calc(100dvh-4.75rem)] lg:flex-col lg:justify-center lg:py-0">
         <div className="shell">
           <h2 className="display-2 max-w-2xl" id="road-title">Bốn chặng từ hôm nay tới ngày thi</h2>
           <div className="mt-9 lg:hidden"><CourseRoadmap /></div>

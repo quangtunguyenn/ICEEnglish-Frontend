@@ -48,7 +48,8 @@ function LockedRow({ exam, title, defaultMinutes }) {
 function ExamRow({ exam, title, order, guest, defaultMinutes, renderActions }) {
   const score = guest ? null : parseScore(exam.latestScore)
   // Đã vào làm nhưng chưa nộp lần nào.
-  const unfinished = !guest && score === null && exam.attempted === true
+  const expired = !guest && score === null && exam.expired === true
+  const unfinished = !guest && score === null && exam.attempted === true && !expired
   const tone = score === null ? null : getScoreTone(score)
 
   return (
@@ -63,11 +64,12 @@ function ExamRow({ exam, title, order, guest, defaultMinutes, renderActions }) {
             {guest && exam.accessible && <span className="sticker px-2 py-0.5 text-sm font-bold">Miễn phí</span>}
             {tone && <span className={`font-bold ${tone.text}`}>{tone.label}</span>}
             {unfinished && <span className="font-bold text-ice-gold-700">Chưa nộp</span>}
+            {expired && <span className="font-bold text-ice-wrong">Hết giờ khi chưa nộp</span>}
             <ExamFacts defaultMinutes={defaultMinutes} exam={exam} />
           </p>
         </div>
       </div>
-      <div className="flex flex-wrap items-center gap-3 sm:justify-end">{renderActions({ exam, title, score, unfinished })}</div>
+      <div className="flex flex-wrap items-center gap-3 sm:justify-end">{renderActions({ exam, title, score, unfinished, expired })}</div>
     </li>
   )
 }

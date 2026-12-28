@@ -6,12 +6,13 @@ import { getQuestionStatus, PassageReview, QuestionReview } from '../components/
 import { Icon } from '../components/Icon'
 import { ResultOverview } from '../components/ResultOverview'
 import { ExamPack } from '../components/study/ExamPack'
-import { Button, StateNote } from '../components/ui'
+import { Button, PageLoading, StateNote } from '../components/ui'
 import { COURSE, EXAM, formatPrice, formatScore } from '../config/site'
 import { useGuestMode } from '../hooks/useGuestMode'
-import { getApiErrorMessage, getExamAnswersRevealed, getGuestExamPartLogs, getSubmissionPartLogs } from '../services/api'
+import { getApiErrorMessage, getExamAnswersRevealed, getGuestExamPartLogs, getSubmissionPartLogs, getSubmissionReview } from '../services/api'
 import { buildNumberMap, renumberText } from '../utils/examNumbering'
 import { scrollToElement } from '../utils/navigationScroll'
+import { describePace, isBelievable } from '../utils/partTime'
 import { formatPracticeSubmissionDate } from '../utils/practiceHistory'
 
 const EMPTY_PART_LOGS = []
@@ -49,15 +50,27 @@ function formatPartName(name, displayNumber) {
   return `${label}: ${title}`
 }
 
-/** Một phần của đề: đúng mấy câu, làm mất bao lâu so với thời gian gợi ý. */
-function PartSummary({ part, displayNumber, name, questions }) {
+const PACE_TEXT = {
+  even: () => 'Vừa đúng thời gian gợi ý',
+  slow: (gap) => `Chậm hơn gợi ý ${gap}`,
+  fast: (gap) => `Nhanh hơn gợi ý ${gap}`,
+  strong: (gap) => `Nhanh hơn gợi ý ${gap} mà vẫn chắc tay`,
+  rushed: (gap) => `Sớm hơn gợi ý ${gap} nhưng sai nhiều. Lần sau đọc kỹ hơn, vẫn đủ giờ.`,
+}
+
+/** Một phần của đề: đúng mấy câu, làm mất bao lâu so với thời gian gợi ý. `answered` bằng 0 là chưa làm phần này. */
+function PartSummary({ part, displayNumber, name, questions, answered }) {
   const actual = part.timeSpentSeconds
   const recommended = part.recommendedTimeSeconds
-  const hasActual = validDuration(actual)
   const hasRecommended = validDuration(recommended)
-  const difference = hasActual && hasRecommended ? actual - recommended : null
-  const scale = difference === null ? 0 : Math.max(actual, recommended) * 1.08
+  const skipped = answered === 0
+  const hasActual = validDuration(actual) && !skipped && isBelievable(actual, hasRecommended ? recommended : 0)
+  const scale = hasActual && hasRecommended ? Math.max(actual, recommended) * 1.08 : 0
   const correct = questions?.filter((question) => question.isCorrect === true).length
+  const pace = hasActual && hasRecommended ? describePace({ actual, recommended, correct, total: questions?.length }) : null
+  const actualText = skipped ? 'Chưa làm phần này'
+    : hasActual ? formatDuration(actual)
+      : actual == null ? 'Chưa ghi nhận' : validDuration(actual) ? 'Không tính được thời gian' : 'Dữ liệu không hợp lệ'
 
   return (
     <article className="grid gap-x-10 gap-y-3 border-b border-ice-line py-5 last:border-0 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:items-center">
@@ -67,10 +80,10 @@ function PartSummary({ part, displayNumber, name, questions }) {
       </div>
       <div>
         <p className="flex flex-wrap items-baseline justify-between gap-x-4">
-          <strong className="text-lg text-ice-navy">{hasActual ? formatDuration(actual) : actual == null ? 'Chưa ghi nhận' : 'Dữ liệu không hợp lệ'}</strong>
+          <strong className="text-lg text-ice-navy">{actualText}</strong>
           <span className="text-ice-muted">{hasRecommended ? `Gợi ý ${formatDuration(recommended)}` : recommended == null ? 'Chưa có gợi ý' : 'Dữ liệu không hợp lệ'}</span>
         </p>
-        {difference !== null && (
+        {pace && (
           <>
             {scale > 0 && (
               <div aria-hidden="true" className="relative mt-2 h-2.5 rounded-full bg-ice-sky">
@@ -79,7 +92,7 @@ function PartSummary({ part, displayNumber, name, questions }) {
               </div>
             )}
             <p className="mt-2 text-sm font-semibold text-ice-muted">
-              {difference === 0 ? 'Vừa đúng thời gian gợi ý' : `${difference > 0 ? 'Chậm hơn' : 'Nhanh hơn'} gợi ý ${formatDuration(Math.abs(difference))}`}
+              {PACE_TEXT[pace.kind](formatDuration(pace.seconds ?? 0))}
             </p>
           </>
         )}
@@ -208,12 +221,23 @@ function groupQuestionsByPart(result, partTimeLogs) {
     })
 }
 
+/** Số câu đã chọn đáp án của một phần, `undefined` khi không có chi tiết từng câu. */
+function countAnswered(groups, partId) {
+  const group = groups.find((item) => String(item.key) === String(partId))
+  return group?.questions.filter((question) => question.selectedOpt).length
+}
+
 export function ExamResultPage({ resultOverride, returnTo, returnLabel }) {
   const { submissionId } = useParams()
   const location = useLocation()
   const promptConsultation = useConsultationInvite()
   const isGuest = useGuestMode()
-  const result = resultOverride || location.state?.result || readStoredResult(submissionId)
+  const local = resultOverride || location.state?.result || readStoredResult(submissionId)
+  const [remote, setRemote] = useState({ id: null, result: null, error: null })
+  const [remoteRetry, setRemoteRetry] = useState(0)
+  // Mở đường dẫn ở thẻ khác hay máy khác: kết quả vẫn nằm trên tài khoản.
+  const needsRemote = !local && !isGuest && Boolean(submissionId) && submissionId !== 'khach'
+  const result = local || (remote.id === submissionId ? remote.result : null)
   const guest = location.state?.guest === true || result?.guest === true ||
     (isGuest && submissionId === 'khach')
   const requiresLogin = isGuest && !guest
@@ -243,6 +267,15 @@ export function ExamResultPage({ resultOverride, returnTo, returnLabel }) {
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [])
+
+  useEffect(() => {
+    if (!needsRemote) return undefined
+    let active = true
+    getSubmissionReview(submissionId)
+      .then((review) => { if (active) setRemote({ id: submissionId, result: review, error: null }) })
+      .catch((error) => { if (active) setRemote({ id: submissionId, result: null, error }) })
+    return () => { active = false }
+  }, [needsRemote, remoteRetry, submissionId])
 
   useEffect(() => {
     if (!examId || guest || requiresLogin) return
@@ -301,11 +334,24 @@ export function ExamResultPage({ resultOverride, returnTo, returnLabel }) {
     return <Navigate replace to="/dang-nhap" state={{ from: { pathname: location.pathname, search: location.search } }} />
   }
 
+  if (!result && needsRemote && remote.id !== submissionId) return <PageLoading />
+  if (!result && needsRemote && remote.error?.response?.status !== 404) {
+    return (
+      <div className="shell py-10">
+        <StateNote
+          action={<Button onClick={() => { setRemote({ id: null, result: null, error: null }); setRemoteRetry(remoteRetry + 1) }} variant="navy">Thử lại</Button>}
+          title="Chưa mở được kết quả"
+        >
+          {getApiErrorMessage(remote.error, 'Máy chủ đang bận. Kết quả của bạn vẫn còn, thử lại sau ít phút nhé.')}
+        </StateNote>
+      </div>
+    )
+  }
   if (!result) {
     return (
       <div className="shell py-10">
         <StateNote action={<Button to={backTo} variant="navy">{backLabel}</Button>} title="Không tìm thấy kết quả">
-          Kết quả này không còn lưu trên trình duyệt.
+          Kết quả này không còn lưu trên máy. Đã có tài khoản thì bạn đăng nhập rồi mở lại nhé.
         </StateNote>
       </div>
     )
@@ -395,7 +441,7 @@ export function ExamResultPage({ resultOverride, returnTo, returnLabel }) {
         <section className="mt-12">
           <h2 className="display-3">Từng phần của bài</h2>
           <p className="mt-2 max-w-2xl leading-relaxed text-ice-muted">
-            Vạch vàng là thời gian gợi ý. Thời gian ghi nhận có thể bao gồm lúc bạn rời hoặc đóng trang.
+            Vạch vàng là thời gian gợi ý. Lúc bạn rời trang hay để máy nghỉ thì không tính.
           </p>
           {partLogsLoading && <p className="mt-4 text-ice-muted" role="status">Đang tải thời gian làm bài...</p>}
           {partLogsError && (
@@ -414,6 +460,7 @@ export function ExamResultPage({ resultOverride, returnTo, returnLabel }) {
                   displayNumber={index + 1}
                   key={part.partId}
                   name={answerPartNames.get(String(part.partId)) || part.partName}
+                  answered={countAnswered(answerParts, part.partId)}
                   part={part}
                   questions={answersRevealed ? answerParts.find((group) => String(group.key) === String(part.partId))?.questions : undefined}
                 />

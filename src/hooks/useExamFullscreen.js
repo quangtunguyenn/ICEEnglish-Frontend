@@ -6,11 +6,12 @@ export function useExamFullscreen() {
   )
   const [fullscreenUnavailable, setFullscreenUnavailable] = useState(
     () => typeof document !== 'undefined' && !document.fullscreenElement &&
-      typeof document.documentElement?.requestFullscreen !== 'function',
+      (typeof document.documentElement?.requestFullscreen !== 'function' || document.fullscreenEnabled === false),
   )
   const [securityWarning, setSecurityWarning] = useState(false)
   const [fullscreenError, setFullscreenError] = useState(false)
   const startedRef = useRef(hasStarted)
+  const failuresRef = useRef(0)
 
   useEffect(() => {
     function handleVisibilityChange() {
@@ -39,6 +40,13 @@ export function useExamFullscreen() {
     }
   }, [fullscreenUnavailable])
 
+  /** Trình duyệt trong ứng dụng Zalo, Facebook, TikTok hay từ chối. Từ chối hai lần thì cho làm bài bình thường. */
+  function refuse(error) {
+    failuresRef.current += 1
+    if (error?.name === 'NotSupportedError' || failuresRef.current > 1) setFullscreenUnavailable(true)
+    else setFullscreenError(true)
+  }
+
   async function enterExam() {
     setFullscreenError(false)
     if (fullscreenUnavailable) {
@@ -51,18 +59,15 @@ export function useExamFullscreen() {
     try {
       await document.documentElement.requestFullscreen()
       if (!document.fullscreenElement) {
-        setFullscreenError(true)
+        refuse()
         return
       }
+      failuresRef.current = 0
       startedRef.current = true
       setHasStarted(true)
       setSecurityWarning(false)
     } catch (error) {
-      if (error?.name === 'NotSupportedError') {
-        setFullscreenUnavailable(true)
-      } else {
-        setFullscreenError(true)
-      }
+      refuse(error)
     }
   }
 
