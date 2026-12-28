@@ -11,6 +11,19 @@
     <!-- Tệp mã tải hỏng (mạng chập chờn, web vừa có bản mới): lấy lại tệp rồi mở lại trang, mỗi phút tối đa bốn lần, lần sau chờ lâu hơn. Vẫn không được thì hiện nút tải lại. -->
     <script>
       (function (w, d) {
+        // Nút hiện ra trước khi mã của trang tải xong: nhớ lần bấm cuối để main.jsx làm lại, em khỏi phải bấm hai lần.
+        var tap = null
+        var remember = function (event) {
+          var button = event.target.closest && event.target.closest('button')
+          if (!button) return
+          if (button.form && button.type === 'submit') event.preventDefault()
+          tap = { button: button, at: Date.now() }
+        }
+        d.addEventListener('click', remember, true)
+        w.iceTakeTap = function () {
+          d.removeEventListener('click', remember, true)
+          return tap && Date.now() - tap.at < 10000 ? tap.button : null
+        }
         var opening = false
         w.iceRecover = function (hint) {
           if (opening) return true
