@@ -1,11 +1,9 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { hasPassages, STYLES } from '../campaign/score'
 import { formatDay, formatSession, isPast } from '../campaign/time'
 import { Character, getCharacter, getCharacterRatio } from '../components/campaign/Character'
-import { Popup } from '../components/campaign/Popup'
 import { SchoolBoard } from '../components/campaign/SchoolBoard'
-import { SchoolInvite } from '../components/campaign/SchoolInvite'
+import { InviteFriends } from '../components/campaign/InviteFriends'
 import { WeekScores } from '../components/campaign/WeekScores'
 import { QuizLoading, WeekQuiz } from '../components/campaign/WeekQuiz'
 import { Icon } from '../components/Icon'
@@ -31,7 +29,7 @@ function animateCampaign({ gsap }) {
   })
 }
 
-function Opening({ campaign, onInvite }) {
+function Opening({ campaign }) {
   const { round, nextOpensOn } = campaign
   const weekly = isWeekly(round)
   return (
@@ -46,7 +44,7 @@ function Opening({ campaign, onInvite }) {
           </p>
           <div className="mt-6 flex flex-col gap-3.5 sm:flex-row">
             <Button size="lg" to="#bai-tuan">{weekly ? 'Làm bài tập này' : 'Làm thử 5 câu'}</Button>
-            {weekly && <Button className="sm:min-h-15 sm:px-7" onClick={onInvite} variant="line"><Icon name="users" /> Rủ trường em</Button>}
+            <InviteFriends className="sm:min-h-15 sm:px-7" round={round} variant="line" />
           </div>
         </div>
         <div aria-hidden="true" className="flex items-end justify-center">
@@ -66,7 +64,7 @@ function EpisodePlan({ round, sessionAt }) {
   const closesAt = isWeekly(round) && !isPast(round.closesAt) ? round.closesAt : null
   const steps = [
     ['Mở tập mới', 'Làm bài của tập', 'Mỗi tập có một đề ngắn hoặc trọn đề. Em chọn trường, làm bài rồi biết Điểm giả sử.'],
-    [closesAt ? `Trước ${formatSession(closesAt)}` : 'Trước giờ khóa sổ', 'Rủ trường em cùng làm', 'Bảng xếp hạng đếm số bạn của từng trường đã làm tập đó.'],
+    [closesAt ? `Trước ${formatSession(closesAt)}` : 'Trước giờ khóa sổ', 'Rủ bạn cùng làm', 'Bảng xếp hạng đếm số bạn của từng trường đã làm tập đó.'],
     ['Tập kế tiếp', 'Trường đông nhất lên sóng', 'Trường đông bạn nhất được vinh danh ở đây và xuất hiện trong video kế tiếp.'],
   ]
   return (
@@ -195,13 +193,12 @@ function Weeks({ campaign }) {
 export function CampaignPage() {
   const campaign = useCampaign()
   const pageRef = useMotion(animateCampaign)
-  const [inviting, setInviting] = useState(false)
   const { round, status } = campaign
   const weekly = isWeekly(round)
   const scores = getWeekScores([...campaign.past.map((item) => item.week), ...(weekly ? [round.week] : [])])
   return (
     <div className="overflow-x-clip" ref={pageRef}>
-      <Opening campaign={campaign} onInvite={() => setInviting(true)} />
+      <Opening campaign={campaign} />
       <section aria-label={weekly ? 'Bài của tập này' : 'Bài làm thử'} className="scroll-mt-4 pb-14 pt-4 sm:pb-24" id="bai-tuan">
         <div className="shell"><div className={`mx-auto ${hasPassages(round) ? 'max-w-6xl' : 'max-w-2xl'}`}>{status === 'ready' ? <WeekQuiz key={round.week} round={round} /> : <QuizLoading />}</div></div>
       </section>
@@ -222,7 +219,6 @@ export function CampaignPage() {
           <Button className="shrink-0" size="lg" to={COURSE.path}>Xem lớp học</Button>
         </div>
       </section>
-      {inviting && <Popup onClose={() => setInviting(false)} title="Rủ trường em"><SchoolInvite round={round} /></Popup>}
     </div>
   )
 }

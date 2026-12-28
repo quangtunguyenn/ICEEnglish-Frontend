@@ -1,17 +1,13 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { formatSession } from '../../campaign/time'
 import { getMySchool } from '../../services/campaign'
 import { Icon } from '../Icon'
-import { Button } from '../ui'
 import { Character, getCharacter } from './Character'
-import { Popup } from './Popup'
-import { SchoolInvite } from './SchoolInvite'
+import { InviteFriends } from './InviteFriends'
 import { SchoolRanks } from './SchoolRanks'
 
 /** Đua số bạn làm bài, không đua điểm. `compact`: bản trên trang chủ, có đường sang trang chiến dịch. */
 export function SchoolBoard({ campaign, compact = false }) {
-  const [inviting, setInviting] = useState(false)
   const { round, schools, counting } = campaign
   const { board, winner } = round
   const known = board.schools.length + (board.restingCount > 0 ? 1 : 0)
@@ -29,7 +25,7 @@ export function SchoolBoard({ campaign, compact = false }) {
             </div>
           ) : counting && <p className="mt-4 max-w-md text-lg font-semibold leading-snug text-ice-navy">Trường đông nhất lúc khóa sổ được vinh danh và lên sóng tập kế tiếp.</p>}
           {board.resting && <p className="mt-4 max-w-md leading-relaxed">Tập này {board.resting} lên sóng vì đông nhất tập trước. Trường vẫn được đếm số bạn, còn bảng xếp hạng nhường các trường khác.</p>}
-          <div className="mt-6"><Button onClick={() => setInviting(true)} size="lg" variant="navy"><Icon name="users" /> Rủ trường em</Button></div>
+          <div className="mt-6"><InviteFriends round={round} size="lg" variant="navy" /></div>
           {compact && <Link className="link mt-3 inline-flex min-h-11 items-center gap-2" to="/gia-su">Xem luật chơi và các tập trước <Icon name="arrowRight" size="1rem" /></Link>}
         </div>
         <div data-reveal="0.1">
@@ -49,7 +45,6 @@ export function SchoolBoard({ campaign, compact = false }) {
           <p className="mt-4 text-sm leading-relaxed text-ice-muted">Trường nào cũng tham gia được. Nhân vật và tình huống là giả định, không đại diện cho nhà trường.</p>
         </div>
       </div>
-      {inviting && <Popup onClose={() => setInviting(false)} title="Rủ trường em"><SchoolInvite round={round} /></Popup>}
     </section>
   )
 }

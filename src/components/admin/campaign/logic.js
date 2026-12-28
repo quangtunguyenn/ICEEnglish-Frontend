@@ -14,7 +14,7 @@ const SITE = 'https://iceenglish.vn'
 export const BUTTONS = [
   { value: 'EXAM', label: 'Thi trọn đề' },
   { value: 'TEACHER', label: 'Buổi chữa chung' },
-  { value: 'CLASS', label: 'Rủ trường em' },
+  { value: 'CLASS', label: 'Rủ bạn cùng làm' },
   { value: 'PARENTS', label: 'Gửi ba mẹ' },
   { value: 'JOIN', label: 'Vào lớp' },
 ]

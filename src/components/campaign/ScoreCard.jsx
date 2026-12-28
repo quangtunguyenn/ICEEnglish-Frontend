@@ -6,16 +6,15 @@ import { formatSession, isPast } from '../../campaign/time'
 import { track } from '../../services/analytics'
 import { askTeacher, getMySchool, getSeatId, isWeekly, OTHER_SCHOOL, saveMySchool } from '../../services/campaign'
 import { getApiErrorMessage } from '../../services/api'
-import { shareLink } from '../../utils/share'
 import { Icon } from '../Icon'
 import { Bubble, Button } from '../ui'
 import { Character } from './Character'
+import { InviteFriends } from './InviteFriends'
 import { ExamText, Options } from './QuestionCard'
 import { ReserveForm } from './ReserveForm'
 import { SchoolRanks } from './SchoolRanks'
 import { SendParents } from './SendParents'
 import { Popup } from './Popup'
-import { SchoolInvite } from './SchoolInvite'
 
 const ENROLL = '/ghi-danh'
 const TAKES_EXAM = [['YES', 'Có'], ['MAYBE', 'Đang tính'], ['NO', 'Không']]
@@ -157,7 +156,6 @@ function AskTeacher({ week, sessionAt }) {
 export function ScoreCard({ round, run, onRestart, onResume, onTellExam }) {
   const [popup, setPopup] = useState('')
   const [open, setOpen] = useState(false)
-  const [shared, setShared] = useState('')
   const { answers, seconds, receipt } = run
   const { answered, correct, wrong } = gradeAnswers(round.questions, answers)
   const estimate = estimateScore(correct, answered)
@@ -176,19 +174,13 @@ export function ScoreCard({ round, run, onRestart, onResume, onTellExam }) {
   const actions = {
     EXAM: canReserve ? seatAction : { label: 'Làm đề 40 câu miễn phí', to: '/luyen-de' },
     TEACHER: canReserve ? { ...seatAction, label: hasSeat ? 'Mở vé của em' : 'Giữ chỗ buổi chữa chung' } : { label: 'Xem lớp của ICE', to: '/khoa-hoc/ice-masterclass' },
-    CLASS: { label: 'Rủ trường em vào làm', onClick: () => setPopup('class') },
     PARENTS: { label: 'Gửi phiếu cho ba mẹ', onClick: () => setPopup('parents') },
     JOIN: { label: 'Xem lớp Masterclass', to: ENROLL, onClick: () => track('join_tapped') },
   }
   // Phiếu cho ba mẹ cần một điểm ước lượng, bài vài câu thì chưa có.
+  const invites = round.mainButton === 'CLASS'
   const mainKey = actions[round.mainButton] && (hasScore || round.mainButton !== 'PARENTS') ? round.mainButton : 'EXAM'
   const { label, ...main } = actions[mainKey]
-
-  async function share() {
-    track('score_shared')
-    const result = await shareLink({ title: 'Giả sử mai thi, em được mấy điểm?', text: 'Giả sử mai thi, bạn được mấy điểm? Mình vừa thử xong, vào làm coi ai hơn:', url: `${window.location.origin}/gia-su?nguon=ban` })
-    setShared(result === 'copied' ? 'Đã chép link, dán gửi bạn nhé.' : result === 'failed' ? 'Máy không cho chép tự động. Em gửi bạn: iceenglish.vn' : '')
-  }
 
   return (
     <div className="grid gap-4 text-ice-text">
@@ -217,13 +209,11 @@ export function ScoreCard({ round, run, onRestart, onResume, onTellExam }) {
 
         <div className="mt-6">
           {round.inviteLine && <p className="mb-3 text-lg font-semibold leading-snug text-ice-navy">{round.inviteLine}</p>}
-          <Button className="w-full" size="lg" {...main}>{label}</Button>
+          {invites ? <InviteFriends className="w-full" round={round} size="lg" /> : <Button className="w-full" size="lg" {...main}>{label}</Button>}
           <div className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-2">
-            {mainKey !== 'CLASS' && canReserve && <Button onClick={() => setPopup('class')} size="sm" variant="white"><Icon name="users" /> Rủ trường em</Button>}
-            {(mainKey === 'CLASS' || !canReserve) && <Button onClick={share} size="sm" variant="white"><Icon name="share" /> Rủ bạn</Button>}
-            {!hasScore ? null : mainKey !== 'PARENTS' ? <Button onClick={() => setPopup('parents')} size="sm" variant="white"><Icon name="mail" /> Gửi ba mẹ</Button> : <Button onClick={share} size="sm" variant="white"><Icon name="share" /> Rủ bạn</Button>}
+            {!invites && <InviteFriends round={round} size="sm" variant="white" />}
+            {hasScore && mainKey !== 'PARENTS' && <Button onClick={() => setPopup('parents')} size="sm" variant="white"><Icon name="mail" /> Gửi ba mẹ</Button>}
           </div>
-          <p aria-live="polite" className="mt-2 font-semibold text-ice-right empty:hidden">{shared}</p>
         </div>
       </section>
 
@@ -239,7 +229,6 @@ export function ScoreCard({ round, run, onRestart, onResume, onTellExam }) {
         {!canReserve && <button className="link mt-2 min-h-11" onClick={onRestart} type="button">Làm lại từ đầu</button>}
       </section>
 
-      {popup === 'class' && <Popup onClose={() => setPopup('')} title="Rủ trường em"><SchoolInvite round={round} /></Popup>}
       {popup === 'seat' && <Popup onClose={() => setPopup('')} title="Thi thử, có thầy chữa chung"><ReserveForm scoreNote={result} /></Popup>}
       {popup === 'parents' && (
         <Popup onClose={() => setPopup('')} title="Gửi phiếu cho ba mẹ">
