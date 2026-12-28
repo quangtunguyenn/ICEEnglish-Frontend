@@ -32,9 +32,9 @@ function ImportButton({ rounds, onImported }) {
     try {
       const result = await importRounds(picked.rounds)
       setPicked(null)
-      onImported(`Đã nhập tệp: thêm ${result.added} tuần, cập nhật ${result.updated} tuần, bỏ qua ${result.skipped} tuần đã duyệt.`)
+      onImported(`Đã nhập tệp: thêm ${result.added} tập, cập nhật ${result.updated} tập, bỏ qua ${result.skipped} tập đã duyệt.`)
     } catch (failure) {
-      setError(getApiErrorMessage(failure, 'Chưa nhập được tệp. Chưa có tuần nào thay đổi.'))
+      setError(getApiErrorMessage(failure, 'Chưa nhập được tệp. Chưa có tập nào thay đổi.'))
     } finally {
       setBusy(false)
     }
@@ -51,9 +51,9 @@ function ImportButton({ rounds, onImported }) {
         <ConfirmDialog busy={busy} confirmLabel={picked.rounds ? 'Nhập' : 'Đã hiểu'} danger={false} error={error} onCancel={() => setPicked(null)} onConfirm={send} title="Nhập lịch từ tệp">
           <p className="break-words font-semibold">{picked.name}</p>
           {picked.rounds && <>
-            <p>Tệp có {weeks.length} tuần: {weeks.join(', ')}. Tuần nhập vào là bản nháp, học sinh chưa thấy.</p>
-            {replaced.length > 0 && <p>Bản nháp đang có của tuần {replaced.join(', ')} sẽ được thay bằng bản trong tệp.</p>}
-            {kept.length > 0 && <p>Tuần {kept.join(', ')} đã duyệt nên giữ nguyên.</p>}
+            <p>Tệp có {weeks.length} tập: {weeks.join(', ')}. Tập nhập vào là bản nháp, học sinh chưa thấy.</p>
+            {replaced.length > 0 && <p>Bản nháp đang có của tập {replaced.join(', ')} sẽ được thay bằng bản trong tệp.</p>}
+            {kept.length > 0 && <p>Tập {kept.join(', ')} đã duyệt nên giữ nguyên.</p>}
           </>}
         </ConfirmDialog>
       )}
@@ -69,7 +69,7 @@ export function RoundsTab({ rounds, today, onChange, onReload, onDirtyChange, gu
     return (
       <RoundEditor
         onClose={() => guard(() => setEditing(null))}
-        onDeleted={(week) => { onChange(rounds.filter((round) => round.week !== week)); setEditing(null); setNotice(`Đã xóa tuần ${week}.`) }}
+        onDeleted={(week) => { onChange(rounds.filter((round) => round.week !== week)); setEditing(null); setNotice(`Đã xóa tập ${week}.`) }}
         onDirtyChange={onDirtyChange}
         onSaved={(saved) => { onChange([...rounds.filter((round) => round.week !== saved.week), saved]); setEditing({ round: saved }) }}
         round={editing.round}
@@ -83,7 +83,7 @@ export function RoundsTab({ rounds, today, onChange, onReload, onDirtyChange, gu
   return (
     <div className="grid grid-cols-1 gap-4">
       <div className="flex flex-wrap gap-2">
-        <Btn icon="plus" onClick={() => open(null)} variant="primary">Thêm tuần</Btn>
+        <Btn icon="plus" onClick={() => open(null)} variant="primary">Thêm tập</Btn>
         <ImportButton onImported={(message) => { setNotice(message); onReload() }} rounds={rounds} />
       </div>
       <p aria-live="polite" className={notice ? 'rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900' : 'sr-only'}>{notice}</p>
@@ -93,7 +93,7 @@ export function RoundsTab({ rounds, today, onChange, onReload, onDirtyChange, gu
             {orderRounds(rounds, today).map((round) => (
               <li key={round.week}>
                 <button className="flex w-full items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 text-left hover:border-slate-400" onClick={() => open(round)} type="button">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-ice-sky text-center font-extrabold leading-none text-ice-navy"><span><span className="block text-[0.65rem] font-semibold">Tuần</span>{round.week}</span></span>
+                  <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-ice-sky text-center font-extrabold leading-none text-ice-navy"><span><span className="block text-[0.65rem] font-semibold">Tập</span>{round.week}</span></span>
                   <span className="min-w-0 flex-1">
                     <span className="block break-words font-bold text-slate-900">{round.title}</span>
                     <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
@@ -108,7 +108,7 @@ export function RoundsTab({ rounds, today, onChange, onReload, onDirtyChange, gu
             ))}
           </ul>
         )
-        : <EmptyLine>Chưa có tuần nào. Thêm tuần đầu tiên hoặc nhập từ tệp.</EmptyLine>}
+        : <EmptyLine>Chưa có tập nào. Thêm tập đầu tiên hoặc nhập từ tệp.</EmptyLine>}
     </div>
   )
 }

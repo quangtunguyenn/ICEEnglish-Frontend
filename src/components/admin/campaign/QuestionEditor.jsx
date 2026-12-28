@@ -89,8 +89,8 @@ function QuestionFields({ form, question, index, setForm }) {
   )
 }
 
-/** Danh sách câu của tuần. `locked`: đã có bạn làm bài nên chỉ được sửa chữ, giữ nguyên số câu và thứ tự. */
-export function QuestionEditor({ form, setForm, locked, onPickFromExam }) {
+/** Danh sách câu của tập. `locked`: đã có bạn làm bài nên chỉ được sửa chữ, giữ nguyên số câu và thứ tự. */
+export function QuestionEditor({ form, setForm, locked, onPickFromExam, onImport }) {
   const [openId, setOpenId] = useState('')
   const [announcement, setAnnouncement] = useState('')
   const count = form.questions.length
@@ -166,6 +166,7 @@ export function QuestionEditor({ form, setForm, locked, onPickFromExam }) {
       {!locked && (
         <div className="flex flex-wrap gap-2">
           <Btn disabled={count >= MAX_QUESTIONS} icon="paper" onClick={onPickFromExam} variant="primary">Lấy câu từ đề có sẵn</Btn>
+          <Btn icon="plus" onClick={onImport}>Thêm câu từ tệp</Btn>
           <Btn disabled={count >= MAX_QUESTIONS} icon="plus" onClick={add}>Thêm câu bằng tay</Btn>
         </div>
       )}

@@ -3,16 +3,15 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { estimateScore, formatScore, getExtraNeeded, hasPassages } from '../campaign/score'
 import { decodeSlip } from '../campaign/slip'
 import { formatSession, getCalendarUrl, isPast } from '../campaign/time'
-import { ClassProgress } from '../components/campaign/ClassInvite'
 import { ReserveForm, SeatSteps } from '../components/campaign/ReserveForm'
-import { QuizLoading, WeekQuiz } from '../components/campaign/WeekQuiz'
+import { WeekQuiz } from '../components/campaign/WeekQuiz'
 import { Icon } from '../components/Icon'
 import { BackLink, Bubble, Button, ErrorNote, PageLoading, StateNote } from '../components/ui'
 import { CONTACT, COURSE, EXAM, formatPrice } from '../config/site'
 import { track } from '../services/analytics'
 import { getApiErrorMessage } from '../services/api'
 import { describeDay, keyToDay } from '../study/dates'
-import { cancelSeat, getClass, getPastRound, getSeat, getSeatId, saveMySchool, saveSeatId, useCampaign } from '../services/campaign'
+import { cancelSeat, getPastRound, getSeat, getSeatId, saveSeatId, useCampaign } from '../services/campaign'
 import { useSite } from '../services/site'
 
 function useLoad(load, key) {
@@ -41,7 +40,7 @@ function Ticket({ seat, fresh, onCancelled, onRebook }) {
   const [error, setError] = useState('')
   const over = seat.sessionAt && isPast(seat.sessionAt, Date.now() - 2 * 3600000)
   const calendar = seat.sessionAt && getCalendarUrl({
-    title: 'ICE English: thầy chữa đề online',
+    title: 'ICE English: buổi chữa đề chung online',
     details: `Mở vé để vào lớp: ${window.location.origin}/ve#${seat.id}`,
     startsAt: seat.sessionAt,
   })
@@ -58,7 +57,7 @@ function Ticket({ seat, fresh, onCancelled, onRebook }) {
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="display-3">{fresh ? `${seat.name} ơi, em có chỗ rồi!` : `Vé của ${seat.name}`}</h1>
-      <p className="mt-2 leading-relaxed">{fresh ? 'ICE sẽ nhắn Zalo cho em. Lưu trang này lại để quay về làm đề và vào lớp.' : 'Mọi thứ em cần cho buổi thi thử cuối tuần nằm ở đây.'}</p>
+      <p className="mt-2 leading-relaxed">{fresh ? 'ICE sẽ nhắn Zalo cho em. Lưu trang này lại để quay về làm đề và vào lớp.' : 'Mọi thứ em cần cho buổi thi thử nằm ở đây.'}</p>
       <div className="mt-6 grid gap-5">
         <section aria-labelledby="ticket-exam" className="sheet px-5 py-6 sm:p-8">
           <h2 className="flex items-center gap-3 text-xl font-extrabold" id="ticket-exam"><Bubble on={seat.examTotal ? 'right' : 'gold'} size="2.2rem">{seat.examTotal ? <Icon name="check" size="1.1rem" strokeWidth={3} /> : 1}</Bubble> Thi trọn đề</h2>
@@ -77,7 +76,7 @@ function Ticket({ seat, fresh, onCancelled, onRebook }) {
           )}
         </section>
         <section aria-labelledby="ticket-session" className="sheet px-5 py-6 sm:p-8">
-          <h2 className="flex items-center gap-3 text-xl font-extrabold" id="ticket-session"><Bubble on="gold" size="2.2rem">2</Bubble> Buổi chữa online</h2>
+          <h2 className="flex items-center gap-3 text-xl font-extrabold" id="ticket-session"><Bubble on="gold" size="2.2rem">2</Bubble> Buổi chữa chung online</h2>
           {seat.sessionAt ? <p className="mt-3 text-2xl font-extrabold text-ice-navy">{formatSession(seat.sessionAt)}</p> : <p className="mt-3 text-lg">ICE sẽ nhắn giờ học qua Zalo cho em.</p>}
           {over ? <p className="mt-2 leading-relaxed">Buổi này đã xong. Em lỡ buổi thì <button className="link" onClick={onRebook} type="button">giữ chỗ buổi tới</button> nhé.</p> : (
             <div className="mt-5 flex flex-wrap gap-3">
@@ -132,41 +131,11 @@ export function ReservePage() {
     <div className="shell pb-16 pt-7 sm:pt-12">
       <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-2 lg:gap-16">
         <div>
-          <h1 className="display-2">Thi thử cuối tuần, có thầy chữa</h1>
-          <p className="lead mb-7 mt-4">Miễn phí. Em thi trọn một đề có tính giờ, rồi gặp thầy ICE online để chữa đúng chỗ mình sai.</p>
+          <h1 className="display-2">Thi thử, có thầy chữa chung</h1>
+          <p className="lead mb-7 mt-4">Miễn phí. Em thi trọn một đề có tính giờ, rồi vào buổi chữa chung online của thầy ICE.</p>
           <SeatSteps sessionAt={nextSessionAt} />
         </div>
         <div className="panel self-start p-5 sm:p-7"><h2 className="text-2xl font-extrabold">Giữ chỗ của em</h2><ReserveForm compact={false} /></div>
-      </div>
-    </div>
-  )
-}
-
-/* ── Link lớp ── */
-
-export function ClassPage() {
-  const { code } = useParams()
-  const campaign = useCampaign()
-  const { data: room, error, retry } = useLoad(getClass, code)
-
-  useEffect(() => { track('class_visited') }, [])
-  useEffect(() => { if (room) saveMySchool({ school: room.school, classCode: room.code }) }, [room])
-
-  if (error?.response?.status === 404) {
-    return <div className="shell py-10"><StateNote action={<Button to="/">Làm bài tuần này</Button>} title="Không tìm thấy lớp này">Có thể link bị gõ thiếu. Em vẫn làm bài được như bình thường.</StateNote></div>
-  }
-  const ready = campaign.status === 'ready' && (room || error)
-  return (
-    <div className="shell pb-16 pt-6 sm:pt-10">
-      <div className={`mx-auto ${hasPassages(campaign.round) ? 'max-w-6xl' : 'max-w-2xl'}`}>
-        {room ? (
-          <header>
-            <h1 className="display-3">Lớp {room.name}, {room.school}</h1>
-            <p className="mb-4 mt-2 text-lg leading-snug">Giả sử mai thi, em được mấy điểm? Làm thử {campaign.round ? `${campaign.round.questions.length} câu` : 'bài của tập này'}, không cần đăng nhập.</p>
-            <ClassProgress room={room} />
-          </header>
-        ) : error ? <ErrorNote message={getApiErrorMessage(error)} onRetry={retry} title="Chưa tải được lớp" /> : <div className="skeleton h-28" />}
-        <div className="mt-6">{ready ? <WeekQuiz classSchool={room?.school} key={campaign.round.week} round={campaign.round} /> : <QuizLoading />}</div>
       </div>
     </div>
   )
@@ -244,7 +213,7 @@ function Slip({ slip }) {
       </section>
       <section className="on-navy mt-8 rounded-3xl bg-ice-navy p-6 text-white sm:p-8">
         <h2 className="text-2xl font-extrabold text-white">Mời anh chị xem một buổi thầy chữa đề</h2>
-        <p className="mt-2 text-lg leading-relaxed text-white/85">Buổi chữa đề online cuối tuần, miễn phí. Xem lớp dạy thế nào rồi hẵng quyết định.</p>
+        <p className="mt-2 text-lg leading-relaxed text-white/85">Buổi chữa đề chung online, miễn phí. Xem lớp dạy thế nào rồi hẵng quyết định.</p>
         <div className="mt-5 flex flex-wrap gap-3">
           {zalo && <Button href={zalo} onClick={() => navigator.clipboard?.writeText(CONTACT_TEXT).then(() => setCopied('Đã chép sẵn lời nhắn, anh chị dán vào khung chat.')).catch(() => {})} rel="noreferrer" target="_blank">Nhắn hỏi thầy</Button>}
           <Button href={`tel:${CONTACT.phones[0].tel}`} variant={zalo ? 'line' : 'gold'}><Icon name="phone" /> Gọi {CONTACT.phones[0].label}</Button>
@@ -263,7 +232,7 @@ export function SlipPage() {
   useEffect(() => { track('slip_viewed') }, [])
   return (
     <div className="shell pb-16 pt-7 sm:pt-12">
-      {slip ? <Slip slip={slip} /> : <StateNote action={<Button to="/">Làm bài tuần này</Button>} title="Phiếu này không mở được">Đường dẫn có thể bị cắt mất một đoạn khi gửi. Bạn nhờ con gửi lại phiếu nhé.</StateNote>}
+      {slip ? <Slip slip={slip} /> : <StateNote action={<Button to="/">Làm bài tập mới nhất</Button>} title="Phiếu này không mở được">Đường dẫn có thể bị cắt mất một đoạn khi gửi. Bạn nhờ con gửi lại phiếu nhé.</StateNote>}
     </div>
   )
 }

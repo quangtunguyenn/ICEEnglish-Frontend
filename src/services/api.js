@@ -423,7 +423,7 @@ function guestAttemptConfig(submissionId) {
   }
 }
 
-/** Vé giữ chỗ cuối tuần mở được đề của tuần dù đề không mở cho khách. */
+/** Vé giữ chỗ mở được đề của tập dù đề không mở cho khách. */
 function withSeat(config) {
   try {
     const seat = JSON.parse(localStorage.getItem('ice-seat'))

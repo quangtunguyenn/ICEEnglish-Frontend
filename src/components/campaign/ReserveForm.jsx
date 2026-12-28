@@ -9,13 +9,13 @@ import { PHONE_INPUT, TextField } from '../account/fields'
 import { Icon } from '../Icon'
 import { Bubble, Button } from '../ui'
 
-/** Các bước của buổi thi thử cuối tuần, giờ lấy theo buổi chữa sắp tới. */
+/** Các bước của buổi thi thử có thầy chữa chung, giờ lấy theo buổi chữa sắp tới. */
 export function SeatSteps({ sessionAt }) {
   const steps = [
     ['Thi trọn đề', sessionAt
       ? 'Đề nằm trên vé của em, có tính giờ như thi thật. Nộp trước buổi chữa để thầy kịp xem.'
       : 'ICE nhắn Zalo cho em khi đề mở. Đề có tính giờ như thi thật, làm trên điện thoại cũng được.'],
-    [sessionAt ? formatSession(sessionAt) : 'Buổi chữa online', 'Thầy ICE chữa đúng những câu nhiều bạn sai, khoảng 60 phút, em hỏi được ngay.'],
+    [sessionAt ? `Chữa chung ${formatSession(sessionAt)}` : 'Buổi chữa chung online', `${sessionAt ? '' : 'Có lịch là ICE nhắn Zalo cho em. '}Thầy ICE chữa chung cho mọi bạn những câu nhiều bạn sai, em hỏi được ngay.`],
   ]
   return (
     <ol className="grid gap-3">

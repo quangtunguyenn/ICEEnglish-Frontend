@@ -1,4 +1,4 @@
-// Bài của tuần: tải bài, ghi lượt làm, link lớp và vé giữ chỗ. Điểm luôn tính ngay trên máy nên máy chủ chậm
+// Bài của từng tập: tải bài, ghi lượt làm và vé giữ chỗ. Điểm luôn tính ngay trên máy nên máy chủ chậm
 // hay tắt thì học sinh vẫn làm bài và xem điểm được.
 import { useSyncExternalStore } from 'react'
 import { EMPTY_BOARD } from '../campaign/board.js'
@@ -18,7 +18,7 @@ const WEEK_MS = 7 * 86400000
 export const DEFAULT_SCHOOLS = ['Lý Thái Tổ', 'Trịnh Hoài Đức', 'Dĩ An', 'Nguyễn Trãi', 'Trần Văn Ơn']
 export const OTHER_SCHOOL = 'Trường khác'
 
-/** Bài có sẵn trên website, dùng khi chưa có bài của tuần hoặc không tải được. */
+/** Bài có sẵn trên website, dùng khi chưa có tập nào hoặc không tải được. */
 export const FALLBACK_ROUND = {
   week: null,
   title: '',
@@ -47,7 +47,7 @@ function publish(next) {
   listeners.forEach((listener) => listener())
 }
 
-/** Bài của một tuần thật. Tuần làm thử mang số 0 nên không được xét đúng sai theo số tuần. */
+/** Bài của một tập thật. Tập 0 cũng là tập thật nên không được xét đúng sai theo số tập. */
 export const isWeekly = (round) => Number.isInteger(round?.week)
 
 export function toCampaign(view) {
@@ -127,7 +127,7 @@ function write(key, value) {
 }
 
 let device = ''
-/** Mã ngẫu nhiên của máy, chỉ để mỗi máy tính một lượt mỗi tuần. */
+/** Mã ngẫu nhiên của máy, chỉ để mỗi máy tính một lượt mỗi tập. */
 export function getDevice() {
   device ||= read(DEVICE_KEY) ?? ''
   if (!device) {
@@ -145,13 +145,13 @@ export function getRun(round) {
 }
 export const saveRun = (round, run) => write(runKey(round), run)
 
-/** Kết quả đã làm của các tuần, cũ trước mới sau. */
+/** Kết quả đã làm của các tập, cũ trước mới sau. */
 export const getWeekScores = (weeks) => weeks
   .map((week) => ({ week, ...read(`${RUN_KEY}${week}`)?.result }))
   .filter((item) => item.answered >= MIN_ANSWERED)
   .sort((a, b) => a.week - b.week)
 
-export const getMySchool = () => read(SCHOOL_KEY) ?? { school: '', takesExam: '', classCode: '' }
+export const getMySchool = () => read(SCHOOL_KEY) ?? { school: '', takesExam: '' }
 export const saveMySchool = (changes) => write(SCHOOL_KEY, { ...getMySchool(), ...changes })
 export const getSeatId = () => read(SEAT_KEY)
 export const saveSeatId = (id) => write(SEAT_KEY, id)
@@ -161,26 +161,15 @@ export const saveSeatId = (id) => write(SEAT_KEY, id)
 /** Dùng token nếu có để một tài khoản chỉ tính một lượt trên mọi máy. */
 export async function sendEntry(round, { answers, seconds }) {
   if (!isWeekly(round)) return null
-  const { school, takesExam, classCode } = getMySchool()
+  const { school, takesExam } = getMySchool()
   const { data } = await api.post('/api/v1/campaign/entries', {
-    week: round.week, device: getDevice(), school, takesExam: takesExam || null, classCode: classCode || null,
+    week: round.week, device: getDevice(), school, takesExam: takesExam || null,
     answers: answers.map((answer) => answer || '-').join(''), seconds: Math.round(seconds),
   })
   return data
 }
 
 export const askTeacher = (week, question) => api.post('/api/v1/campaign/questions', { week, device: getDevice(), question })
-
-export async function createClass({ school, name, week }) {
-  const { data } = await api.post('/api/v1/campaign/classes', { school, name, week, device: getDevice() })
-  saveMySchool({ classCode: data.code })
-  return data
-}
-
-export async function getClass(code) {
-  const { data } = await api.get(`/api/v1/campaign/classes/${encodeURIComponent(code)}`, { skipAuth: true })
-  return data
-}
 
 export async function reserveSeat(form) {
   const { data } = await api.post('/api/v1/campaign/seats', form, { skipAuth: true })

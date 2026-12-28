@@ -28,8 +28,8 @@ function OtherSchool({ schools, onPick, onBack }) {
   )
 }
 
-/** Chọn trường trước khi vào bài: chạm một lần là vào câu 1. `current`: trường đang nhớ, khi em muốn đổi. */
-export function SchoolStep({ schools, moreSchools, board, facts, current = '', onPick }) {
+/** Chọn trường trước khi vào bài: chạm một lần là vào câu 1. `current`: trường đang nhớ, khi em muốn đổi. `isSample`: bài làm thử, chưa đếm trường. */
+export function SchoolStep({ schools, moreSchools, board, facts, current = '', isSample = false, onPick }) {
   const [other, setOther] = useState(false)
   const counts = new Map(board.schools.map((item) => [item.school, item.count]))
   return (
@@ -47,14 +47,14 @@ export function SchoolStep({ schools, moreSchools, board, facts, current = '', o
                 <button aria-pressed={current ? school === current : undefined} className={`${tileClass} aria-pressed:border-ice-navy aria-pressed:bg-ice-gold-100`} onClick={() => (isOther ? setOther(true) : onPick(school))} type="button">
                   {character ? <Character className="h-20 w-auto sm:h-24" eager id={character} /> : <Icon className="my-auto text-ice-blue" name={isOther ? 'search' : 'cap'} size="2rem" />}
                   {school}
-                  {(count > 0 || board.resting === school) && <span className="text-[0.8rem] font-semibold text-ice-muted">{board.resting === school ? 'tập này nghỉ đua' : `${count} bạn`}</span>}
+                  {(count > 0 || board.resting === school) && <span className="text-[0.8rem] font-semibold text-ice-muted">{board.resting === school ? 'đang lên sóng' : `${count} bạn`}</span>}
                 </button>
               </li>
             )
           })}
         </ul>
       )}
-      <p className="mt-3 text-center text-sm leading-relaxed text-ice-muted">ICE chỉ đếm số bạn mỗi trường, không hiện tên hay điểm của ai.</p>
+      <p className="mt-3 text-center text-sm leading-relaxed text-ice-muted">{isSample ? 'Đây là bài làm thử nên chưa tính vào bảng trường. Tập sau ICE nhớ sẵn trường của em.' : 'ICE chỉ đếm số bạn mỗi trường, không hiện tên hay điểm của ai.'}</p>
     </div>
   )
 }

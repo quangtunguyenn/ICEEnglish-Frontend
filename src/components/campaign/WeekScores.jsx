@@ -2,7 +2,7 @@ import { estimateScore, formatScore } from '../../campaign/score'
 
 const toTop = (score) => `${100 - score * 10}%`
 
-/** Điểm giả sử của em qua các tuần, đọc từ bài lưu trên máy. Vạch mờ là khoảng dao động, chấm là điểm ước lượng. */
+/** Điểm giả sử của em qua các tập, đọc từ bài lưu trên máy. Vạch mờ là khoảng dao động, chấm là điểm ước lượng. */
 export function WeekScores({ scores }) {
   if (scores.length < 2) return null
   const points = scores.map((item) => {

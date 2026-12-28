@@ -88,7 +88,7 @@ export function Seat({ seat, sent, busy, onAttend, onDelete, onMessage }) {
         </p>
         <p className="text-sm leading-6 text-slate-700">{describeExam(seat)}{seat.scoreNote && <span className="break-words">. Điểm giả sử: {seat.scoreNote}</span>}</p>
         <p className="text-sm leading-6 text-slate-600">
-          {seat.week > 0 ? `Tuần ${seat.week}, ` : ''}{seat.sessionAt ? `buổi chữa ${formatMoment(seat.sessionAt)}` : 'chưa có buổi chữa'}. Giữ chỗ lúc {formatMoment(seat.createdAt)}{seat.source && `, từ ${seat.source}`}.
+          {seat.week > 0 ? `Tập ${seat.week}, ` : ''}{seat.sessionAt ? `buổi chữa ${formatMoment(seat.sessionAt)}` : 'chưa có buổi chữa'}. Giữ chỗ lúc {formatMoment(seat.createdAt)}{seat.source && `, từ ${seat.source}`}.
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
@@ -176,9 +176,9 @@ export function SeatsTab({ rounds }) {
   return (
     <div className="grid grid-cols-1 gap-4">
       <div className="grid items-end gap-x-5 gap-y-2 sm:grid-cols-[14rem_auto_1fr]">
-        <SelectField label="Tuần" onChange={setWeek} value={week}>
-          <option value="">Tất cả các tuần</option>
-          {weeks.map((item) => <option key={item} value={item}>{item > 0 ? `Tuần ${item}` : 'Chưa vào tuần nào'}</option>)}
+        <SelectField label="Tập" onChange={setWeek} value={week}>
+          <option value="">Tất cả các tập</option>
+          {weeks.map((item) => <option key={item} value={item}>{item > 0 ? `Tập ${item}` : 'Chưa vào tập nào'}</option>)}
         </SelectField>
         <CheckField checked={onlyNew} onChange={(event) => setOnlyNew(event.target.checked)}>Chỉ hiện bạn chưa nhắn</CheckField>
         <p aria-live="polite" className="text-sm text-slate-600 sm:pb-3 sm:text-right">{seats && `${shown.length} chỗ`}</p>

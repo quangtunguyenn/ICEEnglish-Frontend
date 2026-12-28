@@ -5,8 +5,7 @@ import { toPlainText } from '../../../utils/plainText'
 export const LETTERS = ['A', 'B', 'C', 'D']
 export const MAX_QUESTIONS = 40
 export const MAX_WEEK = 60
-export const CLASS_GOAL = 20
-export const CLASS_PRIZES = 3
+const MAX_OPEN_DAYS = 60
 export const OTHER_SCHOOL = 'Trường khác'
 export const DEFAULT_SCHOOLS = ['Lý Thái Tổ', 'Trịnh Hoài Đức', 'Dĩ An', 'Nguyễn Trãi', 'Trần Văn Ơn']
 export const MAX_SCHOOLS = 12
@@ -14,8 +13,8 @@ const SITE = 'https://iceenglish.vn'
 
 export const BUTTONS = [
   { value: 'EXAM', label: 'Thi trọn đề' },
-  { value: 'TEACHER', label: 'Gặp thầy' },
-  { value: 'CLASS', label: 'Mời cả lớp' },
+  { value: 'TEACHER', label: 'Buổi chữa chung' },
+  { value: 'CLASS', label: 'Rủ trường em' },
   { value: 'PARENTS', label: 'Gửi ba mẹ' },
   { value: 'JOIN', label: 'Vào lớp' },
 ]
@@ -52,11 +51,6 @@ export function addDays(date, days) {
   return parsed ? toLocal(parsed.time + days * 86400000).slice(0, 10) : ''
 }
 
-export const isMonday = (date) => parseLocal(date)?.weekday === 1
-
-/** Thứ Hai đầu tiên kể từ `date`, tính cả chính ngày đó. */
-export const mondayFrom = (date) => addDays(date, (8 - (parseLocal(date)?.weekday ?? 1)) % 7)
-
 export function formatDate(value) {
   const at = parseLocal(value)
   return at ? `${at.day}/${at.month}/${at.year}` : ''
@@ -67,12 +61,19 @@ export function formatMoment(value) {
   return at ? `${two(at.hour)}:${two(at.minute)} ${WEEKDAYS[at.weekday]} ${at.day}/${at.month}` : ''
 }
 
-/** Chủ nhật bảng trường khóa sổ. Tập mở giữa tuần vẫn khóa cùng Chủ nhật đó. */
-export const closingDay = (opensOn) => (parseLocal(opensOn) ? addDays(opensOn, 7 - parseLocal(opensOn).weekday) : '')
+/** Giờ khóa sổ gợi ý sẵn: 18:00 Chủ nhật kế tiếp, sửa được cho từng tập. */
+export function defaultClosing(opensOn) {
+  const at = parseLocal(opensOn)
+  return at ? `${addDays(opensOn, 7 - at.weekday)}T18:00` : ''
+}
 
-export const defaultSession = (opensOn) => (closingDay(opensOn) ? `${closingDay(opensOn)}T20:00` : '')
+/** Dời một mốc giờ theo số ngày mà ngày mở vừa dời. */
+function shift(moment, from, to) {
+  const [at, start, end] = [moment, from, to].map(parseLocal)
+  return at && start && end ? toLocal(at.time + end.time - start.time) : moment
+}
 
-/* ── Các tuần ── */
+/* ── Các tập ── */
 
 export const STATE_LABELS = { draft: 'Nháp', waiting: 'Đã duyệt, chờ mở', live: 'Đang mở', past: 'Đã qua' }
 
@@ -88,7 +89,7 @@ export function getRoundState(round, rounds, today) {
   return getLiveRound(rounds, today)?.week === round.week ? 'live' : 'past'
 }
 
-/** Tuần đang mở, rồi các tuần sắp tới theo ngày, rồi các tuần đã qua từ mới tới cũ. */
+/** Tập đang mở, rồi các tập sắp tới theo ngày, rồi các tập đã qua từ mới tới cũ. */
 export function orderRounds(rounds, today) {
   const live = getLiveRound(rounds, today)
   const rest = rounds.filter((round) => round !== live)
@@ -99,13 +100,7 @@ export function orderRounds(rounds, today) {
   ]
 }
 
-/** Trường thắng tuần liền trước được nghỉ đua tuần này. */
-export function getRestingSchool(round, rounds) {
-  return rounds.filter((item) => item.published && item.opensOn < round.opensOn)
-    .sort((a, b) => b.opensOn.localeCompare(a.opensOn))[0]?.winner ?? null
-}
-
-/* ── Biểu mẫu một tuần ── */
+/* ── Biểu mẫu một tập ── */
 
 let lastId = 0
 const newId = () => `q${(lastId += 1)}`
@@ -114,12 +109,12 @@ export const emptyQuestion = () => ({ id: newId(), type: '', text: '', options: 
 
 export function newForm(rounds, today) {
   const last = rounds.reduce((latest, round) => (!latest || round.opensOn > latest.opensOn ? round : latest), null)
-  const next = last ? addDays(mondayFrom(last.opensOn), 7) : ''
-  const opensOn = next >= today ? next : mondayFrom(today)
+  const next = last ? addDays(last.opensOn, 7) : ''
+  const opensOn = next >= today ? next : today
   return {
     week: String(rounds.length ? Math.max(...rounds.map((round) => round.week)) + 1 : 1),
-    opensOn, title: '', topic: '', source: '', minutes: '', questions: [], passages: {}, inviteLine: '', mainButton: 'EXAM',
-    sessionAt: defaultSession(opensOn), noSession: false, sessionUrl: '', examId: '', videoUrl: '', winner: '',
+    opensOn, closesAt: defaultClosing(opensOn), title: '', topic: '', source: '', minutes: '', questions: [], passages: {}, inviteLine: '', mainButton: 'CLASS',
+    sessionAt: '', noSession: true, sessionUrl: '', examId: '', videoUrl: '', winner: '',
   }
 }
 
@@ -128,6 +123,7 @@ export function toForm(round, ids = []) {
   return {
     week: String(round.week),
     opensOn: round.opensOn,
+    closesAt: round.closesAt ? round.closesAt.slice(0, 16) : defaultClosing(round.opensOn),
     title: round.title ?? '',
     topic: round.topic ?? '',
     source: round.source ?? '',
@@ -144,7 +140,7 @@ export function toForm(round, ids = []) {
     passages: { ...round.passages },
     inviteLine: round.inviteLine ?? '',
     mainButton: round.mainButton ?? 'EXAM',
-    sessionAt: round.sessionAt ? round.sessionAt.slice(0, 16) : defaultSession(round.opensOn),
+    sessionAt: round.sessionAt ? round.sessionAt.slice(0, 16) : '',
     noSession: !round.sessionAt,
     sessionUrl: round.sessionUrl ?? '',
     examId: round.examId ?? '',
@@ -167,6 +163,7 @@ export function toRequest(form, published) {
   return {
     week: Number(form.week),
     opensOn: form.opensOn || null,
+    closesAt: form.closesAt || null,
     title: form.title,
     topic: form.topic || null,
     source: form.source || null,
@@ -184,13 +181,13 @@ export function toRequest(form, published) {
   }
 }
 
-/** Đổi ngày mở thì giờ buổi chữa đi theo, trừ khi đã đặt giờ riêng. */
+/** Đổi ngày mở thì giờ khóa sổ và buổi chữa dời theo. */
 export function changeOpensOn(form, opensOn) {
-  const follows = !form.sessionAt || form.sessionAt === defaultSession(form.opensOn)
-  // Tập đăng thêm giữa tuần dùng chung buổi chữa của tập thứ Hai nên mặc định không mở buổi riêng.
-  const extra = Boolean(opensOn) && !isMonday(opensOn)
-  const wasExtra = Boolean(form.opensOn) && !isMonday(form.opensOn)
-  return { ...form, opensOn, sessionAt: follows ? defaultSession(opensOn) : form.sessionAt, noSession: extra === wasExtra ? form.noSession : extra }
+  const usual = !form.closesAt || form.closesAt === defaultClosing(form.opensOn)
+  return {
+    ...form, opensOn, sessionAt: shift(form.sessionAt, form.opensOn, opensOn),
+    closesAt: usual ? defaultClosing(opensOn) : shift(form.closesAt, form.opensOn, opensOn),
+  }
 }
 
 export function getQuestionIssues(question, passages = {}) {
@@ -212,9 +209,13 @@ const incompleteNumbers = (form) => form.questions
 export function getSaveErrors(form, takenWeeks = []) {
   const errors = []
   const week = Number(form.week)
-  if (form.week === '' || !Number.isInteger(week) || week < 0 || week > MAX_WEEK) errors.push(`Số tuần từ 0 đến ${MAX_WEEK}.`)
-  else if (takenWeeks.includes(week)) errors.push(`Đã có tuần ${week}. Bạn chọn số khác hoặc mở tuần đó ra sửa.`)
+  if (form.week === '' || !Number.isInteger(week) || week < 0 || week > MAX_WEEK) errors.push(`Số tập từ 0 đến ${MAX_WEEK}.`)
+  else if (takenWeeks.includes(week)) errors.push(`Đã có tập ${week}. Bạn chọn số khác hoặc mở tập đó ra sửa.`)
   if (!form.opensOn) errors.push('Chọn ngày mở bài.')
+  if (!form.closesAt) errors.push('Chọn giờ khóa sổ.')
+  else if (form.opensOn && form.closesAt <= `${form.opensOn}T00:00`) errors.push('Giờ khóa sổ phải sau ngày mở bài.')
+  else if (form.opensOn && form.closesAt > `${addDays(form.opensOn, MAX_OPEN_DAYS)}T00:00`) errors.push(`Khóa sổ trong vòng ${MAX_OPEN_DAYS} ngày từ lúc mở bài.`)
+  if (!form.noSession && !form.sessionAt) errors.push('Chọn giờ buổi chữa chung, hoặc bỏ đánh dấu “Có buổi chữa chung”.')
   if (!form.title.trim()) errors.push('Điền tên tập.')
   if (form.minutes !== '' && !(Number.isInteger(Number(form.minutes)) && Number(form.minutes) >= 1 && Number(form.minutes) <= 120)) errors.push('Số phút từ 1 đến 120.')
   if (form.sessionUrl.trim() && !/^https:\/\/[^\s<>"]+$/.test(form.sessionUrl.trim())) errors.push('Đường vào phòng học phải bắt đầu bằng https://.')
@@ -294,6 +295,12 @@ export function isAlreadyAdded(question, form) {
   return form.questions.some((item) => item.passage === passage && fingerprint(item) === fingerprint(question))
 }
 
+/** Phần đề chỉ có câu dặn "Mark the letter A, B, C or D…" thì không phải bài đọc, khỏi hiện khung bài đọc trống nghĩa. */
+function isInstruction(passage) {
+  const rest = toPlainText(passage).replace(/[^.!?]*\bmark the letter\b[\s\S]*?(?:[.!?](?=[\s*]|$)|\n|$)/gi, '').replace(/[\s*#_]/g, '')
+  return !rest
+}
+
 /** Chép câu từ đề vào cuối bài. Chỗ trống trong bài đọc được đánh số theo vị trí mới của câu. */
 export function addExamQuestions(form, picked) {
   const passages = { ...form.passages }
@@ -301,7 +308,7 @@ export function addExamQuestions(form, picked) {
   const inUse = new Set(form.questions.map((question) => question.passage))
   const added = picked.map((question) => ({
     id: newId(), type: question.type, text: question.text, options: [...question.options], answer: question.answer,
-    explanation: question.explanation, passage: question.passageText ? `part-${question.partId}` : '',
+    explanation: question.explanation, passage: question.passageText && !isInstruction(question.passageText) ? `part-${question.partId}` : '',
   }))
   const originals = new Map(picked.map((question, index) => [question.number, start + index + 1]))
   for (const key of new Set(added.map((question) => question.passage).filter(Boolean))) {
@@ -311,6 +318,7 @@ export function addExamQuestions(form, picked) {
     const map = new Map(members.filter(({ question }) => blanks.includes(question.number))
       .map(({ question, index }) => [question.number, start + index + 1]))
     passages[key] = renumberText(source.replace(/\{\{q:(\d+)\}\}/g, (_, number) => number), map)
+      .replace(/\bfrom (\d+) to (\d+)\b/g, (same, first, last) => (map.has(Number(first)) && map.has(Number(last)) ? `from ${map.get(Number(first))} to ${map.get(Number(last))}` : same))
     for (const { question, index } of members) {
       if (map.has(question.number)) {
         added[index].text = renumberText(added[index].text, map)
@@ -322,6 +330,7 @@ export function addExamQuestions(form, picked) {
     const placeholder = (text) => text.replace(/\{\{q:(\d+)\}\}/g, (_, number) => originals.get(Number(number)) ?? number)
     question.text = dropQuestionLabel(placeholder(question.text))
     question.explanation = placeholder(question.explanation)
+    if (question.type === 'ARRANGEMENT' && !/arrange/i.test(question.text)) question.text = `Choose the best arrangement to make a cohesive and coherent text.\n\n${question.text.trim()}`
     if (!question.text.trim() && isCloze(question.type)) question.text = `Choose the best option for blank (${start + index + 1}).`
   })
   return { ...form, questions: [...form.questions, ...added], passages }
@@ -377,6 +386,78 @@ export function shorten(text, max = 90) {
   return plain.length > max ? `${plain.slice(0, max).trimEnd()}…` : plain
 }
 
+/* ── Câu từ tệp hoặc đoạn dán ── */
+
+/** Đoạn cắt có thể bắt đầu ở phần đề, ở câu hỏi hoặc giữa một câu, nên thử bù từng kiểu ngoặc mở. */
+const PREFIXES = ['', '{', '[', '[{', '[{"questions":[', '[{"questions":[{']
+
+/** Bù ngoặc rồi đọc. Trong các kiểu bù đọc được, lấy kiểu giữ lại nhiều chữ nhất của đoạn dán. */
+function closeJson(body) {
+  let best = null
+  for (const prefix of PREFIXES) {
+    const source = prefix + body
+    const open = []
+    let quoted = false
+    let end = source.length
+    for (let index = 0; index < source.length; index += 1) {
+      const letter = source[index]
+      if (quoted) {
+        if (letter === '\\') index += 1
+        else if (letter === '"') quoted = false
+      } else if (letter === '"') quoted = true
+      else if (letter === '{' || letter === '[') open.push(letter === '{' ? '}' : ']')
+      else if ((letter === '}' || letter === ']') && open.pop() !== letter) { end = index; open.length = 0; break }
+    }
+    const kept = end - prefix.length
+    if (quoted || (best && best.kept >= kept)) continue
+    try { best = { kept, value: JSON.parse(source.slice(0, end) + open.reverse().join('')) } } catch { /* Thử cách bù khác. */ }
+  }
+  return best?.value ?? null
+}
+
+/** Đọc JSON, kể cả một đoạn cắt giữa chừng: đoạn cuối đứt giữa câu thì lùi về câu trọn vẹn gần nhất. */
+function readJson(text) {
+  const raw = String(text).replace(/^\uFEFF/, '').trim()
+  try { return JSON.parse(raw) } catch { /* Thử đọc như một đoạn cắt. */ }
+  let body = raw.replace(/^[\s,}\]]+/, '').replace(/[\s,{[]+$/, '')
+  for (let attempt = 0; attempt < 4 && body; attempt += 1) {
+    const parsed = closeJson(body)
+    if (parsed) return parsed
+    body = body.slice(0, body.lastIndexOf('}', body.length - 2) + 1)
+  }
+  throw new Error('Chưa đọc được nội dung này. Bạn dán nguyên phần có "questions" trong tệp đề nhé.')
+}
+
+function collectParts(node) {
+  if (Array.isArray(node)) {
+    return node.some((item) => item && !item.questions && !item.parts && (item.content || item.text)) ? [{ questions: node }] : node.flatMap(collectParts)
+  }
+  if (!node || typeof node !== 'object') return []
+  if (Array.isArray(node.parts)) return node.parts.flatMap(collectParts)
+  if (Array.isArray(node.questions)) return node.questions.some((item) => item?.questions) ? node.questions.flatMap(collectParts) : [node]
+  return node.exam ? collectParts(node.exam) : node.content || node.text ? [{ questions: [node] }] : []
+}
+
+/** Các câu trong tệp đề hoặc tệp lịch, cùng dạng với câu lấy từ một đề có sẵn. */
+export function parseQuestions(text) {
+  const byOrder = (a, b) => (a.order_index ?? a.orderIndex ?? 0) - (b.order_index ?? b.orderIndex ?? 0)
+  const questions = collectParts(readJson(text)).flatMap((part) => {
+    const id = newId()
+    return [...part.questions].sort(byOrder).map((item, index) => {
+      const own = item.passage && part.passages?.[item.passage]
+      const answer = String(item.correct_opt ?? item.correctOpt ?? item.answer ?? '').trim().toUpperCase()
+      return {
+        id: newId(), number: item.order_index ?? item.orderIndex ?? index + 1, partId: own ? `${id}-${item.passage}` : id,
+        type: item.type ?? part.part_type ?? part.partType ?? '', passageText: own || part.passage_text || part.passageText || '',
+        text: item.content ?? item.text ?? '', options: LETTERS.map((letter, at) => String(item.options?.[at] ?? item[`opt_${letter.toLowerCase()}`] ?? item[`opt${letter}`] ?? '')),
+        answer: LETTERS.includes(answer) ? answer : '', explanation: item.explanation ?? '',
+      }
+    })
+  })
+  if (!questions.length) throw new Error('Không thấy câu hỏi nào trong nội dung này.')
+  return questions
+}
+
 /* ── Tệp lịch ── */
 
 export function parseRoundsFile(text) {
@@ -386,13 +467,13 @@ export function parseRoundsFile(text) {
   } catch {
     throw new Error('Tệp này không phải tệp lịch. Bạn chọn lại nhé.')
   }
-  if (!Array.isArray(rounds) || !rounds.length) throw new Error('Tệp cần là một danh sách các tuần, có ít nhất một tuần.')
-  if (rounds.length > MAX_WEEK) throw new Error(`Mỗi tệp tối đa ${MAX_WEEK} tuần.`)
+  if (!Array.isArray(rounds) || !rounds.length) throw new Error('Tệp cần là một danh sách các tập, có ít nhất một tập.')
+  if (rounds.length > MAX_WEEK) throw new Error(`Mỗi tệp tối đa ${MAX_WEEK} tập.`)
   const wrong = rounds.findIndex((round) => !Number.isInteger(round?.week))
-  if (wrong >= 0) throw new Error(`Mục thứ ${wrong + 1} trong tệp chưa có số tuần.`)
+  if (wrong >= 0) throw new Error(`Mục thứ ${wrong + 1} trong tệp chưa có số tập.`)
   const weeks = rounds.map((round) => round.week)
   const repeated = weeks.find((week, index) => weeks.indexOf(week) !== index)
-  if (repeated !== undefined) throw new Error(`Tuần ${repeated} xuất hiện hai lần trong tệp.`)
+  if (repeated !== undefined) throw new Error(`Tập ${repeated} xuất hiện hai lần trong tệp.`)
   return rounds
 }
 
@@ -400,7 +481,7 @@ export function parseRoundsFile(text) {
 
 export const TEMPLATES = [
   { number: 1, label: 'Xác nhận chỗ', when: 'Ngay khi bạn giữ chỗ' },
-  { number: 2, label: 'Nhắc làm đề', when: 'Thứ Bảy 20:00' },
+  { number: 2, label: 'Nhắc làm đề', when: 'Trước khi khóa sổ một ngày' },
   { number: 3, label: 'Sắp vào lớp', when: 'Một tiếng trước buổi chữa' },
   { number: 4, label: 'Cảm ơn, có dự', when: 'Sau buổi chữa' },
   { number: 5, label: 'Không dự', when: 'Hôm sau buổi chữa' },
@@ -417,40 +498,31 @@ export function callName(fullName) {
   return words.slice(/^anh$/i.test(words.at(-1)) ? -2 : -1).join(' ')
 }
 
-/** "20:00 Chủ nhật" khi đúng lịch thường của tuần đó, còn lại nói rõ ngày để không ai vào nhầm buổi. */
-function describeSession(seat, round) {
-  const at = parseLocal(seat.sessionAt)
-  if (!at) return null
-  const usual = at.weekday === 0 && at.hour === 20 && at.minute === 0 &&
-    (!round || seat.sessionAt.slice(0, 10) === closingDay(round.opensOn))
-  const time = `${two(at.hour)}:${two(at.minute)} ${WEEKDAYS[at.weekday]}`
-  return { usual, text: usual ? time : `${time} ngày ${at.day}/${at.month}` }
-}
-
 export function buildMessage(number, seat, round) {
   const name = callName(seat.name)
   const link = ticketLink(seat)
-  const session = describeSession(seat, round)
+  const session = formatMoment(seat.sessionAt)
+  const closes = formatMoment(round?.closesAt)
   switch (number) {
     case 1: {
-      const late = round && seat.createdAt?.slice(0, 16) >= `${closingDay(round.opensOn)}T18:00`
+      const late = round && seat.createdAt?.slice(0, 16) >= round.closesAt?.slice(0, 16)
       const exam = !round?.examId ? 'Đường vào đây'
         : late ? 'Đề làm được từ bây giờ, đường vào đây'
-          : 'Đề làm được từ bây giờ tới 18:00 Chủ nhật, đường vào đây'
+          : `Đề làm được từ bây giờ tới ${closes}, đường vào đây`
       return [`Chào ${name}, thầy bên ICE nè. Em có một chỗ rồi.`, `${exam}: ${link}.`,
-        session && `${session.text} thầy chữa đúng mấy câu em sai.`, 'Có gì cứ nhắn thầy.'].filter(Boolean).join(' ')
+        session && `${session} thầy chữa chung những câu nhiều bạn sai.`, 'Có gì cứ nhắn thầy.'].filter(Boolean).join(' ')
     }
     case 2:
-      return [`${name} ơi, em làm đề chưa? Còn tới 18:00 mai.`,
-        session && `Làm xong thì ${session.usual ? 'tối mai' : session.text} thầy chữa trúng bài của em luôn.`].filter(Boolean).join(' ')
+      return [`${name} ơi, em làm đề chưa?${closes ? ` Còn tới ${closes}.` : ''}`,
+        session && `Làm xong thì ${session} em vào buổi chữa chung nha.`].filter(Boolean).join(' ')
     case 3:
       return `Một tiếng nữa thầy vào lớp. Đường vào: ${link}. Em để sẵn bài và cây bút nha.`
     case 4:
-      return 'Cảm ơn em đã ngồi tới cuối. Em muốn tuần nào cũng được chữa như vầy thì nhắn “vào lớp”, thầy xếp chỗ. Chưa tính tới thì mai có bài mới, em cứ vào làm.'
+      return 'Cảm ơn em đã ngồi tới cuối. Em muốn tuần nào cũng được chữa như vầy thì nhắn “vào lớp”, thầy xếp chỗ. Chưa tính tới thì có tập mới em cứ vào làm.'
     case 5:
-      return 'Tối qua thầy đợi mà chưa thấy em. Không sao, Chủ nhật tuần này em rảnh thì thầy giữ lại chỗ cho em nha?'
+      return 'Buổi vừa rồi thầy đợi mà chưa thấy em. Không sao, buổi chữa chung sau em rảnh thì thầy giữ lại chỗ cho em nha?'
     case 6:
-      return `Chào anh chị, em là [tên thầy cô] bên ICE English. ${seat.name} vừa làm một đề tiếng Anh, tờ phiếu này ghi điểm và mấy dạng còn sai: [link]. Anh chị muốn biết lớp dạy thế nào thì mời vào xem một buổi thầy chữa đề, 20:00 Chủ nhật, online, miễn phí. Học phí là ${formatPrice(COURSE.price)} tới ngày thi. Anh chị cần hỏi gì cứ nhắn em.`
+      return `Chào anh chị, em là [tên thầy cô] bên ICE English. ${seat.name} vừa làm một đề tiếng Anh, tờ phiếu này ghi điểm và mấy dạng còn sai: [link]. Anh chị muốn biết lớp dạy thế nào thì mời vào xem một buổi thầy chữa đề chung${session ? `, ${session}` : ''}, online, miễn phí. Học phí là ${formatPrice(COURSE.price)} tới ngày thi. Anh chị cần hỏi gì cứ nhắn em.`
     case 7:
       return `${name} ơi, thầy hỏi lại một lần thôi: em còn vướng gì mà chưa vào lớp? Trả lời thiệt giúp thầy, để thầy sửa.`
     default:
@@ -470,7 +542,7 @@ export function suggestTemplate(seat, sent, now) {
   return now.slice(0, 10) === seat.sessionAt.slice(0, 10) ? 3 : 2
 }
 
-/* ── Bài làm trong tuần ── */
+/* ── Bài làm trong tập ── */
 
 export const countEntries = (stats) => stats?.questions?.[0]?.picks.reduce((sum, value) => sum + value, 0) ?? 0
 
@@ -480,22 +552,6 @@ const FEW = 5
 export function rankQuestions(items = []) {
   return items.map((item) => ({ ...item, share: item.total ? item.wrong / item.total : 0, few: item.total < FEW }))
     .sort((a, b) => a.few - b.few || b.share - a.share || b.total - a.total || a.number - b.number)
-}
-
-/** Ba lớp đủ 20 bạn sớm nhất có buổi chữa riêng 30 phút. */
-export function rankClasses(classes = []) {
-  const reached = classes.filter((item) => item.reachedAt).sort((a, b) => a.reachedAt.localeCompare(b.reachedAt))
-  const waiting = classes.filter((item) => !item.reachedAt).sort((a, b) => b.count - a.count)
-  return [
-    ...reached.map((item, index) => ({ ...item, place: index + 1, prize: index < CLASS_PRIZES, missing: 0 })),
-    ...waiting.map((item) => ({ ...item, place: null, prize: false, missing: Math.max(0, CLASS_GOAL - item.count) })),
-  ]
-}
-
-export function describeClass(item) {
-  if (item.prize) return `Đủ ${CLASS_GOAL} bạn thứ ${item.place}, được chữa riêng 30 phút`
-  if (item.place) return `Đủ ${CLASS_GOAL} bạn, đứng thứ ${item.place} nên hết suất chữa riêng`
-  return `Còn thiếu ${item.missing} bạn`
 }
 
 export const TAKES_EXAM = [['YES', 'Có'], ['MAYBE', 'Đang tính'], ['NO', 'Không']]
@@ -515,28 +571,32 @@ function summarizeQuestions(items, questions) {
   })
 }
 
-/** Bản chữ thuần để dán vào Zalo cho thầy chữa bài. */
 /** Từ mức này kế hoạch mới cho đọc con số trong video; ít hơn thì chỉ đọc tên trường. */
 export const SAY_NUMBER_FROM = 30
 
 /** Hạng của các trường trong một tập, kèm trường tự gõ và trường đang nghỉ, để đưa thẳng vào video sau. */
-export function readSchools(stats, resting = null) {
+export function readSchools(stats) {
+  const { resting = null, winner = null } = stats ?? {}
   const all = stats?.schools ?? []
   const racing = all.filter((item) => item.school !== OTHER_SCHOOL && item.school !== resting)
   const ranked = racing.map((item) => ({ ...item, rank: 1 + racing.filter((other) => other.count > item.count).length }))
   const total = all.reduce((sum, item) => sum + item.count, 0)
   return {
-    total, ranked, resting, restingCount: all.find((item) => item.school === resting)?.count ?? 0,
+    total, ranked, resting, winner, restingCount: all.find((item) => item.school === resting)?.count ?? 0,
     others: all.find((item) => item.school === OTHER_SCHOOL)?.count ?? 0, typed: stats?.otherSchools ?? [],
     canSayNumbers: (ranked[0]?.count ?? 0) >= SAY_NUMBER_FROM,
   }
 }
 
 /** Câu đọc gợi ý cho video. Chỉ dùng số thật; ít người thì không nêu con số. */
-export function suggestLine({ ranked, canSayNumbers }) {
+export function suggestLine({ ranked, canSayNumbers, winner }, closesAt = '') {
+  if (winner) {
+    const count = ranked.find((item) => item.school === winner)?.count
+    return `${winner} đông bạn làm bài nhất tập trước${count >= SAY_NUMBER_FROM ? `, ${count} bạn` : ''}. Tập này ${winner} lên sóng!`
+  }
   if (!ranked.length) return ''
   const first = ranked.filter((item) => item.rank === 1)
-  if (first.length > 1) return `${first.map((item) => item.school).join(' và ')} đang bằng nhau. Trường nào vượt lên trước 18:00 Chủ nhật?`
+  if (first.length > 1) return `${first.map((item) => item.school).join(' và ')} đang bằng nhau. Trường nào vượt lên${closesAt ? ` trước ${formatMoment(closesAt)}` : ''}?`
   const second = ranked[1]
   if (!canSayNumbers) return `${first[0].school} đang đông nhất${second ? `, ${second.school} bám ngay sau` : ''}. Trường em ở đâu?`
   return `${first[0].school} dẫn đầu với ${first[0].count} bạn${second ? `, hơn ${second.school} ${first[0].count - second.count} bạn` : ''}. Trường nào đuổi kịp?`
@@ -549,25 +609,26 @@ export function summarizeSchools(round, board, now) {
     `Tập ${round.week}: ${round.title}`,
     `Tính tới ${formatMoment(now)}: ${board.total} bạn đã làm, đếm số bạn chứ không đếm điểm.`,
     ...board.ranked.map((item) => `${item.rank}. ${item.school}: ${item.count} bạn (${share(item.count)})`),
-    board.restingCount > 0 && `${board.resting} (tập này nghỉ đua): ${board.restingCount} bạn`,
+    board.winner && `Trường được vinh danh: ${board.winner}`,
+    board.restingCount > 0 && `${board.resting} (đang lên sóng, nghỉ đua): ${board.restingCount} bạn`,
     board.others > 0 && `Trường khác: ${board.others} bạn${board.typed.length ? `, các bạn tự gõ: ${board.typed.map((item) => `${item.school} ${item.count}`).join(', ')}` : ''}`,
-    suggestLine(board) && `Câu đọc gợi ý: ${suggestLine(board)}`,
+    suggestLine(board, round.closesAt) && `Câu đọc gợi ý: ${suggestLine(board, round.closesAt)}`,
   ].filter(Boolean).join('\n')
 }
 
+/** Bản chữ thuần để dán vào Zalo cho thầy chữa bài. */
 export function summarizeStats(round, stats, examQuestions) {
   const block = (title, lines) => (lines.length ? [title, ...lines].join('\n') : '')
   return [
-    `Tuần ${round.week}: ${round.title}\n${countEntries(stats)} bạn đã làm bài của tuần.`,
-    block('CÂU SAI NHIỀU, BÀI CỦA TUẦN', summarizeQuestions(stats.questions, round.questions)),
+    `Tập ${round.week}: ${round.title}\n${countEntries(stats)} bạn đã làm bài.`,
+    block('CÂU SAI NHIỀU, BÀI CỦA TẬP', summarizeQuestions(stats.questions, round.questions)),
     block('CÂU SAI NHIỀU, ĐỀ THI TRỌN (số câu theo thứ tự gốc của đề)', summarizeQuestions(stats.examQuestions, examQuestions)),
     block('CÁC BẠN MUỐN HỎI', (stats.teacherQuestions ?? []).map((item) => `- ${item.question}`)),
-    block('LỚP', rankClasses(stats.classes).map((item) => `- ${item.name}, ${item.school}: ${item.count} bạn. ${describeClass(item)}.`)),
     block('TRƯỜNG', (stats.schools ?? []).map((item) => `- ${item.school}: ${item.count} bạn`)),
   ].filter(Boolean).join('\n\n')
 }
 
-/* ── Số thứ Hai ── */
+/* ── Số liệu từng tập ── */
 
 export const REPORT_COLUMNS = [
   { key: 'views', label: 'Lượt xem' },
@@ -591,7 +652,7 @@ export const REPORT_STEPS = [
 
 /**
  * Đọc từ trái sang phải, dừng ở bước hụt đầu tiên; các bước sau để "later".
- * Trạng thái: ok, fail, few (chưa đủ mẫu), missing (chưa nhập lượt xem), later, running (tuần chưa hết).
+ * Trạng thái: ok, fail, few (chưa đủ mẫu), missing (chưa nhập lượt xem), later, running (tập chưa hết).
  */
 export function readReport(row, finished = true) {
   let failed = null
@@ -612,7 +673,7 @@ export function readReport(row, finished = true) {
 }
 
 function describeVerdict(steps, failed, finished) {
-  if (!finished) return 'Tuần chưa hết nên chưa kết luận. Đọc vào thứ Hai tới.'
+  if (!finished) return 'Tập chưa chạy xong nên chưa kết luận.'
   if (failed) return `Sửa bước ${failed.name}: đạt ${formatPercent(failed.rate)}, cần ${formatPercent(failed.goal)}. ${failed.fix}`
   const unsure = steps.filter((step) => step.status !== 'ok')
   if (!unsure.length) return 'Cả sáu bước đều đạt.'
@@ -624,8 +685,8 @@ function describeVerdict(steps, failed, finished) {
   ].filter(Boolean).join(' ')
 }
 
-/** Tuần xếp mới trước. Tuần mới nhất chỉ xong khi đã đủ bảy ngày; các tuần trước đã có tuần sau nối tiếp. */
-export const isWeekFinished = (rows, index, today) => index > 0 || today >= addDays(rows[index].opensOn, 7)
+/** Tập xếp mới trước. Tập mới nhất chỉ xong khi đã đủ bảy ngày; các tập trước đã có tập sau nối tiếp. */
+export const isRoundFinished = (rows, index, today) => index > 0 || today >= addDays(rows[index].opensOn, 7)
 
 /* ── Đã nhắn mẫu nào ── */
 

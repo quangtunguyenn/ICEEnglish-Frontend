@@ -105,7 +105,7 @@ export function ExamPicker({ exams, form, onAdd, onClose }) {
     >
       <div className="grid grid-cols-1 gap-4">
         <SelectField
-          hint="Câu được chép nguyên văn kèm đáp án, lời giải và bài đọc. Số câu được đánh lại theo bài của tuần."
+          hint="Câu được chép nguyên văn kèm đáp án, lời giải và bài đọc. Số câu được đánh lại theo bài của tập."
           label="Chọn đề"
           onChange={(value) => { setExamId(value); setPicked(new Set()); setError('') }}
           value={examId}

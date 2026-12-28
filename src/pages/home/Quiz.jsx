@@ -23,7 +23,7 @@ export function Quiz({ campaign }) {
           <div>
           <p className="lead mt-3 min-h-7 max-w-md first-letter:uppercase sm:mt-4">{facts}{round?.questions.length < MIN_ANSWERED ? 'làm xong biết ngay đúng sai và vì sao.' : 'làm xong biết điểm và biết mình hổng chỗ nào.'}</p>
           {weekly && round.title && <p className="mt-4 hidden text-lg lg:block">Tập này: <strong className="text-ice-navy">{round.title}</strong>{round.source && `. ${round.source}`}.</p>}
-          <Link className="link mt-3 inline-flex min-h-11 items-center gap-2 self-start max-lg:hidden" to="/gia-su">Mỗi tuần một bài mới. Xem luật chơi <Icon name="arrowRight" size="1rem" /></Link>
+          <Link className="link mt-3 inline-flex min-h-11 items-center gap-2 self-start max-lg:hidden" to="/gia-su">Mỗi tập một bài mới. Xem luật chơi <Icon name="arrowRight" size="1rem" /></Link>
           </div>
           {!wide && <div aria-hidden="true" className="mt-auto hidden items-end pt-6 lg:flex">
             {GROUP.map((id, index) => <span className="character-hop -mr-3 shrink-0" key={id} style={{ animationDelay: `${index * 0.35}s` }}><Character className="h-36 w-auto xl:h-40" id={id} /></span>)}
@@ -31,7 +31,7 @@ export function Quiz({ campaign }) {
         </div>
         <div className={`min-w-0 self-start ${wide ? 'mx-auto w-full max-w-6xl' : ''}`}>
           {status === 'ready' ? <WeekQuiz key={round.week} round={round} /> : <QuizLoading />}
-          <Link className="link mt-3 flex min-h-11 items-center justify-center gap-2 lg:hidden" to="/gia-su">Mỗi tuần một bài mới. Xem luật chơi <Icon name="arrowRight" size="1rem" /></Link>
+          <Link className="link mt-3 flex min-h-11 items-center justify-center gap-2 lg:hidden" to="/gia-su">Mỗi tập một bài mới. Xem luật chơi <Icon name="arrowRight" size="1rem" /></Link>
         </div>
       </div>
     </section>

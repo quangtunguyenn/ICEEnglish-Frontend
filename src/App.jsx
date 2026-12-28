@@ -55,7 +55,6 @@ const CampaignPage = page(() => import('./pages/CampaignPage'), 'CampaignPage')
 const PastWeekPage = page(campaignPages, 'PastWeekPage')
 const ReservePage = page(campaignPages, 'ReservePage')
 const SeatPage = page(campaignPages, 'SeatPage')
-const ClassPage = page(campaignPages, 'ClassPage')
 const SlipPage = page(campaignPages, 'SlipPage')
 const RegisterPage = page(() => import('./pages/RegisterPage'), 'RegisterPage')
 const ForgotPasswordPage = page(accountLinkPages, 'ForgotPasswordPage')
@@ -135,7 +134,7 @@ export function AppRoutes() {
                 <Route path="/gia-su/:week" element={<PastWeekPage />} />
                 <Route path="/giu-cho" element={<ReservePage />} />
                 <Route path="/ve" element={<SeatPage />} />
-                <Route path="/lop/:code" element={<ClassPage />} />
+                <Route path="/lop/*" element={<Navigate replace to="/gia-su" />} />
                 <Route path="/phieu" element={<SlipPage />} />
                 <Route path="/ghi-danh" element={<EnrollPage />} />
                 <Route path="/phu-huynh" element={<ParentsPage />} />

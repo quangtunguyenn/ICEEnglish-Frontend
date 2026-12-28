@@ -178,7 +178,7 @@ function HomeworkList() {
   )
 }
 
-/** Hai việc ngắn trong ngày: bài của tuần và thẻ tới hạn ôn. */
+/** Hai việc ngắn trong ngày: bài của tập mới nhất và thẻ tới hạn ôn. */
 function Today() {
   const { round } = useCampaign()
   const { words, mistakes } = useStudy()
@@ -192,7 +192,7 @@ function Today() {
         <Bubble on={isDone ? 'right' : 'gold'} size="2.9rem"><Icon name={isDone ? 'check' : 'paper'} /></Bubble>
         <span className="min-w-0 flex-1">
           <span className="block text-lg font-bold leading-snug text-ice-navy">{weekly ? round.title : 'Giả sử mai thi'}</span>
-          <span className="text-ice-muted">{!weekly ? 'Bài mới mở mỗi thứ Hai' : isDone ? 'Xong bài tuần này, xem lại lời giải' : `Bài tuần này, ${round.questions.length} câu, ${round.minutes} phút`}</span>
+          <span className="text-ice-muted">{!weekly ? 'Mỗi tập một bài mới' : isDone ? 'Xong bài tập này, xem lại lời giải' : `Tập ${round.week}, ${round.questions.length} câu, ${round.minutes} phút`}</span>
         </span>
         <Icon className="text-ice-muted" name="chevronRight" />
       </Link>

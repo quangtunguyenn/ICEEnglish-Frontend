@@ -10,7 +10,7 @@ export function SchoolRanks({ board = EMPTY_BOARD, mine = '', limit = 5 }) {
   const shown = all ? ranked : ranked.filter((item, index) => index < limit || item.school === mine)
   const max = ranked[0]?.count ?? 1
   const extra = [
-    board.restingCount > 0 && [`${board.resting}, tập này nghỉ đua`, board.restingCount],
+    board.restingCount > 0 && [`${board.resting}, đang lên sóng nên nghỉ đua`, board.restingCount],
     board.others > 0 && ['Trường khác', board.others],
   ].filter(Boolean)
   return (

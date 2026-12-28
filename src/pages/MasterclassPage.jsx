@@ -198,7 +198,7 @@ function Comparison() {
         <h2 className="display-2 max-w-3xl" data-reveal id="compare-title">Miễn phí tới đâu, học phí mua thêm gì?</h2>
         <div className="mt-8 overflow-hidden rounded-3xl shadow-panel sm:mt-10" data-reveal>
           <table className="w-full table-fixed border-collapse text-left leading-snug max-sm:text-[0.86rem]">
-            <caption className="sr-only">So sánh quyền lợi khi tự luyện, khi giữ chỗ cuối tuần và khi là học viên</caption>
+            <caption className="sr-only">So sánh quyền lợi khi tự luyện, khi học thử và khi là học viên</caption>
             <thead>
               <tr className="text-ice-navy">
                 <td className="w-[31%] sm:w-[34%]" />

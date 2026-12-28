@@ -45,7 +45,7 @@ const FILE_ACCEPT = 'application/json,.json,text/plain,.txt'
 const navigation = [
   { id: 'overview', label: 'Tổng quan', icon: 'dashboard' },
   { id: 'growth', label: 'Số liệu', icon: 'chart', adminOnly: true, description: 'Khách rơi ở bước nào, tới từ đâu.' },
-  { id: 'campaign', label: 'Chiến dịch', icon: 'send', adminOnly: true, description: 'Soạn bài từng tuần, nhắn các bạn giữ chỗ, đọc số thứ Hai.' },
+  { id: 'campaign', label: 'Chiến dịch', icon: 'send', adminOnly: true, description: 'Đăng đề cho từng tập, đặt giờ khóa sổ, xem trường đông nhất.' },
   { id: 'enrollments', label: 'Ghi danh', icon: 'wallet', adminOnly: true, description: 'Đối chiếu học phí và mở tài khoản học viên.' },
   { id: 'consultations', label: 'Khách tư vấn', icon: 'message', description: 'Gọi lại những bạn vừa để lại số.' },
   { id: 'students', label: 'Học viên', icon: 'users', adminOnly: true, description: 'Tạo tài khoản, khóa hoặc mở lại tài khoản.' },

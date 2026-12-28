@@ -5,7 +5,7 @@ import { Icon } from '../../Icon'
 import { SkeletonRows } from '../../ui'
 import { Badge, Card, CopyBtn, EmptyLine, ErrorLine, PassageView, QuestionView, SelectField } from './bits'
 import {
-  CLASS_GOAL, countEntries, describeClass, flattenExam, formatMoment, formatPercent, getLiveRound, getRestingSchool, LETTERS, orderRounds, rankClasses, rankQuestions,
+  countEntries, flattenExam, formatMoment, formatPercent, getLiveRound, LETTERS, orderRounds, rankQuestions,
   readSchools, SAY_NUMBER_FROM, shorten, suggestLine, summarizeSchools, summarizeStats, TAKES_EXAM, vietnamNow,
 } from './logic'
 
@@ -54,14 +54,17 @@ function RankedQuestions({ items, questions, passages }) {
 }
 
 /** Số liệu cho video kế tiếp: trường nào đông nhất tập này. */
-function Schools({ round, stats, resting }) {
-  const board = readSchools(stats, resting)
+function Schools({ round, stats }) {
+  const board = readSchools(stats)
   const [now] = useState(() => vietnamNow())
   if (!board.total) return <Card title="Trường nào đông nhất tập này"><p className="text-slate-600">Chưa có bạn nào làm bài.</p></Card>
   const max = board.ranked[0]?.count ?? 1
-  const extra = [board.restingCount > 0 && [`${board.resting}, tập này nghỉ đua`, board.restingCount], board.others > 0 && ['Trường khác', board.others]].filter(Boolean)
+  const extra = [board.restingCount > 0 && [`${board.resting}, đang lên sóng nên nghỉ đua`, board.restingCount], board.others > 0 && ['Trường khác', board.others]].filter(Boolean)
   return (
-    <Card description="Đếm số bạn, không đếm điểm. Tính tới 18:00 Chủ nhật." title="Trường nào đông nhất tập này">
+    <Card description={`Đếm số bạn, không đếm điểm. ${round.closesAt?.slice(0, 16) > now ? 'Khóa sổ' : 'Đã khóa sổ'} ${formatMoment(round.closesAt)}.`} title="Trường nào đông nhất tập này">
+      {board.winner
+        ? <p className="mb-4 rounded-xl bg-ice-gold-100 px-4 py-3 font-semibold text-ice-navy">Trường được vinh danh: {board.winner}. Tập kế tiếp {board.winner} lên sóng.</p>
+        : round.closesAt?.slice(0, 16) <= now && board.ranked.length > 0 && <p className="mb-4 rounded-xl bg-amber-50 px-4 py-3 font-medium text-amber-900">Các trường đầu bảng đang bằng nhau. Mở tập này ở mục Các tập rồi chọn trường được vinh danh.</p>}
       <ol className="grid grid-cols-1 gap-3">
         {board.ranked.map((item) => (
           <li className="grid grid-cols-[2rem_minmax(0,1fr)] items-center gap-x-2" key={item.school}>
@@ -76,7 +79,7 @@ function Schools({ round, stats, resting }) {
       {extra.length > 0 && <ul className="mt-3 divide-y divide-slate-200 border-t border-slate-200">{extra.map(([label, count]) => <li className="flex justify-between gap-4 py-2" key={label}><span>{label}</span><strong>{count} bạn</strong></li>)}</ul>}
       {board.typed.length > 0 && <p className="mt-2 break-words text-sm leading-6 text-slate-600">Các bạn tự gõ: {board.typed.map((item) => `${item.school} (${item.count})`).join(', ')}. Thêm tên vào Danh sách trường ở mục Cài đặt là trường đó lên bảng, bài đã làm cũng được cộng vào.</p>}
       <div className="mt-4 grid grid-cols-1 gap-3 rounded-xl bg-ice-paper p-4">
-        <p><span className="text-sm font-semibold text-slate-600">Câu đọc gợi ý cho video</span><span className="block font-semibold text-ice-navy">{suggestLine(board) || 'Chưa có trường nào để nêu tên.'}</span></p>
+        <p><span className="text-sm font-semibold text-slate-600">Câu đọc gợi ý cho video</span><span className="block font-semibold text-ice-navy">{suggestLine(board, round.closesAt) || 'Chưa có trường nào để nêu tên.'}</span></p>
         {!board.canSayNumbers && <p className="text-sm leading-6 text-slate-600">Trường dẫn đầu chưa tới {SAY_NUMBER_FROM} bạn, nên theo kế hoạch video chỉ đọc tên trường, chưa đọc con số.</p>}
         <div><CopyBtn text={summarizeSchools(round, board, now)} variant="primary">Chép bảng trường cho video</CopyBtn></div>
       </div>
@@ -84,20 +87,19 @@ function Schools({ round, stats, resting }) {
   )
 }
 
-export function Stats({ round, stats, examQuestions, resting = null }) {
+export function Stats({ round, stats, examQuestions }) {
   const entries = countEntries(stats)
-  const classes = rankClasses(stats.classes)
   const answered = TAKES_EXAM.reduce((sum, [key]) => sum + (stats.takesExam?.[key] ?? 0), 0)
   return (
     <div className="grid grid-cols-1 gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-slate-700"><strong className="text-xl text-ice-navy">{entries}</strong> bạn đã làm bài của tuần</p>
+        <p className="text-slate-700"><strong className="text-xl text-ice-navy">{entries}</strong> bạn đã làm bài của tập</p>
         <CopyBtn text={summarizeStats(round, stats, examQuestions)} variant="primary">Chép bản tóm tắt cho thầy</CopyBtn>
       </div>
 
-      <Schools resting={resting} round={round} stats={stats} />
+      <Schools round={round} stats={stats} />
 
-      <Card description="Câu sai nhiều đứng đầu. Bấm vào câu để xem đề và lời giải." title="Bài của tuần: nên chữa câu nào">
+      <Card description="Câu sai nhiều đứng đầu. Bấm vào câu để xem đề và lời giải." title="Bài của tập: nên chữa câu nào">
         {entries ? <RankedQuestions items={stats.questions} passages={round.passages} questions={round.questions} /> : <p className="text-slate-600">Chưa có bạn nào làm bài.</p>}
       </Card>
 
@@ -109,22 +111,6 @@ export function Stats({ round, stats, examQuestions, resting = null }) {
         {stats.teacherQuestions?.length
           ? <ul className="divide-y divide-slate-200">{stats.teacherQuestions.map((item, index) => <li className="py-3 first:pt-0 last:pb-0" key={`${item.createdAt}-${index}`}><p className="whitespace-pre-line break-words font-medium text-slate-900">{item.question}</p><p className="text-sm text-slate-600">{item.school}, {formatMoment(item.createdAt)}</p></li>)}</ul>
           : <p className="text-slate-600">Chưa có câu hỏi nào.</p>}
-      </Card>
-
-      <Card description={`Ba lớp đủ ${CLASS_GOAL} bạn sớm nhất trong tuần được chữa riêng 30 phút. Tính tới 18:00 Chủ nhật.`} title="Các lớp">
-        {classes.length
-          ? (
-            <ul className="grid grid-cols-1 gap-3">
-              {classes.map((item) => (
-                <li key={item.code}>
-                  <p className="flex flex-wrap items-baseline justify-between gap-x-4"><strong className="break-words">{item.name}, {item.school}</strong><span className="text-sm font-semibold">{item.count}/{CLASS_GOAL} bạn</span></p>
-                  <div aria-hidden="true" className="mt-1 h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full rounded-full bg-ice-navy" style={{ width: `${Math.min(100, (item.count / CLASS_GOAL) * 100)}%` }} /></div>
-                  <p className="mt-1 text-sm text-slate-600">{describeClass(item)}{item.reachedAt && `, đủ lúc ${formatMoment(item.reachedAt)}`}.</p>
-                </li>
-              ))}
-            </ul>
-          )
-          : <p className="text-slate-600">Chưa có lớp nào vào link lớp.</p>}
       </Card>
 
       <Card title="Có thi tốt nghiệp môn Anh không">
@@ -151,7 +137,7 @@ export function StatsTab({ rounds, today }) {
     let active = true
     getRoundStats(week)
       .then((stats) => { if (active) { setLoaded({ week, stats }); setError('') } })
-      .catch((failure) => { if (active) setError(getApiErrorMessage(failure, 'Chưa tải được bài làm của tuần.')) })
+      .catch((failure) => { if (active) setError(getApiErrorMessage(failure, 'Chưa tải được bài làm của tập.')) })
     return () => { active = false }
   }, [attempt, week])
 
@@ -166,15 +152,15 @@ export function StatsTab({ rounds, today }) {
     return () => { active = false }
   }, [examId, needsExam])
 
-  if (!choices.length) return <EmptyLine>Chưa có tuần nào mở nên chưa có bài làm.</EmptyLine>
+  if (!choices.length) return <EmptyLine>Chưa có tập nào mở nên chưa có bài làm.</EmptyLine>
   return (
     <div className="grid grid-cols-1 gap-4">
-      <SelectField className="max-w-md" label="Tuần" onChange={(value) => { setError(''); setWeek(value) }} value={week}>
-        {choices.map((item) => <option key={item.week} value={item.week}>{`Tuần ${item.week}: ${item.title}`}</option>)}
+      <SelectField className="max-w-md" label="Tập" onChange={(value) => { setError(''); setWeek(value) }} value={week}>
+        {choices.map((item) => <option key={item.week} value={item.week}>{`Tập ${item.week}: ${item.title}`}</option>)}
       </SelectField>
       <ErrorLine onRetry={() => { setError(''); setAttempt((value) => value + 1) }}>{error}</ErrorLine>
       {!stats && !error && <SkeletonRows rows={4} />}
-      {stats && round && <Stats examQuestions={exam?.examId === examId ? exam.questions : null} key={week} resting={getRestingSchool(round, rounds)} round={round} stats={stats} />}
+      {stats && round && <Stats examQuestions={exam?.examId === examId ? exam.questions : null} key={week} round={round} stats={stats} />}
     </div>
   )
 }

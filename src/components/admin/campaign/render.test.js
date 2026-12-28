@@ -31,7 +31,7 @@ const seat = {
 test('the section opens on its four tabs', async () => {
   const { CampaignAdminSection } = await load('CampaignAdminSection.jsx')
   const html = render(CampaignAdminSection, {})
-  for (const label of ['Tuần', 'Giữ chỗ', 'Bài làm tuần này', 'Số thứ Hai']) assert.ok(html.includes(`>${label}</button>`), label)
+  for (const label of ['Các tập', 'Bài làm và xếp hạng', 'Giữ chỗ', 'Số liệu']) assert.ok(html.includes(`>${label}</button>`), label)
   assert.match(html, /Đang tải/)
 })
 
@@ -43,6 +43,7 @@ test('the list and the editor render, with typed text escaped', async () => {
   assert.match(list, /Đang mở[\s\S]*Mở 21\/12\/2026[\s\S]*5 câu/)
   const editor = render(RoundEditor, { round, rounds: [round], today: '2026-12-27', onSaved: nothing, onDeleted: nothing, onClose: nothing, onDirtyChange: nothing })
   assert.match(editor, /Câu 1 luôn là câu trong video/)
+  assert.match(editor, /Giờ khóa sổ[\s\S]*value="2026-12-27T18:00"/)
   assert.match(editor, /Hai thầy cô đã soát từng đáp án/)
   assert.match(editor, /Đang kiểm tra đã có ai làm bài chưa/)
   assert.doesNotMatch(editor, /undefined|NaN|<img/)
@@ -63,13 +64,13 @@ test('the preview, the seat and the message render', async () => {
   assert.match(dialog, /href="https:\/\/zalo\.me\/0901234567"/)
 })
 
-test('the results and the Monday table render in words, not only colours', async () => {
+test('the results and the report render in words, not only colours', async () => {
   const { Stats } = await load('campaign/StatsTab.jsx')
   const { ReportTable } = await load('campaign/ReportTab.jsx')
   const stats = {
     week: 3, schools: [{ school: 'Dĩ An', count: 6 }], otherSchools: [{ school: '<b>Lạ', count: 1 }], takesExam: { YES: 5, NO: 1 },
     questions: round.questions.map((_, index) => ({ number: index + 1, answer: 'B', picks: [4, 2, 0, 0, 0], wrong: 4, total: 6 })),
-    classes: [{ code: 'x', school: 'Dĩ An', name: '12A5', count: 14, reachedAt: null }],
+    resting: null, winner: 'Dĩ An',
     teacherQuestions: [{ school: 'Dĩ An', question: '<i>Câu 2</i>', createdAt: '2026-12-24T10:00:00' }], examQuestions: [],
   }
   const html = render(Stats, { round, stats, examQuestions: null })
@@ -77,15 +78,16 @@ test('the results and the Monday table render in words, not only colours', async
   assert.match(html, /Dĩ An[\s\S]*6 bạn/)
   assert.match(html, /&lt;b&gt;Lạ \(1\)/)
   assert.match(html, /chưa tới 30 bạn/)
-  assert.match(html, /Còn thiếu 6 bạn/)
+  assert.match(html, /Trường được vinh danh: Dĩ An\. Tập kế tiếp Dĩ An lên sóng/)
+  assert.match(html, /Đã khóa sổ 18:00 Chủ nhật 27\/12/)
   assert.match(html, /&lt;i&gt;Câu 2/)
   assert.doesNotMatch(html, /undefined|NaN|<img/)
   const rows = [
-    { week: 4, opensOn: '2026-12-28', title: 'b', views: null, visits: 10, started: 1, scored: 0, classes: 0, seats: 0, attended: 0, students: 0, note: null },
-    { week: 3, opensOn: '2026-12-21', title: 'a', views: 60000, visits: 600, started: 100, scored: 50, classes: 1, seats: 9, attended: 4, students: 1, note: 'Sửa câu 1' },
+    { week: 4, opensOn: '2026-12-28', title: 'b', views: null, visits: 10, started: 1, scored: 0, seats: 0, attended: 0, students: 0, note: null },
+    { week: 3, opensOn: '2026-12-21', title: 'a', views: 60000, visits: 600, started: 100, scored: 50, seats: 9, attended: 4, students: 1, note: 'Sửa câu 1' },
   ]
   const table = render(ReportTable, { rows, today: '2026-12-29', onSaved: nothing, onDirtyChange: nothing })
-  assert.match(table, /Đọc tuần 3[\s\S]*Sửa bước vào web → câu 1: đạt 16,6%, cần 40%/)
+  assert.match(table, /Đọc tập 3[\s\S]*Sửa bước vào web → câu 1: đạt 16,6%, cần 40%/)
   assert.match(table, /hụt/)
   assert.match(table, /chưa xét/)
   assert.match(table, /Đang chạy/)

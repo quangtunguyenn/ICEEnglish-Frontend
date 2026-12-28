@@ -11,7 +11,7 @@ const DEFAULT_DESCRIPTION =
 export const publicPages = {
   '/': {
     title: `Luyện thi tiếng Anh THPT ${EXAM.year} Bình Dương | ${SITE_NAME}`,
-    description: `Giả sử mai thi, em được mấy điểm? Làm bài của tuần, biết điểm ước lượng ngay, không cần đăng nhập. Luyện đề, từ vựng và chữa đề cùng giảng viên cho học sinh lớp 12 Bình Dương.`,
+    description: `Giả sử mai thi, em được mấy điểm? Làm bài của tập mới nhất, biết điểm ước lượng ngay, không cần đăng nhập. Luyện đề, từ vựng và chữa đề cùng giảng viên cho học sinh lớp 12 Bình Dương.`,
   },
   [COURSE.path]: {
     title: `${COURSE.name}: khóa luyện thi tiếng Anh THPT ${EXAM.year}, ${formatPrice(COURSE.price)}`,
@@ -38,11 +38,11 @@ export const publicPages = {
     description: `${topic.count} từ và cụm từ tiếng Anh chủ đề ${topic.title.toLocaleLowerCase('vi-VN')} (${topic.english}) có phiên âm, nghĩa, ví dụ dịch sẵn: ${topic.sample}... Lưu để ôn theo lịch, miễn phí.`,
   }])),
   '/gia-su': {
-    title: `Giả sử mai thi: bài tiếng Anh mỗi tuần cho học sinh 12 | ${SITE_NAME}`,
-    description: 'Mỗi thứ Hai một bài mới theo cấu trúc đề THPT. Làm xong biết điểm ước lượng và dạng mình hay sai, không cần đăng nhập.',
+    title: `Giả sử mai thi: bài tiếng Anh cho học sinh 12 | ${SITE_NAME}`,
+    description: 'Mỗi tập một bài theo cấu trúc đề THPT, đua số bạn giữa các trường. Làm xong biết điểm ước lượng và dạng mình hay sai, không cần đăng nhập.',
   },
   '/giu-cho': {
-    title: `Thi thử cuối tuần, thầy chữa tối Chủ nhật, miễn phí | ${SITE_NAME}`,
+    title: `Thi thử có thầy chữa chung, miễn phí | ${SITE_NAME}`,
     description: 'Giữ một chỗ thi trọn đề có bấm giờ và dự một buổi giảng viên ICE chữa đề online. Chỉ cần tên gọi và số Zalo.',
   },
   '/cach-lam-bai': {
@@ -81,7 +81,6 @@ const PRIVATE_TITLES = [
   [/^\/on-tap/, 'Ôn tập'],
   [/^\/gia-su\/./, 'Giả sử mai thi'],
   [/^\/ve$/, 'Vé của em'],
-  [/^\/lop\//, 'Giả sử mai thi, lớp em được mấy điểm?'],
   [/^\/phieu/, 'Phiếu Điểm giả sử'],
   [/^\/tai-khoan/, 'Tài khoản'],
   [/^\/ghi-danh/, `Ghi danh ${COURSE.name}`],

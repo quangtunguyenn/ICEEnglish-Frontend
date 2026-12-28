@@ -9,7 +9,7 @@ import { RoundsTab } from './campaign/RoundsTab'
 import { SeatsTab } from './campaign/SeatsTab'
 import { StatsTab } from './campaign/StatsTab'
 
-const TABS = [['rounds', 'Tuần'], ['seats', 'Giữ chỗ'], ['stats', 'Bài làm tuần này'], ['report', 'Số thứ Hai']]
+const TABS = [['rounds', 'Các tập'], ['stats', 'Bài làm và xếp hạng'], ['seats', 'Giữ chỗ'], ['report', 'Số liệu']]
 
 /** Mục Chiến dịch. `onDirtyChange(true)` báo cho khung quản trị biết đang có phần chưa lưu, để hỏi trước khi sang mục khác. */
 export function CampaignAdminSection({ onDirtyChange }) {
@@ -31,7 +31,7 @@ export function CampaignAdminSection({ onDirtyChange }) {
     let active = true
     getRounds()
       .then((list) => { if (active) { setRounds(list); setToday(vietnamToday()); setError('') } })
-      .catch((failure) => { if (active) setError(getApiErrorMessage(failure, 'Chưa tải được các tuần của chiến dịch.')) })
+      .catch((failure) => { if (active) setError(getApiErrorMessage(failure, 'Chưa tải được các tập của chiến dịch.')) })
     return () => { active = false }
   }, [attempt])
 
@@ -55,7 +55,7 @@ export function CampaignAdminSection({ onDirtyChange }) {
     <section>
       <header className="mb-6">
         <h1 className="display-3">Chiến dịch “Giả sử mai thi”</h1>
-        <p className="mt-1 text-ice-muted">Soạn bài từng tuần, nhắn các bạn giữ chỗ, xem câu cần chữa và đọc số mỗi thứ Hai.</p>
+        <p className="mt-1 text-ice-muted">Soạn đề cho từng tập, đặt giờ khóa sổ, xem trường nào đông nhất và câu nào cần chữa.</p>
       </header>
       <div aria-label="Phần của chiến dịch" className="mb-6 grid grid-cols-2 gap-1 rounded-xl bg-ice-sky p-1 md:grid-cols-4" role="group">
         {TABS.map(([id, label]) => (

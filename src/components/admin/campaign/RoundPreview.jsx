@@ -43,7 +43,7 @@ export function RoundPreview({ form, onClose }) {
           <p className="text-sm text-slate-600">Sau khi có điểm, học sinh thấy</p>
           {form.inviteLine && <p className="font-semibold text-ice-navy">{form.inviteLine}</p>}
           <p className="font-bold text-ice-navy">Nút nổi bật: {BUTTONS.find((button) => button.value === form.mainButton)?.label}</p>
-          <p className="text-sm text-slate-600">{form.noSession ? 'Tuần này nghỉ buổi chữa.' : `Buổi chữa: ${formatMoment(form.sessionAt) || '20:00 Chủ nhật'}`}</p>
+          <p className="text-sm text-slate-600">{form.noSession || !form.sessionAt ? 'Tập này không có buổi chữa chung.' : `Buổi chữa chung: ${formatMoment(form.sessionAt)}`}</p>
         </div>
       </div>
     </Modal>

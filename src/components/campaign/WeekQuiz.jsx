@@ -106,13 +106,13 @@ function useQuietChat(ref) {
 /**
  * Bài của một tập, từ một câu tới cả đề 40 câu. Em chọn trường trước, một chạm, rồi vào câu 1. Câu 1 báo đúng sai ngay
  * vì đó là câu trong video; từ câu 2 làm như thi, xem lời giải ở cuối. Không bao giờ đòi tài khoản hay số điện thoại.
- * `classSchool`: trường của lớp khi em vào bằng link lớp, khỏi hỏi lại. `showRanks`: hiện bảng trường dưới bài, dùng ở
+ * `showRanks`: hiện bảng trường dưới bài, dùng ở
  * trang không có bảng trường riêng; nộp bài rồi thì bảng đã nằm trong phần kết quả.
  */
-export function WeekQuiz({ round, classSchool = '', showRanks = false }) {
+export function WeekQuiz({ round, showRanks = false }) {
   const { schools, moreSchools } = useCampaign()
   const [run, setRun] = useState(() => openRun(round))
-  const [school, setSchool] = useState(() => classSchool || getMySchool().school)
+  const [school, setSchool] = useState(() => getMySchool().school)
   const [picking, setPicking] = useState(false)
   const cardRef = useRef(null)
   useQuietChat(cardRef)
@@ -124,8 +124,9 @@ export function WeekQuiz({ round, classSchool = '', showRanks = false }) {
   const needed = getNeeded(total)
   const question = round.questions[index]
   const answered = countAnswered(answers)
-  // Tập đã khóa sổ thì trường không còn được đếm, khỏi hỏi.
-  const askSchool = weekly && step === 'questions' && (picking || (!school && !isPast(round.closesAt)))
+  // Tập đã khóa sổ thì trường không còn được đếm, khỏi hỏi. Bài làm thử vẫn hỏi và nhớ trường cho tập sau.
+  const isClosed = weekly && isPast(round.closesAt)
+  const askSchool = step === 'questions' && (picking || (!school && !isClosed))
   const [timing, setTiming] = useState(() => Boolean(startedAt) && step === 'questions' && run.used < limit)
   const { seconds, used, reset } = useActiveSeconds(run.used, timing && !askSchool)
   const isTimeOver = Boolean(startedAt) && seconds >= limit
@@ -169,9 +170,8 @@ export function WeekQuiz({ round, classSchool = '', showRanks = false }) {
   }
 
   function sendInBackground(entry) {
-    const classCode = getMySchool().classCode || ''
     sendEntry(round, entry).then((receipt) => {
-      update({ receipt, sent: true, classCode })
+      update({ receipt, sent: true })
       updateBoard(round.week, receipt?.board)
     }).catch(() => update({ sent: false }))
   }
@@ -182,11 +182,10 @@ export function WeekQuiz({ round, classSchool = '', showRanks = false }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isTimeOver, answered, step])
 
-  // Lần trước mất mạng, hoặc đóng trang trước khi gửi xong, thì gửi lại khi mở trang. Vào bằng link lớp sau khi đã
-  // làm bài thì gửi thêm một lần để lớp được tính; máy chủ vẫn chỉ tính mỗi bạn một lượt.
+  // Lần trước mất mạng, hoặc đóng trang trước khi gửi xong, thì gửi lại khi mở trang.
+  // Máy chủ chỉ tính mỗi bạn một lượt.
   useEffect(() => {
-    if (!weekly || run.step !== 'score') return
-    if (run.sent !== true || (getMySchool().classCode || '') !== (run.classCode || '')) sendInBackground(run)
+    if (weekly && run.step === 'score' && run.sent !== true) sendInBackground(run)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -206,8 +205,7 @@ export function WeekQuiz({ round, classSchool = '', showRanks = false }) {
   }
 
   function pickSchool(choice) {
-    // Đổi sang trường khác thì link lớp cũ không còn đúng nữa.
-    saveMySchool({ school: choice, ...(school && choice !== school && { classCode: '' }) })
+    saveMySchool({ school: choice })
     setSchool(choice)
     setPicking(false)
     movedRef.current = true
@@ -237,7 +235,7 @@ export function WeekQuiz({ round, classSchool = '', showRanks = false }) {
 
   const ranks = showRanks && round.board?.total > 0 && <section aria-labelledby="past-ranks" className="panel mx-auto mt-6 max-w-2xl px-5 py-5 text-ice-text sm:p-7">
     <h2 className="text-xl font-extrabold" id="past-ranks">{round.board.total} bạn đã làm tập này</h2>
-    {round.winner && <p className="mt-1 font-semibold text-ice-navy">Trường của tuần: {round.winner}</p>}
+    {round.winner && <p className="mt-1 font-semibold text-ice-navy">Trường được vinh danh: {round.winner}</p>}
     <div className="mt-5"><SchoolRanks board={round.board} limit={10} mine={school} /></div>
   </section>
 
@@ -245,7 +243,7 @@ export function WeekQuiz({ round, classSchool = '', showRanks = false }) {
     return (
       <>
       <div className="sheet mx-auto max-w-2xl scroll-mt-20 px-4 pb-3 pt-4 text-ice-text outline-none sm:p-7" ref={cardRef} tabIndex={-1}>
-        <SchoolStep board={round.board ?? EMPTY_BOARD} current={school} facts={`${total} câu, ${round.minutes} phút`} moreSchools={moreSchools} onPick={pickSchool} schools={schools} />
+        <SchoolStep board={round.board ?? EMPTY_BOARD} current={school} facts={`${total} câu, ${round.minutes} phút`} isSample={!weekly} moreSchools={moreSchools} onPick={pickSchool} schools={schools} />
       </div>
       {ranks}
       </>
@@ -300,7 +298,7 @@ export function WeekQuiz({ round, classSchool = '', showRanks = false }) {
               : index > 0 && !isLast && canFinish
                 ? <button className="link min-h-11" onClick={() => finish()} type="button">Xem điểm luôn với {answered} câu đã làm</button>
                 : <p className="text-ice-muted">{total > MIN_ANSWERED ? `Từ câu ${MIN_ANSWERED} là xem được điểm` : total === MIN_ANSWERED ? `Xong ${MIN_ANSWERED} câu là có điểm` : 'Làm xong là có kết quả ngay'}</p>}
-            {weekly && school && !isPast(round.closesAt) && <p className="text-ice-muted">{school} <button className="link min-h-11 px-1" onClick={() => setPicking(true)} type="button">Đổi trường</button></p>}
+            {school && !isClosed && <p className="text-ice-muted">{school} <button className="link min-h-11 px-1" onClick={() => setPicking(true)} type="button">Đổi trường</button></p>}
           </div>
           </div>
         </div>
