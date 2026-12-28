@@ -67,13 +67,16 @@ test('the results and the Monday table render in words, not only colours', async
   const { Stats } = await load('campaign/StatsTab.jsx')
   const { ReportTable } = await load('campaign/ReportTab.jsx')
   const stats = {
-    week: 3, schools: [{ school: 'Dĩ An', count: 6 }], otherSchools: ['Bến Cát'], takesExam: { YES: 5, NO: 1 },
+    week: 3, schools: [{ school: 'Dĩ An', count: 6 }], otherSchools: [{ school: '<b>Lạ', count: 1 }], takesExam: { YES: 5, NO: 1 },
     questions: round.questions.map((_, index) => ({ number: index + 1, answer: 'B', picks: [4, 2, 0, 0, 0], wrong: 4, total: 6 })),
     classes: [{ code: 'x', school: 'Dĩ An', name: '12A5', count: 14, reachedAt: null }],
     teacherQuestions: [{ school: 'Dĩ An', question: '<i>Câu 2</i>', createdAt: '2026-12-24T10:00:00' }], examQuestions: [],
   }
   const html = render(Stats, { round, stats, examQuestions: null })
   assert.match(html, /66,6% sai/)
+  assert.match(html, /Dĩ An[\s\S]*6 bạn/)
+  assert.match(html, /&lt;b&gt;Lạ \(1\)/)
+  assert.match(html, /chưa tới 30 bạn/)
   assert.match(html, /Còn thiếu 6 bạn/)
   assert.match(html, /&lt;i&gt;Câu 2/)
   assert.doesNotMatch(html, /undefined|NaN|<img/)

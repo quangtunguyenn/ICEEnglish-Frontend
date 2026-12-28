@@ -2,11 +2,11 @@ import assert from 'node:assert/strict'
 import { after, before, test } from 'node:test'
 import { createServer } from 'vite'
 
-let server, score, slip, source, time
+let server, score, slip, source, time, board
 before(async () => {
   globalThis.localStorage ??= { getItem: () => null, setItem() {}, removeItem() {} }
   server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error', optimizeDeps: { noDiscovery: true, include: [] } })
-  ;[score, slip, source, time] = await Promise.all(['/src/campaign/score.js', '/src/campaign/slip.js', '/src/services/source.js', '/src/campaign/time.js'].map((path) => server.ssrLoadModule(path)))
+  ;[score, slip, source, time, board] = await Promise.all(['/src/campaign/score.js', '/src/campaign/slip.js', '/src/services/source.js', '/src/campaign/time.js', '/src/campaign/board.js'].map((path) => server.ssrLoadModule(path)))
 })
 after(() => server.close())
 
@@ -64,6 +64,23 @@ test('câu bỏ trống không tính là sai', () => {
   assert.equal(score.getWeakSkills([question(), question()], ['B', null])[0].total, 1)
   assert.equal(score.getExtraNeeded(5.5, 7), 6)
   assert.equal(score.getExtraNeeded(8, 7), 0)
+})
+
+test('bài mấy câu cũng làm được, dưới 5 câu thì làm hết', () => {
+  assert.deepEqual([1, 3, 5, 10, 40].map(score.getNeeded), [1, 3, 5, 5, 5])
+  assert.equal(score.hasPassages({ passages: {} }), false)
+  assert.equal(score.hasPassages({ passages: { p1: 'x' } }), true)
+})
+
+test('bảng trường xếp theo số bạn, bằng nhau thì cùng hạng', () => {
+  const data = { ...board.EMPTY_BOARD, schools: [{ school: 'Dĩ An', count: 5 }, { school: 'Bến Cát', count: 3 }, { school: 'Nguyễn Trãi', count: 3 }, { school: 'An Mỹ', count: 1 }] }
+  assert.deepEqual(board.rankSchools(data).map((item) => item.rank), [1, 2, 2, 4])
+  assert.deepEqual(board.getStanding(data, 'An Mỹ'), { school: 'An Mỹ', count: 1, rank: 4, tied: false, gap: 2, next: 'Nguyễn Trãi' })
+  assert.equal(board.getStanding(data, 'Dĩ An').gap, 0)
+  assert.equal(board.getStanding(data, 'Bến Cát').tied, true)
+  assert.equal(board.getStanding(data, 'Trường khác'), null)
+  assert.deepEqual(board.searchSchools(['Bến Cát', 'Dĩ An', 'Đức Trí'], 'thpt duc'), ['Đức Trí'])
+  assert.equal(board.searchSchools(['Bến Cát', 'Dĩ An'], '').length, 2)
 })
 
 test('phiếu gửi ba mẹ giữ nguyên nội dung và từ chối đường dẫn hỏng', () => {

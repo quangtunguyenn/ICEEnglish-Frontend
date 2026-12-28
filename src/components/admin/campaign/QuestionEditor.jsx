@@ -162,7 +162,7 @@ export function QuestionEditor({ form, setForm, locked, onPickFromExam }) {
           )
         })}
       </ol>
-      {!count && <p className="py-3 text-center text-sm text-slate-600">Chưa có câu nào. Bài cần từ 5 đến 40 câu.</p>}
+      {!count && <p className="py-3 text-center text-sm text-slate-600">Chưa có câu nào. Một tập có thể vài câu, vài chục câu, hoặc trọn đề 40 câu.</p>}
       {!locked && (
         <div className="flex flex-wrap gap-2">
           <Btn disabled={count >= MAX_QUESTIONS} icon="paper" onClick={onPickFromExam} variant="primary">Lấy câu từ đề có sẵn</Btn>

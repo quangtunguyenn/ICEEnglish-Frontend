@@ -29,10 +29,11 @@ export function ClassProgress({ room }) {
 
 /** Tạo link lớp: chọn trường, gõ tên lớp, nhận link và mã QR để thả vào nhóm chat. */
 export function ClassInvite({ week }) {
-  const { schools } = useCampaign()
+  const { schools, moreSchools } = useCampaign()
   const saved = getMySchool().school
-  const [school, setSchool] = useState(schools.includes(saved) ? saved : saved && saved !== OTHER_SCHOOL ? OTHER_SCHOOL : '')
-  const [typed, setTyped] = useState(schools.includes(saved) || saved === OTHER_SCHOOL ? '' : saved)
+  const isListed = schools.includes(saved) || moreSchools.includes(saved)
+  const [school, setSchool] = useState(isListed ? saved : saved && saved !== OTHER_SCHOOL ? OTHER_SCHOOL : '')
+  const [typed, setTyped] = useState(isListed || saved === OTHER_SCHOOL ? '' : saved)
   const [name, setName] = useState('')
   const [room, setRoom] = useState(null)
   const [status, setStatus] = useState('')
@@ -47,7 +48,7 @@ export function ClassInvite({ week }) {
         <label className="font-semibold text-ice-navy">Trường
           <select className="field mt-1.5" onChange={(event) => setSchool(event.target.value)} required value={school}>
             <option value="">Chọn trường</option>
-            {[...schools, OTHER_SCHOOL].map((item) => <option key={item}>{item}</option>)}
+            {[...schools, ...moreSchools, OTHER_SCHOOL].map((item) => <option key={item}>{item}</option>)}
           </select>
         </label>
         {school === OTHER_SCHOOL && <TextField autoComplete="off" label="Tên trường" maxLength={60} onChange={(event) => setTyped(event.target.value)} required value={typed} />}

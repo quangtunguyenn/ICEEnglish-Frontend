@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { STYLES } from '../campaign/score'
+import { hasPassages, STYLES } from '../campaign/score'
 import { formatDay, formatSession } from '../campaign/time'
 import { Character, getCharacter, getCharacterRatio } from '../components/campaign/Character'
 import { ClassInvite } from '../components/campaign/ClassInvite'
@@ -18,9 +18,9 @@ const FRIENDS = DEFAULT_SCHOOLS.map((school) => ({ school, id: getCharacter(scho
 
 const RULES = [
   ['Tính số bạn, không tính điểm', 'Trường nào nhiều bạn làm bài nhất thì thắng tuần đó. ICE không hiện tên hay điểm của ai.'],
-  ['Mỗi bạn một lượt mỗi tuần', 'Bài khóa sổ lúc 18:00 Chủ nhật. Bài cũ vẫn mở để làm bù, nhưng không tính vào bảng trường.'],
+  ['Mỗi bạn một lượt mỗi tập', 'Bài khóa sổ lúc 18:00 Chủ nhật. Bài cũ vẫn mở để làm bù, nhưng không tính vào bảng trường.'],
   ['Trường vừa thắng nghỉ một tuần', 'Để trường khác có cơ hội.'],
-  ['Trường nào cũng tham gia được', 'Không thấy tên trường mình thì chọn “Trường khác” rồi gõ vào.'],
+  ['Trường nào cũng tham gia được', 'Không thấy trường mình trong năm ô đầu thì bấm “Trường khác” rồi tìm tên. Trường em vẫn lên bảng như thường.'],
 ]
 
 function animateCampaign({ gsap }) {
@@ -40,12 +40,12 @@ function Opening({ campaign, onInvite }) {
       <div className="shell relative grid items-end gap-x-12 gap-y-8 pb-[clamp(3.5rem,8vw,7rem)] pt-7 sm:pt-12 lg:grid-cols-[0.95fr_1.05fr]">
         <div className="lg:pb-10">
           <h1 className="display-1 text-white">Giả sử <span className="block text-ice-gold">mai thi…</span></h1>
-          <p className="lead mt-5 max-w-lg text-white/85">Mỗi thứ Hai một tình huống, một bài ngắn, một con số: nếu mai thi thật, em được mấy điểm?</p>
+          <p className="lead mt-5 max-w-lg text-white/85">Mỗi thứ Hai một tình huống, một bài làm, một con số: nếu mai thi thật, em được mấy điểm?</p>
           <p className="mt-4 min-h-7 text-lg font-semibold text-ice-gold">
-            {weekly ? (round.week ? `Tuần ${round.week}: ${round.title}` : round.title) : nextOpensOn ? `Bài đầu tiên mở ${formatDay(nextOpensOn)}. Giờ em làm thử được rồi.` : ''}
+            {weekly ? (round.week ? `Tập ${round.week}: ${round.title}` : round.title) : nextOpensOn ? `Bài đầu tiên mở ${formatDay(nextOpensOn)}. Giờ em làm thử được rồi.` : ''}
           </p>
           <div className="mt-6 flex flex-col gap-3.5 sm:flex-row">
-            <Button size="lg" to="#bai-tuan">{weekly ? 'Làm bài tuần này' : 'Làm thử 5 câu'}</Button>
+            <Button size="lg" to="#bai-tuan">{weekly ? 'Làm bài tập này' : 'Làm thử 5 câu'}</Button>
             {weekly && <Button className="sm:min-h-15 sm:px-7" onClick={onInvite} variant="line"><Icon name="users" /> Mời cả lớp</Button>}
           </div>
         </div>
@@ -139,7 +139,7 @@ function Weeks({ campaign }) {
   return (
     <section aria-labelledby="weeks-title" className="py-14 sm:py-24">
       <div className="shell">
-        <h2 className="display-2" data-reveal id="weeks-title">Tất cả các tuần</h2>
+        <h2 className="display-2" data-reveal id="weeks-title">Tất cả các tập</h2>
         <ul className="mt-8 grid gap-3">
           {weeks.map((item) => {
             const run = getRun({ week: item.week, questions: { length: item.questionCount } })
@@ -149,7 +149,7 @@ function Weeks({ campaign }) {
               <li key={item.week}>
                 <Link className="panel flex min-h-20 items-center gap-4 p-4 transition-transform hover:-translate-y-0.5 hover:bg-ice-gold-50 sm:px-6" to={`/gia-su/${item.week}`}>
                   <Bubble on={done ? 'right' : isCurrent ? 'gold' : undefined} size="2.8rem">{done ? <Icon name="check" strokeWidth={3} /> : item.week}</Bubble>
-                  <span className="min-w-0 flex-1"><span className="block text-lg font-bold leading-snug text-ice-navy">{item.title}</span><span className="text-ice-muted">{isCurrent ? 'Tuần này' : formatDay(item.opensOn)} · {item.topic || `${item.questionCount} câu`}{done && ` · đã làm ${run.answers.filter(Boolean).length} câu`}</span></span>
+                  <span className="min-w-0 flex-1"><span className="block text-lg font-bold leading-snug text-ice-navy">{item.title}</span><span className="text-ice-muted">{isCurrent ? 'Đang mở' : formatDay(item.opensOn)} · {item.topic || `${item.questionCount} câu`}{done && ` · đã làm ${run.answers.filter(Boolean).length} câu`}</span></span>
                   <Icon className="text-ice-muted" name="chevronRight" />
                 </Link>
               </li>
@@ -167,14 +167,14 @@ export function CampaignPage() {
   const campaign = useCampaign()
   const pageRef = useMotion(animateCampaign)
   const [inviting, setInviting] = useState(false)
-  const { round, status, schools } = campaign
+  const { round, status } = campaign
   const weekly = isWeekly(round)
   const scores = getWeekScores([...campaign.past.map((item) => item.week), ...(weekly ? [round.week] : [])])
   return (
     <div className="overflow-x-clip" ref={pageRef}>
       <Opening campaign={campaign} onInvite={() => setInviting(true)} />
-      <section aria-label={weekly ? 'Bài tuần này' : 'Bài làm thử'} className="scroll-mt-4 pb-14 pt-4 sm:pb-24" id="bai-tuan">
-        <div className="shell"><div className="mx-auto max-w-2xl">{status === 'ready' ? <WeekQuiz key={round.week} round={round} schools={schools} /> : <QuizLoading />}</div></div>
+      <section aria-label={weekly ? 'Bài của tập này' : 'Bài làm thử'} className="scroll-mt-4 pb-14 pt-4 sm:pb-24" id="bai-tuan">
+        <div className="shell"><div className={`mx-auto ${hasPassages(round) ? 'max-w-6xl' : 'max-w-2xl'}`}>{status === 'ready' ? <WeekQuiz key={round.week} round={round} /> : <QuizLoading />}</div></div>
       </section>
       {weekly && <SchoolBoard campaign={campaign} />}
       <WeekScores scores={scores} />

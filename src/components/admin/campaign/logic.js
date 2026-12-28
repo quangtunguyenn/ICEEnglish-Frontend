@@ -3,7 +3,6 @@ import { renumberText } from '../../../utils/examNumbering'
 import { toPlainText } from '../../../utils/plainText'
 
 export const LETTERS = ['A', 'B', 'C', 'D']
-export const MIN_QUESTIONS = 5
 export const MAX_QUESTIONS = 40
 export const MAX_WEEK = 60
 export const CLASS_GOAL = 20
@@ -68,7 +67,10 @@ export function formatMoment(value) {
   return at ? `${two(at.hour)}:${two(at.minute)} ${WEEKDAYS[at.weekday]} ${at.day}/${at.month}` : ''
 }
 
-export const defaultSession = (opensOn) => (parseLocal(opensOn) ? `${addDays(opensOn, 6)}T20:00` : '')
+/** Chủ nhật bảng trường khóa sổ. Tập mở giữa tuần vẫn khóa cùng Chủ nhật đó. */
+export const closingDay = (opensOn) => (parseLocal(opensOn) ? addDays(opensOn, 7 - parseLocal(opensOn).weekday) : '')
+
+export const defaultSession = (opensOn) => (closingDay(opensOn) ? `${closingDay(opensOn)}T20:00` : '')
 
 /* ── Các tuần ── */
 
@@ -185,7 +187,10 @@ export function toRequest(form, published) {
 /** Đổi ngày mở thì giờ buổi chữa đi theo, trừ khi đã đặt giờ riêng. */
 export function changeOpensOn(form, opensOn) {
   const follows = !form.sessionAt || form.sessionAt === defaultSession(form.opensOn)
-  return { ...form, opensOn, sessionAt: follows ? defaultSession(opensOn) : form.sessionAt }
+  // Tập đăng thêm giữa tuần dùng chung buổi chữa của tập thứ Hai nên mặc định không mở buổi riêng.
+  const extra = Boolean(opensOn) && !isMonday(opensOn)
+  const wasExtra = Boolean(form.opensOn) && !isMonday(form.opensOn)
+  return { ...form, opensOn, sessionAt: follows ? defaultSession(opensOn) : form.sessionAt, noSession: extra === wasExtra ? form.noSession : extra }
 }
 
 export function getQuestionIssues(question, passages = {}) {
@@ -214,7 +219,7 @@ export function getSaveErrors(form, takenWeeks = []) {
   if (form.minutes !== '' && !(Number.isInteger(Number(form.minutes)) && Number(form.minutes) >= 1 && Number(form.minutes) <= 120)) errors.push('Số phút từ 1 đến 120.')
   if (form.sessionUrl.trim() && !/^https:\/\/[^\s<>"]+$/.test(form.sessionUrl.trim())) errors.push('Đường vào phòng học phải bắt đầu bằng https://.')
   const count = form.questions.length
-  if (count && (count < MIN_QUESTIONS || count > MAX_QUESTIONS)) errors.push(`Bài có từ ${MIN_QUESTIONS} đến ${MAX_QUESTIONS} câu, hiện có ${count} câu.`)
+  if (count > MAX_QUESTIONS) errors.push(`Bài có tối đa ${MAX_QUESTIONS} câu, hiện có ${count} câu.`)
   const incomplete = incompleteNumbers(form)
   if (incomplete.length) errors.push(`Câu chưa đủ: ${incomplete.join(', ')}.`)
   return errors
@@ -227,11 +232,10 @@ export function getChecklist(form, { reviewed, publishedExamIds = null }) {
   const items = [
     { id: 'reviewed', ok: reviewed, label: 'Hai thầy cô đã soát từng đáp án' },
     {
-      id: 'questions', ok: count >= MIN_QUESTIONS && count <= MAX_QUESTIONS && !incomplete.length, label: `Có từ ${MIN_QUESTIONS} câu trở lên, câu nào cũng đủ`,
+      id: 'questions', ok: count > 0 && count <= MAX_QUESTIONS && !incomplete.length, label: 'Có câu hỏi, câu nào cũng đủ',
       detail: incomplete.length ? `Chưa đủ: câu ${incomplete.join(', ')}` : `Hiện có ${count} câu`,
     },
     { id: 'source', ok: Boolean(form.source.trim()), label: 'Đã ghi tên đề và nguồn' },
-    { id: 'monday', ok: isMonday(form.opensOn), label: 'Ngày mở là thứ Hai', detail: 'Sổ đua trường khóa 18:00 của ngày thứ bảy kể từ ngày mở, nên mở thứ Hai thì khóa đúng Chủ nhật' },
   ]
   if (form.mainButton === 'EXAM' || form.examId) {
     const open = Boolean(form.examId) && (!publishedExamIds || publishedExamIds.includes(form.examId))
@@ -418,7 +422,7 @@ function describeSession(seat, round) {
   const at = parseLocal(seat.sessionAt)
   if (!at) return null
   const usual = at.weekday === 0 && at.hour === 20 && at.minute === 0 &&
-    (!round || seat.sessionAt.slice(0, 10) === addDays(round.opensOn, 6))
+    (!round || seat.sessionAt.slice(0, 10) === closingDay(round.opensOn))
   const time = `${two(at.hour)}:${two(at.minute)} ${WEEKDAYS[at.weekday]}`
   return { usual, text: usual ? time : `${time} ngày ${at.day}/${at.month}` }
 }
@@ -429,7 +433,7 @@ export function buildMessage(number, seat, round) {
   const session = describeSession(seat, round)
   switch (number) {
     case 1: {
-      const late = round && seat.createdAt?.slice(0, 16) >= `${addDays(round.opensOn, 6)}T18:00`
+      const late = round && seat.createdAt?.slice(0, 16) >= `${closingDay(round.opensOn)}T18:00`
       const exam = !round?.examId ? 'Đường vào đây'
         : late ? 'Đề làm được từ bây giờ, đường vào đây'
           : 'Đề làm được từ bây giờ tới 18:00 Chủ nhật, đường vào đây'
@@ -512,6 +516,45 @@ function summarizeQuestions(items, questions) {
 }
 
 /** Bản chữ thuần để dán vào Zalo cho thầy chữa bài. */
+/** Từ mức này kế hoạch mới cho đọc con số trong video; ít hơn thì chỉ đọc tên trường. */
+export const SAY_NUMBER_FROM = 30
+
+/** Hạng của các trường trong một tập, kèm trường tự gõ và trường đang nghỉ, để đưa thẳng vào video sau. */
+export function readSchools(stats, resting = null) {
+  const all = stats?.schools ?? []
+  const racing = all.filter((item) => item.school !== OTHER_SCHOOL && item.school !== resting)
+  const ranked = racing.map((item) => ({ ...item, rank: 1 + racing.filter((other) => other.count > item.count).length }))
+  const total = all.reduce((sum, item) => sum + item.count, 0)
+  return {
+    total, ranked, resting, restingCount: all.find((item) => item.school === resting)?.count ?? 0,
+    others: all.find((item) => item.school === OTHER_SCHOOL)?.count ?? 0, typed: stats?.otherSchools ?? [],
+    canSayNumbers: (ranked[0]?.count ?? 0) >= SAY_NUMBER_FROM,
+  }
+}
+
+/** Câu đọc gợi ý cho video. Chỉ dùng số thật; ít người thì không nêu con số. */
+export function suggestLine({ ranked, canSayNumbers }) {
+  if (!ranked.length) return ''
+  const first = ranked.filter((item) => item.rank === 1)
+  if (first.length > 1) return `${first.map((item) => item.school).join(' và ')} đang bằng nhau. Trường nào vượt lên trước 18:00 Chủ nhật?`
+  const second = ranked[1]
+  if (!canSayNumbers) return `${first[0].school} đang đông nhất${second ? `, ${second.school} bám ngay sau` : ''}. Trường em ở đâu?`
+  return `${first[0].school} dẫn đầu với ${first[0].count} bạn${second ? `, hơn ${second.school} ${first[0].count - second.count} bạn` : ''}. Trường nào đuổi kịp?`
+}
+
+/** Bảng trường dạng chữ để dán vào kịch bản hoặc nhóm chat. */
+export function summarizeSchools(round, board, now) {
+  const share = (count) => formatPercent(count / board.total)
+  return [
+    `Tập ${round.week}: ${round.title}`,
+    `Tính tới ${formatMoment(now)}: ${board.total} bạn đã làm, đếm số bạn chứ không đếm điểm.`,
+    ...board.ranked.map((item) => `${item.rank}. ${item.school}: ${item.count} bạn (${share(item.count)})`),
+    board.restingCount > 0 && `${board.resting} (tập này nghỉ đua): ${board.restingCount} bạn`,
+    board.others > 0 && `Trường khác: ${board.others} bạn${board.typed.length ? `, các bạn tự gõ: ${board.typed.map((item) => `${item.school} ${item.count}`).join(', ')}` : ''}`,
+    suggestLine(board) && `Câu đọc gợi ý: ${suggestLine(board)}`,
+  ].filter(Boolean).join('\n')
+}
+
 export function summarizeStats(round, stats, examQuestions) {
   const block = (title, lines) => (lines.length ? [title, ...lines].join('\n') : '')
   return [

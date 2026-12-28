@@ -5,13 +5,21 @@ import { Icon } from '../../Icon'
 import { Badge, Btn, Card, CheckField, ConfirmDialog, ErrorLine, SelectField, TextField } from './bits'
 import { ExamOptions, ExamPicker } from './ExamPicker'
 import {
-  addExamQuestions, BUTTONS, changeOpensOn, countEntries, formatDate, formatMoment, getChecklist, getRestingSchool, getRoundState, getSaveErrors,
-  isMonday, newForm, OTHER_SCHOOL, STATE_LABELS, toContent, toForm, toRequest,
+  addExamQuestions, BUTTONS, changeOpensOn, closingDay, countEntries, formatDate, formatMoment, getChecklist, getRestingSchool, getRoundState, getSaveErrors,
+  isMonday, MAX_QUESTIONS, newForm, OTHER_SCHOOL, STATE_LABELS, toContent, toForm, toRequest,
 } from './logic'
 import { QuestionEditor } from './QuestionEditor'
 import { RoundPreview } from './RoundPreview'
 
 const STATE_TONES = { draft: 'plain', waiting: 'info', live: 'good', past: 'plain' }
+
+/** Mỗi cỡ bài học sinh thấy một kiểu, nói trước để ICE chọn cho đúng. */
+function describeSize(count) {
+  if (!count) return ''
+  if (count < 5) return `${count} câu: học sinh thấy đúng mấy câu, chưa có điểm ước lượng.`
+  if (count < 40) return `${count} câu: học sinh thấy Điểm giả sử kèm khoảng dao động.`
+  return 'Trọn đề 40 câu: học sinh thấy đúng điểm bài làm.'
+}
 
 export function StateBadge({ state }) {
   return <Badge tone={STATE_TONES[state]}>{STATE_LABELS[state]}</Badge>
@@ -161,9 +169,9 @@ export function RoundEditor({ round, rounds, today, onSaved, onDeleted, onClose,
 
       <Card title="Thông tin tuần">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <TextField disabled={Boolean(round)} hint={round ? 'Số tuần giữ nguyên sau khi đã lưu.' : undefined} inputMode="numeric" label="Số tuần" max="60" min="0" onChange={(value) => set({ week: value })} type="number" value={form.week} />
+          <TextField disabled={Boolean(round)} hint={round ? 'Số tập giữ nguyên sau khi đã lưu.' : 'Tập đăng thêm giữa tuần thì lấy số chưa dùng, ví dụ 24.'} inputMode="numeric" label="Số tuần, cũng là số tập" max="60" min="0" onChange={(value) => set({ week: value })} type="number" value={form.week} />
           <TextField
-            hint={form.opensOn && !isMonday(form.opensOn) ? 'Ngày này không phải thứ Hai. Bạn chọn lại nhé.' : 'Chọn thứ Hai. Bài mở từ 0:00, đua trường khóa 18:00 Chủ nhật.'}
+            hint={!form.opensOn ? 'Theo kế hoạch là thứ Hai.' : `Bài mở từ 0:00, bảng trường khóa 18:00 Chủ nhật ${formatDate(closingDay(form.opensOn))}.${isMonday(form.opensOn) ? '' : ' Đây là tập đăng thêm giữa tuần, nên dùng chung buổi chữa của tập thứ Hai.'}`}
             label="Ngày mở"
             onChange={(value) => { setNotice(''); setForm((current) => changeOpensOn(current, value)) }}
             type="date"
@@ -177,7 +185,7 @@ export function RoundEditor({ round, rounds, today, onSaved, onDeleted, onClose,
         </div>
       </Card>
 
-      <Card description={`Từ 5 đến 40 câu, hiện có ${form.questions.length} câu.`} title="Bài của tuần">
+      <Card description={`${describeSize(form.questions.length)} Tối đa ${MAX_QUESTIONS} câu, câu đầu là câu trong video.`} title="Bài của tuần">
         {locked && (
           <div className="mb-3 rounded-xl bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900">
             {entries > 0

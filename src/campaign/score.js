@@ -3,6 +3,10 @@ import { SKILLS, classifyQuestion } from '../study/skills.js'
 
 export const MIN_ANSWERED = 5
 export const FULL_EXAM = 40
+/** Bài có bài đọc thì cần khung rộng để đặt bài đọc cạnh câu hỏi trên máy tính. */
+export const hasPassages = (round) => Object.keys(round?.passages ?? {}).length > 0
+/** Số câu ít nhất phải làm mới xem được kết quả. Bài dưới 5 câu thì làm hết. */
+export const getNeeded = (count) => Math.min(MIN_ANSWERED, count)
 const EXAM_POINTS = 0.25
 
 const toHalf = (value) => Math.round(value * 2) / 2

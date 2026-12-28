@@ -15,8 +15,8 @@ export function WeekScores({ scores }) {
   return (
     <section aria-labelledby="scores-title" className="bg-white py-14 sm:py-24">
       <div className="shell">
-        <h2 className="display-2" data-reveal id="scores-title">Điểm của em qua các tuần</h2>
-        <p className="lead mt-4 max-w-2xl">Tuần {first.week} khoảng <strong className="text-ice-navy">{formatScore(first.score)}</strong>, tuần {last.week} {last.atLeast ? 'từ' : 'khoảng'} <strong className="text-ice-navy">{formatScore(last.score)}</strong>{last.atLeast && ' trở lên'}. Bài ngắn nên lên xuống một chút là bình thường, em nhìn cả đường chứ đừng nhìn một tuần.</p>
+        <h2 className="display-2" data-reveal id="scores-title">Điểm của em qua các tập</h2>
+        <p className="lead mt-4 max-w-2xl">Tập {first.week} khoảng <strong className="text-ice-navy">{formatScore(first.score)}</strong>, tập {last.week} {last.atLeast ? 'từ' : 'khoảng'} <strong className="text-ice-navy">{formatScore(last.score)}</strong>{last.atLeast && ' trở lên'}. Bài ngắn nên lên xuống một chút là bình thường, em nhìn cả đường chứ đừng nhìn một tập.</p>
         <div className="mt-8 overflow-x-auto pb-2">
           <ol className="relative flex h-64 min-w-full border-b border-ice-line pt-6" style={{ width: `${points.length * 3.6}rem` }}>
             {points.map((point) => (
@@ -26,7 +26,7 @@ export function WeekScores({ scores }) {
                   <span aria-hidden="true" className={`absolute left-1/2 size-4 -translate-1/2 rounded-full ring-2 ring-white ${point === last ? 'bg-ice-gold' : 'bg-ice-navy'}`} style={{ top: toTop(point.score) }} />
                   <span className="absolute left-1/2 ml-3.5 -translate-y-1/2 font-bold tabular-nums text-ice-navy" style={{ top: toTop(point.score) }}>{formatScore(point.score)}{point.atLeast && '+'}</span>
                 </span>
-                <span className="absolute inset-x-0 bottom-1 text-center text-sm font-semibold text-ice-muted">Tuần {point.week}</span>
+                <span className="absolute inset-x-0 bottom-1 text-center text-sm font-semibold text-ice-muted">Tập {point.week}</span>
               </li>
             ))}
           </ol>

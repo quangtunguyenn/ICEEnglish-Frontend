@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { estimateScore, formatDuration, formatScore, getExtraNeeded, getSkill, getStyle, getWeakSkills, gradeAnswers, STYLES, suggestTarget } from '../../campaign/score'
+import { EMPTY_BOARD, getStanding } from '../../campaign/board'
+import { estimateScore, formatDuration, formatScore, getExtraNeeded, getSkill, getStyle, getWeakSkills, gradeAnswers, MIN_ANSWERED, STYLES, suggestTarget } from '../../campaign/score'
 import { track } from '../../services/analytics'
-import { askTeacher, getMySchool, getSeatId, isWeekly, OTHER_SCHOOL } from '../../services/campaign'
+import { askTeacher, getMySchool, getSeatId, isWeekly, OTHER_SCHOOL, saveMySchool } from '../../services/campaign'
 import { getApiErrorMessage } from '../../services/api'
 import { shareLink } from '../../utils/share'
 import { Icon } from '../Icon'
@@ -11,12 +12,23 @@ import { Character } from './Character'
 import { ClassInvite } from './ClassInvite'
 import { ExamText, Options } from './QuestionCard'
 import { ReserveForm } from './ReserveForm'
+import { SchoolRanks } from './SchoolRanks'
 import { SendParents } from './SendParents'
 import { Popup } from './Popup'
 
 const ENROLL = '/ghi-danh'
+const TAKES_EXAM = [['YES', 'Có'], ['MAYBE', 'Đang tính'], ['NO', 'Không']]
 
 function Estimate({ correct, answered }) {
+  if (answered < MIN_ANSWERED) {
+    return (
+      <>
+        <p className="text-lg font-semibold">Tập này em đúng</p>
+        <p className="mt-1 text-[clamp(3.4rem,16vw,5rem)] font-extrabold leading-none tracking-tight text-ice-navy">{correct}/{answered} <span className="text-[0.42em]">câu</span></p>
+        <p className="mt-2">Vài câu thì chưa đoán được điểm thi. Muốn biết mai thi được mấy điểm, em làm thử đề 40 câu nhé.</p>
+      </>
+    )
+  }
   const { exact, score, low, high, atLeast } = estimateScore(correct, answered)
   if (atLeast) {
     return (
@@ -36,21 +48,62 @@ function Estimate({ correct, answered }) {
   )
 }
 
-function SchoolPosition({ receipt }) {
-  if (!receipt?.counted || receipt.school === OTHER_SCHOOL) return null
+function describeStanding({ school, position, board }) {
+  if (school === OTHER_SCHOOL) return `Đã đếm em vào ${board.total} bạn làm tập này.`
+  const first = position === 1 ? `Em mở hàng cho trường ${school}!` : `Em là bạn thứ ${position} của trường ${school}.`
+  if (board.resting === school) return `${first} Trường em vừa thắng tập trước nên tập này nghỉ đua.`
+  const standing = getStanding(board, school)
+  if (!standing) return first
+  const place = `Trường em đang ${standing.tied ? 'đồng hạng' : 'hạng'} ${standing.rank}`
+  return standing.gap ? `${first} ${place}, thêm ${standing.gap} bạn nữa là bằng ${standing.next}.` : `${first} ${place}.`
+}
+
+/** Em vừa được đếm vào đâu, và cả bảng trường của tập. */
+function SchoolResult({ round, receipt }) {
+  const board = receipt?.board ?? round.board ?? EMPTY_BOARD
+  if (!board.total) return null
   return (
-    <p className="mt-4 flex items-center gap-2.5 rounded-xl bg-ice-sky px-4 py-3 font-semibold text-ice-navy">
-      <Icon name="flag" />
-      {receipt.position === 1 ? `Em mở hàng cho trường ${receipt.school} tuần này.` : `Em là bạn thứ ${receipt.position} của trường ${receipt.school} có điểm tuần này.`}
-    </p>
+    <section aria-labelledby="ranks-title" className="panel px-5 py-5 sm:p-7">
+      <h3 className="text-xl font-extrabold" id="ranks-title">Trường nào đông nhất tập này?</h3>
+      {round.winner && <p className="mt-1 font-semibold text-ice-navy">Trường của tuần: {round.winner}</p>}
+      {receipt?.counted && receipt.board && <p className="mt-2 flex items-start gap-2.5 rounded-xl bg-ice-sky px-4 py-3 font-semibold leading-snug text-ice-navy"><Icon className="mt-0.5 shrink-0" name="flag" /> {describeStanding(receipt)}</p>}
+      <div className="mt-5"><SchoolRanks board={board} mine={receipt?.school ?? getMySchool().school} /></div>
+      <p className="mt-3 text-sm text-ice-muted">Đếm số bạn, không đếm điểm.</p>
+    </section>
   )
 }
 
-function Review({ round, answers }) {
+/** Hỏi sau khi đã có điểm để không cản đường vào bài. */
+function AskExam({ onTell }) {
+  const [asked, setAsked] = useState(() => !getMySchool().takesExam)
+  const [thanks, setThanks] = useState(false)
+  if (!asked) return null
+  if (thanks) return <p className="font-semibold text-ice-right" role="status">ICE ghi nhận rồi, cảm ơn em.</p>
+  function tell(takesExam) {
+    saveMySchool({ takesExam })
+    setThanks(true)
+    onTell()
+  }
   return (
+    <div role="group" aria-labelledby="takes-exam-title">
+      <p className="font-bold text-ice-navy" id="takes-exam-title">Em có thi tốt nghiệp môn Anh không? <button className="sr-only" onClick={() => setAsked(false)} type="button">Bỏ qua</button></p>
+      <div className="mt-2 grid grid-cols-3 gap-2">
+        {TAKES_EXAM.map(([value, label]) => <button className="min-h-12 rounded-xl border-2 border-ice-line bg-white px-1 text-[0.95rem] font-semibold text-ice-navy hover:border-ice-navy hover:bg-ice-gold-50" key={value} onClick={() => tell(value)} type="button">{label}</button>)}
+      </div>
+    </div>
+  )
+}
+
+/** `hideBlank`: em còn làm tiếp được thì không lộ đáp án của câu chưa làm. */
+function Review({ round, answers, hideBlank }) {
+  const blank = answers.filter((answer) => !answer).length
+  return (
+    <>
+    {hideBlank && blank > 0 && <p className="mt-3 text-ice-muted">{blank} câu em chưa làm chưa hiện đáp án, để em còn làm tiếp.</p>}
     <ol className="mt-4 grid gap-6">
       {round.questions.map((question, index) => {
         const picked = answers[index]
+        if (!picked && hideBlank) return null
         const right = picked === question.answer
         const passage = question.passage && round.passages?.[question.passage]
         const isNewPassage = passage && question.passage !== round.questions[index - 1]?.passage
@@ -68,6 +121,7 @@ function Review({ round, answers }) {
         )
       })}
     </ol>
+    </>
   )
 }
 
@@ -99,7 +153,7 @@ function AskTeacher({ week }) {
 }
 
 /** Điểm giả sử và một việc nên làm tiếp. Mọi thứ khác nhỏ hơn để em không phải chọn giữa quá nhiều nút. */
-export function ScoreCard({ round, run, onRestart }) {
+export function ScoreCard({ round, run, onRestart, onResume, onTellExam }) {
   const [popup, setPopup] = useState('')
   const [open, setOpen] = useState(false)
   const [shared, setShared] = useState('')
@@ -113,6 +167,9 @@ export function ScoreCard({ round, run, onRestart }) {
   const extra = getExtraNeeded(estimate.score, target)
   const hasSeat = Boolean(getSeatId())
   const canReserve = isWeekly(round)
+  const hasScore = answered >= MIN_ANSWERED
+  const left = answers.length - answered
+  const result = hasScore ? `${estimate.atLeast ? 'từ ' : ''}${formatScore(estimate.atLeast ? estimate.low : estimate.score)} (${correct}/${answered} câu, tập ${round.week})` : `${correct}/${answered} câu, tập ${round.week}`
 
   const seatAction = { label: hasSeat ? 'Mở vé của em' : 'Giữ chỗ thi trọn đề', ...(hasSeat ? { to: '/ve' } : { onClick: () => setPopup('seat') }) }
   const actions = {
@@ -122,7 +179,8 @@ export function ScoreCard({ round, run, onRestart }) {
     PARENTS: { label: 'Gửi phiếu cho ba mẹ', onClick: () => setPopup('parents') },
     JOIN: { label: 'Xem lớp Masterclass', to: ENROLL, onClick: () => track('join_tapped') },
   }
-  const mainKey = actions[round.mainButton] ? round.mainButton : 'EXAM'
+  // Phiếu cho ba mẹ cần một điểm ước lượng, bài vài câu thì chưa có.
+  const mainKey = actions[round.mainButton] && (hasScore || round.mainButton !== 'PARENTS') ? round.mainButton : 'EXAM'
   const { label, ...main } = actions[mainKey]
 
   async function share() {
@@ -136,45 +194,52 @@ export function ScoreCard({ round, run, onRestart }) {
       <section aria-labelledby="score-title" className="sheet animate-rise overflow-hidden px-5 py-6 sm:p-8">
         <h2 className="sr-only" id="score-title">Điểm giả sử của em</h2>
         <Estimate answered={answered} correct={correct} />
-        <p className="mt-2 text-ice-muted">Đúng {correct}/{answered} câu · {formatDuration(seconds)}{round.source && ` · ${round.source}`}</p>
-        <SchoolPosition receipt={receipt} />
+        <p className="mt-2 text-ice-muted">{hasScore && `Đúng ${correct}/${answered} câu · `}{formatDuration(seconds)}{round.source && ` · ${round.source}`}</p>
+        {onResume && left > 0 && (
+          <div className="mt-4 rounded-2xl border-2 border-dashed border-ice-line px-4 py-3">
+            <p className="leading-snug">Em còn {left} câu chưa làm. {answers.length >= 40 ? 'Làm trọn đề thì ra đúng điểm, không phải ước lượng.' : 'Làm thêm thì con số chắc hơn.'}</p>
+            <Button className="mt-2.5 w-full" onClick={onResume} variant="navy">Làm tiếp {left} câu <Icon name="arrowRight" /></Button>
+          </div>
+        )}
 
-        <div className="mt-5 flex items-end gap-4 rounded-2xl bg-ice-gold-100 px-4 pt-4">
+        {hasScore && <><div className="mt-5 flex items-end gap-4 rounded-2xl bg-ice-gold-100 px-4 pt-4">
           <Character className="h-28 w-auto shrink-0 sm:h-36" eager id={styleId} />
           <div className="self-center pb-4">
             <p className="font-extrabold leading-snug text-ice-navy">{style.title} <span className="block font-semibold">{style.trait}</span></p>
             <p className="mt-1 text-[0.95rem] leading-relaxed">{style.text}</p>
           </div>
         </div>
-        <p className="mt-1.5 text-sm text-ice-muted">Kết quả cho vui, dựa vào tốc độ và số câu đúng.</p>
+        <p className="mt-1.5 text-sm text-ice-muted">Kết quả cho vui, dựa vào tốc độ và số câu đúng.</p></>}
 
-        {weak.length > 0 && <p className="mt-4 text-lg leading-snug"><strong className="text-ice-navy">Hay sai:</strong> {weak.map((item) => `${item.label.toLocaleLowerCase('vi-VN')} (đúng ${item.correct}/${item.total})`).join(', ')}</p>}
-        {!estimate.atLeast && extra > 0 && <p className="mt-1 leading-relaxed">Muốn lên {formatScore(target)}, em cần đúng thêm khoảng {extra} câu trong đề 40 câu.</p>}
+        {hasScore && weak.length > 0 && <p className="mt-4 text-lg leading-snug"><strong className="text-ice-navy">Hay sai:</strong> {weak.map((item) => `${item.label.toLocaleLowerCase('vi-VN')} (đúng ${item.correct}/${item.total})`).join(', ')}</p>}
+        {hasScore && !estimate.atLeast && extra > 0 && <p className="mt-1 leading-relaxed">Muốn lên {formatScore(target)}, em cần đúng thêm khoảng {extra} câu trong đề 40 câu.</p>}
 
         <div className="mt-6">
           {round.inviteLine && <p className="mb-3 text-lg font-semibold leading-snug text-ice-navy">{round.inviteLine}</p>}
           <Button className="w-full" size="lg" {...main}>{label}</Button>
-          <div className="mt-3 grid grid-cols-2 gap-2">
+          <div className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-2">
             {mainKey !== 'CLASS' && canReserve && <Button onClick={() => setPopup('class')} size="sm" variant="white"><Icon name="users" /> Mời cả lớp</Button>}
             {(mainKey === 'CLASS' || !canReserve) && <Button onClick={share} size="sm" variant="white"><Icon name="share" /> Rủ bạn</Button>}
-            {mainKey !== 'PARENTS' ? <Button onClick={() => setPopup('parents')} size="sm" variant="white"><Icon name="mail" /> Gửi ba mẹ</Button> : <Button onClick={share} size="sm" variant="white"><Icon name="share" /> Rủ bạn</Button>}
+            {!hasScore ? null : mainKey !== 'PARENTS' ? <Button onClick={() => setPopup('parents')} size="sm" variant="white"><Icon name="mail" /> Gửi ba mẹ</Button> : <Button onClick={share} size="sm" variant="white"><Icon name="share" /> Rủ bạn</Button>}
           </div>
           <p aria-live="polite" className="mt-2 font-semibold text-ice-right empty:hidden">{shared}</p>
         </div>
       </section>
+
+      {canReserve && <SchoolResult receipt={receipt} round={round} />}
 
       <section className="panel px-5 py-5 sm:p-7">
         {wrong > 0 && <p className="mb-3 leading-relaxed"><strong className="text-ice-navy">{wrong} câu sai đã vào sổ của em.</strong> Mai mở <Link className="link" to="/on-tap">Ôn tập</Link>, ICE hỏi lại đúng mấy câu này.</p>}
         <button aria-expanded={open} className="flex min-h-12 w-full items-center justify-between gap-3 text-left text-lg font-bold text-ice-navy" onClick={() => setOpen(!open)} type="button">
           Xem lời giải từng câu <Icon className={`transition-transform ${open ? 'rotate-180' : ''}`} name="chevronDown" />
         </button>
-        {open && <Review answers={answers} round={round} />}
-        {canReserve && <div className="mt-4 border-t border-ice-line pt-5"><AskTeacher week={round.week} /></div>}
+        {open && <Review answers={answers} hideBlank={Boolean(onResume)} round={round} />}
+        {canReserve && <div className="mt-4 grid gap-6 border-t border-ice-line pt-5"><AskExam onTell={onTellExam} /><AskTeacher week={round.week} /></div>}
         {!canReserve && <button className="link mt-2 min-h-11" onClick={onRestart} type="button">Làm lại từ đầu</button>}
       </section>
 
       {popup === 'class' && <Popup onClose={() => setPopup('')} title="Mời cả lớp"><ClassInvite week={round.week} /></Popup>}
-      {popup === 'seat' && <Popup onClose={() => setPopup('')} title="Thi thử cuối tuần, có thầy chữa"><ReserveForm scoreNote={`${estimate.atLeast ? 'từ ' : ''}${formatScore(estimate.atLeast ? estimate.low : estimate.score)} (${correct}/${answered} câu, tuần ${round.week})`} /></Popup>}
+      {popup === 'seat' && <Popup onClose={() => setPopup('')} title="Thi thử cuối tuần, có thầy chữa"><ReserveForm scoreNote={result} /></Popup>}
       {popup === 'parents' && (
         <Popup onClose={() => setPopup('')} title="Gửi phiếu cho ba mẹ">
           <SendParents slip={{ school: getMySchool().school === OTHER_SCHOOL ? '' : getMySchool().school, source: round.source || round.title || 'Bài của ICE', correct, answered, weak, at: Date.now() }} suggested={target} />

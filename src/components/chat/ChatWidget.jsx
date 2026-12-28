@@ -41,7 +41,7 @@ export function ChatWidget({ raised = false }) {
         onClick={open}
         type="button"
       >
-        <span className="rounded-2xl rounded-br-sm bg-white px-4 py-2.5 font-bold text-ice-navy shadow-[0_0.5rem_1.5rem_-0.5rem_rgb(5_15_48/0.45)] transition-colors group-hover:bg-ice-gold max-sm:hidden">Hỏi trợ lý AI</span>
+        <span className="rounded-2xl rounded-br-sm bg-white px-4 py-2.5 font-bold text-ice-navy shadow-[0_0.5rem_1.5rem_-0.5rem_rgb(5_15_48/0.45)] transition-colors group-hover:bg-ice-gold max-sm:hidden [html[data-quiz]_&]:hidden">Hỏi trợ lý AI</span>
         <span className={`grid size-16 place-items-center rounded-full border-3 border-ice-gold bg-white shadow-[0_0.75rem_1.5rem_-0.5rem_rgb(5_15_48/0.6)] transition-transform group-hover:scale-108 group-active:scale-95 lg:size-20 ${status === 'loading' ? 'animate-pulse' : ''}`}>
           <WavingMascot className="w-14 lg:w-[4.4rem]" mini />
         </span>

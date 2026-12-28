@@ -1,6 +1,8 @@
 // Bài của tuần: tải bài, ghi lượt làm, link lớp và vé giữ chỗ. Điểm luôn tính ngay trên máy nên máy chủ chậm
 // hay tắt thì học sinh vẫn làm bài và xem điểm được.
 import { useSyncExternalStore } from 'react'
+import { EMPTY_BOARD } from '../campaign/board.js'
+import { MIN_ANSWERED } from '../campaign/score.js'
 import { miniTest } from '../config/miniTest.js'
 import { api } from './api.js'
 
@@ -25,6 +27,7 @@ export const FALLBACK_ROUND = {
   mainButton: 'EXAM',
   inviteLine: '',
   passages: {},
+  board: EMPTY_BOARD,
   questions: miniTest.map((item) => ({
     text: [item.passage, item.prompt, ...(item.lines ?? [])].filter(Boolean).join('\n'),
     options: Object.values(item.options),
@@ -34,7 +37,7 @@ export const FALLBACK_ROUND = {
   })),
 }
 
-const EMPTY = { status: 'loading', on: true, schools: DEFAULT_SCHOOLS, round: null, standings: [], past: [], counting: false, resting: null, nextOpensOn: null, nextSessionAt: null }
+const EMPTY = { status: 'loading', on: true, schools: DEFAULT_SCHOOLS, moreSchools: [], round: null, past: [], counting: false, nextOpensOn: null, nextSessionAt: null }
 let campaign = EMPTY
 let request = null
 const listeners = new Set()
@@ -54,10 +57,15 @@ export function toCampaign(view) {
     ...view,
     status: 'ready',
     schools: view?.schools?.length ? view.schools : DEFAULT_SCHOOLS,
-    standings: round ? view.standings ?? [] : [],
+    moreSchools: view?.moreSchools ?? [],
     past: view?.on ? view.past ?? [] : [],
-    round: round ?? FALLBACK_ROUND,
+    round: round ? { ...round, board: round.board ?? EMPTY_BOARD } : FALLBACK_ROUND,
   }
+}
+
+/** Bảng trường mới nhất máy chủ trả về ngay sau khi em nộp bài, để em thấy mình vừa được đếm. */
+export function updateBoard(week, board) {
+  if (board && campaign.round?.week === week) publish({ ...campaign, round: { ...campaign.round, board } })
 }
 
 async function fetchJson(url, signal) {
@@ -140,7 +148,7 @@ export const saveRun = (round, run) => write(runKey(round), run)
 /** Kết quả đã làm của các tuần, cũ trước mới sau. */
 export const getWeekScores = (weeks) => weeks
   .map((week) => ({ week, ...read(`${RUN_KEY}${week}`)?.result }))
-  .filter((item) => item.answered)
+  .filter((item) => item.answered >= MIN_ANSWERED)
   .sort((a, b) => a.week - b.week)
 
 export const getMySchool = () => read(SCHOOL_KEY) ?? { school: '', takesExam: '', classCode: '' }

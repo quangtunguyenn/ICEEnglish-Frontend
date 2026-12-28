@@ -80,7 +80,9 @@ test('the session follows the opening day until someone sets another time', () =
 test('save errors match what the server would refuse', () => {
   assert.deepEqual(logic.getSaveErrors(filledForm()), [])
   assert.deepEqual(logic.getSaveErrors(filledForm({ questions: [] })), [])
-  assert.match(logic.getSaveErrors(filledForm({ questions: [question('a')] })).join(), /từ 5 đến 40 câu/)
+  // Một tập có thể chỉ một câu, hoặc cả đề 40 câu.
+  assert.deepEqual(logic.getSaveErrors(filledForm({ questions: [question('a')] })), [])
+  assert.match(logic.getSaveErrors(filledForm({ questions: Array.from({ length: 41 }, (_, index) => question(`q${index}`)) })).join(), /tối đa 40 câu/)
   assert.match(logic.getSaveErrors(filledForm(), [1]).join(), /Đã có tuần 1/)
   assert.match(logic.getSaveErrors(filledForm({ week: '61' })).join(), /0 đến 60/)
   assert.match(logic.getSaveErrors(filledForm({ sessionUrl: 'http://a.b' })).join(), /https/)
@@ -93,7 +95,7 @@ test('nothing goes live before every line of the checklist is done', () => {
   assert.deepEqual(failing(filledForm({ examId: 'e1' }), { publishedExamIds: ['e2'] }), ['exam'])
   assert.deepEqual(failing(filledForm(), {}), ['exam'])
   assert.deepEqual(failing(filledForm({ mainButton: 'CLASS' }), {}), [])
-  assert.deepEqual(failing(filledForm({ mainButton: 'CLASS', source: ' ', questions: [], opensOn: '2026-12-29' }), { reviewed: false }), ['reviewed', 'questions', 'source', 'monday'])
+  assert.deepEqual(failing(filledForm({ mainButton: 'CLASS', source: ' ', questions: [], opensOn: '2026-12-29' }), { reviewed: false }), ['reviewed', 'questions', 'source'])
 })
 
 const preview = {
@@ -205,6 +207,31 @@ test('the teacher sees the most missed questions first, and thin samples last', 
   assert.match(text, /1\. Câu 2: 12\/18 bạn sai \(66,6%\), đáp án B\. Chọn: A 10, B 6, C 2, D 0, bỏ trống 2\.\n {3}Pick this/)
   assert.match(text, /Sao câu 2 chọn B\?/)
   assert.doesNotMatch(text, /ĐỀ THI TRỌN|undefined/)
+})
+
+test('the school board gives the next video a rank, a share and a line to read', () => {
+  const now = '2026-12-24T21:05'
+  const small = logic.readSchools({ schools: [{ school: 'Bến Cát', count: 6 }, { school: 'Dĩ An', count: 6 }, { school: 'Nguyễn Trãi', count: 3 }, { school: 'Trường khác', count: 5 }], otherSchools: [{ school: 'Trường Lạ', count: 2 }] })
+  assert.deepEqual(small.ranked.map((item) => [item.school, item.rank]), [['Bến Cát', 1], ['Dĩ An', 1], ['Nguyễn Trãi', 3]])
+  assert.equal(small.total, 20)
+  assert.equal(small.canSayNumbers, false)
+  assert.match(logic.suggestLine(small), /Bến Cát và Dĩ An đang bằng nhau/)
+  const text = logic.summarizeSchools(round(3, '2026-12-21'), small, now)
+  assert.match(text, /21:05 thứ Năm 24\/12: 20 bạn/)
+  assert.match(text, /3\. Nguyễn Trãi: 3 bạn \(15%\)/)
+  assert.match(text, /Trường khác: 5 bạn, các bạn tự gõ: Trường Lạ 2/)
+  const big = logic.readSchools({ schools: [{ school: 'Dĩ An', count: 40 }, { school: 'Bến Cát', count: 34 }, { school: 'Nguyễn Trãi', count: 30 }] }, 'Dĩ An')
+  assert.equal(big.restingCount, 40)
+  assert.equal(logic.suggestLine(big), 'Bến Cát dẫn đầu với 34 bạn, hơn Nguyễn Trãi 4 bạn. Trường nào đuổi kịp?')
+  assert.equal(logic.suggestLine(logic.readSchools({ schools: [] })), '')
+})
+
+test('an extra episode in the middle of the week shares the same Sunday', () => {
+  assert.equal(logic.closingDay('2026-12-28'), '2027-01-03')
+  assert.equal(logic.closingDay('2026-12-30'), '2027-01-03')
+  const extra = logic.changeOpensOn({ opensOn: '2026-12-28', sessionAt: '', noSession: false }, '2026-12-30')
+  assert.equal(extra.noSession, true)
+  assert.equal(logic.changeOpensOn(extra, '2027-01-04').noSession, false)
 })
 
 test('only the first three classes to reach twenty get the private session', () => {

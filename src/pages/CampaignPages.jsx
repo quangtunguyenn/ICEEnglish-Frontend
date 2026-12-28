@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
-import { estimateScore, formatScore, getExtraNeeded } from '../campaign/score'
+import { estimateScore, formatScore, getExtraNeeded, hasPassages } from '../campaign/score'
 import { decodeSlip } from '../campaign/slip'
 import { formatSession, getCalendarUrl, isPast } from '../campaign/time'
 import { ClassProgress } from '../components/campaign/ClassInvite'
@@ -158,37 +158,36 @@ export function ClassPage() {
   const ready = campaign.status === 'ready' && (room || error)
   return (
     <div className="shell pb-16 pt-6 sm:pt-10">
-      <div className="mx-auto max-w-2xl">
+      <div className={`mx-auto ${hasPassages(campaign.round) ? 'max-w-6xl' : 'max-w-2xl'}`}>
         {room ? (
           <header>
             <h1 className="display-3">Lớp {room.name}, {room.school}</h1>
-            <p className="mb-4 mt-2 text-lg leading-snug">Giả sử mai thi, em được mấy điểm? Làm thử {campaign.round?.questions.length ?? 10} câu, không cần đăng nhập.</p>
+            <p className="mb-4 mt-2 text-lg leading-snug">Giả sử mai thi, em được mấy điểm? Làm thử {campaign.round ? `${campaign.round.questions.length} câu` : 'bài của tập này'}, không cần đăng nhập.</p>
             <ClassProgress room={room} />
           </header>
         ) : error ? <ErrorNote message={getApiErrorMessage(error)} onRetry={retry} title="Chưa tải được lớp" /> : <div className="skeleton h-28" />}
-        <div className="mt-6">{ready ? <WeekQuiz key={campaign.round.week} round={campaign.round} schools={campaign.schools} /> : <QuizLoading />}</div>
+        <div className="mt-6">{ready ? <WeekQuiz classSchool={room?.school} key={campaign.round.week} round={campaign.round} /> : <QuizLoading />}</div>
       </div>
     </div>
   )
 }
 
-/* ── Làm lại một tuần ── */
+/* ── Làm lại một tập ── */
 
 export function PastWeekPage() {
   const { week } = useParams()
-  const { schools } = useCampaign()
   const { data: round, error, loading, retry } = useLoad(getPastRound, week)
   return (
     <div className="shell pb-16 pt-5">
-      <div className="mx-auto max-w-2xl">
-        <BackLink to="/gia-su">Các tuần khác</BackLink>
+      <div className={`mx-auto ${hasPassages(round) ? 'max-w-6xl' : 'max-w-2xl'}`}>
+        <BackLink to="/gia-su">Các tập khác</BackLink>
         {loading ? <PageLoading /> : error ? (
           <ErrorNote message={getApiErrorMessage(error, 'Bài này chưa mở.')} onRetry={retry} />
         ) : (
           <>
             <h1 className="display-3 mt-2">{round.title}</h1>
-            <p className="mb-5 mt-1 text-ice-muted">Tuần {round.week} · {round.questions.length} câu · {round.minutes} phút</p>
-            {round.questions.length ? <WeekQuiz round={round} schools={schools} /> : <StateNote action={<Button to="/">Về trang chủ</Button>} title="Tuần này không có bài làm" />}
+            <p className="mb-5 mt-1 text-ice-muted">Tập {round.week} · {round.questions.length} câu · {round.minutes} phút</p>
+            {round.questions.length ? <WeekQuiz round={round} showRanks /> : <StateNote action={<Button to="/">Về trang chủ</Button>} title="Tập này không có bài làm" />}
           </>
         )}
       </div>

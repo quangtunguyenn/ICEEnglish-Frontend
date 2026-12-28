@@ -1,60 +1,60 @@
 import { useState } from 'react'
-import { getMySchool, OTHER_SCHOOL } from '../../services/campaign'
+import { searchSchools } from '../../campaign/board'
+import { OTHER_SCHOOL } from '../../services/campaign'
 import { Icon } from '../Icon'
 import { Button } from '../ui'
 import { Character, getCharacter } from './Character'
 
-const TAKES_EXAM = [['YES', 'Có'], ['MAYBE', 'Đang tính'], ['NO', 'Không']]
+const tileClass = 'relative flex min-h-14 flex-col items-center justify-end gap-1 overflow-hidden rounded-2xl border-2 border-ice-line bg-white px-1.5 pb-2 pt-2 text-center text-[0.95rem] font-bold leading-tight text-ice-navy transition-colors hover:border-ice-navy hover:bg-ice-gold-50'
 
-export function SchoolStep({ schools, onDone, onSkip }) {
-  const [choice, setChoice] = useState('')
-  const [typed, setTyped] = useState('')
-  const [takesExam, setTakesExam] = useState(getMySchool().takesExam)
-  const isOther = choice === OTHER_SCHOOL
-
-  function submit(event) {
-    event.preventDefault()
-    if (choice) onDone({ school: (isOther && typed.trim()) || choice, takesExam })
-  }
-
+function OtherSchool({ schools, onPick, onBack }) {
+  const [text, setText] = useState('')
+  const found = searchSchools(schools, text)
+  const typed = text.trim()
   return (
-    <form className="animate-fade" onSubmit={submit}>
-      <h2 className="text-2xl font-extrabold">Xong rồi! Em học trường nào?</h2>
-      <fieldset className="mt-4">
-        <legend className="sr-only">Chọn trường</legend>
-        <div className="grid grid-cols-3 gap-2 sm:gap-3">
+    <form className="mt-4" onSubmit={(event) => { event.preventDefault(); onPick(found.length === 1 ? found[0] : typed || OTHER_SCHOOL) }}>
+      <label className="font-bold text-ice-navy" htmlFor="other-school">Tìm trường của em</label>
+      <input autoComplete="off" className="field mt-1.5" id="other-school" maxLength={60} onChange={(event) => setText(event.target.value)} placeholder="Gõ tên trường, không cần dấu" value={text} />
+      {found.length > 0 && (
+        <ul aria-label="Các trường" className="mt-3 flex max-h-56 flex-wrap gap-2 overflow-y-auto">
+          {found.map((school) => (
+            <li key={school}><button className="min-h-11 rounded-xl border-2 border-ice-line bg-white px-3.5 font-semibold text-ice-navy hover:border-ice-navy hover:bg-ice-gold-50" onClick={() => onPick(school)} type="button">{school}</button></li>
+          ))}
+        </ul>
+      )}
+      <Button className="mt-4 w-full" type="submit" variant="navy">{!typed ? 'Không thấy trường em, cứ vào làm' : found.length === 1 ? `Chọn ${found[0]}` : `Vào làm với tên “${typed}”`}</Button>
+      <button className="link mt-1 min-h-11" onClick={onBack} type="button">Quay lại năm trường đầu</button>
+    </form>
+  )
+}
+
+/** Chọn trường trước khi vào bài: chạm một lần là vào câu 1. `current`: trường đang nhớ, khi em muốn đổi. */
+export function SchoolStep({ schools, moreSchools, board, facts, current = '', onPick }) {
+  const [other, setOther] = useState(false)
+  const counts = new Map(board.schools.map((item) => [item.school, item.count]))
+  return (
+    <div className="animate-fade mx-auto max-w-2xl">
+      <h2 className="text-2xl font-extrabold">Em học trường nào?</h2>
+      <p className="mt-1 leading-snug">Chọn trường là vào bài luôn{facts && `: ${facts}`}.</p>
+      {other ? <OtherSchool onBack={() => setOther(false)} onPick={onPick} schools={moreSchools} /> : (
+        <ul aria-label="Chọn trường" className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
           {[...schools, OTHER_SCHOOL].map((school) => {
             const character = getCharacter(school)
+            const count = counts.get(school)
+            const isOther = school === OTHER_SCHOOL
             return (
-              <label className="relative flex min-h-14 flex-col items-center justify-end gap-1.5 overflow-hidden rounded-2xl border-2 border-ice-line bg-white px-1.5 pb-2.5 pt-2 text-center text-[0.95rem] font-bold leading-tight text-ice-navy hover:bg-ice-gold-50 has-checked:border-ice-navy has-checked:bg-ice-gold-100 has-focus-visible:outline-3 has-focus-visible:outline-ice-blue" key={school}>
-                <input checked={choice === school} className="sr-only" name="school" onChange={() => setChoice(school)} type="radio" value={school} />
-                {character ? <Character className="h-20 w-auto sm:h-24" eager id={character} /> : <Icon className="my-auto text-ice-blue" name="cap" size="2rem" />}
-                {school}
-              </label>
+              <li className="grid" key={school}>
+                <button aria-pressed={current ? school === current : undefined} className={`${tileClass} aria-pressed:border-ice-navy aria-pressed:bg-ice-gold-100`} onClick={() => (isOther ? setOther(true) : onPick(school))} type="button">
+                  {character ? <Character className="h-20 w-auto sm:h-24" eager id={character} /> : <Icon className="my-auto text-ice-blue" name={isOther ? 'search' : 'cap'} size="2rem" />}
+                  {school}
+                  {(count > 0 || board.resting === school) && <span className="text-[0.8rem] font-semibold text-ice-muted">{board.resting === school ? 'tập này nghỉ đua' : `${count} bạn`}</span>}
+                </button>
+              </li>
             )
           })}
-        </div>
-      </fieldset>
-      {isOther && (
-        <label className="mt-3 block font-semibold text-ice-navy">Tên trường <span className="font-normal text-ice-muted">(không bắt buộc)</span>
-          <input autoComplete="off" className="field mt-1.5" maxLength={60} onChange={(event) => setTyped(event.target.value)} value={typed} />
-        </label>
+        </ul>
       )}
-      <fieldset className="mt-5">
-        <legend className="font-bold text-ice-navy">Em có thi tốt nghiệp môn Anh không?</legend>
-        <div className="mt-2 grid grid-cols-3 gap-2">
-          {TAKES_EXAM.map(([value, label]) => (
-            <label className="flex min-h-12 items-center justify-center rounded-xl border-2 border-ice-line bg-white px-2 font-semibold text-ice-navy has-checked:border-ice-navy has-checked:bg-ice-gold-100 has-focus-visible:outline-3 has-focus-visible:outline-ice-blue" key={value}>
-              <input checked={takesExam === value} className="sr-only" name="takes-exam" onChange={() => setTakesExam(value)} type="radio" value={value} /> {label}
-            </label>
-          ))}
-        </div>
-      </fieldset>
-      <Button className="mt-5 w-full" disabled={!choice} size="lg" type="submit">Xem Điểm giả sử</Button>
-      <p className="mt-2 text-center text-sm text-ice-muted">
-        ICE chỉ đếm số bạn mỗi trường, không hiện tên hay điểm của ai.{' '}
-        <button className="link min-h-11" onClick={onSkip} type="button">Bỏ qua, xem điểm luôn</button>
-      </p>
-    </form>
+      <p className="mt-3 text-center text-sm leading-relaxed text-ice-muted">ICE chỉ đếm số bạn mỗi trường, không hiện tên hay điểm của ai.</p>
+    </div>
   )
 }
