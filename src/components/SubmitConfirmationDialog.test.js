@@ -28,12 +28,12 @@ test('submission confirmation reports the number of unanswered questions', () =>
   const html = renderDialog(3)
 
   assert.match(html, /3 câu chưa làm/)
-  assert.match(html, /Bạn có chắc chắn muốn nộp bài không/)
+  assert.match(html, /Em có chắc chắn muốn nộp bài không/)
 })
 
 test('submission confirmation omits an unanswered count when all questions are answered', () => {
   const html = renderDialog(0)
 
-  assert.match(html, /Bạn đã hoàn thành tất cả câu hỏi/)
+  assert.match(html, /Em đã hoàn thành tất cả câu hỏi/)
   assert.doesNotMatch(html, /0 câu chưa làm/)
 })

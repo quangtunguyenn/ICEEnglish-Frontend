@@ -19,7 +19,7 @@ function Order({ id, initial, onForget }) {
   if (problem) {
     return (
       <div className="shell pb-16">
-        <PageHeader title="Đơn ghi danh của bạn" />
+        <PageHeader title="Đơn ghi danh của em" />
         <ErrorNote message={problem.message} onRetry={recheck} title="Chưa mở được đơn" />
       </div>
     )

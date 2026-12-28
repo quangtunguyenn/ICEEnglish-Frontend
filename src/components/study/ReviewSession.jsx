@@ -151,7 +151,7 @@ function MistakeCard({ step, picked, onPick }) {
   const options = item.o.map((text, index) => ({ id: LETTERS[index], text, right: LETTERS[index] === item.a })).filter((option) => option.text)
   return (
     <div className="sheet px-5 py-7 sm:px-9">
-      <p className="text-ice-muted">Câu bạn từng sai{item.from && <> trong {item.from}</>}{SKILLS[item.sk] && <>, dạng {SKILLS[item.sk].label.toLocaleLowerCase('vi-VN')}</>}</p>
+      <p className="text-ice-muted">Câu em từng sai{item.from && <> trong {item.from}</>}{SKILLS[item.sk] && <>, dạng {SKILLS[item.sk].label.toLocaleLowerCase('vi-VN')}</>}</p>
       {passage && (
         <details className="group mt-3 rounded-xl bg-ice-navy/5 px-4" open={passage.length < 900}>
           <summary className="flex min-h-12 list-none items-center justify-between gap-3 font-bold [&::-webkit-details-marker]:hidden">
@@ -239,6 +239,13 @@ export function ReviewSession({ session, practice = false, onFinish, onExit }) {
     if (top < 0) window.scrollTo({ top: Math.max(0, window.scrollY + top - 96), behavior: 'instant' })
   }, [index])
 
+  // Trên điện thoại, thanh tab và nút trợ lý ẩn trong buổi ôn, nếu không thì che mất nút “Tiếp” (xem TabBar, ChatWidget).
+  useEffect(() => {
+    const root = document.documentElement
+    root.setAttribute('data-quiz', 'lam')
+    return () => root.removeAttribute('data-quiz')
+  }, [])
+
   useEffect(() => {
     if (step.type === 'listen' && canListen()) speak(step.card.word)
   }, [step])
@@ -267,7 +274,7 @@ export function ReviewSession({ session, practice = false, onFinish, onExit }) {
   })
 
   return (
-    <div className="mx-auto max-w-2xl pb-28 pt-5 sm:pt-8 lg:pb-10">
+    <div className="mx-auto max-w-2xl pb-28 pt-5 max-lg:min-h-[calc(100dvh-4rem)] sm:pt-8 lg:pb-10">
       <div className="flex items-center gap-4">
         <button aria-label="Dừng buổi ôn" className="-ml-2 grid size-11 shrink-0 place-items-center rounded-full text-ice-muted hover:bg-ice-sky hover:text-ice-navy" onClick={() => onExit(log)} type="button">
           <Icon name="close" size="1.5rem" />

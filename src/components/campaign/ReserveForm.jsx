@@ -5,6 +5,7 @@ import { useSession } from '../../hooks/useSession'
 import { useSubmit } from '../../hooks/useSubmit'
 import { getMySchool, getSeatId, OTHER_SCHOOL, reserveSeat, useCampaign } from '../../services/campaign'
 import { getSource } from '../../services/source'
+import { isCallable, normalizePhone } from '../../utils/consultationValidation'
 import { PHONE_INPUT, TextField } from '../account/fields'
 import { Icon } from '../Icon'
 import { Bubble, Button } from '../ui'
@@ -39,6 +40,8 @@ export function ReserveForm({ scoreNote = '', compact = true }) {
   const [phone, setPhone] = useState('')
   const [consent, setConsent] = useState(false)
   const { sending, error, submit } = useSubmit(async () => {
+    // Báo ngay trên máy, khỏi chờ máy chủ thức dậy rồi mới biết gõ nhầm số.
+    if (!isCallable(normalizePhone(phone))) throw new Error('Số điện thoại chưa đúng. Gõ đủ 10 số, ví dụ 0901 234 567.')
     const { school } = getMySchool()
     await reserveSeat({ name: name.trim(), phone, consent, school: school === OTHER_SCHOOL ? '' : school, source: getSource(), scoreNote })
     navigate('/ve', { state: { fresh: true } })

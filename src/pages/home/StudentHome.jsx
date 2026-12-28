@@ -37,7 +37,7 @@ function NextStep({ progress }) {
   if (draft) {
     return (
       <>
-        <h2 className="display-3 text-white">Bạn đang làm dở một đề</h2>
+        <h2 className="display-3 text-white">Em đang làm dở một đề</h2>
         <p className="lead mt-2 max-w-md text-white/85">
           {draft.examTitle}{isMock(draft) && ', đồng hồ vẫn đang chạy'}. Vào làm tiếp từ chỗ đã lưu.
         </p>
@@ -52,7 +52,7 @@ function NextStep({ progress }) {
       <p className="lead mt-2 max-w-md text-white/85">
         {started
           ? 'Chọn một đề chưa làm, xong thì xem lại câu sai.'
-          : 'Làm xong là có điểm, ICE sẽ chỉ ra phần bạn cần ôn trước.'}
+          : 'Làm xong là có điểm, ICE sẽ chỉ ra phần em cần ôn trước.'}
       </p>
       <Button className="mt-6" size="lg" to="/luyen-de">Chọn đề</Button>
     </>
@@ -213,7 +213,7 @@ function JoinClass() {
   return (
     <aside className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-4 rounded-3xl bg-ice-gold-100 p-6 sm:p-8">
       <div className="min-w-60 flex-1">
-        <p className="text-xl font-bold leading-snug text-ice-navy">Câu sai của bạn, ai sửa cho bạn?</p>
+        <p className="text-xl font-bold leading-snug text-ice-navy">Câu sai của em, ai sửa cho em?</p>
         <p className="mt-1 leading-relaxed">Trong lớp, mỗi tuần {COURSE.examsPerWeek} đề được giảng viên chữa và {COURSE.extraClassesPerWeek} buổi extra class, tới ngày thi.</p>
       </div>
       <div className="flex flex-wrap gap-3"><Button to="/giu-cho">Học thử miễn phí</Button><Button to={COURSE.path} variant="white">Xem lớp học</Button></div>
@@ -252,7 +252,7 @@ export function StudentHome() {
   return (
     <div className="shell pb-16 pt-7 sm:pt-10">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
-        <h1 className="display-3">Chào {name || 'bạn'}!</h1>
+        <h1 className="display-3">Chào {name || 'em'}!</h1>
         {days ? <p className="text-lg font-semibold">Còn <span className="sticker px-2 font-extrabold">{days} ngày</span> tới kỳ thi</p> : null}
       </div>
 

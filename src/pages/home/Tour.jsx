@@ -64,7 +64,7 @@ export function Tour() {
           <ol aria-label="Một lần làm đề" className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-10 [scrollbar-width:none] lg:mx-0 lg:block lg:overflow-visible lg:p-0" ref={listRef} tabIndex={0}>
             {STEPS.map(({ title, text, Screen }, index) => (
               <li
-                className={`flex w-[86vw] max-w-md shrink-0 snap-start flex-col transition-opacity duration-500 lg:min-h-[64vh] lg:w-auto lg:justify-center ${index === active ? '' : 'lg:opacity-35'}`}
+                className={`flex w-[86vw] max-w-md shrink-0 snap-start flex-col transition-opacity duration-500 lg:min-h-[64vh] lg:w-auto lg:justify-center ${index === active ? '' : 'lg:opacity-65'}`}
                 key={title}
               >
                 <h3 className="display-3 text-white">{title}</h3>

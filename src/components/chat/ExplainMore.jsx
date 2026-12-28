@@ -56,7 +56,7 @@ export function ExplainMore({ question, options, correct, picked, official, pass
           <p className="mb-2 font-bold text-ice-navy">AI giảng thêm</p>
           {text ? <AnswerText text={text} /> : <p className="text-ice-muted animate-pulse">Đang soạn lời giảng...</p>}
           {status === 'cut' && <p className="mt-2 text-sm text-ice-muted">Lời giảng dừng giữa chừng.</p>}
-          <p className="mt-3 text-sm text-ice-muted">AI có thể sai. Khi khác nhau, bạn theo lời giải chính thức ở trên.</p>
+          <p className="mt-3 text-sm text-ice-muted">AI có thể sai. Khi khác nhau, em theo lời giải chính thức ở trên.</p>
         </div>
       )}
       {status === 'failed' && <p className="mt-2 leading-relaxed text-ice-wrong">{state.message}</p>}

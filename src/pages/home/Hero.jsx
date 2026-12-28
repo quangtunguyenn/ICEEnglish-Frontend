@@ -94,7 +94,7 @@ export function Hero() {
           </div>
           <p className="mt-4 flex items-start gap-2 leading-snug text-white/85 sm:mt-5">
             <Icon className="mt-0.5 shrink-0 text-ice-gold" name="check" strokeWidth={3} />
-            <span>Làm 5 câu là có điểm, không cần tài khoản. Vào lớp: <Link className="font-bold text-ice-gold underline-offset-4 hover:underline" to={COURSE.path}>{formatPrice(COURSE.price)} học tới ngày thi</Link></span>
+            <span>Làm từ 5 câu là có điểm, không cần tài khoản. Vào lớp: <Link className="font-bold text-ice-gold underline-offset-4 hover:underline" to={COURSE.path}>{formatPrice(COURSE.price)} học tới ngày thi</Link></span>
           </p>
           <a className="group mt-6 inline-flex min-h-14 items-center gap-3 max-sm:max-w-[17.5rem] sm:mt-9 sm:gap-4" href="#ket-qua">
             <span aria-hidden="true" className="flex shrink-0 -space-x-3 max-sm:pr-3">

@@ -84,7 +84,7 @@ export function ExamTakeView({
       {error && <p className="shrink-0 bg-ice-wrong-soft px-4 py-2 font-medium text-ice-wrong" role="alert">{error}</p>}
       {timeUp && !submitClosed && (
         <p className="shrink-0 bg-ice-gold-100 px-4 py-2 text-ice-gold-800" role="status">
-          Hết giờ. Bài đang được nộp, bạn giữ nguyên trang này nhé.
+          Hết giờ. Bài đang được nộp, em giữ nguyên trang này nhé.
         </p>
       )}
       <ExamWorkspace
@@ -124,7 +124,7 @@ export function ExamTakeView({
           title="Rời phòng thi?"
         >
           Bài làm được lưu trên máy này, vào lại đề là làm tiếp được.
-          {isMock && <strong className="text-ice-wrong"> Đồng hồ vẫn chạy khi bạn rời đi, hết giờ mà chưa nộp là mất lượt thi này.</strong>}
+          {isMock && <strong className="text-ice-wrong"> Đồng hồ vẫn chạy khi em rời đi, hết giờ mà chưa nộp là mất lượt thi này.</strong>}
         </ConfirmDialog>
       )}
       {!submitting && !dialog && !timeUp && (!hasStarted || securityWarning || fullscreenError) && (

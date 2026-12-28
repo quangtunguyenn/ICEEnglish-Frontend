@@ -48,11 +48,11 @@ export function BackLink({ to, state, children }) {
 }
 
 /** Trạng thái trống hoặc lỗi, luôn kèm việc nên làm tiếp theo. */
-export function StateNote({ pose = 'suynghi', title, children, action, role }) {
+export function StateNote({ pose = 'suynghi', title, children, action, role, heading: Heading = 'p' }) {
   return (
     <div className="panel flex flex-col items-center px-6 py-10 text-center sm:py-12" role={role}>
       <Mascot className="h-32 w-auto sm:h-40" pose={pose} sizes="12rem" />
-      <p className="mt-5 text-xl font-bold text-ice-navy">{title}</p>
+      <Heading className="mt-5 text-xl font-bold text-ice-navy">{title}</Heading>
       {children && <div className="mt-2 max-w-md leading-relaxed text-ice-muted">{children}</div>}
       {action && <div className="mt-6 flex flex-wrap justify-center gap-3">{action}</div>}
     </div>

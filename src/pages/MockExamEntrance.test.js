@@ -46,7 +46,7 @@ test('student starts with empty practice credentials, while guest credentials re
   assert.match(guest, /readOnly=""[^>]*name="mock-student-irn"/)
   assert.match(guest, /name="mock-practice-password"[^>]*value="guest"/)
   assert.match(guest, /readOnly=""[^>]*name="mock-practice-password"/)
-  assert.match(guest, /Thông tin đã điền sẵn cho bạn, chỉ cần bấm Vào thi\./)
+  assert.match(guest, /Thông tin đã điền sẵn cho em, chỉ cần bấm Vào thi\./)
   assert.match(guest, />Vào thi<\/button>/)
   assert.match(guest, /href="\/thi-thu"/)
 })

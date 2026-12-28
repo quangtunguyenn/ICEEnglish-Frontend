@@ -142,7 +142,7 @@ function Friends() {
       <div className="shell">
         <h2 className="display-2" data-reveal id="friends-title">Năm bạn trong video</h2>
         <p className="lead mt-4 max-w-xl" data-reveal>Làm xong bài, em sẽ biết mình làm bài giống bạn nào.</p>
-        <ul className="-mx-5 mt-8 flex snap-x scroll-px-5 gap-4 overflow-x-auto px-5 pb-3 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-6 lg:overflow-visible lg:px-0">
+        <ul className="-mx-5 mt-8 flex snap-x scroll-px-5 gap-4 overflow-x-auto px-5 pb-3 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-6 lg:overflow-visible lg:px-0" tabIndex={0}>
           {FRIENDS.map(({ id, school }) => (
             <li className="flex w-44 shrink-0 snap-start flex-col rounded-3xl bg-ice-mist px-4 pb-5 pt-6 text-center lg:w-auto" key={id}>
               <Character className="mx-auto h-44 w-auto" id={id} />

@@ -46,12 +46,12 @@ function PaidOrder({ order }) {
   if (!needsActivation) {
     return (
       <div className="mt-6">
-        <p className="leading-relaxed">{session ? 'Tài khoản của bạn đã mở toàn bộ đề, từ vựng và bài đọc.' : 'Bạn đăng nhập bằng tài khoản của mình để vào học.'}</p>
+        <p className="leading-relaxed">{session ? 'Tài khoản của em đã mở toàn bộ đề, từ vựng và bài đọc.' : 'Em đăng nhập bằng tài khoản của mình để vào học.'}</p>
         <Button className="mt-5" size="lg" to={session ? '/' : '/dang-nhap'}>{session ? 'Vào góc học tập' : 'Đăng nhập để vào học'}</Button>
       </div>
     )
   }
-  if (!error) return <p className="mt-6 leading-relaxed" role="status">Đang mở trang để bạn chọn tên đăng nhập và mật khẩu...</p>
+  if (!error) return <p className="mt-6 leading-relaxed" role="status">Đang mở trang để em chọn tên đăng nhập và mật khẩu...</p>
   return (
     <div className="mt-6 grid gap-4">
       <FormMessage error={error} />
@@ -65,7 +65,7 @@ function PaidOrder({ order }) {
 }
 
 function Claim({ order, onChange }) {
-  const { sending, error, submit } = useSubmit(async () => { onChange(await claimEnrollment(order.id)) }, { fallback: 'Chưa báo được cho ICE. Bạn thử lại nhé.' })
+  const { sending, error, submit } = useSubmit(async () => { onChange(await claimEnrollment(order.id)) }, { fallback: 'Chưa báo được cho ICE. Em thử lại nhé.' })
   return (
     <section aria-labelledby="claim-title" className="panel p-5 sm:p-8">
       <h2 className="text-xl font-bold" id="claim-title">Chuyển xong rồi?</h2>
@@ -85,7 +85,7 @@ export function OrderView({ order, bank, siteReady, zalo, stopped, onChange, onR
   const open = isOpen(order)
   return (
     <div className="shell max-w-4xl pb-16">
-      <PageHeader description={`Mã đơn ${order.code}, ghi danh cho ${order.fullName}, học phí ${formatPrice(order.amount)}.`} title="Đơn ghi danh của bạn" />
+      <PageHeader description={`Mã đơn ${order.code}, ghi danh cho ${order.fullName}, học phí ${formatPrice(order.amount)}.`} title="Đơn ghi danh của em" />
       <div className="grid gap-5">
         <section aria-labelledby="order-status" className="panel p-5 sm:p-8">
           <div aria-live="polite">
@@ -108,7 +108,7 @@ export function OrderView({ order, bank, siteReady, zalo, stopped, onChange, onR
         {bank && order.status === 'CLAIMED' && (
           <details className="panel px-5 sm:px-8">
             <summary className="flex min-h-14 items-center font-bold text-ice-navy">Xem lại thông tin chuyển khoản</summary>
-            <p className="pb-4 leading-relaxed">Lỡ bấm báo trước khi chuyển thì bạn vẫn chuyển theo thông tin này, không cần tạo đơn khác.</p>
+            <p className="pb-4 leading-relaxed">Lỡ bấm báo trước khi chuyển thì em vẫn chuyển theo thông tin này, không cần tạo đơn khác.</p>
             <div className="pb-5"><BankTransfer bank={bank} order={order} /></div>
           </details>
         )}
@@ -137,7 +137,7 @@ export function MissingOrder({ zalo, onForget }) {
         action={<><Button onClick={onForget}>Tạo đơn mới</Button><ContactButtons className="justify-center" zalo={zalo} /></>}
         title="Không tìm thấy đơn này"
       >
-        Đơn có thể đã được xóa, hoặc đường dẫn bị thiếu một phần. Nếu bạn đã chuyển khoản, đừng tạo đơn mới mà gọi ICE để kiểm tra.
+        Đơn có thể đã được xóa, hoặc đường dẫn bị thiếu một phần. Nếu em đã chuyển khoản, đừng tạo đơn mới mà gọi ICE để kiểm tra.
       </StateNote>
     </div>
   )

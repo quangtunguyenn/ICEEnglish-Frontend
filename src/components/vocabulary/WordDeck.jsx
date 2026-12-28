@@ -56,7 +56,7 @@ function DeckSummary({ mode, total, wrongWords, onQuiz, onRestart, onReviewWrong
       <p className="mx-auto mt-2 max-w-md leading-relaxed">
         {mode === 'flip'
           ? 'Giờ làm trắc nghiệm để biết mình nhớ được bao nhiêu.'
-          : perfect ? 'Lưu bộ này lại, ICE nhắc bạn ôn đúng lúc sắp quên.' : 'Xem lại mấy từ này một lượt nữa là nhớ.'}
+          : perfect ? 'Lưu bộ này lại, ICE nhắc em ôn đúng lúc sắp quên.' : 'Xem lại mấy từ này một lượt nữa là nhớ.'}
       </p>
       {mode === 'quiz' && wrongWords.length > 0 && (
         <ul className="mx-auto mt-5 flex max-w-xl flex-wrap justify-center gap-2">

@@ -129,9 +129,9 @@ test('groups questions by part with passage, four options and selected answer, h
   assert.ok(html.indexOf('First passage') < html.indexOf('alpha'))
   assert.ok(html.indexOf('alpha') < html.indexOf('Second passage'))
   for (const text of ['alpha', 'beta', 'gamma', 'delta', 'a2', 'd2']) assert.match(html, new RegExp(text))
-  assert.match(html, /data-on="navy"[^>]*>B<\/span>(?:(?!<li).)*beta(?:(?!<li).)*Bạn chọn<\/strong>/)
-  assert.equal((html.match(/Bạn chọn<\/strong>/g) || []).length, 1)
-  assert.equal((html.match(/Bạn bỏ trống câu này\./g) || []).length, 1)
+  assert.match(html, /data-on="navy"[^>]*>B<\/span>(?:(?!<li).)*beta(?:(?!<li).)*Em chọn<\/strong>/)
+  assert.equal((html.match(/Em chọn<\/strong>/g) || []).length, 1)
+  assert.equal((html.match(/Em bỏ trống câu này\./g) || []).length, 1)
   assert.match(html, /Xem lại bài: Video 1/)
   assert.doesNotMatch(html, /Secret explanation|Đáp án đúng/)
 })
@@ -397,7 +397,7 @@ test('latest practice review displays the returned video title while hiding answ
   }])
 
   assert.match(html, /href="\/bai-hoc\?bai=10628758-3990-4838-a8b4-c128ebeea56a"[^>]*>Xem lại bài: CHUYÊN ĐỀ 3 - DANH TỪ VÀ MẠO TỪ/)
-  assert.ok(html.indexOf('Bạn chọn<') < html.indexOf('Xem lại bài: CHUYÊN ĐỀ 3'))
+  assert.ok(html.indexOf('Em chọn<') < html.indexOf('Xem lại bài: CHUYÊN ĐỀ 3'))
   assert.doesNotMatch(html, /Đáp án đúng|Giải thích đáp án\./)
 })
 
@@ -450,7 +450,7 @@ test('guest result without exam ID does not claim visible answers are hidden', (
     { initialEntries: [{ pathname: '/ket-qua/khach', state: { result } }] },
     createElement(Routes, null, createElement(Route, { path: '/ket-qua/:submissionId', element: createElement(ExamResultPage) })),
   ))
-  assert.match(html, /Bạn chọn đúng/)
+  assert.match(html, /Em chọn đúng/)
   assert.doesNotMatch(html, /đáp án được ẩn/)
 })
 
@@ -477,7 +477,7 @@ test('compares server part durations in attempt order without treating zero as m
   assert.match(html, /Chậm hơn gợi ý 41 giây</)
   assert.match(html, />0 giây</)
   assert.match(html, /17:42/)
-  assert.match(html, /Lúc bạn rời trang hay để máy nghỉ thì không tính/)
+  assert.match(html, /Lúc em rời trang hay để máy nghỉ thì không tính/)
 })
 
 test('does not compare missing or invalid durations and excludes homework', () => {

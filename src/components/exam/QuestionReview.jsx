@@ -51,7 +51,7 @@ export function QuestionReview({ question, number, showAnswer, id, children }) {
                   />
                   {(selected || correct) && (
                     <strong className={`text-sm ${correct ? 'text-ice-right' : tone === 'wrong' ? 'text-ice-wrong' : 'text-ice-navy'}`}>
-                      {selected && correct ? 'Bạn chọn đúng' : selected ? 'Bạn chọn' : 'Đáp án đúng'}
+                      {selected && correct ? 'Em chọn đúng' : selected ? 'Em chọn' : 'Đáp án đúng'}
                     </strong>
                   )}
                 </span>
@@ -59,7 +59,7 @@ export function QuestionReview({ question, number, showAnswer, id, children }) {
             )
           })}
         </ul>
-        {!question.selectedOpt && <p className="mt-2 px-2 font-semibold text-ice-muted">Bạn bỏ trống câu này.</p>}
+        {!question.selectedOpt && <p className="mt-2 px-2 font-semibold text-ice-muted">Em bỏ trống câu này.</p>}
         {showAnswer && question.explanation && (
           <div className="mt-4 rounded-2xl bg-ice-mist p-4 sm:p-5">
             <p className="font-bold text-ice-navy">Giải thích</p>

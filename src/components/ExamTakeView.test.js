@@ -131,7 +131,7 @@ test('offers normal exam entry when fullscreen is unavailable', () => {
       const html = renderExam(true, isMock)
       assert.match(html, /Trình duyệt này không có chế độ toàn màn hình/)
       assert.match(html, /sẽ được nhắc nếu rời khỏi trang/)
-      assert.doesNotMatch(html, /Bắt đầu toàn màn hình|Bạn vừa/)
+      assert.doesNotMatch(html, /Bắt đầu toàn màn hình|Em vừa/)
     }
   } finally {
     if (originalDocument === undefined) delete globalThis.document

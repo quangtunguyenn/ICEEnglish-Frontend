@@ -90,17 +90,18 @@ function MarkNote({ mark }) {
   )
 }
 
-/** Trên điện thoại, nút trợ lý tạm ẩn khi bài làm đang ở trên màn hình để không đè lên đáp án (xem ChatWidget). */
-function useQuietChat(ref) {
+/** Trên điện thoại, nút trợ lý tạm ẩn khi bài đang ở trên màn hình (xem ChatWidget); đang làm câu hỏi thì ẩn cả thanh tab để đủ chỗ cho bốn đáp án (xem TabBar). */
+function useQuietChat(ref, working) {
   useEffect(() => {
     const root = document.documentElement
-    const observer = new IntersectionObserver(([entry]) => { root.toggleAttribute('data-quiz', entry.isIntersecting) }, { rootMargin: '-20% 0px -10% 0px' })
+    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) root.setAttribute('data-quiz', working ? 'lam' : '')
+      else root.removeAttribute('data-quiz') }, { rootMargin: '-20% 0px -10% 0px' })
     if (ref.current) observer.observe(ref.current)
     return () => {
       observer.disconnect()
       root.removeAttribute('data-quiz')
     }
-  }, [ref])
+  }, [ref, working])
 }
 
 /**
@@ -115,7 +116,6 @@ export function WeekQuiz({ round, showRanks = false }) {
   const [school, setSchool] = useState(() => getMySchool().school)
   const [picking, setPicking] = useState(false)
   const cardRef = useRef(null)
-  useQuietChat(cardRef)
   const movedRef = useRef(false)
   const weekly = isWeekly(round)
   const limit = round.minutes * 60
@@ -127,6 +127,7 @@ export function WeekQuiz({ round, showRanks = false }) {
   // Tập đã khóa sổ thì trường không còn được đếm, khỏi hỏi. Bài làm thử vẫn hỏi và nhớ trường cho tập sau.
   const isClosed = weekly && isPast(round.closesAt)
   const askSchool = step === 'questions' && (picking || (!school && !isClosed))
+  useQuietChat(cardRef, step === 'questions' && !askSchool)
   const [timing, setTiming] = useState(() => Boolean(startedAt) && step === 'questions' && run.used < limit)
   const { seconds, used, reset } = useActiveSeconds(run.used, timing && !askSchool)
   const isTimeOver = Boolean(startedAt) && seconds >= limit

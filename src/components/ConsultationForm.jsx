@@ -132,7 +132,7 @@ export function ConsultationForm({ target }) {
 
       {message && !message.field && (
         <p className="mt-5 rounded-xl bg-ice-wrong-soft px-4 py-3 font-semibold text-ice-wrong" role="alert">
-          {message.text} Bạn cũng có thể gọi thẳng <a className="whitespace-nowrap underline" href={`tel:${CONTACT.phones[0].tel}`}>{CONTACT.phones[0].label}</a>.
+          {message.text} Em cũng có thể gọi thẳng <a className="whitespace-nowrap underline" href={`tel:${CONTACT.phones[0].tel}`}>{CONTACT.phones[0].label}</a>.
         </p>
       )}
 

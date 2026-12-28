@@ -93,7 +93,7 @@ function ExamWords({ parts, examTitle }) {
   return (
     <section aria-labelledby="exam-words-title" className="panel p-5 sm:p-7">
       <h3 className="text-xl font-bold" id="exam-words-title">Từ nên học trong đề này</h3>
-      <p className="mt-1 leading-relaxed">Từ nằm ở câu bạn sai xếp trước. Lưu lại, ICE sẽ nhắc bạn ôn đúng lúc sắp quên.</p>
+      <p className="mt-1 leading-relaxed">Từ nằm ở câu em sai xếp trước. Lưu lại, ICE sẽ nhắc em ôn đúng lúc sắp quên.</p>
       {!bank ? <div className="skeleton mt-4 h-64" role="status"><span className="sr-only">Đang tìm từ trong đề</span></div> : (
         <>
           <ul className="mt-3">
@@ -139,9 +139,9 @@ export function ExamPack({ attemptId, result, parts, mode, answersRevealed }) {
 
   return (
     <section aria-labelledby="pack-title" className="mt-12">
-      <h2 className="display-3" id="pack-title">Gói ôn của riêng bạn sau đề này</h2>
+      <h2 className="display-3" id="pack-title">Gói ôn của riêng em sau đề này</h2>
       <p className="mt-2 max-w-2xl leading-relaxed text-ice-muted">
-        {focus.length ? 'ICE đọc từng câu bạn sai để chỉ ra nên ôn gì trước. Làm theo thứ tự này là nhanh lên điểm nhất.' : 'Lưu lại từ mới gặp trong đề để lần sau không vướng nữa.'}
+        {focus.length ? 'ICE đọc từng câu em sai để chỉ ra nên ôn gì trước. Làm theo thứ tự này là nhanh lên điểm nhất.' : 'Lưu lại từ mới gặp trong đề để lần sau không vướng nữa.'}
       </p>
       {focus.length > 0 && (
         <ol className={`mt-5 grid items-start gap-5 ${focus.length > 1 ? 'lg:grid-cols-2' : ''} ${focus.length > 2 ? 'xl:grid-cols-3' : ''}`}>
@@ -160,7 +160,7 @@ export function ExamPack({ attemptId, result, parts, mode, answersRevealed }) {
           )}
           <section aria-labelledby="next-title" className="panel p-5 sm:p-7">
             <h3 className="text-xl font-bold" id="next-title">Lộ trình tới ngày thi</h3>
-            <p className="mt-2 leading-relaxed">Từ điểm này, xem mỗi tuần nên học gì để kịp mục tiêu của bạn.</p>
+            <p className="mt-2 leading-relaxed">Từ điểm này, xem mỗi tuần nên học gì để kịp mục tiêu của em.</p>
             <Button className="mt-5" to="/lo-trinh" variant="white"><Icon name="flag" /> Lập lộ trình</Button>
           </section>
         </div>

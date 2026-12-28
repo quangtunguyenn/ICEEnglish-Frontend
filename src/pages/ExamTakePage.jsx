@@ -561,8 +561,8 @@ export function ExamTakePage() {
       if (closed) setSubmitClosed(true);
       setError(
         closed
-          ? "Đã quá hạn nộp nên lượt thi này không được tính điểm. Bạn về danh sách, chọn đề khác để thi nhé."
-          : `${getApiErrorMessage(requestError, "Không thể xác nhận nộp bài.")} Bài làm vẫn còn trên máy này, bạn thử nộp lại nhé.`,
+          ? "Đã quá hạn nộp nên lượt thi này không được tính điểm. Em về danh sách, chọn đề khác để thi nhé."
+          : `${getApiErrorMessage(requestError, "Không thể xác nhận nộp bài.")} Bài làm vẫn còn trên máy này, em thử nộp lại nhé.`,
       );
       submitInFlightRef.current = false;
       setSubmitting(false);
@@ -627,11 +627,11 @@ export function ExamTakePage() {
         backTo={isMockRoute ? "/thi-thu" : "/luyen-de"}
         error={
           attemptUsed
-            ? "Mỗi đề thi thử chỉ thi một lần, như thi thật. Bạn chọn đề khác để thi tiếp nhé."
-            : error || "Đề này chưa có câu hỏi. Bạn chọn đề khác nhé."
+            ? "Mỗi đề thi thử chỉ thi một lần, như thi thật. Em chọn đề khác để thi tiếp nhé."
+            : error || "Đề này chưa có câu hỏi. Em chọn đề khác nhé."
         }
         onRetry={attemptUsed ? undefined : () => window.location.reload()}
-        title={attemptUsed ? "Bạn đã dùng lượt thi đề này" : undefined}
+        title={attemptUsed ? "Em đã dùng lượt thi đề này" : undefined}
       />
     );
 

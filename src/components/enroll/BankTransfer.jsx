@@ -71,7 +71,7 @@ function QrCode({ content, code, onStatus }) {
     }
   }
 
-  if (failed) return <p className="rounded-2xl bg-ice-gold-50 px-5 py-4 leading-relaxed">Chưa tạo được mã QR. Bạn chép thông tin bên cạnh để chuyển khoản nhé.</p>
+  if (failed) return <p className="rounded-2xl bg-ice-gold-50 px-5 py-4 leading-relaxed">Chưa tạo được mã QR. Em chép thông tin bên cạnh để chuyển khoản nhé.</p>
   const label = `Mã QR chuyển khoản, nội dung ${code}`
   return (
     <div>
@@ -87,7 +87,7 @@ function QrCode({ content, code, onStatus }) {
       </div>
       <Button className="mx-auto mt-4 flex min-h-11" disabled={!matrix} onClick={save} size="sm" variant="white"><Icon name="arrowDown" /> Lưu ảnh mã QR</Button>
       <p className="mt-4 text-sm leading-relaxed text-ice-muted">
-        {inApp ? 'Bạn đang mở trang trong Zalo, Facebook hoặc một ứng dụng khác nên máy không tự quét được màn hình của mình.' : 'Đang xem trên chính điện thoại dùng để chuyển khoản?'}
+        {inApp ? 'Em đang mở trang trong Zalo, Facebook hoặc một ứng dụng khác nên máy không tự quét được màn hình của mình.' : 'Đang xem trên chính điện thoại dùng để chuyển khoản?'}
         {' '}Lưu ảnh này, mở ứng dụng ngân hàng, vào mục quét mã rồi chọn ảnh từ thư viện. Hoặc chép từng dòng thông tin.
       </p>
     </div>
@@ -107,14 +107,14 @@ export function BankTransfer({ order, bank }) {
 
   async function copy(label, text) {
     const copied = await copyText(text)
-    setStatus(copied ? `Đã chép ${label.toLocaleLowerCase('vi-VN')}.` : 'Máy không cho chép tự động. Bạn nhấn giữ vào dòng chữ để chép.')
+    setStatus(copied ? `Đã chép ${label.toLocaleLowerCase('vi-VN')}.` : 'Máy không cho chép tự động. Em nhấn giữ vào dòng chữ để chép.')
   }
 
   return (
     <section aria-labelledby="transfer-title" className="panel p-5 sm:p-8">
       <h2 className="display-3" id="transfer-title">Chuyển khoản học phí</h2>
       <p className="mt-3 rounded-2xl bg-ice-gold-100 px-5 py-4 leading-relaxed">
-        <strong className="text-ice-navy">Bạn chưa đủ 18 tuổi?</strong> Cho ba mẹ xem trang này và đồng ý rồi hãy chuyển khoản.
+        <strong className="text-ice-navy">Em chưa đủ 18 tuổi?</strong> Cho ba mẹ xem trang này và đồng ý rồi hãy chuyển khoản.
       </p>
       <div className="mt-6 grid gap-8 md:grid-cols-[18rem_1fr]">
         <QrCode
@@ -127,7 +127,7 @@ export function BankTransfer({ order, bank }) {
           <Button className="mt-4 w-full" onClick={() => copy('tất cả thông tin', rows.map((row) => `${row.label}: ${row.value}`).join('\n'))} variant="white">
             <Icon name="copy" /> Chép tất cả
           </Button>
-          <p className="mt-4 leading-relaxed">Giữ đúng nội dung <strong className="text-ice-navy">{order.code}</strong> để ICE nhận ra bạn. Trước khi xác nhận trong ứng dụng ngân hàng, xem lại tên chủ tài khoản có khớp không.</p>
+          <p className="mt-4 leading-relaxed">Giữ đúng nội dung <strong className="text-ice-navy">{order.code}</strong> để ICE nhận ra em. Trước khi xác nhận trong ứng dụng ngân hàng, xem lại tên chủ tài khoản có khớp không.</p>
         </div>
       </div>
       <p aria-live="polite" className="mt-4 font-semibold text-ice-right empty:hidden">{status}</p>

@@ -118,8 +118,8 @@ export function ExamListPage({ mode, title, description, fallbackTitle, defaultM
             title="Đề đang được chuẩn bị"
           >
             {guest
-              ? 'ICE sắp mở đề miễn phí tại đây. Trong lúc chờ, bạn thử sức với 5 câu có giải thích ở trang chủ nhé.'
-              : 'ICE sẽ đăng đề tại đây. Trong lúc chờ, bạn ôn từ vựng hoặc đọc hiểu trước nhé.'}
+              ? 'ICE sắp mở đề miễn phí tại đây. Trong lúc chờ, em thử sức với 5 câu có giải thích ở trang chủ nhé.'
+              : 'ICE sẽ đăng đề tại đây. Trong lúc chờ, em ôn từ vựng hoặc đọc hiểu trước nhé.'}
           </StateNote>
         )
       )}

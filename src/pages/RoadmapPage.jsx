@@ -49,11 +49,11 @@ function GoalForm({ initial, latestScore, onSave, onCancel }) {
     >
       <div>
         <ScorePicker label="Điểm tiếng Anh hiện tại" name="roadmap-current" onChange={(current) => set({ current, target: Math.max(form.target, Math.min(10, current + 1)) })} value={form.current} values={CURRENT} />
-        {Number.isFinite(latestScore) && <p className="mt-3 text-ice-muted">Đề gần nhất trên website bạn được {formatScore(latestScore)} điểm.</p>}
+        {Number.isFinite(latestScore) && <p className="mt-3 text-ice-muted">Đề gần nhất trên website em được {formatScore(latestScore)} điểm.</p>}
       </div>
-      <ScorePicker disabledBelow={form.current} label="Điểm bạn muốn đạt" name="roadmap-target" onChange={(target) => set({ target })} value={form.target} values={TARGETS} />
+      <ScorePicker disabledBelow={form.current} label="Điểm em muốn đạt" name="roadmap-target" onChange={(target) => set({ target })} value={form.target} values={TARGETS} />
       <fieldset>
-        <legend className="mb-3 font-bold text-ice-navy">Mỗi ngày bạn dành được bao lâu?</legend>
+        <legend className="mb-3 font-bold text-ice-navy">Mỗi ngày em dành được bao lâu?</legend>
         <div className="grid grid-cols-3 gap-2 sm:gap-3">
           {PACES.map((pace) => (
             <label className="flex min-h-14 items-center justify-center rounded-2xl border-2 border-ice-line px-2 text-center font-bold text-ice-navy has-checked:border-ice-gold has-checked:bg-ice-gold-100 has-focus-visible:outline-3 has-focus-visible:outline-ice-blue hover:border-ice-gold" key={pace.minutes}>
@@ -167,7 +167,7 @@ function WithTeacher() {
       <div className="relative z-10 sm:max-w-[68%]">
         <h2 className="display-3 text-white">Tự đi được, có người kèm thì đi nhanh hơn</h2>
         <p className="mt-3 leading-relaxed text-white/85">
-          {COURSE.name} đi cùng bạn {COURSE.classesPerWeek} buổi online mỗi tuần: {CLASS_WEEK.exams.length} buổi làm đề {COURSE.examSet} có giảng viên sửa và {COURSE.extraClassesPerWeek} buổi extra class để hỏi chỗ chưa hiểu. Học phí {formatPrice(COURSE.price)} cả khóa.
+          {COURSE.name} đi cùng em {COURSE.classesPerWeek} buổi online mỗi tuần: {CLASS_WEEK.exams.length} buổi làm đề {COURSE.examSet} có giảng viên sửa và {COURSE.extraClassesPerWeek} buổi extra class để hỏi chỗ chưa hiểu. Học phí {formatPrice(COURSE.price)} cả khóa.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Button to="/#tu-van">Nhận tư vấn theo lộ trình này</Button>
@@ -185,7 +185,7 @@ export function RoadmapPage() {
   const [params, setParams] = useSearchParams()
   const study = useStudy()
   const [editing, setEditing] = useState(false)
-  const intro = <PageHeader description={`Trả lời ba câu, ICE chia sẵn việc từng tuần từ hôm nay tới ngày thi ${EXAM.dateLabel}.`} title="Lộ trình của riêng bạn" />
+  const intro = <PageHeader description={`Trả lời ba câu, ICE chia sẵn việc từng tuần từ hôm nay tới ngày thi ${EXAM.dateLabel}.`} title="Lộ trình của riêng em" />
   if (now === null) return <div className="shell pb-16">{intro}<PageLoading /></div>
 
   const { goal, history } = study.progress
@@ -220,8 +220,8 @@ export function RoadmapPage() {
     <div className="shell pb-16">
       <PageHeader
         description={missing === 0
-          ? `${exams === 1 ? 'Đề gần nhất' : `Trung bình ${exams} đề gần nhất`} của bạn là ${formatScore(level)}, đã chạm mục tiêu. Nâng mục tiêu lên nhé?`
-          : `${exams ? `Bạn đang ở mức ${formatScore(level)}. ` : ''}Đúng thêm ${missing} câu nữa là tới. Còn ${weeksLeft} tuần, trung bình ${missing >= weeksLeft ? `mỗi tuần ${formatScore(Math.ceil((missing / weeksLeft) * 10) / 10)} câu` : `cứ ${Math.floor(weeksLeft / missing)} tuần thêm 1 câu`}.`}
+          ? `${exams === 1 ? 'Đề gần nhất' : `Trung bình ${exams} đề gần nhất`} của em là ${formatScore(level)}, đã chạm mục tiêu. Nâng mục tiêu lên nhé?`
+          : `${exams ? `Em đang ở mức ${formatScore(level)}. ` : ''}Đúng thêm ${missing} câu nữa là tới. Còn ${weeksLeft} tuần, trung bình ${missing >= weeksLeft ? `mỗi tuần ${formatScore(Math.ceil((missing / weeksLeft) * 10) / 10)} câu` : `cứ ${Math.floor(weeksLeft / missing)} tuần thêm 1 câu`}.`}
         title={`${session?.firstName ? `${session.firstName} đi` : 'Đi'} từ ${goal.current} lên ${goal.target} điểm`}
       >
         <Button onClick={() => setEditing(true)} size="sm" variant="white"><Icon name="settings" /> {missing === 0 ? 'Nâng mục tiêu' : 'Đổi mục tiêu'}</Button>
@@ -231,7 +231,7 @@ export function RoadmapPage() {
         <ThisWeek count={roadmap.weeks.length} study={study} week={roadmap.weeks[currentWeek]} />
         <div className="grid gap-5">
           <section className="panel p-5 sm:p-7">
-            <h2 className="text-xl font-bold">Tới ngày thi bạn sẽ có</h2>
+            <h2 className="text-xl font-bold">Tới ngày thi em sẽ có</h2>
             <dl className="mt-3 grid grid-cols-2 gap-4">
               <div><dt className="text-ice-muted">Chủ đề từ vựng</dt><dd className="text-3xl font-extrabold text-ice-navy">{roadmap.topicCount}</dd></div>
               <div><dt className="text-ice-muted">Lượt làm đề</dt><dd className="text-3xl font-extrabold text-ice-navy">{roadmap.examCount}</dd></div>

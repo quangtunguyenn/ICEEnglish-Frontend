@@ -58,16 +58,16 @@ export function AccountPage() {
       {session && <Settings isLearner={session.isLearner} key={session.userId} onDeleted={() => setDeleted(true)} />}
       {!session && deleted && (
         <StateNote action={<Button to="/" variant="navy">Về trang chủ</Button>} pose="chao" role="status" title="Đã xóa tài khoản">
-          Dữ liệu học của bạn không còn trên máy chủ. Đề miễn phí và từ vựng vẫn dùng được mà không cần tài khoản.
+          Dữ liệu học của em không còn trên máy chủ. Đề miễn phí và từ vựng vẫn dùng được mà không cần tài khoản.
         </StateNote>
       )}
       {!session && !deleted && (
         <StateNote
           action={<><Button state={{ from: location }} to="/dang-nhap">Đăng nhập</Button><Button state={{ from: location }} to="/dang-ky" variant="white">Tạo tài khoản miễn phí</Button></>}
           pose="chao"
-          title="Bạn chưa đăng nhập"
+          title="Em chưa đăng nhập"
         >
-          Đăng nhập để đổi thông tin, mật khẩu và tạo đường dẫn báo cáo cho ba mẹ. Có tài khoản thì điểm, từ đã lưu và sổ câu sai theo bạn trên mọi máy.
+          Đăng nhập để đổi thông tin, mật khẩu và tạo đường dẫn báo cáo cho ba mẹ. Có tài khoản thì điểm, từ đã lưu và sổ câu sai theo em trên mọi máy.
         </StateNote>
       )}
     </div>

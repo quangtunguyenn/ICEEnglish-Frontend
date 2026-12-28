@@ -9,11 +9,11 @@ import { loginStudent } from '../services/api'
 import { getLandingPath } from '../utils/authRoles'
 
 async function login({ username, password }) {
-  if (!username.trim() || !password) throw new Error('Bạn điền tên đăng nhập và mật khẩu nhé.')
+  if (!username.trim() || !password) throw new Error('Điền tên đăng nhập và mật khẩu nhé.')
   try {
     await loginStudent({ username: username.trim(), password })
   } catch (error) {
-    if (error?.response?.status === 401) throw new Error('Tên đăng nhập hoặc mật khẩu chưa đúng. Bạn kiểm tra lại giúp nhé.', { cause: error })
+    if (error?.response?.status === 401) throw new Error('Tên đăng nhập hoặc mật khẩu chưa đúng. Kiểm tra lại giúp ICE nhé.', { cause: error })
     throw error
   }
 }
@@ -21,7 +21,7 @@ async function login({ username, password }) {
 export function LoginPage() {
   const session = useSession()
   const { state } = useLocation()
-  const { sending, error, submit, clear } = useSubmit(login, { fallback: 'Chưa đăng nhập được. Bạn thử lại nhé.' })
+  const { sending, error, submit, clear } = useSubmit(login, { fallback: 'Chưa đăng nhập được. Thử lại nhé.' })
   // Có phiên là chuyển trang ngay, dù đăng nhập bằng mật khẩu hay bằng Google.
   if (session) return <Navigate replace to={getLandingPath(session, state?.from)} />
 

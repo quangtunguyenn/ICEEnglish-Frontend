@@ -110,7 +110,7 @@ function PriceAndTrial({ info }) {
       <div className="sheet p-6 sm:p-9">
         <h2 className="text-xl font-bold">Học phí</h2>
         <p className="mt-3 text-[clamp(2.4rem,1.7rem+3vw,3.6rem)] font-extrabold leading-none tracking-tight">{formatPrice(COURSE.price)}</p>
-        <p className="mt-4 leading-relaxed text-ice-text">Đóng một lần, con học tới ngày thi {EXAM.dateLabel}. Giữ chỗ trên website chưa mất tiền, anh chị xem thông tin chuyển khoản rồi mới quyết định.</p>
+        <p className="mt-4 leading-relaxed text-ice-text">Đóng một lần, con học tới ngày thi {EXAM.dateLabel}. Ghi danh trên website chưa mất tiền, anh chị xem thông tin chuyển khoản rồi mới quyết định.</p>
         <Button className="mt-6" size="lg" to="/ghi-danh">Ghi danh cho con</Button>
       </div>
       <div className="panel p-6 sm:p-9">

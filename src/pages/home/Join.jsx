@@ -41,7 +41,7 @@ export function Join({ campaign, target }) {
             ))}
           </div>
           <div hidden={active !== 'thu'}>
-            <h3 className="mt-6 text-2xl font-extrabold">Giữ chỗ của em</h3>
+            <h3 className="mt-6 text-2xl font-extrabold">Giữ chỗ học thử</h3>
             <ReserveForm compact={false} />
           </div>
           <div className="mt-6" hidden={active !== 'hoi'}><ConsultationForm target={target} /></div>

@@ -132,13 +132,13 @@ function CourseInvite({ missed, total }) {
     <aside className="relative mt-6 overflow-hidden rounded-3xl bg-ice-gold p-6 text-ice-navy sm:p-9">
       <div className="relative z-10 sm:max-w-[68%]">
         <h2 className="display-3">
-          {missed > 0 ? `${missed} câu chưa đúng là ${formatScore(points)} điểm đang chờ bạn.` : `Đúng hết! Giữ phong độ này tới ${EXAM.dateLabel} nhé.`}
+          {missed > 0 ? `${missed} câu chưa đúng là ${formatScore(points)} điểm đang chờ em.` : !total ? 'Câu nào chưa chắc, có giảng viên chữa cho em.' : `Đúng hết! Giữ phong độ này tới ${EXAM.dateLabel} nhé.`}
         </h2>
         <p className="mt-3 max-w-xl text-lg leading-relaxed">
-          Ở {COURSE.name}, mỗi tuần bạn làm {COURSE.examsPerWeek} đề {COURSE.examSet} được giảng viên sửa, rồi có {COURSE.extraClassesPerWeek} buổi extra class online để hỏi lại đúng những câu này.
+          Ở {COURSE.name}, mỗi tuần em làm {COURSE.examsPerWeek} đề {COURSE.examSet} được giảng viên sửa, rồi có {COURSE.extraClassesPerWeek} buổi extra class online để hỏi lại đúng những câu này.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Button to="/#tu-van" variant="navy">Nhận tư vấn</Button>
+          <Button to="/giu-cho" variant="navy">Học thử một buổi miễn phí</Button>
           <Button to={COURSE.path} variant="white">Xem khóa {formatPrice(COURSE.price)}</Button>
         </div>
       </div>
@@ -342,7 +342,7 @@ export function ExamResultPage({ resultOverride, returnTo, returnLabel }) {
           action={<Button onClick={() => { setRemote({ id: null, result: null, error: null }); setRemoteRetry(remoteRetry + 1) }} variant="navy">Thử lại</Button>}
           title="Chưa mở được kết quả"
         >
-          {getApiErrorMessage(remote.error, 'Máy chủ đang bận. Kết quả của bạn vẫn còn, thử lại sau ít phút nhé.')}
+          {getApiErrorMessage(remote.error, 'Máy chủ đang bận. Kết quả của em vẫn còn, thử lại sau ít phút nhé.')}
         </StateNote>
       </div>
     )
@@ -351,7 +351,7 @@ export function ExamResultPage({ resultOverride, returnTo, returnLabel }) {
     return (
       <div className="shell py-10">
         <StateNote action={<Button to={backTo} variant="navy">{backLabel}</Button>} title="Không tìm thấy kết quả">
-          Kết quả này không còn lưu trên máy. Đã có tài khoản thì bạn đăng nhập rồi mở lại nhé.
+          Kết quả này không còn lưu trên máy. Đã có tài khoản thì em đăng nhập rồi mở lại nhé.
         </StateNote>
       </div>
     )
@@ -441,7 +441,7 @@ export function ExamResultPage({ resultOverride, returnTo, returnLabel }) {
         <section className="mt-12">
           <h2 className="display-3">Từng phần của bài</h2>
           <p className="mt-2 max-w-2xl leading-relaxed text-ice-muted">
-            Vạch vàng là thời gian gợi ý. Lúc bạn rời trang hay để máy nghỉ thì không tính.
+            Vạch vàng là thời gian gợi ý. Lúc em rời trang hay để máy nghỉ thì không tính.
           </p>
           {partLogsLoading && <p className="mt-4 text-ice-muted" role="status">Đang tải thời gian làm bài...</p>}
           {partLogsError && (
@@ -472,7 +472,7 @@ export function ExamResultPage({ resultOverride, returnTo, returnLabel }) {
 
       <section className="mt-12">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 className="display-3">{answersRevealed ? 'Đáp án chi tiết' : 'Bài làm của bạn'}</h2>
+          <h2 className="display-3">{answersRevealed ? 'Đáp án chi tiết' : 'Bài làm của em'}</h2>
           {answersRevealed && missed.length > 0 && missed.length < questions.length && (
             <div aria-label="Lọc câu hỏi" className="grid grid-cols-2 gap-1 rounded-xl bg-ice-sky p-1" role="group">
               {[['all', `Tất cả (${questions.length})`], ['missed', `Chưa đúng (${missed.length})`]].map(([value, label]) => (

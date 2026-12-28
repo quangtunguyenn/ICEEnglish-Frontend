@@ -94,7 +94,7 @@ export const STRATEGIES = [
     ],
     traps: [
       'Đáp án chép y nguyên từ trong bài nhưng đổi ý là bẫy quen thuộc nhất.',
-      'Câu có chữ NOT hoặc EXCEPT: ba đáp án đúng với bài, bạn chọn cái còn lại.',
+      'Câu có chữ NOT hoặc EXCEPT: ba đáp án đúng với bài, em chọn cái còn lại.',
       'Câu trái nghĩa có chữ OPPOSITE: gạch chân ngay, rất nhiều bạn chọn nhầm từ đồng nghĩa.',
     ],
     example: {

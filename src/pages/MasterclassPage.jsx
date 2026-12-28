@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Mascot } from '../components/Brand'
 import { Icon } from '../components/Icon'
 import { animateScoreRails } from '../components/ScoreRail'
@@ -20,7 +21,7 @@ const SESSIONS = [
   { type: 'Mở rộng', ask: 'Câu suy luận em toàn sai.', reply: 'Đáp án đúng luôn có dẫn chứng trong bài. Chỉ được dòng nào thì mới chọn.' },
 ]
 
-const PLANS = ['Tự luyện', 'Giữ chỗ', 'Học viên']
+const PLANS = ['Tự luyện', 'Học thử', 'Học viên']
 const COMPARISON = [
   ['Học phí', '0đ', '0đ, một lần', formatPrice(COURSE.price)],
   ['Đề luyện và đề thi thử', 'Đề mở miễn phí', 'Thêm đề của tuần', 'Toàn bộ kho đề'],
@@ -33,7 +34,7 @@ const COMPARISON = [
 ]
 
 const JOIN_STEPS = [
-  ['Giữ chỗ', 'Điền tên và số điện thoại. Bước này chưa mất tiền.'],
+  ['Ghi danh', 'Điền tên và số điện thoại. Bước này chưa mất tiền.'],
   ['Xem rồi mới đóng', `Em và ba mẹ xem thông tin học phí ${formatPrice(COURSE.price)}. Đồng ý thì chuyển khoản một lần, học tới ngày thi.`],
   ['Vào học', 'ICE xác nhận xong là tài khoản học viên mở. ICE liên hệ qua số em để lại để đưa em vào lớp.'],
 ]
@@ -51,7 +52,7 @@ function animateCourse({ gsap, scope }) {
       .from('[data-road-line]', { scaleX: 0, duration: 1 }, 0)
       .from('[data-road-mascot]', { x: () => -distance(), duration: 1 }, 0)
     stops.slice(1).forEach((stop, index) => {
-      timeline.from(stop, { opacity: 0.25, duration: 0.08 }, (index + 1) / (stops.length - 1) - 0.08)
+      timeline.from(stop, { opacity: 0.7, duration: 0.08 }, (index + 1) / (stops.length - 1) - 0.08)
     })
   } else {
     gsap.from('[data-roadmap-line]', {
@@ -185,6 +186,33 @@ function Road() {
   )
 }
 
+/**
+ * Trang này dài, trên điện thoại nút ghi danh ở đầu trang trôi mất rất nhanh. Kéo qua phần đầu thì thanh này trượt lên
+ * thay chỗ thanh tab; kéo tới biểu mẫu cuối trang, đang gõ hay còn ở đầu trang thì nhường lại.
+ */
+function EnrollBar({ scope }) {
+  const [shown, setShown] = useState(false)
+  useEffect(() => {
+    const away = [scope.current?.firstElementChild, document.getElementById('tu-van')].filter(Boolean)
+    const visible = new Set()
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => (entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target)))
+      setShown(visible.size === 0 && window.scrollY > 200 && away.at(-1).getBoundingClientRect().top > 0)
+    })
+    away.forEach((item) => observer.observe(item))
+    return () => observer.disconnect()
+  }, [scope])
+
+  return (
+    <div className={`fixed inset-x-0 bottom-0 z-41 border-t border-ice-line bg-white pb-[env(safe-area-inset-bottom)] transition-transform duration-300 lg:hidden ${shown ? '' : 'invisible translate-y-full'}`}>
+      <div className="mx-auto flex h-17 max-w-lg items-center justify-between gap-4 px-5">
+        <p className="leading-tight"><strong className="block text-xl font-extrabold text-ice-navy">{formatPrice(COURSE.price)}</strong> <span className="text-sm">học tới ngày thi</span></p>
+        <JoinButton size="">Ghi danh</JoinButton>
+      </div>
+    </div>
+  )
+}
+
 function ComparisonCell({ value, strong }) {
   if (value === true) return <><Bubble on={strong ? 'navy' : 'right'} size="1.9rem"><Icon name="check" size="1rem" strokeWidth={3.5} /></Bubble><span className="sr-only">Có</span></>
   if (value === false) return <><Icon className="mx-auto text-ice-muted" name="minus" /><span className="sr-only">Không có</span></>
@@ -224,7 +252,7 @@ function Comparison() {
             </li>
           ))}
         </ol>
-        <div className="mt-8 flex flex-col gap-3.5 sm:flex-row" data-reveal><JoinButton>Giữ chỗ trong lớp</JoinButton><Button className="sm:min-h-15 sm:px-7" to="/giu-cho" variant="white">Dự thử một buổi trước</Button></div>
+        <div className="mt-8 flex flex-col gap-3.5 sm:flex-row" data-reveal><JoinButton /><Button className="sm:min-h-15 sm:px-7" to="/giu-cho" variant="white">Dự thử một buổi trước</Button></div>
       </div>
     </section>
   )
@@ -245,6 +273,7 @@ export function MasterclassPage() {
       <AskParents tone="mist" />
       <Faq items={COURSE_FAQ} title="Học sinh và ba mẹ hay hỏi" />
       <Signup />
+      <EnrollBar scope={pageRef} />
     </div>
   )
 }

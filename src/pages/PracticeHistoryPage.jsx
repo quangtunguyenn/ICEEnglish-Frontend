@@ -114,7 +114,7 @@ function PracticeHistoryContent({ examId }) {
         {error && <ErrorNote message={error} onRetry={() => setRetry((value) => value + 1)} />}
         {!error && history && !hasItems && (
           history.totalElements === 0
-            ? <StateNote action={retake} title="Bạn chưa nộp bài đề này">Mỗi lần nộp bài được lưu lại ở đây để bạn so điểm và xem lại từng câu.</StateNote>
+            ? <StateNote action={retake} title="Em chưa nộp bài đề này">Mỗi lần nộp bài được lưu lại ở đây để em so điểm và xem lại từng câu.</StateNote>
             : <StateNote action={<Button onClick={() => changePage(0)} variant="navy">Về trang đầu</Button>} title="Trang này không có bài làm" />
         )}
         {!error && hasItems && (

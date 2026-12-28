@@ -140,7 +140,7 @@ function ReadingList({ guest }) {
         {!error && result?.items.length === 0 && (
           filtered
             ? <StateNote action={<Button onClick={clearFilters} variant="navy">Xóa bộ lọc</Button>} title="Không có bài nào khớp" />
-            : <StateNote action={guest && <TryInstead />} title="Chưa có bài đọc nào">Bài đầu tiên đang được soạn. Bạn quay lại sau nhé.</StateNote>
+            : <StateNote action={guest && <TryInstead />} title="Chưa có bài đọc nào">Bài đầu tiên đang được soạn. Em quay lại sau nhé.</StateNote>
         )}
         {!error && result?.items.length > 0 && (
           <ul className={`grid gap-5 sm:grid-cols-2 lg:grid-cols-3 ${loading ? 'pointer-events-none opacity-50' : ''}`}>
@@ -287,7 +287,7 @@ function ReadingDetail({ blogId, guest }) {
         if (active) setData(result)
       })
       .catch((requestError) => {
-        if (active) setError(getApiErrorMessage(requestError, 'Không thể tải bài đọc. Bài có thể không còn mở cho bạn.'))
+        if (active) setError(getApiErrorMessage(requestError, 'Không thể tải bài đọc. Bài có thể không còn mở cho em.'))
       })
     return () => { active = false; generation.current += 1 }
   }, [guest, blogId, reload])
@@ -307,7 +307,7 @@ function ReadingDetail({ blogId, guest }) {
       if (requestError.response?.status === 409) {
         generation.current += 1
         setPending({})
-        setError('Bài đọc vừa được cập nhật. Bạn tải lại để làm tiếp nhé.')
+        setError('Bài đọc vừa được cập nhật. Em tải lại để làm tiếp nhé.')
       } else {
         setQuestionErrors((current) => ({ ...current, [questionId]: getApiErrorMessage(requestError, 'Không thể kiểm tra đáp án. Vui lòng thử lại.') }))
       }

@@ -23,16 +23,16 @@ export function getPollStep({ order, visible, startedAt, now }) {
 }
 
 export function describeOrder({ status }, hasBank) {
-  if (status === 'PAID') return { label: 'Đã nhận học phí', title: 'ICE đã nhận học phí của bạn', text: 'Bạn là học viên ICE Masterclass rồi.' }
+  if (status === 'PAID') return { label: 'Đã nhận học phí', title: 'ICE đã nhận học phí của em', text: 'Em là học viên ICE Masterclass rồi.' }
   if (status === 'CANCELLED') {
-    return { label: 'Đã hủy', title: 'Đơn này đã hủy', text: 'Bạn đừng chuyển khoản cho đơn này. Nếu lỡ chuyển rồi, gọi ICE để được kiểm tra.' }
+    return { label: 'Đã hủy', title: 'Đơn này đã hủy', text: 'Em đừng chuyển khoản cho đơn này. Nếu lỡ chuyển rồi, gọi ICE để được kiểm tra.' }
   }
   if (status === 'CLAIMED') {
-    return { label: 'Đang đối chiếu', title: 'ICE đang đối chiếu', text: 'Bạn đã báo chuyển khoản. ICE thấy tiền vào là xác nhận, trang này tự đổi theo. Bạn không cần chuyển thêm lần nữa.' }
+    return { label: 'Đang đối chiếu', title: 'ICE đang đối chiếu', text: 'Em đã báo chuyển khoản. ICE thấy tiền vào là xác nhận, trang này tự đổi theo. Em không cần chuyển thêm lần nữa.' }
   }
   return hasBank
-    ? { label: 'Chờ chuyển khoản', title: 'Đơn đã tạo, chờ bạn chuyển khoản', text: 'Chuyển khoản theo thông tin bên dưới. Chưa sẵn sàng thì quay lại sau, đơn vẫn còn trên máy này.' }
-    : { label: 'Chờ ICE gọi', title: 'ICE đã nhận đơn của bạn', text: 'ICE sẽ gọi vào số bạn để lại để xác nhận chỗ và hướng dẫn đóng học phí. Bây giờ bạn chưa cần chuyển tiền.' }
+    ? { label: 'Chờ chuyển khoản', title: 'Đơn đã tạo, chờ em chuyển khoản', text: 'Chuyển khoản theo thông tin bên dưới. Chưa sẵn sàng thì quay lại sau, đơn vẫn còn trên máy này.' }
+    : { label: 'Chờ ICE gọi', title: 'ICE đã nhận đơn của em', text: 'ICE sẽ gọi vào số em để lại để xác nhận chỗ và hướng dẫn đóng học phí. Bây giờ em chưa cần chuyển tiền.' }
 }
 
 /** Mã đơn sau dấu #: trống khi không có, `null` khi có mà không phải mã đơn. */

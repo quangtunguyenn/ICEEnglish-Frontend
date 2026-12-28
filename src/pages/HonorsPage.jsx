@@ -1,5 +1,6 @@
 import { animateScoreRails, ScoreRail, StudentAvatar } from '../components/ScoreRail'
-import { formatScore } from '../config/site'
+import { Button } from '../components/ui'
+import { COURSE, formatPrice, formatScore } from '../config/site'
 import { averageGain, improvedStudents, RESULTS_PERIOD, students } from '../config/students'
 import { useMotion } from '../hooks/useMotion'
 import { Signup } from './home/Signup'
@@ -82,6 +83,10 @@ export function HonorsPage() {
             <span className="text-7xl font-extrabold tracking-tight text-ice-navy sm:text-8xl">+{formatScore(Math.round(averageGain * 10) / 10)}</span>
             <span className="max-w-40 text-lg leading-snug">điểm, mức tăng trung bình</span>
           </p>
+          <div className="mt-8 flex flex-col gap-3.5 sm:flex-row">
+            <Button size="lg" to="/giu-cho">Học thử miễn phí</Button>
+            <Button className="sm:min-h-15 sm:px-7" to={COURSE.path} variant="white">Xem lớp {formatPrice(COURSE.price)}</Button>
+          </div>
         </div>
         <ScoreBoard />
       </section>

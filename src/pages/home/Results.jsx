@@ -41,7 +41,7 @@ export function Results() {
           ))}
         </ul>
 
-        <div className="-mx-5 mt-9 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-3 lg:overflow-visible">
+        <div aria-label="Lời các bạn kể lại" className="-mx-5 mt-9 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-3 lg:overflow-visible" role="group" tabIndex={0}>
           {quotes.map((student, index) => (
             <figure className="sheet flex w-[82vw] max-w-sm shrink-0 snap-center flex-col p-6 lg:w-auto lg:max-w-none" data-reveal={index * 0.08} key={student.name}>
               <blockquote className="flex-1 text-lg font-medium leading-relaxed text-ice-navy">“{student.excerpt}”</blockquote>

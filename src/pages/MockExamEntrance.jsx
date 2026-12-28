@@ -214,7 +214,7 @@ function EntranceContent({ examId, guest }) {
             <h2 className="text-2xl font-extrabold">{guest ? 'Thi thử miễn phí' : 'Đăng nhập dự thi'}</h2>
             <p className="mt-1.5 leading-relaxed">
               {guest
-                ? 'Thông tin đã điền sẵn cho bạn, chỉ cần bấm Vào thi.'
+                ? 'Thông tin đã điền sẵn cho em, chỉ cần bấm Vào thi.'
                 : 'Nhập như ngày thi thật. '}
               {!guest && (
                 <button className="link" disabled={!profile} onClick={fillForMe} type="button">Không nhớ? Điền giúp tôi</button>

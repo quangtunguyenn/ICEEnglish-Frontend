@@ -14,7 +14,8 @@ export function Popup({ title, onClose, children }) {
       aria-labelledby="popup-title"
       className="m-auto max-h-[min(44rem,calc(100dvh-2rem))] w-[min(30rem,calc(100%-1.5rem))] overflow-y-auto overscroll-contain rounded-3xl bg-white p-5 text-left text-ice-text backdrop:bg-ice-ink/65 open:animate-pop sm:p-7"
       onClick={(event) => { if (event.target === event.currentTarget) onClose() }}
-      onClose={onClose}
+      // Sự kiện close tới trễ: React gắn lại thì hộp đã mở lần nữa, đừng đóng nhầm.
+      onClose={() => { if (!ref.current?.open) onClose() }}
       ref={ref}
     >
       <div className="flex items-start justify-between gap-3">

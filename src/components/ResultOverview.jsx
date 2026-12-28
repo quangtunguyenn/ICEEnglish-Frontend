@@ -59,7 +59,7 @@ export function ResultOverview({ backTo, backState, backLabel, title, subtitle, 
         </div>
         {dots.length > 0 && (
           <div className="sheet sheet-marks self-center py-5 pl-9 pr-4 sm:py-7 sm:pl-12 sm:pr-7">
-            <p className="font-bold">Phiếu trả lời của bạn</p>
+            <p className="font-bold">Phiếu trả lời của em</p>
             <p className="mt-0.5 text-ice-muted">Bấm vào số câu để xem lại câu đó.</p>
             <div className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(2.6rem,1fr))] gap-y-2.5">
               {dots.map((dot) => (

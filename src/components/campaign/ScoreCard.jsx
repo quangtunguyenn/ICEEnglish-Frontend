@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { EMPTY_BOARD, getStanding } from '../../campaign/board'
 import { estimateScore, formatDuration, formatScore, getExtraNeeded, getSkill, getStyle, getWeakSkills, gradeAnswers, MIN_ANSWERED, STYLES, suggestTarget } from '../../campaign/score'
 import { formatSession, isPast } from '../../campaign/time'
+import { COURSE, formatPrice } from '../../config/site'
 import { track } from '../../services/analytics'
 import { askTeacher, getMySchool, getSeatId, isWeekly, OTHER_SCHOOL, saveMySchool } from '../../services/campaign'
 import { getApiErrorMessage } from '../../services/api'
@@ -69,6 +70,20 @@ function SchoolResult({ round, receipt }) {
       {receipt?.counted && receipt.board && <p className="mt-2 flex items-start gap-2.5 rounded-xl bg-ice-sky px-4 py-3 font-semibold leading-snug text-ice-navy"><Icon className="mt-0.5 shrink-0" name="flag" /> {describeStanding(receipt)}</p>}
       <div className="mt-5"><SchoolRanks board={board} mine={receipt?.school ?? getMySchool().school} /></div>
       <p className="mt-3 text-sm text-ice-muted">Đếm số bạn, không đếm điểm.{!isPast(round.closesAt) && ` Khóa sổ ${formatSession(round.closesAt)}, trường đông nhất lên sóng tập kế tiếp.`}</p>
+    </section>
+  )
+}
+
+/** Nút chính của tập có khi chỉ rủ bạn hay gửi ba mẹ; em vừa biết điểm vẫn cần thấy lối sang học thử và lớp học. */
+function TrialInvite({ wrong, hasSeat, onReserve }) {
+  return (
+    <section aria-labelledby="trial-title" className="rounded-3xl bg-ice-navy px-5 py-6 text-white sm:p-8">
+      <h3 className="text-2xl font-extrabold leading-tight text-white" id="trial-title">{wrong > 0 ? 'Biết mình sai rồi. Giờ nghe thầy chữa thử một buổi.' : 'Đúng hết rồi. Giờ thử sức với trọn đề.'}</h3>
+      <p className="mt-2 leading-relaxed text-white/85">Miễn phí. Em thi trọn một đề có tính giờ, rồi vào buổi chữa chung online, hỏi thầy ICE được ngay.</p>
+      <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
+        {hasSeat ? <Button to="/ve">Mở vé học thử của em</Button> : <Button onClick={onReserve}>Học thử miễn phí</Button>}
+        <Link className="inline-flex min-h-11 items-center justify-center font-semibold text-ice-gold underline-offset-4 hover:underline" to={COURSE.path}>Xem lớp {formatPrice(COURSE.price)}, học tới ngày thi</Link>
+      </div>
     </section>
   )
 }
@@ -216,6 +231,8 @@ export function ScoreCard({ round, run, onRestart, onResume, onTellExam }) {
           </div>
         </div>
       </section>
+
+      {(invites || (mainKey !== 'JOIN' && !(canReserve && (mainKey === 'EXAM' || mainKey === 'TEACHER')))) && <TrialInvite hasSeat={hasSeat} onReserve={() => setPopup('seat')} wrong={wrong} />}
 
       {canReserve && <SchoolResult receipt={receipt} round={round} />}
 

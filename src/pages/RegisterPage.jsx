@@ -11,7 +11,7 @@ import { registerAccount } from '../services/account'
 import { countWords } from '../study/store'
 import { getLandingPath } from '../utils/authRoles'
 
-const BENEFITS = ['Điểm, từ vựng, sổ câu sai theo bạn trên mọi máy', 'Lịch ôn tự nhắc trước khi bạn quên', 'Một đường dẫn để ba mẹ xem con học']
+const BENEFITS = ['Điểm, từ vựng, sổ câu sai theo em trên mọi máy', 'Lịch ôn tự nhắc trước khi em quên', 'Một đường dẫn để ba mẹ xem con học']
 
 export function RegisterPage() {
   const session = useSession()
@@ -19,7 +19,7 @@ export function RegisterPage() {
   const { words, progress } = useStudy()
   const { sending, error, submit, clear } = useSubmit(
     ({ fullName, email, password }) => registerAccount({ fullName: fullName.trim(), email: email.trim(), password }),
-    { fallback: 'Chưa tạo được tài khoản. Bạn thử lại nhé.' },
+    { fallback: 'Chưa tạo được tài khoản. Em thử lại nhé.' },
   )
   if (session) return <Navigate replace to={getLandingPath(session, state?.from)} />
 
@@ -30,7 +30,7 @@ export function RegisterPage() {
 
   return (
     <AuthPage
-      description={saved ? `Tạo xong, ${saved} trên máy này được chuyển vào tài khoản của bạn.` : 'Miễn phí, chưa tới một phút.'}
+      description={saved ? `Tạo xong, ${saved} trên máy này được chuyển vào tài khoản của em.` : 'Miễn phí, chưa tới một phút.'}
       note="Tài khoản miễn phí, dùng tới ngày thi."
       slogan={<>Học tới đâu,<br /><span className="text-ice-gold">giữ lại tới đó.</span></>}
       title="Tạo tài khoản miễn phí"
@@ -44,7 +44,7 @@ export function RegisterPage() {
         <Button disabled={sending} size="lg" type="submit">{sending ? 'Đang tạo...' : 'Tạo tài khoản'}</Button>
       </form>
       <p className="mt-4 text-center text-sm leading-relaxed text-ice-muted">
-        ICE chỉ dùng email để bạn đăng nhập, lấy lại mật khẩu và nhận nhắc học nếu bạn bật. Xem <Link className="link" to="/chinh-sach-bao-mat">chính sách bảo mật</Link>.
+        ICE chỉ dùng email để em đăng nhập, lấy lại mật khẩu và nhận nhắc học nếu em bật. Xem <Link className="link" to="/chinh-sach-bao-mat">chính sách bảo mật</Link>.
       </p>
       <ul className="mt-7 grid gap-3 border-t border-ice-line pt-6">
         {BENEFITS.map((item) => <li className="flex gap-3" key={item}><Icon className="mt-0.5 text-ice-right" name="check" strokeWidth={3} /> {item}</li>)}

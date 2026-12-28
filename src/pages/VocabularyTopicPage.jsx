@@ -83,7 +83,7 @@ function Topic({ topic }) {
           words={words}
         />
       </div>
-      {saved >= 5 && <div className="mt-8"><KeepProgress title={`Bạn đã lưu ${saved} từ`} /></div>}
+      {saved >= 5 && <div className="mt-8"><KeepProgress title={`Em đã lưu ${saved} từ`} /></div>}
       <section aria-labelledby="word-list-title" className="mt-14">
         <h2 className="display-3" id="word-list-title">Danh sách {words.length} từ</h2>
         <p className="mt-1 text-ice-muted">Bấm loa để nghe, bấm dấu cộng để lưu vào lịch ôn.</p>

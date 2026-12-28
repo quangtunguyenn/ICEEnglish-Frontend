@@ -108,7 +108,7 @@ export function GuestExamTakePage() {
           if (saved && [404, 409].includes(requestError?.response?.status)) {
             localStorage.removeItem(getGuestAttemptKey(examId))
             if (active) setAttemptLost(true)
-            throw new Error('Lượt làm trước đã hết giờ hoặc đã nộp rồi. Bạn bắt đầu lượt mới nhé.')
+            throw new Error('Lượt làm trước đã hết giờ hoặc đã nộp rồi. Em bắt đầu lượt mới nhé.')
           }
           throw requestError
         }
@@ -241,8 +241,8 @@ export function GuestExamTakePage() {
       const closed = isMock && requestError?.response?.status === 409
       if (closed) setSubmitClosed(true)
       setError(closed
-        ? 'Đã quá hạn nộp nên lượt này không được chấm. Bạn về danh sách và làm lại đề, hoặc chọn đề khác nhé.'
-        : `${getApiErrorMessage(requestError, 'Không thể nộp bài.')} Bài làm vẫn còn trên máy này, bạn thử nộp lại nhé.`)
+        ? 'Đã quá hạn nộp nên lượt này không được chấm. Em về danh sách và làm lại đề, hoặc chọn đề khác nhé.'
+        : `${getApiErrorMessage(requestError, 'Không thể nộp bài.')} Bài làm vẫn còn trên máy này, em thử nộp lại nhé.`)
     } finally {
       submitInFlightRef.current = false
       setSubmitting(false)
@@ -304,7 +304,7 @@ export function GuestExamTakePage() {
       <ExamRoomState
         backLabel={isMockRoute ? 'Về danh sách thi thử' : 'Về danh sách đề'}
         backTo={isMockRoute ? '/thi-thu' : '/luyen-de'}
-        error={error || 'Đề này chưa có câu hỏi. Bạn chọn đề khác nhé.'}
+        error={error || 'Đề này chưa có câu hỏi. Em chọn đề khác nhé.'}
         onRetry={() => setRetry(({ count }) => ({ count: count + 1, fresh: attemptLost }))}
         retryLabel={attemptLost ? 'Bắt đầu lượt mới' : 'Thử lại'}
       />

@@ -35,7 +35,7 @@ function Summary({ log, practice, words, mistakes, days, onMore }) {
         <Mascot className="mx-auto h-36 w-auto" eager pose="anmung" sizes="15rem" />
         <h1 className="mt-5 text-3xl font-extrabold">{perfect ? 'Đúng hết luôn!' : log.total ? `Đúng ${log.right}/${log.total} ngay lần đầu` : 'Xong lượt này!'}</h1>
         <p className="mx-auto mt-2 max-w-md leading-relaxed">
-          {practice ? 'Lượt ôn thêm không đổi lịch nhắc của bạn.' : perfect ? 'Lần tới mấy từ này sẽ gặp lại muộn hơn.' : 'Chỗ chưa nhớ sẽ quay lại vào ngày mai, chỗ đã nhớ thì gặp lại muộn hơn.'}
+          {practice ? 'Lượt ôn thêm không đổi lịch nhắc của em.' : perfect ? 'Lần tới mấy từ này sẽ gặp lại muộn hơn.' : 'Chỗ chưa nhớ sẽ quay lại vào ngày mai, chỗ đã nhớ thì gặp lại muộn hơn.'}
         </p>
         {log.missed.length > 0 && (
           <ul className="mx-auto mt-5 flex max-w-xl flex-wrap justify-center gap-2">
@@ -107,7 +107,7 @@ function Overview({ words, mistakes, progress, onStart }) {
 
   return (
     <div className="pb-16">
-      <PageHeader description="ICE hẹn lịch cho từng từ và từng câu sai: sắp quên thì nhắc, nhớ rồi thì giãn ra. Bạn chỉ cần mở lên và ôn." title="Ôn tập hôm nay" />
+      <PageHeader description="ICE hẹn lịch cho từng từ và từng câu sai: sắp quên thì nhắc, nhớ rồi thì giãn ra. Em chỉ cần mở lên và ôn." title="Ôn tập hôm nay" />
       {empty ? (
         <StateNote
           action={<><Button to="/tu-vung">Chọn chủ đề từ vựng</Button><Button to="/luyen-de" variant="white">Làm một đề</Button></>}
@@ -168,7 +168,7 @@ function Overview({ words, mistakes, progress, onStart }) {
       <section className="mt-12 max-w-3xl">
         <h2 className="text-xl font-bold">Vì sao ôn kiểu này nhớ lâu?</h2>
         <ol className="mt-4 grid gap-4 sm:grid-cols-3">
-          {[['Gặp lại đúng lúc', 'Sau 1, 3, 7, 16 rồi 35 ngày, ngay trước khi bạn quên.'], ['Mỗi lần một kiểu', 'Chọn nghĩa, điền câu, nghe, tự gõ: khó dần theo mức nhớ.'], ['Kịp trước ngày thi', 'Lịch tự dồn để mọi từ được ôn lần cuối sát kỳ thi.']].map(([title, text], index) => (
+          {[['Gặp lại đúng lúc', 'Sau 1, 3, 7, 16 rồi 35 ngày, ngay trước khi em quên.'], ['Mỗi lần một kiểu', 'Chọn nghĩa, điền câu, nghe, tự gõ: khó dần theo mức nhớ.'], ['Kịp trước ngày thi', 'Lịch tự dồn để mọi từ được ôn lần cuối sát kỳ thi.']].map(([title, text], index) => (
             <li className="flex gap-3 sm:block" key={title}>
               <Bubble on="gold" size="2.2rem">{index + 1}</Bubble>
               <div><p className="font-bold text-ice-navy sm:mt-3">{title}</p><p className="mt-1 leading-relaxed">{text}</p></div>

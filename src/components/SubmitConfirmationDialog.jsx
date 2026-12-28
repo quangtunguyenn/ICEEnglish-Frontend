@@ -44,11 +44,11 @@ export function SubmitConfirmationDialog({ unansweredCount, onCancel, onConfirm 
       onConfirm={onConfirm}
       pose={unanswered ? 'suynghi' : 'anmung'}
       stay={unanswered > 0}
-      title={unanswered ? 'Khoan, còn câu trống!' : 'Bạn đã sẵn sàng?'}
+      title={unanswered ? 'Khoan, còn câu trống!' : 'Em đã sẵn sàng?'}
     >
       {unanswered > 0
-        ? <>Bạn còn <strong className="text-ice-wrong">{unanswered} câu chưa làm</strong>. Bạn có chắc chắn muốn nộp bài không?</>
-        : 'Bạn đã hoàn thành tất cả câu hỏi. Bạn có chắc chắn muốn nộp bài không?'}
+        ? <>Em còn <strong className="text-ice-wrong">{unanswered} câu chưa làm</strong>. Em có chắc chắn muốn nộp bài không?</>
+        : 'Em đã hoàn thành tất cả câu hỏi. Em có chắc chắn muốn nộp bài không?'}
     </ConfirmDialog>
   )
 }

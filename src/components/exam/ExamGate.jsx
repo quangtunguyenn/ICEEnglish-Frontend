@@ -14,14 +14,14 @@ export function ExamGate({ facts, fullscreenError, fullscreenUnavailable, securi
     ? 'Không thể bật toàn màn hình'
     : securityWarning ? 'Quay lại làm bài nào' : 'Bắt đầu làm bài'
   const message = fullscreenError
-    ? 'Bạn bấm thử lại một lần nữa. Vẫn không được thì bạn sẽ làm bài ở chế độ bình thường.'
+    ? 'Em bấm thử lại một lần nữa. Vẫn không được thì em sẽ làm bài ở chế độ bình thường.'
     : fullscreenUnavailable
       ? securityWarning
-        ? 'Bạn vừa rời khỏi trang làm bài. Sẵn sàng thì bấm để làm tiếp.'
-        : 'Trình duyệt này không có chế độ toàn màn hình. Bạn vẫn làm bài bình thường, và sẽ được nhắc nếu rời khỏi trang.'
+        ? 'Em vừa rời khỏi trang làm bài. Sẵn sàng thì bấm để làm tiếp.'
+        : 'Trình duyệt này không có chế độ toàn màn hình. Em vẫn làm bài bình thường, và sẽ được nhắc nếu rời khỏi trang.'
       : securityWarning
-        ? 'Bạn vừa thoát toàn màn hình hoặc chuyển sang tab khác. Quay lại toàn màn hình để làm tiếp.'
-        : 'Bài làm mở ở chế độ toàn màn hình. Thoát ra hoặc chuyển tab thì màn hình này sẽ hiện lên để nhắc bạn quay lại.'
+        ? 'Em vừa thoát toàn màn hình hoặc chuyển sang tab khác. Quay lại toàn màn hình để làm tiếp.'
+        : 'Bài làm mở ở chế độ toàn màn hình. Thoát ra hoặc chuyển tab thì màn hình này sẽ hiện lên để nhắc em quay lại.'
 
   return (
     <div

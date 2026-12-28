@@ -43,7 +43,7 @@ function MockScores() {
         <p className="text-5xl font-extrabold tabular-nums text-ice-navy">{formatScore(points[0].score)}</p>
         <div className="min-w-56 flex-1">
           <h2 className="text-xl font-bold">Điểm lần thi thử đầu tiên</h2>
-          <p className="mt-1 text-ice-muted">Thi thêm một đề nữa là bạn thấy được đường lên điểm của mình.</p>
+          <p className="mt-1 text-ice-muted">Thi thêm một đề nữa là em thấy được đường lên điểm của mình.</p>
         </div>
       </section>
     )
@@ -56,7 +56,7 @@ function MockScores() {
   return (
     <section aria-labelledby="mock-scores-title" className="panel mb-8 grid gap-6 p-5 *:min-w-0 sm:p-8 lg:grid-cols-[15rem_1fr] lg:gap-12">
       <div>
-        <h2 className="text-xl font-bold" id="mock-scores-title">Điểm {points.length} lần thi thử của bạn</h2>
+        <h2 className="text-xl font-bold" id="mock-scores-title">Điểm {points.length} lần thi thử của em</h2>
         <dl className="mt-5 grid grid-cols-3 gap-3 lg:grid-cols-1 lg:gap-4">
           {[['Gần nhất', latest], ['Cao nhất', best], ['Trung bình', average]].map(([label, value]) => (
             <div key={label}>

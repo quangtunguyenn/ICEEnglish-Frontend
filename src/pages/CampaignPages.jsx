@@ -120,7 +120,7 @@ export function SeatPage() {
     <div className="shell pb-16 pt-7 sm:pt-10">
       {data ? <Ticket fresh={Boolean(state?.fresh)} onCancelled={() => navigate('/giu-cho', { replace: true })} onRebook={() => { saveSeatId(null); navigate('/giu-cho') }} seat={data} />
         : error && !missing ? <ErrorNote message={getApiErrorMessage(error, 'Máy chủ đang bận.')} onRetry={retry} title="Chưa mở được vé" />
-          : <StateNote action={<Button to="/giu-cho">Giữ chỗ miễn phí</Button>} title="Em chưa có vé nào trên máy này">Mở lại đường dẫn ICE nhắn qua Zalo, hoặc giữ một chỗ mới.</StateNote>}
+          : <StateNote action={<Button to="/giu-cho">Giữ chỗ miễn phí</Button>} heading="h1" title="Em chưa có vé nào trên máy này">Mở lại đường dẫn ICE nhắn qua Zalo, hoặc giữ một chỗ mới.</StateNote>}
     </div>
   )
 }
@@ -135,7 +135,7 @@ export function ReservePage() {
           <p className="lead mb-7 mt-4">Miễn phí. Em thi trọn một đề có tính giờ, rồi vào buổi chữa chung online của thầy ICE.</p>
           <SeatSteps sessionAt={nextSessionAt} />
         </div>
-        <div className="panel self-start p-5 sm:p-7"><h2 className="text-2xl font-extrabold">Giữ chỗ của em</h2><ReserveForm compact={false} /></div>
+        <div className="panel self-start p-5 sm:p-7"><h2 className="text-2xl font-extrabold">Giữ chỗ học thử</h2><ReserveForm compact={false} /></div>
       </div>
     </div>
   )
@@ -232,7 +232,7 @@ export function SlipPage() {
   useEffect(() => { track('slip_viewed') }, [])
   return (
     <div className="shell pb-16 pt-7 sm:pt-12">
-      {slip ? <Slip slip={slip} /> : <StateNote action={<Button to="/">Làm bài tập mới nhất</Button>} title="Phiếu này không mở được">Đường dẫn có thể bị cắt mất một đoạn khi gửi. Bạn nhờ con gửi lại phiếu nhé.</StateNote>}
+      {slip ? <Slip slip={slip} /> : <StateNote action={<Button to="/">Làm bài tập mới nhất</Button>} heading="h1" title="Phiếu này không mở được">Đường dẫn có thể bị cắt mất một đoạn khi gửi. Anh chị nhờ con gửi lại phiếu nhé.</StateNote>}
     </div>
   )
 }

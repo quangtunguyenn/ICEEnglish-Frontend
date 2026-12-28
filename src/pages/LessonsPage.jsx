@@ -125,7 +125,7 @@ function Lesson({ lesson, guest, next, onPick }) {
   }
   if (error) {
     return error.response?.status === 404
-      ? <StateNote title="Bài học này không còn nữa">Bạn chọn một bài khác trong danh sách nhé.</StateNote>
+      ? <StateNote title="Bài học này không còn nữa">Em chọn một bài khác trong danh sách nhé.</StateNote>
       : <ErrorNote message={getApiErrorMessage(error, 'Không thể tải bài học.')} onRetry={() => { setState({ content: null, error: null }); setAttempt((value) => value + 1) }} />
   }
   if (!content) return <SkeletonRows className="h-44" rows={2} />

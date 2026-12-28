@@ -71,7 +71,7 @@ function DueStrip({ words }) {
   return (
     <Link className="mb-8 flex items-center gap-4 rounded-2xl bg-ice-gold p-4 text-ice-navy transition-transform hover:-translate-y-0.5 sm:px-6" to="/on-tap">
       <Icon name="refresh" size="1.6rem" />
-      <span className="min-w-0 flex-1"><strong className="text-lg">{due} từ đang chờ bạn ôn</strong><span className="block leading-snug">Ôn bây giờ là đúng lúc nhất để nhớ lâu.</span></span>
+      <span className="min-w-0 flex-1"><strong className="text-lg">{due} từ đang chờ em ôn</strong><span className="block leading-snug">Ôn bây giờ là đúng lúc nhất để nhớ lâu.</span></span>
       <Icon name="arrowRight" />
     </Link>
   )
@@ -196,7 +196,7 @@ function LessonWords({ lessonId, guest }) {
       <h1 className="display-3 mx-auto mb-6 mt-2 max-w-3xl">{title}</h1>
       {locked ? (
         <StateNote action={<Button onClick={() => inviteToCourse(title)}>Xem cách mở</Button>} pose="chitay" title="Chủ đề này dành cho học viên">
-          Kho từ vựng theo chủ đề vẫn mở miễn phí cho bạn.
+          Kho từ vựng theo chủ đề vẫn mở miễn phí cho em.
         </StateNote>
       ) : error ? (
         <ErrorNote message={error} onRetry={() => { setState({ words: null, error: '', locked: false }); setAttempt((value) => value + 1) }} />
@@ -256,7 +256,7 @@ function MyWords() {
     const word = { word: values.get('word').trim(), meaning: values.get('meaning').trim() }
     if (!word.word || !word.meaning) return
     if (isSaved(word)) {
-      setMessage(`“${word.word}” đã có trong sổ của bạn rồi.`)
+      setMessage(`“${word.word}” đã có trong sổ của em rồi.`)
       return
     }
     saveAll([word])
@@ -268,7 +268,7 @@ function MyWords() {
   return (
     <div className="shell pb-16">
       <FavoriteToast notification={toast} />
-      <PageHeader description="Từ bạn lưu ở kho từ vựng, bài đọc và sau mỗi đề đều nằm ở đây." title="Từ của tôi"><Tabs mine /></PageHeader>
+      <PageHeader description="Từ em lưu ở kho từ vựng, bài đọc và sau mỗi đề đều nằm ở đây." title="Từ của tôi"><Tabs mine /></PageHeader>
       <div className="grid items-start gap-6 *:min-w-0 lg:grid-cols-[20rem_1fr] lg:gap-10">
         <form className="panel p-5 sm:p-6 lg:sticky lg:top-24" onSubmit={addWord}>
           <h2 className="text-xl font-bold">Thêm từ mới</h2>
@@ -285,7 +285,7 @@ function MyWords() {
         </form>
         <div>
           {stats.total === 0 ? (
-            <StateNote action={<Button to="/tu-vung">Chọn chủ đề</Button>} title="Sổ từ đang trống">Mở một chủ đề rồi bấm “Lưu từ”, hoặc tự thêm từ bạn gặp ở lớp.</StateNote>
+            <StateNote action={<Button to="/tu-vung">Chọn chủ đề</Button>} title="Sổ từ đang trống">Mở một chủ đề rồi bấm “Lưu từ”, hoặc tự thêm từ em gặp ở lớp.</StateNote>
           ) : (
             <>
               <div className="flex flex-wrap items-center gap-3">

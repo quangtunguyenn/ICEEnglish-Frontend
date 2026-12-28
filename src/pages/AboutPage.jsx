@@ -16,13 +16,13 @@ const VALUES = [
     letter: 'C',
     name: 'Creative',
     title: 'Sáng tạo trong cách học',
-    text: 'Tìm cách dạy mới và khuyến khích tư duy khai phóng, để bạn hiểu và chủ động khám phá chứ không chỉ học thuộc.',
+    text: 'Tìm cách dạy mới và khuyến khích tư duy khai phóng, để em hiểu và chủ động khám phá chứ không chỉ học thuộc.',
   },
   {
     letter: 'E',
     name: 'Effective',
     title: 'Hiệu quả thực chất',
-    text: 'Đo bằng giá trị mang đến cho học sinh: kiến thức vững hơn, kỹ năng tốt hơn, và bạn nhìn thấy mình tiến bộ.',
+    text: 'Đo bằng giá trị mang đến cho học sinh: kiến thức vững hơn, kỹ năng tốt hơn, và em nhìn thấy mình tiến bộ.',
   },
 ]
 
@@ -46,7 +46,7 @@ export function AboutPage() {
         <div aria-hidden="true" className="absolute inset-0 bg-bubbles bg-[length:22rem] opacity-[0.07] [mask-image:linear-gradient(115deg,transparent_38%,#000)]" />
         <div className="shell relative grid items-center gap-8 pb-[clamp(6rem,11vw,10rem)] pt-8 sm:pt-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
           <div>
-            <h1 className="display-1 text-white">Để bạn bước vào phòng thi <span className="text-ice-gold">mà không run.</span></h1>
+            <h1 className="display-1 text-white">Để em bước vào phòng thi <span className="text-ice-gold">mà không run.</span></h1>
             <p className="lead mt-6 max-w-xl text-white/85">
               ICE English là tổ chức giáo dục được lập ra để giúp thí sinh THPT có hành trang vững vàng về kiến thức và
               tâm lý trước kỳ thi thật, bắt đầu từ học sinh Bình Dương.
@@ -81,10 +81,10 @@ export function AboutPage() {
             <h2 className="display-2" id="promise-title">Mỗi bạn một điểm xuất phát</h2>
             <p className="lead mt-5">
               ICE lấy học sinh làm trung tâm. Bạn 4 điểm và bạn 8 điểm cần hai cách học khác nhau, nên việc đầu tiên khi
-              bạn tìm tới là hỏi điểm hiện tại và mục tiêu, chưa phải bán khóa học.
+              em tìm tới là hỏi điểm hiện tại và mục tiêu, chưa phải bán khóa học.
             </p>
             <p className="lead mt-4">
-              ICE cam kết mang đến trải nghiệm học tập trọn vẹn: kiến thức, công cụ luyện tập, và luôn cho bạn nhìn lại
+              ICE cam kết mang đến trải nghiệm học tập trọn vẹn: kiến thức, công cụ luyện tập, và luôn cho em nhìn lại
               được tiến bộ của mình.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
