@@ -8,6 +8,40 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#09235c" />
+    <!-- Tệp mã tải hỏng (mạng chập chờn, web vừa có bản mới): lấy lại tệp rồi mở lại trang, mỗi phút tối đa ba lần, lần sau chờ lâu hơn. -->
+    <script>
+      (function (w, d) {
+        var opening = false
+        w.iceRecover = function (hint) {
+          if (opening) return true
+          var tries
+          try {
+            var last = JSON.parse(sessionStorage.getItem('ice:mo-lai')) || {}
+            tries = Date.now() - last.at < 60000 ? last.tries : 0
+            if (navigator.onLine === false || tries >= 3) return false
+            sessionStorage.setItem('ice:mo-lai', JSON.stringify({ at: Date.now(), tries: tries + 1 }))
+          } catch { return false }
+          opening = true
+          var urls = performance.getEntriesByType('resource').map(function (item) { return item.name })
+          d.querySelectorAll('script[src],link[href]').forEach(function (item) { urls.push(item.src || item.href) })
+          urls = urls.concat(String(hint || '').match(/https?:[^\s'"]+/g) || []).filter(function (url, index, all) {
+            return url.indexOf(location.origin + '/assets/') === 0 && all.indexOf(url) === index
+          })
+          var reload = function () { location.reload() }
+          setTimeout(function () {
+            Promise.all(urls.map(function (url) { return fetch(url, { cache: 'reload' }).catch(function () {}) })).then(reload)
+            setTimeout(reload, 5000)
+          }, [300, 2000, 5000][tries])
+          return true
+        }
+        w.addEventListener('error', function (event) {
+          var item = event.target
+          if (!item || item.tagName !== 'SCRIPT' || String(item.src).indexOf('/assets/') < 0 || w.iceRecover(item.src)) return
+          var root = d.getElementById('root')
+          if (root && !root.hasChildNodes()) root.innerHTML = '<p style="padding:4rem 1.25rem;text-align:center;font:600 1.1rem/1.6 sans-serif">Trang chưa tải xong. Bạn kiểm tra mạng rồi <a href="" style="text-decoration:underline">tải lại trang</a> nhé.</p>'
+        }, true)
+      })(window, document)
+    </script>
     <!-- scripts/prerender.mjs thay khối này bằng thẻ riêng của từng trang công khai. -->
     <!--seo-->
     <title>ICE English</title>

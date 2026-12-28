@@ -17,8 +17,9 @@ import { Results } from './home/Results'
 import { SolveDemo } from './home/SolveDemo'
 import { Teacher } from './home/Teacher'
 import { Tour } from './home/Tour'
+import { loadPage } from '../utils/loadPage'
 
-const StudentHome = lazy(() => import('./home/StudentHome').then((module) => ({ default: module.StudentHome })))
+const StudentHome = lazy(() => loadPage(() => import('./home/StudentHome')).then((module) => ({ default: module.StudentHome })))
 
 function animateHome({ gsap, scope }) {
   const desktop = window.matchMedia('(min-width: 1024px)').matches

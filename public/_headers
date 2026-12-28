@@ -3,8 +3,10 @@
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
 
+# Đừng đặt immutable: trong vài giây vừa đăng bản mới, tệp chưa kịp có sẽ trả về index.html và trình duyệt nhớ bản hỏng đó cả năm.
+# Cách này vẫn mở ngay từ bộ nhớ máy, rồi âm thầm hỏi lại máy chủ.
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=600, stale-while-revalidate=31536000
 
 /brand/*
   Cache-Control: public, max-age=604800

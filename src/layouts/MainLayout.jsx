@@ -3,6 +3,7 @@ import { Link, matchPath, NavLink, Outlet, useLocation, useNavigate } from 'reac
 import { Logo } from '../components/Brand'
 import { ChatWidget } from '../components/chat/ChatWidget'
 import { Icon } from '../components/Icon'
+import { PageGuard } from '../components/PageGuard'
 import { SiteFooter } from '../components/SiteFooter'
 import { Button, PageLoading } from '../components/ui'
 import { CONTACT, COURSE } from '../config/site'
@@ -382,7 +383,7 @@ export function MainLayout() {
     }
   }
 
-  const content = <Suspense fallback={<PageLoading />}><Outlet /></Suspense>
+  const content = <PageGuard><Suspense fallback={<PageLoading />}><Outlet /></Suspense></PageGuard>
   if (immersive) return <main id="noi-dung">{content}</main>
 
   return (

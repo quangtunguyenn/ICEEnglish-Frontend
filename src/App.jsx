@@ -1,17 +1,19 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { ConsultationInviteProvider } from './components/ConsultationInvite'
+import { PageGuard } from './components/PageGuard'
 import { RouteSeo } from './components/RouteSeo'
 import { PageLoading } from './components/ui'
 import { useGuestMode } from './hooks/useGuestMode'
 import { useSession } from './hooks/useSession'
 import { MainLayout } from './layouts/MainLayout'
+import { loadPage } from './utils/loadPage'
 import { scrollToElement } from './utils/navigationScroll'
 
 /** Trang tải khi cần. Trang đã gọi preload() thì hiện ra ngay, không qua khung chờ. */
 function page(load, name) {
   let ready = null
-  const Page = lazy(() => (ready ? { then: (resolve) => resolve(ready) } : load().then((module) => ({ default: module[name] }))))
+  const Page = lazy(() => (ready ? { then: (resolve) => resolve(ready) } : loadPage(load).then((module) => ({ default: module[name] }))))
   Page.preload = () => load().then((module) => {
     ready = { default: module[name] }
     return module
@@ -96,55 +98,57 @@ export function AppRoutes() {
       <RouteSeo />
       <RouteScroll />
       <ConsultationInviteProvider>
-        <Suspense fallback={<PageLoading />}>
-          <Routes>
-            <Route path="/dang-nhap" element={<LoginPage />} />
-            <Route path="/dang-ky" element={<RegisterPage />} />
-            <Route path="/quen-mat-khau" element={<ForgotPasswordPage />} />
-            <Route path="/kich-hoat" element={<ActivatePage />} />
-            <Route path="/xac-nhan-email" element={<VerifyEmailPage />} />
-            <Route path="/tat-thu" element={<UnsubscribePage />} />
-            <Route path="/quan-tri" element={<AdminPage />} />
-            <Route path="/giao-vien" element={<TeacherPage />} />
-            <Route element={<MainLayout />}>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/khoa-hoc/ice-masterclass" element={<MasterclassPage />} />
-              <Route path="/ve-chung-toi" element={<AboutPage />} />
-              <Route path="/vinh-danh" element={<HonorsPage />} />
-              <Route path="/chinh-sach-bao-mat" element={<PrivacyPage />} />
-              <Route path="/luyen-de" element={<PracticePage />} />
-              <Route path="/luyen-de/:examId" element={<ExamEntryPage />} />
-              <Route path="/luyen-de/:examId/lich-su" element={<StudentOnlyPage><PracticeHistoryPage /></StudentOnlyPage>} />
-              <Route path="/luyen-de/bai-lam/:submissionId" element={<StudentOnlyPage><PracticeReviewPage /></StudentOnlyPage>} />
-              <Route path="/ket-qua/:submissionId" element={<ExamResultPage />} />
-              <Route path="/thi-thu" element={<MockExamPage />} />
-              <Route path="/thi-thu/:examId" element={<ExamEntryPage />} />
-              <Route path="/thi-thu/:examId/vao-phong" element={<MockExamEntrance />} />
-              <Route path="/bai-hoc" element={<LessonsPage />} />
-              <Route path="/bai-hoc/:videoId/bai-tap" element={<HomeworkPage />} />
-              <Route path="/video/*" element={<Navigate replace to="/bai-hoc" />} />
-              <Route path="/tu-vung" element={<VocabularyPage />} />
-              <Route path="/tu-vung/:topicId" element={<VocabularyTopicPage />} />
-              <Route path="/on-tap" element={<ReviewPage />} />
-              <Route path="/lo-trinh" element={<RoadmapPage />} />
-              <Route path="/cach-lam-bai" element={<StrategiesPage />} />
-              <Route path="/gia-su" element={<CampaignPage />} />
-              <Route path="/gia-su/:week" element={<PastWeekPage />} />
-              <Route path="/giu-cho" element={<ReservePage />} />
-              <Route path="/ve" element={<SeatPage />} />
-              <Route path="/lop/:code" element={<ClassPage />} />
-              <Route path="/phieu" element={<SlipPage />} />
-              <Route path="/ghi-danh" element={<EnrollPage />} />
-              <Route path="/phu-huynh" element={<ParentsPage />} />
-              <Route path="/bao-cao/:token" element={<ReportPage />} />
-              <Route path="/tai-khoan" element={<AccountPage />} />
-              <Route path="/doc-hieu" element={<ReadingListPage />} />
-              <Route path="/doc-hieu/:blogId" element={<ReadingDetailPage />} />
-              <Route path="/doc-hieu/:blogId/tu-vung" element={<ReadingVocabularyPage />} />
-            </Route>
-            <Route path="*" element={<Navigate replace to="/" />} />
-          </Routes>
-        </Suspense>
+        <PageGuard>
+          <Suspense fallback={<PageLoading />}>
+            <Routes>
+              <Route path="/dang-nhap" element={<LoginPage />} />
+              <Route path="/dang-ky" element={<RegisterPage />} />
+              <Route path="/quen-mat-khau" element={<ForgotPasswordPage />} />
+              <Route path="/kich-hoat" element={<ActivatePage />} />
+              <Route path="/xac-nhan-email" element={<VerifyEmailPage />} />
+              <Route path="/tat-thu" element={<UnsubscribePage />} />
+              <Route path="/quan-tri" element={<AdminPage />} />
+              <Route path="/giao-vien" element={<TeacherPage />} />
+              <Route element={<MainLayout />}>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/khoa-hoc/ice-masterclass" element={<MasterclassPage />} />
+                <Route path="/ve-chung-toi" element={<AboutPage />} />
+                <Route path="/vinh-danh" element={<HonorsPage />} />
+                <Route path="/chinh-sach-bao-mat" element={<PrivacyPage />} />
+                <Route path="/luyen-de" element={<PracticePage />} />
+                <Route path="/luyen-de/:examId" element={<ExamEntryPage />} />
+                <Route path="/luyen-de/:examId/lich-su" element={<StudentOnlyPage><PracticeHistoryPage /></StudentOnlyPage>} />
+                <Route path="/luyen-de/bai-lam/:submissionId" element={<StudentOnlyPage><PracticeReviewPage /></StudentOnlyPage>} />
+                <Route path="/ket-qua/:submissionId" element={<ExamResultPage />} />
+                <Route path="/thi-thu" element={<MockExamPage />} />
+                <Route path="/thi-thu/:examId" element={<ExamEntryPage />} />
+                <Route path="/thi-thu/:examId/vao-phong" element={<MockExamEntrance />} />
+                <Route path="/bai-hoc" element={<LessonsPage />} />
+                <Route path="/bai-hoc/:videoId/bai-tap" element={<HomeworkPage />} />
+                <Route path="/video/*" element={<Navigate replace to="/bai-hoc" />} />
+                <Route path="/tu-vung" element={<VocabularyPage />} />
+                <Route path="/tu-vung/:topicId" element={<VocabularyTopicPage />} />
+                <Route path="/on-tap" element={<ReviewPage />} />
+                <Route path="/lo-trinh" element={<RoadmapPage />} />
+                <Route path="/cach-lam-bai" element={<StrategiesPage />} />
+                <Route path="/gia-su" element={<CampaignPage />} />
+                <Route path="/gia-su/:week" element={<PastWeekPage />} />
+                <Route path="/giu-cho" element={<ReservePage />} />
+                <Route path="/ve" element={<SeatPage />} />
+                <Route path="/lop/:code" element={<ClassPage />} />
+                <Route path="/phieu" element={<SlipPage />} />
+                <Route path="/ghi-danh" element={<EnrollPage />} />
+                <Route path="/phu-huynh" element={<ParentsPage />} />
+                <Route path="/bao-cao/:token" element={<ReportPage />} />
+                <Route path="/tai-khoan" element={<AccountPage />} />
+                <Route path="/doc-hieu" element={<ReadingListPage />} />
+                <Route path="/doc-hieu/:blogId" element={<ReadingDetailPage />} />
+                <Route path="/doc-hieu/:blogId/tu-vung" element={<ReadingVocabularyPage />} />
+              </Route>
+              <Route path="*" element={<Navigate replace to="/" />} />
+            </Routes>
+          </Suspense>
+        </PageGuard>
       </ConsultationInviteProvider>
     </>
   )
