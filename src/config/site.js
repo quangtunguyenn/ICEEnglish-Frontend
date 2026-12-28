@@ -7,7 +7,7 @@ export const CONTACT = {
     { label: '0327 357 150', tel: '0327357150' },
   ],
   facebook: 'https://www.facebook.com/website.iceenglish.vn',
-  tiktok: 'https://www.tiktok.com/@ice.english2',
+  tiktok: 'https://www.tiktok.com/@iceenglishluyenthithptqg',
 }
 
 export const COURSE = {
