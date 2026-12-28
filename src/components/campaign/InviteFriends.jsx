@@ -4,6 +4,7 @@ import { getStanding } from '../../campaign/board'
 import { formatSession, isPast } from '../../campaign/time'
 import { track } from '../../services/analytics'
 import { getMySchool, isWeekly, OTHER_SCHOOL } from '../../services/campaign'
+import { copyQr } from '../../utils/qrImage'
 import { copyText, shareLink } from '../../utils/share'
 import { Icon } from '../Icon'
 import { Button } from '../ui'
@@ -27,13 +28,21 @@ function Invite({ round }) {
     if (result === 'copied') setStatus('Đã chép lời mời, dán vào tin nhắn nhé.')
     else if (result === 'failed') setStatus('Máy không cho chép tự động, em nhấn giữ vào link để chép nhé.')
   }
+  async function copyCode() {
+    const result = await copyQr(url, 'Giả sử mai thi · iceenglish.vn')
+    setStatus(result === 'copied' ? 'Đã chép mã QR, dán vào nhóm chat nhé.' : result === 'saved' ? 'Đã tải ảnh mã QR về máy.' : 'Máy không cho chép ảnh, em chụp màn hình mã QR nhé.')
+  }
+
   return (
     <div className="mt-4">
       {standing && <p className="mb-2 text-lg font-bold text-ice-navy">{school} đang {standing.tied ? 'đồng hạng' : 'hạng'} {standing.rank} với {standing.count} bạn{standing.gap ? `, thêm ${standing.gap} bạn là bằng ${standing.next}` : ''}.</p>}
       <p className="leading-relaxed">Gửi cho bạn thân, nhóm lớp hay nhóm trường đều được.{open && ` Mỗi bạn làm xong là thêm một lượt cho trường của bạn đó. Khóa sổ ${formatSession(round.closesAt)}.`}</p>
       <div className="mt-5 flex items-center gap-4 rounded-2xl bg-ice-mist p-3">
         <QrCode className="size-28 shrink-0 rounded-lg" label="Mã QR vào làm bài" text={url} />
-        <p className="min-w-0 break-all font-semibold text-ice-navy">{url.replace(/^https?:\/\//, '')}</p>
+        <div className="min-w-0 flex-1">
+          <p className="break-all font-semibold leading-snug text-ice-navy">{url.replace(/^https?:\/\//, '')}</p>
+          <Button className="mt-2.5 w-full whitespace-nowrap !px-2" onClick={copyCode} size="sm" variant="white"><Icon name="copy" /> Chép mã QR</Button>
+        </div>
       </div>
       <div className="mt-4 grid gap-2.5">
         <Button onClick={share} size="lg"><Icon name="share" /> Gửi lời mời</Button>
