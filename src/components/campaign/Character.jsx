@@ -14,7 +14,7 @@ export function Character({ id, className = '', eager = false, decorative = true
   return (
     <img
       alt={decorative ? '' : `Bạn ${STYLES[id].name} trong chuỗi video của ICE`}
-      className={className}
+      className={`object-contain object-bottom ${className}`}
       decoding="async"
       height={height}
       loading={eager ? 'eager' : 'lazy'}
