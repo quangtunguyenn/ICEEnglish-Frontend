@@ -8,7 +8,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#09235c" />
-    <!-- Tệp mã tải hỏng (mạng chập chờn, web vừa có bản mới): lấy lại tệp rồi mở lại trang, mỗi phút tối đa ba lần, lần sau chờ lâu hơn. -->
+    <!-- Tệp mã tải hỏng (mạng chập chờn, web vừa có bản mới): lấy lại tệp rồi mở lại trang, mỗi phút tối đa bốn lần, lần sau chờ lâu hơn. Vẫn không được thì hiện nút tải lại. -->
     <script>
       (function (w, d) {
         var opening = false
@@ -18,7 +18,7 @@
           try {
             var last = JSON.parse(sessionStorage.getItem('ice:mo-lai')) || {}
             tries = Date.now() - last.at < 60000 ? last.tries : 0
-            if (navigator.onLine === false || tries >= 3) return false
+            if (navigator.onLine === false || tries >= 4) return false
             sessionStorage.setItem('ice:mo-lai', JSON.stringify({ at: Date.now(), tries: tries + 1 }))
           } catch { return false }
           opening = true
@@ -31,14 +31,19 @@
           setTimeout(function () {
             Promise.all(urls.map(function (url) { return fetch(url, { cache: 'reload' }).catch(function () {}) })).then(reload)
             setTimeout(reload, 5000)
-          }, [300, 2000, 5000][tries])
+          }, [300, 2000, 5000, 10000][tries])
           return true
         }
         w.addEventListener('error', function (event) {
           var item = event.target
           if (!item || item.tagName !== 'SCRIPT' || String(item.src).indexOf('/assets/') < 0 || w.iceRecover(item.src)) return
-          var root = d.getElementById('root')
-          if (root && !root.hasChildNodes()) root.innerHTML = '<p style="padding:4rem 1.25rem;text-align:center;font:600 1.1rem/1.6 sans-serif">Trang chưa tải xong. Bạn kiểm tra mạng rồi <a href="" style="text-decoration:underline">tải lại trang</a> nhé.</p>'
+          if (d.getElementById('chua-tai-xong')) return
+          var note = d.createElement('p')
+          note.id = 'chua-tai-xong'
+          note.setAttribute('role', 'alert')
+          note.style.cssText = 'position:fixed;z-index:99;left:1rem;right:1rem;bottom:5.5rem;margin:0 auto;max-width:26rem;padding:1rem;border-radius:1rem;background:#fff;color:#09235c;box-shadow:0 8px 30px rgba(9,35,92,.35);text-align:center;font:600 1rem/1.5 Lexend Variable,sans-serif'
+          note.innerHTML = 'Trang chưa tải xong. Kiểm tra mạng rồi <a href="" style="text-decoration:underline;color:#1f4fc4">tải lại trang</a> nhé.'
+          d.body.append(note)
         }, true)
       })(window, document)
     </script>

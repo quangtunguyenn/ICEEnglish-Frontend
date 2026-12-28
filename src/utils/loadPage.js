@@ -2,7 +2,7 @@ const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms) })
 
 /**
  * Tải mã của một trang. Trượt thì thử lại một lần; vẫn trượt thì thường là web vừa có bản mới trong lúc bạn đang mở
- * bản cũ, nên lấy lại tệp và mở lại trang (window.iceRecover trong index.html, mỗi phút tối đa ba lần).
+ * bản cũ, nên lấy lại tệp và mở lại trang (window.iceRecover trong index.html, mỗi phút tối đa bốn lần).
  * Mất mạng hoặc vừa mở lại rồi thì báo lỗi để PageGuard hiện lời nhắn.
  */
 export async function loadPage(load, { pause = 600, recover = globalThis.window?.iceRecover } = {}) {
