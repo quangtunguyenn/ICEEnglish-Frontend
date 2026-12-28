@@ -1,10 +1,71 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* Phông tạm có sẵn trong máy, kéo giãn cho bằng bề ngang Lexend: chữ hiện ngay, tới lúc Lexend tải xong thì dòng không nhảy. */
+@font-face {
+  font-family: "Lexend Arial";
+  font-weight: 100 500;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 105.5%;
+  ascent-override: 93.6%;
+  descent-override: 23.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Lexend Arial";
+  font-weight: 600 700;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 106%;
+  ascent-override: 93.5%;
+  descent-override: 23.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Lexend Arial";
+  font-weight: 800 900;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 109.5%;
+  ascent-override: 89.5%;
+  descent-override: 22.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Lexend Roboto";
+  font-weight: 100 500;
+  src: local("Roboto"), local("Roboto Regular"), local("Roboto-Regular");
+  size-adjust: 112%;
+  ascent-override: 89.3%;
+  descent-override: 22.3%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Lexend Roboto";
+  font-weight: 600 700;
+  src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto");
+  size-adjust: 116%;
+  ascent-override: 86.2%;
+  descent-override: 21.6%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Lexend Roboto";
+  font-weight: 800 900;
+  src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto");
+  size-adjust: 121%;
+  ascent-override: 82.6%;
+  descent-override: 20.7%;
+  line-gap-override: 0%;
+}
+
 /* Màu và chữ lấy từ bộ nhận diện: xanh #09235C, vàng #FBB726, font Lexend.
    Giấy thi dùng Times New Roman như đề thật. */
 @theme {
-  --font-sans: "Lexend Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Lexend Variable", "Lexend Arial", "Lexend Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-paper: "Times New Roman", Tinos, "Liberation Serif", "Noto Serif", serif;
 
   --color-ice-navy: #09235c;

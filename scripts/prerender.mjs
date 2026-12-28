@@ -1,6 +1,6 @@
 // Chạy sau `vite build`: dựng sẵn HTML cho các trang công khai để điện thoại yếu thấy nội dung ngay,
 // Google và Zalo, Facebook đọc được tiêu đề, mô tả của từng trang. Đồng thời sinh sitemap.xml.
-import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { createElement } from 'react'
 import { prerender } from 'react-dom/static'
@@ -70,7 +70,8 @@ const CLEAR_ROOT = `<script>if(document.documentElement.className==='app-only'){
 
 /**
  * Nội dung đã có sẵn trong HTML nên trên điện thoại chậm, thứ quyết định lúc hiện chữ là tệp định dạng. Nhúng thẳng
- * vào trang để khỏi chờ thêm một lượt tải, và xếp JavaScript xuống sau phông chữ.
+ * vào trang để khỏi chờ thêm một lượt tải, và xếp JavaScript xuống sau phông chữ. Đừng thêm preload cho phông: trên
+ * mạng yếu trình duyệt sẽ giữ trang trắng chờ phông (đo được 3,4 giây thay vì 1 giây); phông tạm trong index.css lo phần này.
  */
 async function getFastTemplate() {
   let html = await readFile('dist/index.html', 'utf8')
@@ -85,7 +86,6 @@ async function getFastTemplate() {
 
 const template = await getFastTemplate()
 const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'))
-const fonts = (await readdir('dist/assets')).filter((file) => /^lexend-(latin|vietnamese)-wght-normal.*\.woff2$/.test(file))
 const server = await createServer({ server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', logLevel: 'error' })
 
 try {
@@ -113,7 +113,6 @@ try {
     const chunks = [`src/pages/${getModule(route)}.jsx`, topic && `src/content/vocabulary/${topic}.json`].filter(Boolean)
       .reduce((files, key) => collectChunks(manifest, key, files), new Set())
     const preload = [
-      ...fonts.map((file) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/${file}" />`),
       ...[...chunks].filter((file) => !loaded.has(file))
         .map((file) => `<link rel="modulepreload" fetchpriority="low" crossorigin href="/${file}" />`),
     ].join('\n    ')
