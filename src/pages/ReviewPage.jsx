@@ -9,10 +9,11 @@ import { loadTopic } from '../content/vocabulary'
 import { useNow } from '../hooks/useNow'
 import { useStudy } from '../hooks/useStudy'
 import { track } from '../services/analytics'
-import { buildSession } from '../study/cards'
+import { fillBook } from '../study/book'
+import { buildSession, SESSION_WORDS } from '../study/cards'
 import { describeDay } from '../study/dates'
 import { SKILLS } from '../study/skills'
-import { getStats, liveEntries } from '../study/srs'
+import { getDue, getStats, liveEntries } from '../study/srs'
 import { removeMistake } from '../study/store'
 import { canListen } from '../utils/speech'
 import { toPlainText } from '../utils/plainText'
@@ -45,7 +46,7 @@ function Summary({ log, practice, words, mistakes, days, onMore }) {
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           {due > 0
             ? <Button onClick={onMore}>Ôn tiếp {due} thẻ</Button>
-            : <Button to="/tu-vung">Học thêm từ mới</Button>}
+            : <Button to="/tu-vung">Leo tiếp màn mới</Button>}
           <Button to="/luyen-de" variant="white">Làm một đề</Button>
         </div>
         {due === 0 && Number.isFinite(nextDue) && <p className="mt-5 text-ice-muted">Lần ôn tới: {describeDay(nextDue)}.</p>}
@@ -101,7 +102,7 @@ function MistakeList({ mistakes, onStart }) {
 function Overview({ words, mistakes, progress, onStart }) {
   const wordStats = getStats(words)
   const mistakeStats = getStats(mistakes.items)
-  const cards = Math.min(wordStats.due, 14) + Math.min(mistakeStats.due, 6)
+  const cards = Math.min(wordStats.due, SESSION_WORDS) + Math.min(mistakeStats.due, 6)
   const empty = !wordStats.total && !mistakeStats.total
   const nextDue = Math.min(wordStats.nextDue, mistakeStats.nextDue)
 
@@ -110,11 +111,11 @@ function Overview({ words, mistakes, progress, onStart }) {
       <PageHeader description="ICE hẹn lịch cho từng từ và từng câu sai: sắp quên thì nhắc, nhớ rồi thì giãn ra. Em chỉ cần mở lên và ôn." title="Ôn tập hôm nay" />
       {empty ? (
         <StateNote
-          action={<><Button to="/tu-vung">Chọn chủ đề từ vựng</Button><Button to="/luyen-de" variant="white">Làm một đề</Button></>}
+          action={<><Button to="/tu-vung">Leo núi từ vựng</Button><Button to="/luyen-de" variant="white">Làm một đề</Button></>}
           pose="chitay"
           title="Chưa có gì để ôn"
         >
-          Lưu vài từ trong kho từ vựng, hoặc làm một đề: câu sai và từ mới trong đề sẽ tự vào đây.
+          Học một màn từ vựng, hoặc làm một đề: câu sai và từ mới trong đề sẽ tự vào đây.
         </StateNote>
       ) : (
         <>
@@ -187,6 +188,7 @@ export function ReviewPage() {
   const [filler, setFiller] = useState(null)
   const [run, setRun] = useState(null)
   const [log, setLog] = useState(null)
+  const [failed, setFailed] = useState(false)
 
   useEffect(() => {
     let active = true
@@ -196,8 +198,15 @@ export function ReviewPage() {
     return () => { active = false }
   }, [])
 
-  const start = useMemo(() => ({ only = '', practice = false } = {}) => {
-    const session = buildSession({ words, mistakes, filler: filler ?? [], listening: canListen(), only, ...(practice && { day: Infinity }) })
+  const start = useMemo(() => async ({ only = '', practice = false } = {}) => {
+    // Chỉ lấy chữ cho những từ sắp hỏi, cộng ít từ nữa làm đáp án nhiễu.
+    const book = await fillBook(words, getDue(words, practice ? Infinity : undefined).slice(0, SESSION_WORDS * 2)).catch(() => null)
+    if (!book) {
+      setFailed(true)
+      return
+    }
+    setFailed(false)
+    const session = buildSession({ words: book, mistakes, filler: filler ?? [], listening: canListen(), only, ...(practice && { day: Infinity }) })
     if (!session.steps.length) return
     setLog(null)
     setRun({ id: Date.now(), session, practice })
@@ -225,6 +234,7 @@ export function ReviewPage() {
 
   return (
     <div className="shell">
+      {failed && !run && <p className="mt-5 rounded-2xl bg-ice-gold-100 px-5 py-4 font-semibold text-ice-gold-800" role="alert">Mạng yếu nên chưa tải được từ để ôn. Em thử bấm lại nhé.</p>}
       {run ? (
         <ReviewSession key={run.id} onExit={(result) => (result.total ? finish(result) : setRun(null))} onFinish={finish} practice={run.practice} session={run.session} />
       ) : log ? (

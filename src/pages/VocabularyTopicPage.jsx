@@ -1,4 +1,4 @@
-import { use } from 'react'
+import { use, useState } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
 import { CourseStrip } from '../components/CourseStrip'
 import { FavoriteToast } from '../components/FavoriteToast'
@@ -11,6 +11,9 @@ import { getTopic, loadTopic, TOPICS } from '../content/vocabulary'
 import { useGuestMode } from '../hooks/useGuestMode'
 import { useSaveWords } from '../hooks/useSaveWords'
 import { speak } from '../utils/speech'
+
+// Chủ đề lớn có hơn hai trăm từ, vẽ hết một lượt thì điện thoại yếu bị khựng.
+const PAGE = 50
 
 /** Nạp trước từ của chủ đề để HTML dựng sẵn không bị nháy lúc gắn sự kiện. */
 export const preloadTopic = (id) => (getTopic(id) ? loadTopic(id) : null)
@@ -51,6 +54,7 @@ function Topic({ topic }) {
   const guest = useGuestMode()
   const words = use(loadTopic(topic.id))
   const { toast, isSaved, toggle, saveAll } = useSaveWords(topic.id)
+  const [shown, setShown] = useState(PAGE)
   const unsaved = words.filter((word) => !isSaved(word))
   const saved = words.length - unsaved.length
   const next = TOPICS[(TOPICS.indexOf(topic) + 1) % TOPICS.length]
@@ -58,7 +62,7 @@ function Topic({ topic }) {
   return (
     <div className="shell pb-16">
       <FavoriteToast notification={toast} />
-      <div className="pt-4 sm:pt-6"><BackLink to="/tu-vung">Tất cả chủ đề</BackLink></div>
+      <div className="pt-4 sm:pt-6"><BackLink to="/tu-vung/chu-de">Tất cả chủ đề</BackLink></div>
       <header className="mt-2 flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
         <div className="max-w-2xl">
           <h1 className="display-3">Từ vựng chủ đề {topic.title}</h1>
@@ -87,7 +91,8 @@ function Topic({ topic }) {
       <section aria-labelledby="word-list-title" className="mt-14">
         <h2 className="display-3" id="word-list-title">Danh sách {words.length} từ</h2>
         <p className="mt-1 text-ice-muted">Bấm loa để nghe, bấm dấu cộng để lưu vào lịch ôn.</p>
-        <WordTable isSaved={isSaved} onToggle={toggle} words={words} />
+        <WordTable isSaved={isSaved} onToggle={toggle} words={words.slice(0, shown)} />
+        {words.length > shown && <button className="btn btn-white mt-4" onClick={() => setShown(words.length)} type="button">Xem hết {words.length} từ</button>}
       </section>
       {guest && <CourseStrip title="Thuộc từ rồi, giờ học cách dùng trong bài thi." />}
     </div>
@@ -97,5 +102,5 @@ function Topic({ topic }) {
 export function VocabularyTopicPage() {
   const { topicId } = useParams()
   const topic = getTopic(topicId)
-  return topic ? <Topic key={topic.id} topic={topic} /> : <Navigate replace to="/tu-vung" />
+  return topic ? <Topic key={topic.id} topic={topic} /> : <Navigate replace to="/tu-vung/chu-de" />
 }

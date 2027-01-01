@@ -14,7 +14,7 @@ import { useStudy } from '../hooks/useStudy'
 import { track } from '../services/analytics'
 import { EXAM_DAY, formatDay, toDay } from '../study/dates'
 import { listHistory } from '../study/progress'
-import { buildRoadmap, getWeekProgress, PACES, PHASES } from '../study/roadmap'
+import { buildRoadmap, getTopicGoal, getWeekProgress, PACES, PHASES } from '../study/roadmap'
 import { setGoal } from '../study/store'
 
 const CURRENT = [3, 4, 5, 6, 7, 8, 9]
@@ -97,7 +97,7 @@ function ThisWeek({ week, study, count }) {
       <ul className="mt-3">
         {state.topics.map(({ id, done }) => (
           <Task action="Học" done={done} key={id} title={`Từ vựng: ${getTopic(id).title}`} to={`/tu-vung/${id}`}>
-            {done ? 'Đã lưu đủ để ôn' : `${getTopic(id).count} từ, lưu ít nhất một nửa`}
+            {done ? 'Đã lưu đủ để ôn' : `Lưu hoặc học ít nhất ${getTopicGoal(getTopic(id).count)} từ`}
           </Task>
         ))}
         <Task action="Ôn" done={state.reviewDays >= week.reviewDays} title={`Ôn thẻ ${week.reviewDays} ngày`} to="/on-tap">

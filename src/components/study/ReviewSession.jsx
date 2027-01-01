@@ -18,7 +18,7 @@ const PROMPTS = {
   type: 'Tự gõ từ tiếng Anh',
 }
 
-function SpeakButton({ word, className = '', size = 'size-12' }) {
+export function SpeakButton({ word, className = '', size = 'size-12' }) {
   return (
     <button
       aria-label={`Nghe phát âm từ ${word}`}
@@ -88,7 +88,7 @@ function Prompt({ step }) {
   )
 }
 
-function Choices({ options, picked, onPick, paper }) {
+export function Choices({ options, picked, onPick, paper }) {
   return (
     <div className="mt-6 grid gap-2">
       {options.map((option, index) => {

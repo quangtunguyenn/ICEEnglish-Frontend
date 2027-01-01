@@ -47,6 +47,13 @@ const ReadingListPage = page(readingPages, 'ReadingListPage')
 const ReadingDetailPage = page(readingPages, 'ReadingDetailPage')
 const ReadingVocabularyPage = page(readingPages, 'ReadingVocabularyPage')
 
+const TopicListPage = page(() => import('./pages/VocabularyPage'), 'TopicListPage')
+const climbPages = () => import('./pages/ClimbPages')
+const MountainPage = page(climbPages, 'MountainPage')
+const StagePage = page(climbPages, 'StagePage')
+const SummitPage = page(climbPages, 'SummitPage')
+const PlacementPage = page(climbPages, 'PlacementPage')
+const RacePage = page(climbPages, 'RacePage')
 const VocabularyTopicPage = page(() => import('./pages/VocabularyTopicPage'), 'VocabularyTopicPage')
 const ReviewPage = page(() => import('./pages/ReviewPage'), 'ReviewPage')
 const RoadmapPage = page(() => import('./pages/RoadmapPage'), 'RoadmapPage')
@@ -75,6 +82,8 @@ export const PRERENDERED_PAGES = {
   '/luyen-de': PracticePage,
   '/thi-thu': MockExamPage,
   '/tu-vung': VocabularyPage,
+  '/tu-vung/chu-de': TopicListPage,
+  '/tu-vung/do-do-cao': PlacementPage,
   '/doc-hieu': ReadingListPage,
   '/gia-su': CampaignPage,
   '/giu-cho': ReservePage,
@@ -87,7 +96,7 @@ export const PRERENDERED_PAGES = {
 export function preloadPage(pathname) {
   const path = pathname.replace(/(.)\/+$/, '$1')
   const topic = /^\/tu-vung\/([\w-]+)$/.exec(path)?.[1]
-  if (topic) return VocabularyTopicPage.preload().then((module) => module.preloadTopic(topic))
+  if (topic && !PRERENDERED_PAGES[path] && path !== '/tu-vung/dua') return VocabularyTopicPage.preload().then((module) => module.preloadTopic(topic))
   return PRERENDERED_PAGES[path]?.preload() ?? Promise.resolve()
 }
 
@@ -126,6 +135,12 @@ export function AppRoutes() {
                 <Route path="/bai-hoc/:videoId/bai-tap" element={<HomeworkPage />} />
                 <Route path="/video/*" element={<Navigate replace to="/bai-hoc" />} />
                 <Route path="/tu-vung" element={<VocabularyPage />} />
+                <Route path="/tu-vung/chu-de" element={<TopicListPage />} />
+                <Route path="/tu-vung/do-do-cao" element={<PlacementPage />} />
+                <Route path="/tu-vung/dua" element={<RacePage />} />
+                <Route path="/tu-vung/nui/:mountainId" element={<MountainPage />} />
+                <Route path="/tu-vung/man/:stageId" element={<StagePage />} />
+                <Route path="/tu-vung/len-dinh/:mountainId" element={<SummitPage />} />
                 <Route path="/tu-vung/:topicId" element={<VocabularyTopicPage />} />
                 <Route path="/on-tap" element={<ReviewPage />} />
                 <Route path="/lo-trinh" element={<RoadmapPage />} />

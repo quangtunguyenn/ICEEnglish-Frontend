@@ -1,5 +1,6 @@
 // Gói ôn sau mỗi đề: tính từ bài làm xem nên ôn dạng nào trước, từ nào nên học, câu nào cần làm lại.
 import { getStrategy } from '../config/strategies.js'
+import { getMountainOf } from './climb.js'
 import { classifyQuestion } from './skills.js'
 import { toPlainText } from '../utils/plainText.js'
 
@@ -92,6 +93,13 @@ export function getQuizMistakes(round, answers) {
   return { mistakes, passages }
 }
 
+// Trong cùng một mức cần thiết, từ tầm trung đứng trước: dễ quá thì em biết rồi, khó quá thì ít gặp lại.
+const MOUNTAIN_ORDER = [3, 4, 5, 2, 6, 7, 1]
+const byUsefulness = (word) => {
+  const place = MOUNTAIN_ORDER.indexOf(getMountainOf(word.word.toLowerCase()))
+  return place < 0 ? MOUNTAIN_ORDER.length : place
+}
+
 const FUNCTION_TOPICS = new Set(['tu-noi', 'tu-chi-so-luong'])
 
 /** Bài đọc với chỗ trống đã điền đáp án đúng, để câu ví dụ lấy từ đề là câu trọn vẹn. */
@@ -134,7 +142,7 @@ export function getExamWords(parts, bank) {
   }
   return [...found.values()]
     .filter((word) => word.rank === 0 || !FUNCTION_TOPICS.has(word.topic))
-    .sort((a, b) => a.rank - b.rank)
+    .sort((a, b) => a.rank - b.rank || byUsefulness(a) - byUsefulness(b))
 }
 
 /** Lần nộp bài để ghi vào lịch sử, cùng định dạng với bản lưu trên máy chủ. */

@@ -30,7 +30,7 @@ const STEPS = [
 ]
 
 const TOOLS = [
-  { to: '/tu-vung', icon: 'cards', label: `${TOTAL_WORDS.toLocaleString('vi-VN')} từ theo chủ đề` },
+  { to: '/tu-vung', icon: 'cards', label: `${TOTAL_WORDS.toLocaleString('vi-VN')} từ, chia màn như leo núi` },
   { to: '/doc-hieu', icon: 'book', label: 'Bài đọc song ngữ' },
   { to: '/cach-lam-bai', icon: 'target', label: 'Cách làm từng dạng' },
   { to: '/lo-trinh', icon: 'flag', label: 'Lộ trình tới ngày thi' },

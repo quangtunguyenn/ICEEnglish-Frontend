@@ -6,10 +6,14 @@ import { getSession, subscribeSession } from '../services/session.js'
 import { dayToKey, toDay } from './dates.js'
 import { emptyDoc, KINDS, mergeDocs, tidyDoc } from './merge.js'
 import { FIXED_STAGE, liveEntries, reviewed } from './srs.js'
+import { getTopicNo } from './topicNumbers.js'
 
 const STORAGE_KEY = 'ice-study'
 const GUEST = 'guest'
 const PUSH_DELAY = 3000
+// Sổ đã có vài trăm từ thì mỗi lần gửi là cả trăm KB: gom lâu hơn cho đỡ tốn 4G. Rời trang là gửi ngay.
+const BIG_PUSH_DELAY = 25000
+const BIG_BOOK = 300
 const RETRY_DELAY = 45000
 const isEmptyDoc = (kind, data) => JSON.stringify(data) === JSON.stringify(emptyDoc(kind))
 const parkedKey = (owner) => `${STORAGE_KEY}:${owner}`
@@ -61,7 +65,7 @@ function update(kind, change) {
   const doc = state.docs[kind]
   const data = tidyDoc(kind, change(doc.data))
   commit({ ...state, docs: { ...state.docs, [kind]: { ...doc, data, dirty: true } } })
-  schedulePush(PUSH_DELAY)
+  schedulePush(kind === 'words' && Object.keys(data.items).length > BIG_BOOK ? BIG_PUSH_DELAY : PUSH_DELAY)
 }
 
 /* ── Đồng bộ với tài khoản ── */
@@ -225,6 +229,19 @@ function logDay(name, amount) {
   update('progress', (progress) => ({ ...progress, days: countDay(progress.days, name, amount) }))
 }
 
+/** Từ của kho chỉ cần lưu lịch ôn, chữ nghĩa lấy lại từ kho lúc mở (xem book.js). `b` là số của chủ đề. */
+const toStored = (item, source) => (item.topic && (!source || source === item.topic) && getTopicNo(item.topic)
+  ? { b: getTopicNo(item.topic) }
+  : {
+      w: item.word.trim(),
+      m: item.meaning.trim(),
+      ...(item.pos && { k: item.pos }),
+      ...(item.phonetic && { p: item.phonetic }),
+      ...(item.exampleSentence && { e: item.exampleSentence }),
+      ...(item.exampleSentenceTranslate && { t: item.exampleSentenceTranslate }),
+      ...(source && { from: source }),
+    })
+
 /** Lưu từ vào sổ, trả về số từ mới. Từ đã có thì giữ nguyên lịch ôn. */
 export function saveWords(words, source = '') {
   pull()
@@ -238,13 +255,7 @@ export function saveWords(words, source = '') {
     items: {
       ...doc.items,
       ...Object.fromEntries(fresh.map((item, index) => [wordKey(item.word), {
-        w: item.word.trim(),
-        m: item.meaning.trim(),
-        ...(item.pos && { k: item.pos }),
-        ...(item.phonetic && { p: item.phonetic }),
-        ...(item.exampleSentence && { e: item.exampleSentence }),
-        ...(item.exampleSentenceTranslate && { t: item.exampleSentenceTranslate }),
-        ...(source && { from: source }),
+        ...toStored(item, source),
         s: 0,
         due: toDay(),
         add: now + index,
@@ -317,6 +328,66 @@ export function saveExamMistakes(id, mistakes, passages) {
 
 export function setGoal(changes) {
   update('progress', (progress) => ({ ...progress, goal: { ...progress.goal, ...changes, upd: Date.now() } }))
+}
+
+/* ── Leo núi ── */
+
+function updateClimb(change, { day = '', amount = 1 } = {}) {
+  update('progress', (progress) => ({
+    ...progress,
+    climb: { ...progress.climb, ...change(progress.climb ?? {}), upd: Date.now() },
+    ...(day && { days: countDay(progress.days, day, amount) }),
+  }))
+}
+
+/** Ghi kết quả học từ trong kho: `results` là `[từ, nhớ đúng hay không]`. Từ mới thì vào sổ, từ cũ thì tính như một lần ôn. */
+export function recordWords(results) {
+  if (!results.length) return
+  const now = Date.now()
+  update('words', (doc) => {
+    const items = { ...doc.items }
+    for (const [card, right] of results) {
+      const key = wordKey(card.word)
+      const existing = items[key]
+      const item = existing && !existing.del ? existing : { b: getTopicNo(card.topic), s: 0, n: 0, due: toDay(), add: now }
+      items[key] = reviewed(item, right, { key, now })
+    }
+    return { items }
+  })
+}
+
+/** Học xong một màn. Chơi lại màn cũ (`again`) thì tính là ôn, không tính thêm màn mới trong ngày. */
+export function finishStage(results, { again = false } = {}) {
+  recordWords(results)
+  if (again) logDay('r', results.length)
+  else logDay('c')
+  track('stage_done', { words: results.length, right: results.filter(([, right]) => right).length })
+}
+
+/** Qua bài lên đỉnh thì cắm cờ. Thi trước khi học hết núi là vượt cấp: núi được tính đủ độ cao. */
+export function passMountain(id, { skip = false } = {}) {
+  updateClimb((climb) => ({
+    flags: { ...climb.flags, [id]: climb.flags?.[id] ?? toDay() },
+    ...(skip && { skip: [...new Set([...(climb.skip ?? []), id])] }),
+  }), { day: 't' })
+  track('mountain_passed', { id, skip })
+}
+
+/** Kết quả đo độ cao lúc mới vào. */
+export function savePlacement(ids, metres) {
+  updateClimb((climb) => ({ skip: [...new Set([...(climb.skip ?? []), ...ids])], placed: metres }), { day: 't' })
+  track('placement_done', { metres })
+}
+
+export const setPace = (pace) => updateClimb(() => ({ pace }))
+
+/** Ghi một lượt đua, trả về `true` nếu phá kỷ lục của chính mình. */
+export function recordRace(score) {
+  pull()
+  const best = state.docs.progress.data.climb?.best ?? 0
+  updateClimb(() => ({ best: Math.max(best, score) }), { day: 'g' })
+  track('race_done', { score })
+  return score > best
 }
 
 export const countWords = (words) => liveEntries(words).length

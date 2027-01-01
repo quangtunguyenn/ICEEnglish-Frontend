@@ -14,6 +14,8 @@ const PAGE_MODULES = {
   '/luyen-de': 'PracticePage',
   '/thi-thu': 'MockExamPage',
   '/tu-vung': 'VocabularyPage',
+  '/tu-vung/chu-de': 'VocabularyPage',
+  '/tu-vung/do-do-cao': 'ClimbPages',
   '/doc-hieu': 'ReadingPage',
   '/ve-chung-toi': 'AboutPage',
   '/chinh-sach-bao-mat': 'PrivacyPage',
@@ -23,7 +25,7 @@ const PAGE_MODULES = {
   '/lo-trinh': 'RoadmapPage',
   '/phu-huynh': 'ParentsPage',
 }
-const getTopicId = (route) => /^\/tu-vung\/([\w-]+)$/.exec(route)?.[1]
+const getTopicId = (route) => (PAGE_MODULES[route] ? undefined : /^\/tu-vung\/([\w-]+)$/.exec(route)?.[1])
 const getModule = (route) => (getTopicId(route) ? 'VocabularyTopicPage' : PAGE_MODULES[route])
 
 // Bản dựng sẵn luôn là của khách chưa đăng nhập.

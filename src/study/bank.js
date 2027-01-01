@@ -11,7 +11,11 @@ const SENTENCE = /[^.!?\n]+(?:[.!?]+(?=\s|$)|\n|$)/g
 // Trong kho mang một nghĩa nhưng ngoài bài đọc hay mang nghĩa khác (he found that, a sort of): không tự gợi ý
 // để khỏi dạy sai, trợ lý AI sẽ giải nghĩa theo đúng câu khi học sinh chạm vào.
 const AMBIGUOUS = new Set(['found', 'star', 'board', 'account', 'cast', 'plot', 'master', 'mock', 'sort', 'track', 'program', 'process',
-  'shift', 'reference', 'charge', 'trap', 'spare', 'relief', 'objective', 'casual', 'reserved', 'promotion', 'major', 'fine', 'hard', 'late'])
+  'shift', 'reference', 'charge', 'trap', 'spare', 'relief', 'objective', 'casual', 'reserved', 'promotion', 'major', 'fine', 'hard', 'late',
+  'state', 'fit', 'deal', 'part', 'space', 'power', 'appear', 'content', 'record', 'term', 'attend', 'scale', 'conduct', 'current', 'secure',
+  'reserve', 'strain', 'capacity', 'flow', 'spite', 'adoption', 'mount', 'prompt', 'specialty', 'concrete', 'outlet', 'secondary', 'margin',
+  'oversight', 'operation', 'grant', 'appeal', 'manifest', 'rest', 'rank', 'root', 'plant', 'firm', 'craft', 'spirit', 'mass', 'complete',
+  'upward', 'prime', 'race', 'direct', 'like', 'alike', 'extend', 'stem', 'offset', 'grid', 'stroke', 'pose', 'panel', 'toll', 'dual', 'concern'])
 
 // Dạng chia nào hợp với loại từ nào, để number không bị nhận nhầm thành so sánh hơn của numb.
 const FITS = {

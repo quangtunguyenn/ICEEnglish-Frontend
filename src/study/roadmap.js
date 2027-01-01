@@ -3,6 +3,7 @@ import { STRATEGIES } from '../config/strategies.js'
 import { TOPIC_GROUPS } from '../content/vocabulary/topics.js'
 import { dayToKey, EXAM_DAY, toDay } from './dates.js'
 import { getPartAccuracy, listHistory } from './progress.js'
+import { getItemTopic } from './topicNumbers.js'
 
 export const PHASES = {
   nen: { title: 'Lấp chỗ hổng', text: 'Cụm từ hay hỏi và cách làm từng dạng, mỗi tuần một đề để biết mình tới đâu.' },
@@ -62,15 +63,18 @@ export function buildRoadmap(goal, { history = {}, examDay = EXAM_DAY } = {}) {
   return { start, pace, weeks, phases, topicCount: weeks.reduce((sum, week) => sum + week.topics.length, 0), examCount: weeks.reduce((sum, week) => sum + week.exams, 0) }
 }
 
+/** Một tuần học kỹ được chừng hai chục từ của một chủ đề; cả chủ đề thì leo núi sẽ đi qua dần. */
+export const getTopicGoal = (size) => Math.min(20, Math.ceil(size / 2))
+
 /** Đã làm tới đâu trong một tuần, tính từ dữ liệu học thật chứ không bắt tự đánh dấu. */
 export function getWeekProgress(week, { words = {}, progress = {} }, topicSizes) {
   const saved = {}
-  for (const item of Object.values(words)) if (!item.del && item.from) saved[item.from] = (saved[item.from] ?? 0) + 1
+  for (const item of Object.values(words)) if (!item.del && getItemTopic(item)) saved[getItemTopic(item)] = (saved[getItemTopic(item)] ?? 0) + 1
   const inWeek = (day) => day >= week.from && day <= week.to
   const exams = listHistory(progress.history).filter((attempt) => inWeek(toDay(attempt.at))).length
   let reviewDays = 0
   for (let day = week.from; day <= week.to; day += 1) if (progress.days?.[dayToKey(day)]?.r) reviewDays += 1
-  const topics = week.topics.map((id) => ({ id, done: (saved[id] ?? 0) >= Math.ceil((topicSizes[id] ?? 40) / 2) }))
+  const topics = week.topics.map((id) => ({ id, done: (saved[id] ?? 0) >= getTopicGoal(topicSizes[id] ?? 40) }))
   const total = topics.length + 2
   const done = topics.filter((topic) => topic.done).length + (exams >= week.exams ? 1 : 0) + (reviewDays >= week.reviewDays ? 1 : 0)
   return { topics, exams, reviewDays, done, total }

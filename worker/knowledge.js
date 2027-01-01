@@ -213,7 +213,8 @@ function describeFacts() {
 - Khóa ${COURSE.name}: ${formatPrice(COURSE.price)} học tới ngày thi, online hoàn toàn. Mỗi tuần ${COURSE.examsPerWeek} đề ${COURSE.examSet} được giảng viên ICE sửa, cộng ${COURSE.extraClassesPerWeek} buổi extra class củng cố, giải đáp, luyện thêm. Hiện không có lớp học trực tiếp.
 - Học thử miễn phí: thi thử trọn một đề, rồi vào buổi giảng viên ICE chữa chung online khi có lịch. Giữ chỗ ở trang "Giữ chỗ học thử", chỉ cần tên gọi và số Zalo; ICE nhắn giờ học qua Zalo.
 - Trang "Điểm giả sử": làm vài câu theo cấu trúc đề thi, xong biết ngay điểm ước lượng, không cần đăng nhập. Mỗi tập có một đề ngắn hoặc trọn đề. Học sinh chọn trường trước khi làm; trường đông bạn làm nhất lúc khóa sổ được vinh danh và lên sóng tập kế tiếp. Đếm số bạn, không đếm điểm.
-- Miễn phí trên website: đề luyện, kho ${TOTAL_WORDS.toLocaleString('vi-VN')} từ vựng, thẻ ôn tập, lộ trình.`
+- Học từ vựng ở trang "Leo núi từ vựng" (/tu-vung): ${TOTAL_WORDS.toLocaleString('vi-VN')} từ hay gặp trong đề, thuộc một từ là leo một mét, chia thành 7 núi từ Châu Thới (82 m) tới Fansipan (3.143 m). Mỗi màn khoảng 12 từ, 5 phút; web tự nhắc ôn lúc sắp quên. Biết sẵn nhiều từ thì làm bài "Đo độ cao" để vượt cấp. Học liền 3 ngày được áo ấm giữ chuỗi khi lỡ một ngày.
+- Miễn phí trên website: đề luyện, kho từ vựng, thẻ ôn tập, lộ trình.`
 }
 
 const oneLine = (value, max) => (typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, max) : '')

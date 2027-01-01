@@ -30,8 +30,16 @@ export const publicPages = {
     description: `Phòng thi thử tiếng Anh ${EXAM.questions} câu trong ${EXAM.minutes} phút, đồng hồ chạy như thi thật, nộp bài biết điểm ngay.`,
   },
   '/tu-vung': {
-    title: `Từ vựng tiếng Anh THPT theo chủ đề | ${SITE_NAME}`,
-    description: `${TOTAL_WORDS.toLocaleString('vi-VN')} từ và cụm từ theo ${TOPICS.length} chủ đề, có phiên âm, nghĩa, câu ví dụ và lịch ôn nhắc đúng lúc sắp quên.`,
+    title: `Leo núi ${TOTAL_WORDS.toLocaleString('vi-VN')} từ vựng thi THPT ${EXAM.year} | ${SITE_NAME}`,
+    description: `Thuộc một từ, leo một mét: ${TOTAL_WORDS.toLocaleString('vi-VN')} từ hay gặp trong đề thi THPT, chia thành 7 ngọn núi từ Châu Thới tới Fansipan. Mỗi màn 5 phút, nhắc ôn đúng lúc, miễn phí.`,
+  },
+  '/tu-vung/chu-de': {
+    title: `Từ vựng tiếng Anh THPT theo ${TOPICS.length} chủ đề | ${SITE_NAME}`,
+    description: `${TOTAL_WORDS.toLocaleString('vi-VN')} từ và cụm từ theo chủ đề Tiếng Anh 12 và bài đọc, có phiên âm, nghĩa, câu ví dụ và lịch ôn nhắc đúng lúc sắp quên.`,
+  },
+  '/tu-vung/do-do-cao': {
+    title: `Đo vốn từ vựng tiếng Anh THPT trong vài phút | ${SITE_NAME}`,
+    description: `Trả lời vài từ từ dễ tới khó để ước lượng em biết bao nhiêu trong ${TOTAL_WORDS.toLocaleString('vi-VN')} từ hay gặp của đề thi THPT. Miễn phí, không cần đăng ký.`,
   },
   ...Object.fromEntries(TOPICS.map((topic) => [`/tu-vung/${topic.id}`, {
     title: `Từ vựng ${topic.title}: ${topic.count} từ có ví dụ | ${SITE_NAME}`,
@@ -79,6 +87,8 @@ const PRIVATE_TITLES = [
   [/^\/xac-nhan-email/, 'Xác nhận email'],
   [/^\/tat-thu/, 'Tắt thư hằng tuần'],
   [/^\/on-tap/, 'Ôn tập'],
+  [/^\/tu-vung\/dua/, 'Đua 60 giây từ vựng'],
+  [/^\/tu-vung\/./, 'Leo núi từ vựng'],
   [/^\/gia-su\/./, 'Giả sử mai thi'],
   [/^\/ve$/, 'Vé của em'],
   [/^\/phieu/, 'Phiếu Điểm giả sử'],

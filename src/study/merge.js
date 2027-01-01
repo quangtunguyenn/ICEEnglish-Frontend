@@ -4,7 +4,9 @@ export const KINDS = ['words', 'mistakes', 'progress']
 
 const DAY = 86400000
 const TOMBSTONE_DAYS = 60
-const MAX_WORDS = 1200
+const MAX_WORDS = 4000
+// Máy chủ nhận tối đa 400.000 ký tự cho sổ từ. Gần đầy thì bỏ bớt câu ví dụ của từ tự lưu đã thuộc, không bỏ từ.
+const MAX_WORD_CHARS = 370000
 const MAX_MISTAKES = 150
 const MAX_HISTORY = 300
 const MAX_DAYS = 400
@@ -12,7 +14,7 @@ const MAX_DAYS = 400
 export const emptyDoc = (kind) => ({
   words: { items: {} },
   mistakes: { items: {}, passages: {} },
-  progress: { history: {}, days: {}, goal: null },
+  progress: { history: {}, days: {}, goal: null, climb: null },
 })[kind]
 
 function mergeItems(a = {}, b = {}) {
@@ -45,12 +47,42 @@ function mergeDays(a = {}, b = {}) {
   return merged
 }
 
+/** Bỏ câu ví dụ của những từ thuộc nhất cho tới khi sổ từ vừa chỗ. Từ trong kho chỉ lưu lịch ôn nên luôn nhẹ. */
+function slimWords(items) {
+  const entries = Object.entries(items)
+  if (entries.length < 900) return items
+  let extra = JSON.stringify(items).length - MAX_WORD_CHARS
+  if (extra <= 0) return items
+  const slim = { ...items }
+  for (const [key, item] of entries.filter(([, entry]) => entry.e || entry.t).sort(([, a], [, b]) => (b.s ?? 0) - (a.s ?? 0) || (a.upd ?? 0) - (b.upd ?? 0))) {
+    if (extra <= 0) break
+    const { e = '', t = '', ...rest } = item
+    slim[key] = rest
+    extra -= e.length + t.length + 12
+  }
+  return slim
+}
+
+/** Hành trình leo núi: cờ và núi vượt cấp thì cộng dồn, kỷ lục lấy số cao hơn, nhịp học theo lần chọn sau cùng. */
+function mergeClimb(a, b) {
+  if (!a || !b) return a ?? b ?? null
+  const late = (b.upd ?? 0) > (a.upd ?? 0) ? b : a
+  const flags = { ...a.flags }
+  for (const [id, day] of Object.entries(b.flags ?? {})) flags[id] = Math.min(flags[id] ?? day, day)
+  return {
+    ...a, ...b, ...late,
+    flags,
+    skip: [...new Set([...(a.skip ?? []), ...(b.skip ?? [])])].sort((x, y) => x - y),
+    best: Math.max(a.best ?? 0, b.best ?? 0),
+  }
+}
+
 const newest = (entries, limit, rank) => Object.fromEntries(
   entries.length <= limit ? entries : entries.sort((x, y) => rank(y) - rank(x)).slice(0, limit),
 )
 
 export function tidyDoc(kind, doc, now = Date.now()) {
-  if (kind === 'words') return { items: trimItems(doc.items ?? {}, MAX_WORDS, now) }
+  if (kind === 'words') return { items: slimWords(trimItems(doc.items ?? {}, MAX_WORDS, now)) }
   if (kind === 'mistakes') {
     const items = trimItems(doc.items ?? {}, MAX_MISTAKES, now)
     const used = new Set(Object.values(items).filter((item) => !item.del).map((item) => item.pid).filter(Boolean))
@@ -60,6 +92,7 @@ export function tidyDoc(kind, doc, now = Date.now()) {
     history: newest(Object.entries(doc.history ?? {}), MAX_HISTORY, ([, item]) => item.at ?? 0),
     days: newest(Object.entries(doc.days ?? {}), MAX_DAYS, ([key]) => Date.parse(key)),
     goal: doc.goal ?? null,
+    climb: doc.climb ?? null,
   }
 }
 
@@ -69,5 +102,5 @@ export function mergeDocs(kind, a, b, now = Date.now()) {
     return tidyDoc(kind, { items: mergeItems(a.items, b.items), passages: { ...a.passages, ...b.passages } }, now)
   }
   const goal = !a.goal || (b.goal?.upd ?? 0) > (a.goal.upd ?? 0) ? b.goal ?? a.goal : a.goal
-  return tidyDoc(kind, { history: { ...a.history, ...b.history }, days: mergeDays(a.days, b.days), goal }, now)
+  return tidyDoc(kind, { history: { ...a.history, ...b.history }, days: mergeDays(a.days, b.days), goal, climb: mergeClimb(a.climb, b.climb) }, now)
 }

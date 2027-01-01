@@ -1,22 +1,57 @@
-import { dayToKey, toDay } from './dates.js'
+import { dayToKey, keyToDay, toDay } from './dates.js'
 
-/** Số ngày học liên tiếp tính tới hôm nay; hôm nay chưa học thì chuỗi của hôm qua vẫn còn. */
+/** Áo ấm đầu tiên sau 3 ngày học liền, sau đó cứ 7 ngày liền thêm một chiếc, giữ tối đa hai chiếc. */
+export const MAX_COATS = 2
+const FIRST_COAT = 3
+const NEXT_COAT = 7
+export const MILESTONES = [3, 7, 14, 30, 50, 75, 100, 150]
+
+/**
+ * Số ngày học liên tiếp tính tới hôm nay; hôm nay chưa học thì chuỗi của hôm qua vẫn còn. Lỡ một ngày mà còn áo ấm
+ * thì áo tự giữ chuỗi. Tính lại từ đầu theo các ngày đã học nên không lưu riêng số áo, đổi máy cũng không lệch.
+ */
 export function getStreak(days, today = toDay()) {
-  const studied = (day) => Boolean(days?.[dayToKey(day)])
-  let day = studied(today) ? today : today - 1
+  const studied = Object.keys(days ?? {}).map(keyToDay).filter((day) => day <= today).sort((a, b) => a - b)
+  const covered = new Set()
   let streak = 0
-  while (studied(day)) {
-    streak += 1
-    day -= 1
+  let coats = 0
+  let run = 0
+  let last = null
+  const step = (day) => {
+    for (let missed = last + 1; last !== null && missed < day; missed += 1) {
+      if (!coats) {
+        streak = 0
+        run = 0
+        return
+      }
+      coats -= 1
+      run = 0
+      covered.add(missed)
+    }
   }
-  return { streak, today: studied(today) }
+  for (const day of studied) {
+    step(day)
+    streak += 1
+    run += 1
+    last = day
+    if (run === FIRST_COAT || (run > 0 && run % NEXT_COAT === 0)) coats = Math.min(MAX_COATS, coats + 1)
+  }
+  step(today)
+  return {
+    streak,
+    today: last === today,
+    coats,
+    covered,
+    next: MILESTONES.find((milestone) => milestone > streak) ?? null,
+  }
 }
 
 /** 7 ngày gần nhất, cũ trước mới sau. */
 export function getWeek(days, today = toDay()) {
+  const { covered } = getStreak(days, today)
   return Array.from({ length: 7 }, (_, index) => {
     const day = today - 6 + index
-    return { day, done: Boolean(days?.[dayToKey(day)]), ...days?.[dayToKey(day)] }
+    return { day, done: Boolean(days?.[dayToKey(day)]), coat: covered.has(day), ...days?.[dayToKey(day)] }
   })
 }
 

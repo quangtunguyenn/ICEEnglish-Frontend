@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { useConsultationInvite } from '../components/ConsultationInvite'
+import { ClimbHome } from '../components/climb/ClimbHome'
 import { CourseStrip } from '../components/CourseStrip'
 import { FavoriteToast } from '../components/FavoriteToast'
 import { Icon } from '../components/Icon'
@@ -18,13 +19,16 @@ import {
   getVideoTitles,
   getVideoVocabularies,
 } from '../services/api'
+import { fillBook } from '../study/book'
 import { getStats, KNOWN_STAGE, liveEntries } from '../study/srs'
+import { getItemTopic } from '../study/topicNumbers'
 import { freeFirst } from '../utils/freeFirst'
 import { speak } from '../utils/speech'
 import { getVideoId, getVideoTitle, sortVideoTitles } from '../utils/videoTitles'
 import { normalizeVideoVocabularies } from '../utils/videoVocabulary'
 
 const MY_WORDS = 'cua-toi'
+const TOPICS_PATH = '/tu-vung/chu-de'
 const getWordCount = (lesson) => lesson?.vocabulary_count ?? lesson?.vocabularyCount
 
 /** Bài học có từ vựng; API cũ chưa trả số từ thì chỉ đoán được theo loại bài. */
@@ -47,13 +51,13 @@ function useLessons(guest) {
   return lessons
 }
 
-function Tabs({ mine }) {
+function Tabs({ active = 'leo' }) {
   return (
-    <nav aria-label="Loại từ vựng" className="grid grid-cols-2 gap-1 self-start rounded-xl bg-ice-sky p-1 lg:self-auto">
-      {[['/tu-vung', 'Theo chủ đề', !mine], [`/tu-vung?muc=${MY_WORDS}`, 'Từ của tôi', mine]].map(([to, label, active]) => (
+    <nav aria-label="Loại từ vựng" className="flex gap-1 self-start rounded-xl bg-ice-sky p-1 lg:self-auto">
+      {[['/tu-vung', 'Leo núi', 'leo'], [TOPICS_PATH, 'Chủ đề', 'chu-de'], [`/tu-vung?muc=${MY_WORDS}`, 'Từ của em', 'cua-toi']].map(([to, label, id]) => (
         <Link
-          aria-current={active ? 'page' : undefined}
-          className={`inline-flex min-h-11 items-center justify-center rounded-lg px-4 font-bold ${active ? 'bg-white text-ice-navy shadow-sm' : 'text-ice-muted hover:text-ice-navy'}`}
+          aria-current={active === id ? 'page' : undefined}
+          className={`inline-flex min-h-11 items-center justify-center rounded-lg px-4 font-bold max-sm:px-3.5 ${active === id ? 'bg-white text-ice-navy shadow-sm' : 'text-ice-muted hover:text-ice-navy'}`}
           key={to}
           to={to}
         >
@@ -133,11 +137,13 @@ function LessonLists({ guest }) {
   )
 }
 
-function TopicList({ guest }) {
+/** Kho từ xếp theo chủ đề, cho em nào muốn học đúng bài trên lớp. */
+export function TopicListPage() {
+  const guest = useGuestMode()
   const { words } = useStudy()
   const savedByTopic = useMemo(() => {
     const counts = {}
-    for (const [, item] of liveEntries(words)) if (item.from) counts[item.from] = (counts[item.from] ?? 0) + 1
+    for (const [, item] of liveEntries(words)) counts[getItemTopic(item)] = (counts[getItemTopic(item)] ?? 0) + 1
     return counts
   }, [words])
 
@@ -145,9 +151,9 @@ function TopicList({ guest }) {
     <div className="shell pb-16">
       <PageHeader
         description={`${TOTAL_WORDS.toLocaleString('vi-VN')} từ và cụm từ hay gặp trong đề, có phát âm, ví dụ và lịch nhắc ôn. Miễn phí toàn bộ.`}
-        title="Kho từ vựng thi THPT"
+        title="Từ vựng theo chủ đề"
       >
-        <Tabs />
+        <Tabs active="chu-de" />
       </PageHeader>
       <DueStrip words={words} />
       {TOPIC_GROUPS.map((group, index) => (
@@ -159,7 +165,7 @@ function TopicList({ guest }) {
           </ul>
         </section>
       ))}
-      <LessonLists guest={guest} />
+      <LessonLists guest={guest} key={String(guest)} />
       {guest && <CourseStrip title="Thuộc từ rồi, giờ học cách dùng trong bài thi." />}
     </div>
   )
@@ -192,7 +198,7 @@ function LessonWords({ lessonId, guest }) {
   return (
     <div className="shell pb-16">
       <FavoriteToast notification={toast} />
-      <div className="pt-4 sm:pt-6"><BackLink to="/tu-vung">Tất cả chủ đề</BackLink></div>
+      <div className="pt-4 sm:pt-6"><BackLink to={TOPICS_PATH}>Tất cả chủ đề</BackLink></div>
       <h1 className="display-3 mx-auto mb-6 mt-2 max-w-3xl">{title}</h1>
       {locked ? (
         <StateNote action={<Button onClick={() => inviteToCourse(title)}>Xem cách mở</Button>} pose="chitay" title="Chủ đề này dành cho học viên">
@@ -232,14 +238,29 @@ function StageBar({ stage }) {
   )
 }
 
+/** Sổ từ có đủ chữ. Từ học khi leo núi chỉ lưu lịch ôn nên cần tải thêm nghĩa. */
+function useFullBook(stored) {
+  const [full, setFull] = useState({})
+  useEffect(() => {
+    let active = true
+    fillBook(stored).then((items) => { if (active) setFull(items) }).catch(() => { /* Mất mạng thì hiện những từ đã có chữ. */ })
+    return () => { active = false }
+  }, [stored])
+  return useMemo(() => Object.fromEntries(liveEntries(stored).flatMap(([key, item]) => {
+    if (item.m) return [[key, item]]
+    return full[key] ? [[key, { ...full[key], ...item }]] : []
+  })), [full, stored])
+}
+
 function MyWords() {
-  const { words } = useStudy()
+  const { words: stored } = useStudy()
+  const words = useFullBook(stored)
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('all')
   const [limit, setLimit] = useState(60)
   const { toast, isSaved, toggle, saveAll } = useSaveWords('Tự thêm')
   const [message, setMessage] = useState('')
-  const stats = getStats(words)
+  const stats = getStats(stored)
 
   const shown = useMemo(() => {
     const keyword = query.trim().toLocaleLowerCase('vi-VN')
@@ -268,7 +289,7 @@ function MyWords() {
   return (
     <div className="shell pb-16">
       <FavoriteToast notification={toast} />
-      <PageHeader description="Từ em lưu ở kho từ vựng, bài đọc và sau mỗi đề đều nằm ở đây." title="Từ của tôi"><Tabs mine /></PageHeader>
+      <PageHeader description="Từ em học khi leo núi, lưu ở bài đọc và sau mỗi đề đều nằm ở đây." title="Từ của em"><Tabs active="cua-toi" /></PageHeader>
       <div className="grid items-start gap-6 *:min-w-0 lg:grid-cols-[20rem_1fr] lg:gap-10">
         <form className="panel p-5 sm:p-6 lg:sticky lg:top-24" onSubmit={addWord}>
           <h2 className="text-xl font-bold">Thêm từ mới</h2>
@@ -285,7 +306,7 @@ function MyWords() {
         </form>
         <div>
           {stats.total === 0 ? (
-            <StateNote action={<Button to="/tu-vung">Chọn chủ đề</Button>} title="Sổ từ đang trống">Mở một chủ đề rồi bấm “Lưu từ”, hoặc tự thêm từ em gặp ở lớp.</StateNote>
+            <StateNote action={<><Button to="/tu-vung">Leo màn đầu tiên</Button><Button to={TOPICS_PATH} variant="white">Chọn chủ đề</Button></>} title="Sổ từ đang trống">Học một màn, lưu từ ở một chủ đề, hoặc tự thêm từ em gặp ở lớp.</StateNote>
           ) : (
             <>
               <div className="flex flex-wrap items-center gap-3">
@@ -330,5 +351,11 @@ export function VocabularyPage() {
 
   if (params.get('muc') === MY_WORDS) return <MyWords />
   if (lessonId) return <LessonWords guest={guest} key={`${guest}:${lessonId}`} lessonId={lessonId} />
-  return <TopicList guest={guest} key={String(guest)} />
+  return (
+    <div className="shell pb-16">
+      <div className="flex flex-wrap justify-end pb-4 pt-5 sm:pt-7"><Tabs /></div>
+      <ClimbHome />
+      {guest && <div className="mt-12"><CourseStrip title="Thuộc từ rồi, giờ học cách dùng trong bài thi." /></div>}
+    </div>
+  )
 }

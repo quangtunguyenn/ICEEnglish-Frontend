@@ -596,3 +596,47 @@
 @utility bg-bubbles {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 352 264' fill='none' stroke='%23fff' stroke-width='3' font-family='Arial,sans-serif' font-size='24' font-weight='700' text-anchor='middle'%3E%3Cg%3E%3Ccircle cx='44' cy='44' r='25'/%3E%3Ccircle cx='132' cy='44' r='25' fill='%23fff'/%3E%3Ccircle cx='220' cy='44' r='25'/%3E%3Ccircle cx='308' cy='44' r='25'/%3E%3Ccircle cx='44' cy='132' r='25'/%3E%3Ccircle cx='132' cy='132' r='25'/%3E%3Ccircle cx='220' cy='132' r='25'/%3E%3Ccircle cx='308' cy='132' r='25' fill='%23fff'/%3E%3Ccircle cx='44' cy='220' r='25' fill='%23fff'/%3E%3Ccircle cx='132' cy='220' r='25'/%3E%3Ccircle cx='220' cy='220' r='25'/%3E%3Ccircle cx='308' cy='220' r='25'/%3E%3C/g%3E%3Cg fill='%23fff' stroke='none'%3E%3Ctext x='44' y='53'%3EA%3C/text%3E%3Ctext x='220' y='53'%3EC%3C/text%3E%3Ctext x='308' y='53'%3ED%3C/text%3E%3Ctext x='44' y='141'%3EA%3C/text%3E%3Ctext x='132' y='141'%3EB%3C/text%3E%3Ctext x='220' y='141'%3EC%3C/text%3E%3Ctext x='132' y='229'%3EB%3C/text%3E%3Ctext x='220' y='229'%3EC%3C/text%3E%3Ctext x='308' y='229'%3ED%3C/text%3E%3C/g%3E%3C/svg%3E");
 }
+
+/* Leo núi từ vựng */
+@keyframes climb-drift {
+  from { translate: -3% 0; }
+  to { translate: 6% 0; }
+}
+
+.climb-cloud { animation: climb-drift 26s ease-in-out infinite alternate; }
+.climb-cloud-slow { animation: climb-drift 44s ease-in-out infinite alternate-reverse; }
+
+@keyframes climb-hop {
+  0%, 70%, 100% { translate: 0 0; }
+  78% { translate: 0 -2.2%; }
+  86% { translate: 0 0; }
+  92% { translate: 0 -0.8%; }
+}
+
+.climb-climber { animation: climb-hop 3.6s ease-in-out infinite; }
+
+@keyframes climb-pulse {
+  50% { box-shadow: 0 0.3rem 0 var(--color-ice-gold-edge), 0 0 0 0.7rem rgb(251 183 38 / 0.28); }
+}
+
+/* Màn đang chờ: nhấp nháy nhẹ để mắt tìm thấy ngay */
+@utility animate-next-stage {
+  animation: climb-pulse 1.9s ease-in-out infinite;
+}
+
+@keyframes climb-shake {
+  20%, 60% { translate: -0.35rem 0; }
+  40%, 80% { translate: 0.35rem 0; }
+}
+
+@utility animate-shake {
+  animation: climb-shake 0.32s ease-in-out;
+}
+
+@keyframes climb-snow {
+  from { translate: 0 -2rem; rotate: 0deg; opacity: 1; }
+  to { translate: var(--drift, 1rem) 26rem; rotate: 320deg; opacity: 0; }
+}
+
+/* Mảnh băng rơi lúc ăn mừng */
+.climb-flake { position: absolute; top: 0; animation: climb-snow var(--time, 2.2s) ease-in var(--wait, 0s) both; }
