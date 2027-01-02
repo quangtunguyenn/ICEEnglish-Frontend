@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useStudy } from '../../hooks/useStudy'
 import { getCover, getPostcard } from '../../content/reading/stops'
-import { formatKm, formatTime, getMinutes, getNewStations, getPair, getPicks, getWords, readingPath, toPlain, TRAPS } from '../../study/reading'
+import { drillPath, formatKm, formatTime, getMinutes, getNewStations, getPair, getPicks, getWords, readingPath, toPlain, TRAPS } from '../../study/reading'
 import { IceBurst, ShareButton, Stars } from '../climb/ClimbBits'
 import { FavoriteToast } from '../FavoriteToast'
 import { Icon } from '../Icon'
@@ -57,6 +58,7 @@ export function ReadingResult({ reading, result, saver, onRestart }) {
   const list = getWords(reading)
   const unsaved = list.filter((word) => !saver.isSaved(word))
   const fell = [...new Set(traps)].map((id) => ({ id, ...TRAPS[id], count: traps.filter((trap) => trap === id).length }))
+  const worst = [...fell].sort((a, b) => b.count - a.count)[0]
   const picks = getPicks(progress.read).filter((pick) => pick.reading.id !== reading.id)
   const pair = getPair(progress.read, reading.id)
   const [p, s] = reading.grammar.proof
@@ -95,7 +97,7 @@ export function ReadingResult({ reading, result, saver, onRestart }) {
         <section className="panel p-5 sm:p-6">
           <h2 className="text-lg font-bold">{fell.length ? 'Bẫy em vừa dính' : 'Không dính bẫy nào'}</h2>
           {fell.length
-            ? <ul className="mt-2 grid gap-2.5">{fell.map((trap) => <li className="leading-snug" key={trap.id}><strong className="text-ice-navy">{trap.name}{trap.count > 1 && ` (${trap.count} lần)`}.</strong> {trap.tip}</li>)}</ul>
+            ? <><ul className="mt-2 grid gap-2.5">{fell.map((trap) => <li className="leading-snug" key={trap.id}><strong className="text-ice-navy">{trap.name}{trap.count > 1 && ` (${trap.count} lần)`}.</strong> {trap.tip}</li>)}</ul><Link className="link mt-2 inline-flex min-h-11 items-center gap-1.5" to={drillPath(worst.id)}>Luyện riêng bẫy “{worst.name}” <Icon name="arrowRight" size="1.1rem" /></Link></>
             : <p className="mt-1.5 leading-relaxed">Câu nào em cũng chọn theo bằng chứng. {reading.level === 'D' ? 'Bài này khó ngang đề thi đấy.' : 'Thử bài khó hơn xem bẫy có bắt được em không.'}</p>}
         </section>
         <section className="panel p-5 sm:p-6">

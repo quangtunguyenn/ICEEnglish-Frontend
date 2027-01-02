@@ -47,6 +47,7 @@ const ReadingListPage = page(readingPages, 'ReadingListPage')
 const ReadingDetailPage = page(readingPages, 'ReadingDetailPage')
 const ReadingVocabularyPage = page(readingPages, 'ReadingVocabularyPage')
 const TrapRacePage = page(() => import('./pages/TrapRacePage'), 'TrapRacePage')
+const TrapDrillPage = page(() => import('./pages/TrapDrillPage'), 'TrapDrillPage')
 
 const TopicListPage = page(() => import('./pages/VocabularyPage'), 'TopicListPage')
 const climbPages = () => import('./pages/ClimbPages')
@@ -161,6 +162,7 @@ export function AppRoutes() {
                 <Route path="/tai-khoan" element={<AccountPage />} />
                 <Route path="/doc-hieu" element={<ReadingListPage />} />
                 <Route path="/doc-hieu/soi-bay" element={<TrapRacePage />} />
+                <Route path="/doc-hieu/go-bay/:trap" element={<TrapDrillPage />} />
                 <Route path="/doc-hieu/:blogId" element={<ReadingDetailPage />} />
                 <Route path="/doc-hieu/:blogId/tu-vung" element={<ReadingVocabularyPage />} />
               </Route>

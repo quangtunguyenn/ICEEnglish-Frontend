@@ -92,6 +92,7 @@ function mergeRead(a, b) {
     ...a, ...b, ...((b.upd ?? 0) > (a.upd ?? 0) ? b : a),
     done,
     traps: mergeMax(a.traps, b.traps),
+    fixed: mergeMax(a.fixed, b.fixed),
     best: Math.max(a.best ?? 0, b.best ?? 0),
     cards: Math.max(a.cards ?? 0, b.cards ?? 0),
   }

@@ -105,6 +105,7 @@ const PRIVATE_TITLES = [
   [/^\/ket-qua/, 'Kết quả bài làm'],
   [/^\/luyen-de\/./, 'Luyện đề'],
   [/^\/thi-thu\/./, 'Thi thử'],
+  [/^\/doc-hieu\/go-bay\//, 'Gỡ bẫy đọc hiểu'],
   [/^\/doc-hieu\/.+\/tu-vung/, 'Từ vựng trong bài đọc'],
   [/^\/doc-hieu\/./, 'Bài đọc tiếng Anh'],
 ]

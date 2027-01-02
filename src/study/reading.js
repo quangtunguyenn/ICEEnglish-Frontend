@@ -152,12 +152,39 @@ export function readDare(search, max) {
   return Number.isInteger(score) && score > 0 && score <= max ? score : 0
 }
 
-/** Hồ sơ bẫy: kiểu nào em hay dính nhất. `top` là `null` khi chưa đủ dữ liệu để nói chắc. */
+/**
+ * Hồ sơ bẫy: kiểu nào em hay dính nhất, đã trừ số lần em luyện gỡ được.
+ * `top` là `null` khi chưa đủ dữ liệu để nói chắc.
+ */
 export function getTrapProfile(read) {
-  const rows = Object.keys(TRAPS).map((id) => ({ id, ...TRAPS[id], count: read?.traps?.[id] ?? 0 })).sort((a, b) => b.count - a.count)
+  const rows = Object.keys(TRAPS).map((id) => {
+    const count = read?.traps?.[id] ?? 0
+    return { id, ...TRAPS[id], count, left: Math.max(0, count - (read?.fixed?.[id] ?? 0)) }
+  }).sort((a, b) => b.left - a.left || b.count - a.count)
   const total = rows.reduce((sum, row) => sum + row.count, 0)
-  return { rows, total, top: total >= 3 && rows[0].count > rows[1].count ? rows[0] : null }
+  return { rows, total, top: total >= 3 && rows[0].left > rows[1].left ? rows[0] : null }
 }
+
+export const drillPath = (trap) => `/doc-hieu/go-bay/${trap}`
+
+const isWhole = ({ kind, stem }) => kind === 'y-chinh' || (['tom-tat', 'muc-dich'].includes(kind) && !/paragraph \d/.test(stem))
+
+/** Phần bài vừa đủ để trả lời một câu. Câu hỏi về cả bài thì trả về rỗng, lúc đó chỉ cần ý từng đoạn. */
+export function getContext(reading, question) {
+  const quote = getQuote(reading, question)
+  if (quote.length && question.proof.every(([p, s]) => quote.some(([a, b]) => a === p && b === s))) return { quote }
+  if (isWhole(question)) return {}
+  // Từ được hỏi và câu chứng minh có khi nằm ở hai đoạn liền nhau, nên hiện cả hai.
+  const named = question.stem.match(/paragraph (\d)/)?.[1]
+  return { parts: [...new Set([...(named ? [named - 1] : []), ...question.proof.map(([p]) => p)])].sort((x, y) => x - y) }
+}
+
+/** Câu hỏi có đáp án gài đúng kiểu bẫy này và trả lời được mà không phải đọc lại cả bài. */
+export const getTrapQuestions = (reading, trap) => reading.questions.filter(({ kind, stem, options }) => (
+  options.some(([, code]) => code === trap)
+  && !options.some(([text]) => /^Paragraph \d/.test(text))
+  && (!['khong-nhac-den', 'vi-tri'].includes(kind) || /paragraph \d/.test(stem))
+))
 
 /** Tách câu có `{từ gạch chân}` và `[I]` thành từng mảnh để vẽ. */
 export function toPieces(text) {

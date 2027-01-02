@@ -196,7 +196,7 @@ function PassageSheet({ reading, lit, focus, saver, onClose }) {
 }
 
 /** Câu hỏi của đề, chữ được hỏi tới in đậm gạch chân như đề thật. */
-function Stem({ text }) {
+export function Stem({ text }) {
   const match = text.match(/^(The (?:word|phrase) )(.+?)(,? in .+)$/)
   if (!match) return text
   return <>{match[1]}<u className="decoration-ice-gold decoration-3 underline-offset-4">{match[2]}</u>{match[3]}</>
@@ -218,7 +218,7 @@ function ProofPick({ reading, question, onPick }) {
   )
 }
 
-function Explain({ reading, question, picked, proof }) {
+export function Explain({ reading, question, picked, proof }) {
   const right = picked === question.right
   const trap = TRAPS[question.options[picked][1]]
   const rightWhy = question.options[question.right][2]

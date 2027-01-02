@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { READINGS, UNITS } from '../../content/reading'
 import { useStudy } from '../../hooks/useStudy'
 import { dayToKey, toDay } from '../../study/dates'
-import { formatKm, getJourney, getPair, getPicks, getTrapProfile, readingPath, REAL_PAIRS, STATIONS, TRAPS } from '../../study/reading'
+import { drillPath, formatKm, getJourney, getPair, getPicks, getTrapProfile, readingPath, REAL_PAIRS, STATIONS, TRAPS } from '../../study/reading'
 import { QuestRow } from '../climb/ClimbBits'
 import { Icon } from '../Icon'
 import { KeepProgress, WeekStreak } from '../study/StudyBits'
@@ -148,21 +149,27 @@ function Traps({ read }) {
         <h2 className="display-3" id="traps-title">{Object.keys(TRAPS).length} kiểu bẫy trong câu đọc hiểu</h2>
         {top ? (
           <div className="mt-4 rounded-3xl bg-ice-gold-100 p-5">
-            <p className="text-lg font-bold text-ice-navy">Em hay dính nhất: {top.name} ({top.count} lần)</p>
+            <p className="text-lg font-bold text-ice-navy">Em hay dính nhất: {top.name} ({top.left} lần)</p>
             <p className="mt-1 leading-relaxed">{top.tip}</p>
+            <Button className="mt-4" to={drillPath(top.id)}>Luyện gỡ bẫy này <Icon name="arrowRight" /></Button>
           </div>
         ) : (
-          <p className="mt-2 leading-relaxed">Chọn sai trong bài nào ICE cũng chỉ ra em dính kiểu gì. {total ? 'Đọc thêm vài bài là biết em hay dính kiểu nào nhất.' : 'Làm vài bài là em biết mình hay dính kiểu nào nhất.'}</p>
+          <p className="mt-2 leading-relaxed">Chọn sai trong bài nào ICE cũng chỉ ra em dính kiểu gì. {total ? 'Đọc thêm vài bài là biết em hay dính kiểu nào nhất.' : 'Làm vài bài là em biết mình hay dính kiểu nào nhất.'} Chạm vào một kiểu để luyện riêng 6 câu có bẫy đó.</p>
         )}
       </div>
-      <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+      <ul className="grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
         {rows.map((row) => (
-          <div className="border-l-4 border-ice-line pl-4" key={row.id}>
-            <dt className="flex items-baseline justify-between gap-3 font-bold text-ice-navy">{row.name}{row.count > 0 && <span className="text-sm font-semibold tabular-nums text-ice-wrong">dính {row.count} lần</span>}</dt>
-            <dd className="leading-snug">{row.text}</dd>
-          </div>
+          <li key={row.id}>
+            <Link className="group flex h-full items-center gap-3 rounded-r-2xl border-l-4 border-ice-line py-1.5 pl-4 pr-3 transition-colors hover:border-ice-gold hover:bg-white" to={drillPath(row.id)}>
+              <span className="min-w-0 flex-1">
+                <span className="flex items-baseline justify-between gap-3 font-bold text-ice-navy">{row.name}{row.count > 0 && <span className={`text-sm font-semibold tabular-nums ${row.left ? 'text-ice-wrong' : 'text-ice-right'}`}>{row.left ? `dính ${row.left} lần` : 'đã gỡ'}</span>}</span>
+                <span className="block leading-snug">{row.text}</span>
+              </span>
+              <Icon className="shrink-0 text-ice-blue transition-transform group-hover:translate-x-0.5" name="arrowRight" size="1.1rem" />
+            </Link>
+          </li>
         ))}
-      </dl>
+      </ul>
     </section>
   )
 }

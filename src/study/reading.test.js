@@ -10,7 +10,7 @@ import { TRAP_CARDS } from '../content/reading/traps.js'
 import { UNITS } from '../content/reading/units.js'
 import { getPageMeta, getReadingSeo, getRouteSeo, ownsItsSeo } from '../utils/seo.js'
 import { mergeDocs } from './merge.js'
-import { formatTime, getJourney, getLevel, getMinutes, getNewStations, getPair, getPicks, getQuote, getStars, getTrapProfile, getWords, REAL_PAIRS, STATIONS, toPieces, toPlain, TRAPS, TRIP_KM, readDare } from './reading.js'
+import { formatTime, getJourney, getLevel, getMinutes, getNewStations, getPair, getPicks, getQuote, getStars, getTrapProfile, getWords, REAL_PAIRS, STATIONS, toPieces, toPlain, TRAPS, TRIP_KM, readDare, getContext, getTrapQuestions } from './reading.js'
 import { SKILLS } from './skills.js'
 
 const BANK = new URL('../content/reading/bai/', import.meta.url)
@@ -174,6 +174,8 @@ test('the trap profile only names a favourite trap once there is enough to say s
   assert.equal(getTrapProfile({ traps: { qua: 2 } }).top, null)
   assert.equal(getTrapProfile({ traps: { qua: 2, them: 2 } }).top, null)
   assert.equal(getTrapProfile({ traps: { qua: 3, them: 1 } }).top.id, 'qua')
+  assert.equal(getTrapProfile({ traps: { qua: 3, them: 1 }, fixed: { qua: 3 } }).top.id, 'them')
+  assert.equal(getTrapProfile({ traps: { qua: 3, them: 1 }, fixed: { qua: 3, them: 1 } }).top, null)
   assert.equal(formatTime(59), '59 giây')
   assert.equal(formatTime(120), '2 phút')
   assert.equal(formatTime(425), '7 phút 5 giây')
@@ -181,13 +183,14 @@ test('the trap profile only names a favourite trap once there is enough to say s
 })
 
 test('reading on two devices keeps the better attempt and loses nothing', () => {
-  const phone = { read: { done: { a: { s: 3, r: 5, n: 5, w: 200, at: 10 }, b: { s: 1, r: 2, n: 5, w: 210, at: 12 } }, traps: { qua: 2 }, best: 7, cards: 10, upd: 5 } }
-  const laptop = { read: { done: { a: { s: 1, r: 2, n: 5, w: 200, at: 8 }, c: { s: 2, r: 6, n: 8, w: 300, at: 13 } }, traps: { qua: 1, them: 4 }, best: 9, cards: 5, upd: 9 } }
+  const phone = { read: { done: { a: { s: 3, r: 5, n: 5, w: 200, at: 10 }, b: { s: 1, r: 2, n: 5, w: 210, at: 12 } }, traps: { qua: 2 }, fixed: { qua: 1 }, best: 7, cards: 10, upd: 5 } }
+  const laptop = { read: { done: { a: { s: 1, r: 2, n: 5, w: 200, at: 8 }, c: { s: 2, r: 6, n: 8, w: 300, at: 13 } }, traps: { qua: 1, them: 4 }, fixed: { qua: 2 }, best: 9, cards: 5, upd: 9 } }
   for (const [left, right] of [[phone, laptop], [laptop, phone]]) {
     const { read } = mergeDocs('progress', left, right)
     assert.deepEqual(Object.keys(read.done).sort(), ['a', 'b', 'c'])
     assert.deepEqual([read.done.a.s, read.done.a.at], [3, 8])
     assert.deepEqual([read.traps.qua, read.traps.them, read.best, read.cards], [2, 4, 9, 10])
+    assert.deepEqual(read.fixed, { qua: 2 })
   }
 })
 
@@ -241,4 +244,16 @@ test('the home page and the first screen of a reading work before any data is lo
 test('a dare link carries the score of a friend and ignores anything else', () => {
   assert.equal(readDare('?thach=14', 88), 14)
   for (const search of ['', '?thach=', '?thach=0', '?thach=-3', '?thach=2.5', '?thach=999', '?thach=abc', '?moc=14']) assert.equal(readDare(search, 88), 0, search)
+})
+
+test('every trap can be practised alone on real questions that show enough text to answer', () => {
+  const bank = readings.filter(({ level }) => level !== 'D')
+  for (const trap of Object.keys(TRAPS)) {
+    assert.ok(bank.filter((reading) => getTrapQuestions(reading, trap).length).length >= 12, trap)
+    for (const reading of bank) for (const question of getTrapQuestions(reading, trap)) {
+      const { quote, parts } = getContext(reading, question)
+      const shown = ([p, s]) => (quote ? quote.some(([a, b]) => a === p && b === s) : parts ? parts.includes(p) : true)
+      assert.ok(question.proof.every(shown), `${reading.id}: ${question.stem}`)
+    }
+  }
 })

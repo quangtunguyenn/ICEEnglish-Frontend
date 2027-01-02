@@ -434,4 +434,15 @@ export function recordTrapCards({ cards, traps = [], score = null, done = score 
   return score !== null && score > best
 }
 
+/** Luyện riêng một kiểu bẫy: câu nào tránh được thì gỡ bớt khỏi hồ sơ, câu nào dính thì ghi thêm. */
+export function recordDrill(trap, { caught, traps = [] }) {
+  pull()
+  updateRead((read) => {
+    const counts = { ...read.traps }
+    for (const id of traps) counts[id] = (counts[id] ?? 0) + 1
+    return { traps: counts, fixed: { ...read.fixed, [trap]: Math.min(counts[trap] ?? 0, (read.fixed?.[trap] ?? 0) + caught) } }
+  }, { day: 's' })
+  track('traps_done')
+}
+
 export const countWords = (words) => liveEntries(words).length
