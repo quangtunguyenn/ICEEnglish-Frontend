@@ -10,7 +10,7 @@ import { TRAP_CARDS } from '../content/reading/traps.js'
 import { UNITS } from '../content/reading/units.js'
 import { getPageMeta, getReadingSeo, getRouteSeo, ownsItsSeo } from '../utils/seo.js'
 import { mergeDocs } from './merge.js'
-import { formatTime, getJourney, getLevel, getMinutes, getNewStations, getPair, getPicks, getQuote, getStars, getTrapProfile, getWords, REAL_PAIRS, STATIONS, toPieces, toPlain, TRAPS, TRIP_KM } from './reading.js'
+import { formatTime, getJourney, getLevel, getMinutes, getNewStations, getPair, getPicks, getQuote, getStars, getTrapProfile, getWords, REAL_PAIRS, STATIONS, toPieces, toPlain, TRAPS, TRIP_KM, readDare } from './reading.js'
 import { SKILLS } from './skills.js'
 
 const BANK = new URL('../content/reading/bai/', import.meta.url)
@@ -236,4 +236,9 @@ test('the home page and the first screen of a reading work before any data is lo
   assert.match(page, /<h1[^>]*>Ketchup Was Once a Fish Sauce<\/h1>/)
   assert.ok(page.includes('Cá lên men') && page.includes('Xem cả bài kèm bản dịch'))
   assert.ok(!page.includes(reading.hook.answer), 'Câu trả lời lộ ra trước khi đọc')
+})
+
+test('a dare link carries the score of a friend and ignores anything else', () => {
+  assert.equal(readDare('?thach=14', 88), 14)
+  for (const search of ['', '?thach=', '?thach=0', '?thach=-3', '?thach=2.5', '?thach=999', '?thach=abc', '?moc=14']) assert.equal(readDare(search, 88), 0, search)
 })

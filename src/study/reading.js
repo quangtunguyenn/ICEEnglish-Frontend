@@ -146,6 +146,12 @@ export function getPair(read, id) {
   }
 }
 
+/** Mốc bạn gửi kèm trong link thách đấu `?thach=`. Link bị sửa tay thì coi như không có. */
+export function readDare(search, max) {
+  const score = Number(new URLSearchParams(search).get('thach'))
+  return Number.isInteger(score) && score > 0 && score <= max ? score : 0
+}
+
 /** Hồ sơ bẫy: kiểu nào em hay dính nhất. `top` là `null` khi chưa đủ dữ liệu để nói chắc. */
 export function getTrapProfile(read) {
   const rows = Object.keys(TRAPS).map((id) => ({ id, ...TRAPS[id], count: read?.traps?.[id] ?? 0 })).sort((a, b) => b.count - a.count)

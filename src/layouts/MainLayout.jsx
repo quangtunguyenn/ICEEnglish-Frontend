@@ -49,15 +49,19 @@ const moreLinks = [
   { label: 'Về ICE English', to: '/ve-chung-toi', icon: 'user' },
 ]
 
+const homeLink = { label: 'Trang chủ', to: '/', icon: 'home', end: true }
+
+// Logo ghim trên đầu mọi trang đã dẫn về trang chủ, nên năm ô dưới dành cho việc học và lớp học.
 const guestTabs = [
-  { label: 'Trang chủ', to: '/', icon: 'home', end: true },
   guestNavigation[0],
   guestNavigation[2],
+  guestNavigation[3],
   guestNavigation[4],
   { label: 'Học thử', to: TRIAL, icon: 'calendar' },
 ]
 
-const learnerTabs = learnerNavigation.slice(0, 5).map((item) => (item.to === '/' ? { ...item, label: 'Góc học' } : item))
+// Đọc hiểu làm hằng ngày, thi thử thì thỉnh thoảng nên nằm trong menu tài khoản.
+const learnerTabs = learnerNavigation.filter(({ to }) => to !== '/thi-thu').map((item) => (item.to === '/' ? { ...item, label: 'Góc học' } : item))
 
 // Các trang làm bài chiếm trọn màn hình, có thanh công cụ riêng.
 const IMMERSIVE_PATHS = ['/luyen-de/:examId', '/thi-thu/:examId', '/thi-thu/:examId/vao-phong', '/bai-hoc/:videoId/bai-tap']
@@ -189,6 +193,7 @@ function AccountMenu({ onLogout, session }) {
             {session.role === 'ADMIN' && <Link className={itemClass} to="/quan-tri"><Icon className="text-ice-blue" name="settings" /> Trang quản trị</Link>}
             {session.role === 'TEACHER' && <Link className={itemClass} to="/giao-vien"><Icon className="text-ice-blue" name="settings" /> Trang giáo viên</Link>}
             {session.isMember && <Link className={itemClass} to="/ghi-danh"><Icon className="text-ice-blue" name="cap" /> Vào lớp ICE</Link>}
+            {session.isLearner && <Link className={itemClass} to="/thi-thu"><Icon className="text-ice-blue" name="clock" /> Thi thử</Link>}
             {session.isLearner && <Link className={itemClass} to="/lo-trinh"><Icon className="text-ice-blue" name="flag" /> Lộ trình</Link>}
             <Link className={itemClass} to={COURSE.path}><Icon className="text-ice-blue" name="cap" /> Khóa học</Link>
             <Link className={itemClass} to="/vinh-danh"><Icon className="text-ice-blue" name="target" /> Kết quả học viên</Link>
@@ -224,8 +229,9 @@ function MobileMenu({ dialogRef }) {
           </button>
         </div>
         <nav aria-label="Menu" className="mt-4 grid">
-          {[...guestNavigation, ...moreLinks].map((item) => (
+          {[homeLink, ...guestNavigation, ...moreLinks].map((item) => (
             <NavLink
+              end={item.end}
               className={({ isActive }) => `flex min-h-12 items-center gap-4 rounded-2xl px-3 text-lg font-bold text-ice-navy ${isActive ? 'bg-ice-gold-100' : 'hover:bg-ice-mist'}`}
               key={item.to}
               to={item.to}

@@ -8,11 +8,16 @@ import { BackLink, Button } from '../components/ui'
 import { TRAP_CARDS } from '../content/reading/traps'
 import { useGuestMode } from '../hooks/useGuestMode'
 import { useStudy } from '../hooks/useStudy'
-import { getPicks, readingPath, TRAPS } from '../study/reading'
+import { getPicks, readDare, readingPath, TRAPS } from '../study/reading'
 import { recordTrapCards } from '../study/store'
 import { playSound } from '../utils/sound'
 
 const SECONDS = 90
+
+function dareNote(score, dare) {
+  if (score > dare) return `Em vượt mốc ${dare} câu của bạn rồi!`
+  return score === dare ? `Em bằng đúng mốc ${dare} câu của bạn.` : `Mốc bạn gửi là ${dare} câu, thêm ${dare - score} câu nữa là bằng.`
+}
 
 /** Đồng hồ dừng trong lúc đọc lời giải, để sai cũng kịp hiểu vì sao sai. */
 function Race({ from, onDone, onExit }) {
@@ -83,6 +88,9 @@ export function TrapRacePage() {
   const [from, setFrom] = useState(0)
   const [result, setResult] = useState(null)
   const next = getPicks(read)[0].reading
+  // Trang dựng sẵn không biết phần đuôi của link, nên đọc mốc sau khi trang đã hiện.
+  const [dare, setDare] = useState(0)
+  useEffect(() => setDare(readDare(window.location.search, TRAP_CARDS.length)), [])
 
   function start() {
     playSound('tap')
@@ -110,8 +118,9 @@ export function TrapRacePage() {
         <section className="mt-4 grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:items-start lg:gap-12">
           <div>
             <h1 className="display-2">Soi bẫy 90 giây</h1>
+            {dare > 0 && <p className="mt-4 inline-block rounded-2xl bg-ice-gold px-4 py-2.5 text-lg font-bold leading-snug text-ice-navy">Bạn của em soi đúng {dare} câu. Em vượt được không?</p>}
             <p className="lead mt-3">Đọc hai dòng tiếng Anh, xem câu bên dưới đúng ý bài hay có bẫy. Soi được càng nhiều càng tốt.</p>
-            <p className="mt-3 leading-relaxed">Sai thì đồng hồ dừng lại để em đọc vì sao. Không cần đăng nhập, không tính điểm với ai ngoài chính em.</p>
+            <p className="mt-3 leading-relaxed">Sai thì đồng hồ dừng lại để em đọc vì sao. Không cần đăng nhập, kết quả chỉ mình em thấy.</p>
             {(read?.best ?? 0) > 0 && <p className="mt-4 text-lg font-bold text-ice-navy">Kỷ lục của em: {read.best} câu</p>}
             <Button className="mt-6 max-sm:w-full" onClick={start} size="lg">Bắt đầu <Icon name="arrowRight" /></Button>
           </div>
@@ -129,9 +138,10 @@ export function TrapRacePage() {
             <h1 className="text-lg font-semibold text-white">{result.record ? 'Kỷ lục mới của em!' : 'Hết giờ!'}</h1>
             <p className="display-1 tabular-nums text-ice-gold">{result.score} câu</p>
             <p className="leading-relaxed text-white/85">{result.count ? `Soi ${result.count} câu, đúng ${result.score}.` : 'Em chưa soi câu nào.'}{!result.record && (read?.best ?? 0) > result.score && ` Kỷ lục của em vẫn là ${read.best} câu.`}</p>
+            {dare > 0 && <p className="mt-3 text-lg font-bold text-white">{dareNote(result.score, dare)}</p>}
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Button onClick={start}><Icon name="refresh" /> Chơi lại</Button>
-              <ShareButton path="/doc-hieu/soi-bay" text={`Mình soi được ${result.score} bẫy đọc hiểu trong 90 giây. Bạn thử xem được mấy câu?`} title="Soi bẫy đọc hiểu 90 giây, ICE English">Đố bạn cùng lớp</ShareButton>
+              <ShareButton path={`/doc-hieu/soi-bay${result.score ? `?thach=${result.score}` : ''}`} text={result.score ? `Mình soi đúng ${result.score} câu đọc hiểu trong 90 giây. Cậu vượt được không?` : 'Soi bẫy đọc hiểu trong 90 giây, cậu thử xem được mấy câu?'} title="Soi bẫy đọc hiểu 90 giây, ICE English">Đố bạn cùng lớp</ShareButton>
             </div>
           </section>
           {result.missed.length > 0 && (

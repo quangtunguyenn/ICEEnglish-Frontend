@@ -32,7 +32,7 @@ function PairCard({ pair, count }) {
         <h2 className="display-3 text-white" id="pair-title">{full ? `Cả phần đọc hiểu: đúng ${right}/${total} câu` : 'Một bài nữa là trọn phần đọc hiểu'}</h2>
         <p className="mt-2 max-w-xl leading-relaxed text-white/85">
           {full
-            ? <>Cộng hai bài, lấy lần em làm tốt nhất{seconds > 0 && `: hết ${formatTime(seconds)}, tính cả lúc đọc lời giải`}. Trong đề thi, {total} câu này nên xong trong {minutes} phút.{!fresh && ' Em đã làm hết các cặp bài khó ngang đề thật.'}</>
+            ? <>Cộng hai bài, lấy lần em làm tốt nhất{seconds > 0 && `: hết ${formatTime(seconds)}, tính cả lúc đọc lời giải`}. Trong đề thi, {total} câu này nên xong trong {minutes} phút.{!fresh && ' Em đã làm hết các bộ khó ngang đề thật.'}</>
             : `Em vừa xong bài ${count} câu. Thêm “${other.title}”, ${other.questions} câu, là đủ ${total} câu đọc hiểu như một đề thi.`}
         </p>
         {goal && <Button className="mt-4" to={readingPath(goal.id)}>{full ? 'Thử bộ khác' : `Làm tiếp ${other.questions} câu`} <Icon name="arrowRight" /></Button>}
