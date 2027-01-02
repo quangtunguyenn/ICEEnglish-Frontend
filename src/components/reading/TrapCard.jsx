@@ -22,7 +22,7 @@ export function TrapQuestion({ card, answer, onAnswer }) {
       <p className="mt-3 border-l-4 border-ice-gold pl-3 font-semibold leading-snug text-ice-navy" lang="en">{card.claim}</p>
       <div className="mt-4 grid grid-cols-2 gap-2.5">
         {[[false, 'check', 'Đúng ý bài'], [true, 'flag', 'Có bẫy']].map(([isTrap, icon, label]) => (
-          <button className={`flex min-h-14 items-center justify-center gap-2 rounded-2xl px-2 font-bold transition-colors disabled:cursor-default ${tone(isTrap)}`} disabled={Boolean(answer)} key={label} onClick={() => onAnswer(isTrap)} type="button">
+          <button className={`flex min-h-14 items-center justify-center gap-2 rounded-2xl px-2 font-bold max-[24rem]:gap-1 max-[24rem]:px-1 transition-colors disabled:cursor-default ${tone(isTrap)}`} disabled={Boolean(answer)} key={label} onClick={() => onAnswer(isTrap)} type="button">
             <Icon name={!answer ? icon : isTrap === Boolean(card.trap) ? 'check' : answer.isTrap === isTrap ? 'close' : icon} /> {label}
           </button>
         ))}
@@ -82,8 +82,8 @@ export function TrapCard({ start = 0, onRight, firstReading, className = '' }) {
   return (
     <section aria-labelledby="trap-title" className={`rounded-3xl bg-ice-paper p-4 text-ice-text shadow-panel sm:p-6 ${className}`} ref={ref}>
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-lg font-extrabold" id="trap-title">{finished ? 'Soi bẫy' : 'Đúng ý bài hay bẫy?'}</h2>
-        <span className="flex gap-1.5">
+        <h2 className="whitespace-nowrap text-lg font-extrabold max-[24rem]:text-base" id="trap-title">{finished ? 'Soi bẫy' : 'Đúng ý bài hay bẫy?'}</h2>
+        <span className="flex shrink-0 gap-1.5">
           {Array.from({ length: ROUND }, (_, index) => <span className={`size-2.5 rounded-full ${results[index] === undefined ? 'bg-ice-line' : results[index] ? 'bg-ice-right' : 'bg-ice-wrong'}`} key={index} />)}
           <span className="sr-only">Đã soi {results.length} trên {ROUND} câu</span>
         </span>

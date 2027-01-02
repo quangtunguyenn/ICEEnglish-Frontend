@@ -18,20 +18,20 @@ function Hero({ journey, picks, cards }) {
   const { reading } = picks[0]
   return (
     <section className="relative flex flex-col overflow-hidden rounded-3xl bg-linear-to-b from-[#bcd3ff] via-[#e4edff] via-60% to-[#ffefc9] shadow-panel lg:min-h-[34rem]">
-      <div aria-hidden="true" className="absolute right-[34%] top-10 size-14 rounded-full bg-ice-gold/90 max-lg:right-7 max-lg:top-4 max-lg:size-9" />
+      <div aria-hidden="true" className="absolute right-[34%] top-10 size-14 rounded-full bg-ice-gold/90 max-lg:right-7 max-lg:top-4 max-lg:size-9 max-[24rem]:right-3! max-[24rem]:size-7!" />
       <div className="contents lg:grid lg:grid-cols-[1fr_27.5rem] lg:gap-x-10 lg:p-8">
-        <div className="relative z-10 order-1 px-5 pt-5 sm:px-9 sm:pt-8 lg:p-0 lg:pt-2">
+        <div className="relative z-10 order-1 px-5 pt-5 short:min-h-[4.9rem] short:pt-3.5 tiny:min-h-[4.4rem]! sm:px-9 sm:pt-8 lg:p-0 lg:pt-2">
           {/* Trên điện thoại hai kiểu đầu trang cao bằng nhau, để thẻ soi bẫy không nhảy khi máy nhớ ra em đã đọc tới đâu. */}
-          <h1 className={started ? 'text-lg font-bold max-sm:text-sm' : 'display-2 max-sm:text-[1.6rem]!'}>Chuyến tàu đọc hiểu</h1>
+          <h1 className={started ? 'text-lg font-bold tiny:inline max-sm:text-sm' : 'display-2 max-sm:text-[1.6rem]!'}>Chuyến tàu đọc hiểu</h1>
           {started ? (
             <>
-              <p className="display-1 tabular-nums text-ice-navy max-sm:text-4xl! max-sm:leading-none!">{formatKm(journey.km)}</p>
-              <p className="lead mt-1 max-w-md font-medium text-ice-navy max-sm:text-base!">
+              <p className="display-1 tabular-nums text-ice-navy max-sm:text-4xl! max-sm:leading-none! tiny:ml-2 tiny:inline tiny:text-2xl!">{formatKm(journey.km)}</p>
+              <p className="lead mt-1 max-w-md font-medium text-ice-navy short:hidden max-sm:text-base!">
                 {journey.next ? <><span className="max-sm:hidden">Vừa qua ga {journey.station.name}. </span>Còn {formatKm(journey.left)} nữa tới {journey.next.name}.</> : 'Tàu đã tới ga cuối, Hải Phòng. Em đã đọc một mạch dọc đất nước!'}
               </p>
             </>
           ) : (
-            <p className="lead mt-1.5 max-w-md font-medium text-ice-navy max-sm:text-base!">Đọc một từ, tàu chạy 200 mét, từ Dĩ An ra tới tận Hải Phòng.</p>
+            <p className="lead mt-1.5 max-w-md font-medium text-ice-navy tiny:hidden max-sm:text-base!">Đọc một từ, tàu chạy 200 mét<span className="short:hidden">, từ Dĩ An ra tới tận Hải Phòng</span>.</p>
           )}
           <div className="mt-5 flex flex-wrap gap-3 max-lg:hidden">
             <Button size="lg" to={readingPath(reading.id)}>{started ? 'Đọc tiếp' : 'Lên tàu'} <Icon name="arrowRight" /></Button>
@@ -42,7 +42,7 @@ function Hero({ journey, picks, cards }) {
           <TrapCard firstReading={reading.id} onRight={() => setBoost((value) => value + 1)} start={cards} />
         </div>
       </div>
-      <TrainScene boost={boost} className="order-2 h-32 sm:-mt-6 sm:h-52 lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:h-64" />
+      <TrainScene boost={boost} className="order-2 h-32 short:h-24 sm:-mt-6 tiny:h-20! sm:h-52 lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:h-64" />
     </section>
   )
 }

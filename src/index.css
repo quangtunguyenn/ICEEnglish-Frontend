@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* Điện thoại thấp: iPhone có thanh Safari, Android 360x640. Chỗ nào cần bấm ngay thì phải nằm trọn trong màn hình đầu tiên. */
+@custom-variant short (@media (max-width: 39.99rem) and (max-height: 44rem));
+@custom-variant tiny (@media (max-width: 39.99rem) and (max-height: 36rem));
 @plugin "@tailwindcss/typography";
 
 /* Phông tạm có sẵn trong máy, kéo giãn cho bằng bề ngang Lexend: chữ hiện ngay, tới lúc Lexend tải xong thì dòng không nhảy. */
