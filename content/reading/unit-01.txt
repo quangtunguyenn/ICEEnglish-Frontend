@@ -198,3 +198,77 @@ Q| y-chinh | Which of the following would be the best title for the passage? | y
 - Hospitals in Wartime Viet Nam :: hep | Chiến tranh chỉ được nhắc trong một câu.
 - How a Genius Is Born :: nguoc | Đoạn 4 nói ngược lại: không chỉ nhờ thiên tài.
 G| Quá khứ đơn và quá khứ tiếp diễn | While he was training at Phu Doan | While he was training là bối cảnh đang kéo dài, he set himself a task là việc xảy ra trong bối cảnh đó.
+
+=== nguoi-tin-vao-nghi-ngo | 1 | D | The Man Who Trusted His Doubt
+sum| Rạng sáng, máy tính báo năm quả tên lửa đang bay tới. Người trực chỉ có vài phút để chọn: tin máy hay tin mình.
+hook| Năm 1983, máy tính báo tên lửa đang bay tới. Ông Petrov đã làm gì? | Ra lệnh bắn trả | Gọi mọi người đi trốn | *Báo cấp trên là máy hỏng | Ông báo hệ thống trục trặc. Hai mươi ba phút sau, không có quả tên lửa nào rơi xuống.
+src| BBC News: Stanislav Petrov ; https://www.bbc.com/news/world-europe-24280831 || Wikipedia: 1983 Soviet nuclear false alarm incident ; https://en.wikipedia.org/wiki/1983_Soviet_nuclear_false_alarm_incident
+pic| early warning radar
+P| *Máy báo có tên lửa, Petrov phải báo cáo ngay | Petrov được lệnh tự tay bắn trả
+In the early hours of 26 September 1983, Stanislav Petrov was sitting in front of a large red screen at a military base near Moscow when a siren began to howl. || Rạng sáng 26 tháng 9 năm 1983, Stanislav Petrov đang ngồi trước một màn hình đỏ lớn ở căn cứ quân sự gần Moskva thì còi báo động hú lên.
+According to the computer, a missile had been launched from the United States, and while he was still staring at the screen, four more alarms followed. || Theo máy tính, một quả tên lửa vừa được phóng đi từ Mỹ, và trong lúc ông còn nhìn trân trân vào màn hình thì thêm bốn hồi báo động nữa vang lên.
+His instructions were perfectly clear: he was to inform his superiors at once, and {they} would almost certainly have ordered a nuclear attack in return. || Chỉ thị dành cho ông rất rõ ràng: phải báo cấp trên ngay lập tức, và gần như chắc chắn họ sẽ ra lệnh đáp trả bằng vũ khí hạt nhân.
+P| *Petrov thấy nghi nên báo máy hỏng | Ra-đa xác nhận có năm quả tên lửa
+[I] For a few seconds Petrov, as he later admitted, was unable to move. || Trong vài giây, như sau này ông kể lại, Petrov không nhúc nhích nổi.
+[II] Something about the warning {troubled} him: why would anyone begin a nuclear war with only five missiles, when a genuine attack would surely be massive? || Có điều gì đó trong lời cảnh báo khiến ông băn khoăn: sao lại có người mở đầu một cuộc chiến tranh hạt nhân chỉ với năm quả tên lửa, trong khi một cuộc tấn công thật hẳn phải ồ ạt?
+Moreover, although the system insisted that its information was highly reliable, the operators of a separate radar service had detected nothing at all. || Hơn nữa, dù hệ thống khẳng định thông tin rất đáng tin, những người trực ở một bộ phận ra-đa khác lại không phát hiện được gì.
+[III] He picked up the phone and, instead of announcing an attack, reported that the equipment was faulty, knowing that if he was mistaken, the first explosions were only minutes away. [IV] || Ông nhấc điện thoại lên, và thay vì báo có tấn công, ông báo rằng thiết bị bị lỗi, dù biết rằng nếu mình nhầm thì những vụ nổ đầu tiên chỉ còn cách vài phút.
+P| *Ông đúng, nhưng không được thưởng | Ông được thưởng lớn ngay hôm sau
+Twenty-three minutes passed without an explosion, and only then did he know that he had been right; it was later established that the satellites had been deceived by a rare combination of sunlight and high clouds. || Hai mươi ba phút trôi qua mà không có vụ nổ nào, và chỉ tới lúc đó ông mới biết mình đã đúng; về sau người ta xác định được rằng các vệ tinh đã bị đánh lừa bởi ánh nắng gặp mây cao theo một cách hiếm thấy.
+Petrov, however, received no reward: he was officially criticised for mistakes in his logbook, and for about ten years he kept the story to himself. || Tuy vậy Petrov không được thưởng gì: ông bị khiển trách chính thức vì sổ trực có sai sót, và suốt khoảng mười năm ông giữ kín câu chuyện.
+When it finally reached the newspapers, he refused to be called a hero, insisting that he had merely been doing his job. || Khi chuyện rốt cuộc lên báo, ông không nhận mình là anh hùng, một mực nói mình chỉ làm đúng việc của mình.
+P| *Làm theo lệnh thì an toàn, nhưng ông chọn suy nghĩ | Máy móc không bao giờ đáng tin
+Petrov believed that his background had made the difference, because he alone in his team had received a civilian education, whereas the others had been taught to give and obey orders. || Petrov tin rằng chính hoàn cảnh của mình đã tạo ra khác biệt, vì cả đội chỉ mình ông được đào tạo ở trường dân sự, còn những người khác được dạy để ra lệnh và tuân lệnh.
+Following instructions would have been the safest choice for him personally, as nobody would have blamed an officer for passing a message on. || Với riêng ông, làm theo chỉ thị là lựa chọn an toàn nhất, vì chẳng ai trách một sĩ quan đã chuyển tin lên trên.
+His story is often told as a warning about machines, but it says just as much about people: when obeying was easy and hesitating was dangerous, he took the time to think. || Chuyện của ông hay được kể như lời cảnh báo về máy móc, nhưng nó cũng nói không kém về con người: khi tuân lệnh thì dễ còn chần chừ thì nguy hiểm, ông vẫn dành thời gian để suy nghĩ.
+Q| dong-nghia | The word troubled in paragraph 2 is closest in meaning to ______. | Something about the warning troubled him
+* worried :: Làm ông băn khoăn, thấy có gì đó không ổn.
+- calmed :: nguoc | Ngược lại, ông không hề yên tâm.
+- damaged :: nghia | Trouble hay đi với máy móc trục trặc, nhưng ở đây người bị troubled là Petrov.
+- amused :: them | Bài không nói có gì buồn cười.
+Q| chi-tiet | According to paragraph 1, what was Petrov expected to do when the alarm sounded? | he was to inform his superiors at once
+* Report the attack to his superiors immediately :: He was to inform... at once: việc ông phải làm ngay.
+- Launch a missile at the United States himself :: them | Ra lệnh đáp trả là việc của cấp trên.
+- Wait for more alarms before telling anybody :: nguoc | At once là ngay lập tức, không phải chờ.
+- Switch off the siren and restart the computer :: chep | Có siren và computer, nhưng không ai bảo tắt đi bật lại.
+Q| khong-nhac-den | Which of the following is NOT mentioned in paragraph 2? | reported that the equipment was faulty
+* Petrov asked a colleague to make the decision for him. :: Ông tự nhấc máy báo cáo, không nhờ ai quyết thay.
+- Petrov was frozen with shock for a moment. :: lac | Có: for a few seconds, unable to move.
+- Petrov found the number of missiles strange. :: lac | Có: only five missiles.
+- Petrov told somebody that the system had failed. :: lac | Có: the equipment was faulty.
+Q| vi-tri | Where in paragraph 2 does the following sentence best fit? “Faced with two sources that could not both be right, he made his choice.” | the operators of a separate radar service had detected nothing at all
+- [I] :: lac | Lúc này chưa có nguồn tin nào để so với máy tính.
+- [II] :: lac | Hai nguồn trái nhau mãi câu sau mới được kể.
+* [III] :: Two sources là máy tính và ra-đa ở câu ngay trước, và câu sau kể ông đã chọn gì.
+- [IV] :: lac | Lúc này ông đã báo cáo xong rồi.
+Q| tom-tat | Which of the following best summarises paragraph 3? | Petrov, however, received no reward
+* Petrov was proved right, but he got little credit for it at the time. :: Đủ hai ý: ông đúng, và không được thưởng.
+- Petrov was rewarded as soon as his superiors had learned the truth. :: nguoc | Received no reward.
+- Petrov was criticised because he had given a false report about the system. :: nguoc | Ông bị khiển trách vì sổ trực, không phải vì báo máy hỏng.
+- Petrov told the newspapers his story because he wanted to be famous. :: them | Ông còn không nhận mình là anh hùng.
+Q| quy-chieu | The word they in paragraph 1 refers to ______. | he was to inform his superiors at once
+* his superiors :: Người có quyền ra lệnh đáp trả là cấp trên.
+- his instructions :: gan | Chỉ thị thì không ra lệnh được.
+- the alarms :: lac | Nằm ở câu trước, và không ra lệnh được.
+- the United States :: lac | Nằm ở câu trước, là nơi bị cho là đã bắn.
+Q| suy-luan | What conclusion can be drawn from paragraph 4? | nobody would have blamed an officer for passing a message on
+* Petrov took a personal risk by not simply doing as he was told. :: Làm theo lệnh thì chẳng ai trách, nên không làm theo là tự gánh rủi ro.
+- Petrov's colleagues would certainly have made the same decision. :: nguoc | Petrov tin hoàn cảnh riêng của mình đã tạo ra khác biệt.
+- Soldiers should never be allowed to work with modern machines. :: qua | Bài không nói tới mức đó.
+- Petrov regretted that he had not been trained as a soldier. :: them | Bài không nói ông tiếc điều gì.
+Q| chi-tiet | Which of the following is true according to the passage? | the satellites had been deceived by | prove
+* The alarm was caused by light that the satellites had misread. :: Deceived by... sunlight: vệ tinh nhầm ánh nắng với tên lửa.
+- The radar operators confirmed what the computer had reported. :: nguoc | Họ không phát hiện được gì.
+- Petrov was certain from the beginning that there was no attack. :: nguoc | Only then did he know: mãi 23 phút sau ông mới biết chắc.
+- Petrov spoke about that night in public a few weeks later. :: nguoc | Ông giữ kín khoảng mười năm.
+Q| suy-luan | Which of the following can be inferred from the passage? | why would anyone begin a nuclear war with only five missiles
+* Human judgement may notice a mistake that a computer has missed. :: Máy báo rất đáng tin, còn ông nhận ra con số năm quả là vô lý.
+- Computers were more reliable in 1983 than they are nowadays. :: them | Bài không so với ngày nay.
+- Rules are of no use to people who have to work under pressure. :: qua | Một lần làm khác lệnh không có nghĩa là luật lệ vô ích.
+- Petrov had been planning to leave the army before that night. :: them | Bài không nói gì về chuyện này.
+Q| y-chinh | Which of the following would be the best title for the passage? | he took the time to think
+* The Courage to Question an Alarm :: Che được cả bốn đoạn: báo động, nghi ngờ, kết quả và bài học.
+- How Satellites Detect Missiles :: hep | Vệ tinh chỉ được nhắc trong một câu.
+- The Most Obedient Officer in Moscow :: nguoc | Ông không làm theo chỉ thị.
+- Why We Should Never Trust Computers :: qua | Bài nói chuyện này nói về con người không kém gì về máy.
+G| Quá khứ đơn và quá khứ tiếp diễn | was sitting in front of a large red screen | Quá khứ tiếp diễn làm nền (was sitting, was still staring), quá khứ đơn kể việc xen vào (began to howl, followed). Only then đứng đầu câu thì đảo ngữ: only then did he know.

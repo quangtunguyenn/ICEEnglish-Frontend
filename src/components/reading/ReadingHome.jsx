@@ -65,25 +65,39 @@ function Today({ progress, next, dueCount }) {
   )
 }
 
-// Kho bài theo unit chỉ gồm ba mức đầu. Mấy bài khó ngang đề thi đứng riêng, xếp theo cặp: bài 8 câu rồi bài 10 câu là trọn phần đọc hiểu của một đề.
-// Trên màn hình rộng mỗi cột là một cặp.
+// Kho bài theo unit chỉ gồm ba mức đầu. Mấy bài khó ngang đề thi đứng riêng, xếp thành từng bộ: bài 8 câu rồi bài 10 câu là trọn phần đọc hiểu của một đề.
 const BANK = READINGS.filter(({ level }) => level !== 'D')
-const REAL = REAL_PAIRS.flat()
-
-function realNote(read, { id }) {
-  const run = read?.done?.[id]
-  const pair = run && getPair(read, id)
-  return run && (pair.full ? `Cả cặp đúng ${pair.right}/${pair.total} câu` : `Đã đọc, ${run.s} sao`)
-}
 
 function RealSize({ read }) {
+  const [chosen, setChosen] = useState(null)
+  const counts = REAL_PAIRS.map((pair) => pair.filter(({ id }) => read?.done?.[id]).length)
+  // Mở sẵn bộ đang làm dở, không có thì bộ đầu tiên chưa làm.
+  const active = chosen ?? Math.max(counts.includes(1) ? counts.indexOf(1) : counts.indexOf(0), 0)
   return (
-    <section aria-labelledby="real-title" className="mt-14 rounded-3xl bg-ice-navy px-5 py-7 text-white sm:p-9">
-      <h2 className="display-3 text-white" id="real-title">{REAL.length} bài khó ngang đề thật</h2>
-      <p className="mt-1.5 max-w-3xl leading-relaxed text-white/85">Câu dài và chữ khó ngang đề thi 2026. Một bài 8 câu ghép với một bài 10 câu là trọn phần đọc hiểu của một đề: 18 câu trong 25 phút. Đọc quen mấy bài Khó rồi hãy thử.</p>
-      <ul className="-mx-5 mt-5 flex snap-x gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 *:w-[84%] *:max-w-sm *:shrink-0 *:snap-start sm:-mx-9 sm:scroll-px-9 sm:px-9 lg:mx-0 lg:grid lg:auto-cols-fr lg:grid-flow-col lg:grid-rows-2 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0 lg:*:w-auto lg:*:max-w-none">
-        {REAL.map((reading) => <li key={reading.id}><StoryCard reading={reading} reason={realNote(read, reading)} /></li>)}
-      </ul>
+    <section aria-labelledby="real-title" className="mt-14 grid gap-x-9 gap-y-5 rounded-3xl bg-ice-navy px-5 py-7 text-white sm:p-9 lg:grid-cols-[1fr_2fr]">
+      <div className="min-w-0">
+        <h2 className="display-3 text-white" id="real-title">{REAL_PAIRS.length} bộ đọc hiểu khó ngang đề thật</h2>
+        <p className="mt-1.5 leading-relaxed text-white/85">Mỗi bộ gồm một bài 8 câu và một bài 10 câu, trọn phần đọc hiểu của một đề: 18 câu trong 25 phút. Câu dài và chữ khó ngang đề thi 2026. Đọc quen mấy bài Khó rồi hãy thử.</p>
+        <div aria-label="Chọn bộ" className="mt-5 grid grid-cols-5 gap-2" role="tablist">
+          {REAL_PAIRS.map(([{ id }], index) => {
+            const { full, right, total } = getPair(read, id)
+            const on = index === active
+            return (
+              <button aria-controls={`bo-${index + 1}`} aria-selected={on} className={`min-h-14 rounded-2xl py-1.5 text-center leading-tight transition-colors ${on ? 'bg-ice-gold text-ice-navy' : 'bg-white/12 text-white hover:bg-white/22'}`} id={`tab-bo-${index + 1}`} key={id} onClick={() => setChosen(index)} role="tab" type="button">
+                <span className="block font-bold">Bộ {index + 1}</span>
+                <span className="block text-sm tabular-nums">{full ? `${right}/${total}` : counts[index] ? 'Đang dở' : `${total} câu`}</span>
+              </button>
+            )
+          })}
+        </div>
+      </div>
+      {REAL_PAIRS.map((pair, index) => (
+        <div aria-labelledby={`tab-bo-${index + 1}`} className="min-w-0" hidden={index !== active} id={`bo-${index + 1}`} key={pair[0].id} role="tabpanel">
+          <ul className="-mx-5 flex snap-x gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 *:w-[84%] *:max-w-sm *:shrink-0 *:snap-start sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 sm:*:w-auto sm:*:max-w-none">
+            {pair.map((reading) => <li key={reading.id}><StoryCard reading={reading} reason={read?.done?.[reading.id] && `Đã đọc, ${read.done[reading.id].s} sao`} /></li>)}
+          </ul>
+        </div>
+      ))}
     </section>
   )
 }

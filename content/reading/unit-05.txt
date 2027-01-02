@@ -192,3 +192,77 @@ Q| y-chinh | Which of the following best states the main idea of the passage? | 
 - Workers should be free to show their anger to rude customers. :: nguoc | Bài không bênh sự thô lỗ.
 - Companies can increase profits by teaching their staff to smile. :: them | Bài không nói về lợi nhuận.
 G| Câu đơn, câu ghép, câu phức | whereas deep acting did little harm | Whereas nối hai ý trái nhau trong câu phức. Dấu chấm phẩy nối hai mệnh đề ngang hàng thành câu ghép: A receptionist must sound delighted; a nurse must stay calm.
+
+=== van-phong-khong-vach | 5 | D | The Office Without Walls
+sum| Hai công ty dỡ hết vách ngăn để nhân viên nói chuyện với nhau nhiều hơn. Thiết bị đo lại cho ra kết quả ngược hẳn.
+hook| Dỡ hết vách ngăn văn phòng, thời gian nhân viên nói chuyện trực tiếp thay đổi thế nào? | Tăng gấp đôi | Không đổi | *Giảm khoảng 70% | Giảm khoảng 70% ở cả hai công ty được theo dõi. Người ta chuyển sang gửi email cho người ngồi ngay gần đó.
+src| Bernstein và Turban 2018, Philosophical Transactions of the Royal Society B ; https://pmc.ncbi.nlm.nih.gov/articles/PMC6030579/
+pic| open office
+P| *Bỏ vách ngăn vì tin rằng mọi người sẽ trao đổi nhiều hơn | Bỏ vách ngăn để bớt tiền thuê nhà
+Over the past few decades, companies all over the world have knocked down the walls inside their offices, persuaded by a simple argument: take away whatever separates people, and they will naturally talk to one another, exchange ideas and solve problems together. || Vài chục năm qua, các công ty khắp thế giới đã dỡ bỏ những bức tường bên trong văn phòng vì tin vào một lý lẽ đơn giản: bỏ đi những gì ngăn cách con người thì tự nhiên họ sẽ nói chuyện, trao đổi ý tưởng và cùng nhau giải quyết vấn đề.
+The argument sounded so convincing, in fact, that for a long time hardly anyone took the trouble to measure whether it was true. || Thật ra lý lẽ ấy nghe thuyết phục tới mức suốt một thời gian dài hầu như không ai chịu bỏ công đo xem có đúng thế không.
+P| *Đo bằng thiết bị: gặp mặt giảm, email tăng | Nhân viên tự kể lại trong bảng hỏi
+[I] Two researchers at Harvard had the chance to find out when a pair of large companies were preparing to make the change. || Hai nhà nghiên cứu ở Harvard có dịp tìm hiểu khi hai công ty lớn chuẩn bị thay đổi.
+[II] Instead of asking employees for their opinions, they gave them small devices that recorded how long they were talking face to face, both before and after the redesign. || Thay vì hỏi ý kiến nhân viên, họ phát cho nhân viên những thiết bị nhỏ ghi lại thời gian trò chuyện trực tiếp, cả trước lẫn sau khi sửa văn phòng.
+[III] At the first company, where fifty-two people took part, the average time spent in direct conversation dropped from almost six hours a day to less than two. || Ở công ty thứ nhất, với năm mươi hai người tham gia, thời gian trò chuyện trực tiếp trung bình giảm từ gần sáu tiếng một ngày xuống chưa tới hai tiếng.
+Meanwhile, the number of emails that the same people sent one another {soared} by more than half, and at the second company, where nothing at all separated the desks, a similar pattern appeared. [IV] || Trong khi đó, số email mà chính những người này gửi cho nhau tăng vọt hơn một nửa, và ở công ty thứ hai, nơi giữa các bàn không có gì ngăn cách, điều tương tự cũng xảy ra.
+P| *Bị nhìn thấy suốt, người ta tự dựng vách vô hình | Nhân viên không thích đồng nghiệp mới
+Why should people who can see each other all day talk less? || Vì sao những người nhìn thấy nhau cả ngày lại ít nói chuyện hơn?
+The researchers' explanation is that privacy is something human beings look for even when a building does not provide it. || Các nhà nghiên cứu giải thích rằng con người luôn tìm sự riêng tư, kể cả khi tòa nhà không cho họ điều đó.
+Employees who feel watched tend to look busy, put on large headphones and send a message to a colleague who is sitting only a few metres away; having lost their real walls, in short, they build invisible ones. || Nhân viên thấy mình bị nhìn thì thường tỏ ra bận rộn, đeo tai nghe to và nhắn tin cho đồng nghiệp ngồi cách có vài mét; nói gọn lại, mất những bức tường thật, họ dựng lên những bức tường vô hình.
+Nor was this harmless: managers at the first company admitted that productivity had fallen since the redesign. || Chuyện này cũng không vô hại: quản lý ở công ty thứ nhất thừa nhận năng suất đã giảm từ khi sửa văn phòng.
+P| *Ngồi gần nhau chưa chắc đã trao đổi với nhau | Nên xây lại thật nhiều tường
+None of this means that every wall should be rebuilt, for the study followed only two companies, and others may behave differently. || Điều này không có nghĩa là phải xây lại mọi bức tường, vì nghiên cứu chỉ theo dõi hai công ty, và nơi khác có thể không giống vậy.
+Its lesson is rather that sitting close to people is not the same as communicating with {them}, however modern and attractive the room may look. || Bài học đúng hơn là: ngồi gần người khác không có nghĩa là đang trao đổi với họ, dù căn phòng trông có hiện đại và đẹp mắt tới đâu.
+Before rearranging the furniture, therefore, an employer might do better to ask what each task requires, because a team that needs an hour of silence and a team that needs a lively debate can hardly be served by the same room. || Vì vậy, trước khi kê lại bàn ghế, người chủ nên hỏi xem từng công việc cần gì, bởi một nhóm cần một giờ yên lặng và một nhóm cần tranh luận sôi nổi khó mà cùng hợp với một căn phòng.
+Q| dong-nghia | The word soared in paragraph 2 is closest in meaning to ______. | sent one another soared by more than half
+* rose sharply :: Tăng vọt, hơn một nửa.
+- fell slightly :: nguoc | Ngược: số email tăng, không giảm.
+- flew away :: nghia | Soar cũng là bay vút lên, nhưng ở đây nói về con số.
+- stayed level :: nguoc | More than half là thay đổi rất lớn.
+Q| chi-tiet | According to paragraph 1, why have companies removed the walls inside their offices? | they will naturally talk to one another, exchange ideas
+* They expected employees to share ideas and solve problems together. :: Đúng lý lẽ của câu thứ hai.
+- They could no longer afford to rent buildings with private rooms. :: them | Bài không nhắc chuyện tiền thuê.
+- They had measured the effect and found that open offices worked better. :: nguoc | Suốt thời gian dài hầu như không ai đo.
+- They wanted to separate people who were solving different problems. :: nguoc | Họ muốn bỏ thứ ngăn cách mọi người.
+Q| khong-nhac-den | Which of the following is NOT mentioned in paragraph 2 as part of the study? | Instead of asking employees for their opinions
+* Asking employees which kind of office they preferred :: Instead of asking: họ đo chứ không hỏi ý kiến.
+- Recording conversations that took place face to face :: lac | Có: dùng thiết bị nhỏ.
+- Collecting information both before and after the change :: lac | Có: both before and after the redesign.
+- Counting the emails that employees sent to each other :: lac | Có: the number of emails.
+Q| vi-tri | Where in paragraph 2 does the following sentence best fit? “These devices revealed the opposite of what had been hoped for.” | dropped from almost six hours a day to less than two
+- [I] :: lac | Chưa có nghiên cứu thì chưa thể có kết quả.
+- [II] :: lac | Lúc này chưa nhắc tới thiết bị nào.
+* [III] :: These devices trỏ về thiết bị ở câu ngay trước, còn câu sau đưa ra con số giảm.
+- [IV] :: lac | Ngay trước đó là email và bàn làm việc, these devices không trỏ về đâu cả.
+Q| tom-tat | Which of the following best summarises paragraph 3? | privacy is something human beings look for
+* People who can always be seen protect their privacy by avoiding direct contact. :: Mất tường thật thì dựng tường vô hình.
+- People wear headphones at work because open offices are extremely noisy. :: chep | Có headphones, nhưng bài không nói vì ồn.
+- People work harder as soon as they know that somebody is watching them. :: nguoc | Họ chỉ tỏ ra bận, còn năng suất thì giảm.
+- People prefer buildings in which the walls are made of invisible material. :: chep | Invisible walls chỉ là cách nói.
+Q| quy-chieu | The word them in paragraph 4 refers to ______. | sitting close to people is not the same as communicating with them
+* people :: Ngồi gần người khác và trao đổi với chính những người đó.
+- companies :: lac | Ở câu trước.
+- walls :: lac | Không ai trao đổi với bức tường.
+- tasks :: lac | Mãi câu sau mới có chữ task.
+Q| suy-luan | What conclusion can be drawn from paragraph 4? | ask what each task requires
+* Employers should think about the work before they change the room. :: Trước khi kê lại bàn ghế, hãy hỏi công việc cần gì.
+- Every company ought to go back to private offices immediately. :: nguoc | Câu đầu nói không cần xây lại mọi bức tường.
+- The same results would certainly be found in any other company. :: nguoc | Others may behave differently.
+- Silence is more valuable than discussion for most teams. :: them | Bài nói mỗi nhóm cần một kiểu.
+Q| chi-tiet | Which of the following is true according to the passage? | dropped from almost six hours a day to less than two | prove
+* Employees at the first company talked face to face far less after the change. :: Từ gần sáu tiếng xuống chưa tới hai tiếng.
+- Employees at the second company spent more time in direct conversation. :: nguoc | A similar pattern: cũng giảm.
+- The researchers relied mainly on what employees told them in interviews. :: nguoc | Họ dùng thiết bị đo thay vì hỏi.
+- Managers at the first company were satisfied with the new productivity figures. :: nguoc | Họ thừa nhận năng suất đã giảm.
+Q| suy-luan | Which of the following can be inferred from the passage? | for a long time hardly anyone took the trouble to measure
+* An idea may become popular long before anyone has tested it. :: Khắp nơi đã dỡ tường, rất lâu sau mới có người đo.
+- Email is a better way of solving problems than conversation. :: them | Bài không so cách nào tốt hơn.
+- Employees in open offices usually dislike their colleagues. :: them | Họ cần riêng tư, không phải ghét nhau.
+- Researchers are always consulted before an office is redesigned. :: qua | Chỉ có hai công ty được theo dõi.
+Q| y-chinh | Which of the following would be the best title for the passage? | sitting close to people is not the same as communicating
+* Closer Together, Yet Talking Less :: Đúng điều bất ngờ mà cả bài giải thích.
+- How to Choose Furniture for an Office :: hep | Bàn ghế chỉ được nhắc ở câu cuối.
+- The Rise of Email in Large Companies :: hep | Email chỉ là một phần kết quả.
+- Why Every Office Needs More Walls :: nguoc | Bài nói rõ không phải xây lại mọi bức tường.
+G| Câu đơn, câu ghép, câu phức | for the study followed only two companies | For ở đây là liên từ, nghĩa là vì, nối hai vế của câu ghép. Because, when, that thì mở mệnh đề phụ trong câu phức. Nor đứng đầu câu thì đảo ngữ: Nor was this harmless.

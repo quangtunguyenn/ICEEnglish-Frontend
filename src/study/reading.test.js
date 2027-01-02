@@ -27,7 +27,8 @@ test('the bank has an easy, a medium and a hard reading for each of the ten unit
   assert.equal(readings.length, READINGS.length)
   for (const unit of UNITS) assert.deepEqual(READINGS.filter((reading) => reading.unit === unit.id && reading.level !== 'D').map(({ level }) => level).sort(), ['A', 'B', 'C'], unit.english)
   // Bài khó ngang đề thi đi theo cặp: 8 câu với 10 câu là trọn phần đọc hiểu của một đề.
-  assert.deepEqual(READINGS.filter(({ level }) => level === 'D').map(({ questions }) => questions).sort((a, b) => a - b), [8, 8, 8, 10, 10, 10])
+  assert.deepEqual(READINGS.filter(({ level }) => level === 'D').map(({ questions }) => questions).sort((a, b) => a - b), [8, 8, 8, 8, 8, 10, 10, 10, 10, 10])
+  for (const unit of UNITS) assert.equal(READINGS.filter((reading) => reading.unit === unit.id && reading.level === 'D').length, 1, unit.english)
   for (const { id, words, questions } of READINGS) {
     const reading = readings.find((item) => item.id === id)
     assert.equal(reading.words, words, id)
@@ -83,7 +84,7 @@ test('questions about an underlined word show the sentence that holds it', () =>
     assert.ok(word ? marked.includes(word) : marked.some((text) => text.length > 25), `${reading.id}: ${question.stem}`)
     count += 1
   }
-  assert.equal(count, 98)
+  assert.equal(count, 110)
   assert.equal(toPlain('They [I] were {very} late. [IV] So'), 'They were very late. So')
 })
 

@@ -192,3 +192,65 @@ Q| y-chinh | Which of the following best states the main idea of the passage? | 
 - It is impossible to study how people choose their careers. :: nguoc | Malamud đã làm được.
 - Young people worry too much about choosing what to study. :: hep | Chỉ là ý mở đầu.
 G| Cụm động từ ba từ | caught up with those who had stayed | Catch up with (đuổi kịp), settle down to (bắt tay vào), drop out of (bỏ học giữa chừng), make up for (bù lại). Lưu ý make up one's mind (quyết định) có tân ngữ ở giữa.
+
+=== suyt-dau | 9 | D | The Near Miss
+sum| Hai nhóm nhà khoa học trẻ chỉ chênh nhau vài điểm: một nhóm đậu, một nhóm trượt. Mười năm sau, kết quả không như nhiều người nghĩ.
+hook| Vừa đủ điểm và suýt đủ điểm: về sau, bài báo nhóm nào dễ nổi bật hơn? | Nhóm vừa đủ điểm | *Nhóm suýt đủ điểm | Hai nhóm ngang nhau | Nhóm suýt đủ điểm, nhưng chỉ tính những người còn tiếp tục xin tài trợ. Nhóm này cũng có nhiều người bỏ cuộc hơn.
+src| Wang, Jones, Wang 2019, Nature Communications ; https://pmc.ncbi.nlm.nih.gov/articles/PMC6773762/
+pic| arrows just outside the centre of a target
+P| *So người vừa đủ điểm với người suýt đủ điểm | So người giỏi nhất với người yếu nhất
+Whether an early failure helps or harms a career is difficult to establish, since people who fail usually differ in numerous ways from those who succeed. || Thất bại sớm giúp ích hay làm hại sự nghiệp là điều khó xác định, vì người thất bại thường khác người thành công ở rất nhiều điểm.
+Three researchers in the United States came up with a neat solution: they compared young scientists whose applications for a research grant had scored just high enough to win with others who had narrowly missed out on the money. || Ba nhà nghiên cứu ở Mỹ nghĩ ra một cách gọn gàng: họ so những nhà khoa học trẻ có hồ sơ xin tài trợ vừa đủ điểm đậu với những người hụt khoản tiền ấy trong gang tấc.
+Only a few points separated the two groups, whose records until then had been almost {identical}. || Hai nhóm chỉ cách nhau vài điểm, và thành tích của họ cho tới lúc ấy gần như giống hệt nhau.
+P| *Mười năm sau, nhóm bị từ chối lại nổi bật hơn | Nhóm được cấp tiền bỏ xa nhóm còn lại
+In the five years that followed, one group had on average 1.3 million dollars to spend on research, while the other had to do without it. || Trong năm năm sau đó, một nhóm có trung bình 1,3 triệu đô la để nghiên cứu, còn nhóm kia phải xoay xở mà không có khoản ấy.
+It would be natural to expect the winners to do better, yet over the full ten years that were studied it was the scientists who had been {turned down} whose papers were more likely to rank among the most influential in their field, by a margin of about a fifth. || Ai cũng dễ nghĩ nhóm thắng sẽ làm tốt hơn, thế nhưng tính trọn mười năm được theo dõi, chính bài báo của những nhà khoa học bị từ chối lại có khả năng lọt vào nhóm ảnh hưởng nhất ngành cao hơn, chênh khoảng một phần năm.
+{What had looked like a defeat may, for some of them, have been exactly the push they needed.} || Điều trông như thất bại, với một số người trong họ, có thể lại chính là cú hích mà họ cần.
+P| *Kết quả chỉ đúng với người không bỏ cuộc | Ai trượt rồi cũng thành công
+The result comes with a warning, though, because failure also drove people away: within a year, the unsuccessful group had about a tenth fewer active members than the other one, and those who had dropped out of the funding system are not included in the figures above. || Tuy vậy, kết quả này đi kèm một lời cảnh báo, vì thất bại cũng khiến người ta bỏ đi: chỉ trong một năm, nhóm trượt có ít người còn hoạt động hơn nhóm kia khoảng một phần mười, và những người đã thôi xin tài trợ thì không được tính trong các con số ở trên.
+The researchers therefore examined the possibility that only the strongest had stayed, and concluded that this could not account for the whole difference. || Vì vậy nhóm nghiên cứu xem xét khả năng chỉ những người giỏi nhất mới ở lại, và kết luận rằng điều này không giải thích được toàn bộ chênh lệch.
+P| *Một lần suýt đậu nói rất ít về cả chặng đường | Nên cố tình trượt một lần cho mạnh mẽ
+It would be wrong, then, to conclude that failure is good for everybody or that support is a waste of money. || Vậy nên sẽ là sai nếu kết luận rằng thất bại tốt cho mọi người, hay hỗ trợ là phí tiền.
+What the study does suggest is that a narrow defeat says surprisingly little about what a person will go on to achieve. || Điều nghiên cứu này gợi ra là một thất bại sát nút nói lên ít tới bất ngờ về những gì người ta sẽ làm được sau đó.
+For students who are about to sit an important exam, that may be worth remembering: a mark describes one day, whereas the way in which they respond to {it} can shape many years. || Với những bạn sắp bước vào một kỳ thi quan trọng, điều đó có lẽ đáng nhớ: điểm số chỉ nói về một ngày, còn cách mình đáp lại nó có thể ảnh hưởng tới nhiều năm.
+Q| muc-dich | In paragraph 1, the writer mainly ______. | came up with a neat solution
+* describes a clever way of making a difficult comparison :: Nói vì sao khó so, rồi kể cách ba nhà nghiên cứu gỡ.
+- shows that nobody had ever thought about failure before :: qua | Bài chỉ nói khó xác định, không nói chưa ai nghĩ tới.
+- criticises young scientists who fail early in their careers :: them | Bài không chê ai.
+- explains how to write a successful application for a grant :: chep | Có application và grant, nhưng không dạy cách viết.
+Q| trai-nghia | The word identical in paragraph 1 is OPPOSITE in meaning to ______. | had been almost identical
+* different :: Identical là giống hệt, different là khác.
+- similar :: nguoc | Gần nghĩa với identical, mà đề hỏi trái nghĩa.
+- ideal :: gan | Chỉ giống mặt chữ, nghĩa là lý tưởng.
+- secret :: them | Bài không nói thành tích bị giấu.
+Q| dong-nghia | The phrase turned down in paragraph 2 is closest in meaning to ______. | the scientists who had been turned down
+* rejected :: Bị từ chối, không được cấp tiền.
+- reduced :: nghia | Turn down còn là vặn nhỏ, nhưng người thì không vặn nhỏ được.
+- accepted :: nguoc | Ngược hẳn.
+- forgotten :: them | Hồ sơ bị từ chối, không phải bị quên.
+Q| dien-dat-lai | Which of the following best paraphrases the underlined sentence in paragraph 2? | What had looked like a defeat may
+* Failing may have driven some of these scientists to do better. :: May, some và the push they needed đều được giữ nguyên ý.
+- Some of these scientists may never have recovered from their defeat. :: nguoc | Cú hích thì giúp họ tiến lên.
+- All of these scientists had to fail before they could succeed. :: qua | Bài nói some và may, không nói all và had to.
+- Some of these scientists may have won the grant by pushing hard for it. :: chep | Mượn chữ push, nhưng họ không được cấp tiền.
+Q| quy-chieu | The word it in paragraph 4 refers to ______. | a mark describes one day
+* a mark :: Cách mình đáp lại điểm số.
+- one day :: gan | Đứng ngay trước nhưng không ai đáp lại một ngày.
+- the study :: lac | Ở câu trước.
+- support :: lac | Ở câu đầu đoạn.
+Q| khong-nhac-den | Which of the following statements would the writer NOT agree with? | or that support is a waste of money
+* Giving money to young scientists is pointless because failure helps them more. :: Câu đầu đoạn 4 nói kết luận như vậy là sai.
+- It is hard to make a fair comparison between people who fail and people who succeed. :: lac | Người viết đồng ý: đoạn 1.
+- An early failure may cause some people to leave their field. :: lac | Đồng ý: đoạn 3.
+- A single result does not decide what a person will achieve later. :: lac | Đồng ý: đoạn 4.
+Q| vi-tri | In which paragraph does the writer consider another possible explanation for the result? | the possibility that only the strongest had stayed
+- Paragraph 1 :: lac | Đoạn 1 kể cách so sánh.
+- Paragraph 2 :: lac | Đoạn 2 nêu kết quả.
+* Paragraph 3 :: The possibility that...: có khi chỉ người giỏi nhất ở lại. Đó là một cách giải thích khác.
+- Paragraph 4 :: lac | Đoạn 4 rút ra bài học.
+Q| vi-tri | In which paragraph does the writer relate the findings to the lives of students? | For students who are about to sit an important exam | prove
+- Paragraph 1 :: lac | Đoạn 1 nói về nhà khoa học trẻ.
+- Paragraph 2 :: lac | Đoạn 2 vẫn nói về nhà khoa học.
+- Paragraph 3 :: lac | Đoạn 3 nói về người bỏ cuộc.
+* Paragraph 4 :: For students: nói thẳng với người sắp thi.
+G| Cụm động từ ba từ | came up with a neat solution | Came up with (nghĩ ra), missed out on (lỡ mất), dropped out of (bỏ ngang): động từ + trạng từ + giới từ, tân ngữ luôn đứng sau cùng.
