@@ -20,16 +20,17 @@ function Hero({ journey, picks, cards }) {
       <div aria-hidden="true" className="absolute right-[34%] top-10 size-14 rounded-full bg-ice-gold/90 max-lg:right-7 max-lg:top-4 max-lg:size-9" />
       <div className="contents lg:grid lg:grid-cols-[1fr_27.5rem] lg:gap-x-10 lg:p-8">
         <div className="relative z-10 order-1 px-5 pt-5 sm:px-9 sm:pt-8 lg:p-0 lg:pt-2">
-          <h1 className={started ? 'text-lg font-bold' : 'display-2 max-sm:text-[1.6rem]!'}>Chuyến tàu đọc hiểu</h1>
+          {/* Trên điện thoại hai kiểu đầu trang cao bằng nhau, để thẻ soi bẫy không nhảy khi máy nhớ ra em đã đọc tới đâu. */}
+          <h1 className={started ? 'text-lg font-bold max-sm:text-sm' : 'display-2 max-sm:text-[1.6rem]!'}>Chuyến tàu đọc hiểu</h1>
           {started ? (
             <>
-              <p className="display-1 tabular-nums text-ice-navy">{formatKm(journey.km)}</p>
-              <p className="lead mt-1 max-w-md font-medium text-ice-navy">
-                {journey.next ? <>Vừa qua ga {journey.station.name}. Còn {formatKm(journey.left)} nữa tới {journey.next.name}.</> : 'Tàu đã tới ga cuối, Hải Phòng. Em đã đọc một mạch dọc đất nước!'}
+              <p className="display-1 tabular-nums text-ice-navy max-sm:text-4xl! max-sm:leading-none!">{formatKm(journey.km)}</p>
+              <p className="lead mt-1 max-w-md font-medium text-ice-navy max-sm:text-base!">
+                {journey.next ? <><span className="max-sm:hidden">Vừa qua ga {journey.station.name}. </span>Còn {formatKm(journey.left)} nữa tới {journey.next.name}.</> : 'Tàu đã tới ga cuối, Hải Phòng. Em đã đọc một mạch dọc đất nước!'}
               </p>
             </>
           ) : (
-            <p className="lead mt-1.5 max-w-md font-medium text-ice-navy max-sm:text-base!">Đọc một từ, tàu chạy 200 mét. Đủ {READINGS.length} chuyện là từ Dĩ An ra tới tận Hải Phòng.</p>
+            <p className="lead mt-1.5 max-w-md font-medium text-ice-navy max-sm:text-base!">Đọc một từ, tàu chạy 200 mét, từ Dĩ An ra tới tận Hải Phòng.</p>
           )}
           <div className="mt-5 flex flex-wrap gap-3 max-lg:hidden">
             <Button size="lg" to={readingPath(reading.id)}>{started ? 'Đọc tiếp' : 'Lên tàu'} <Icon name="arrowRight" /></Button>
