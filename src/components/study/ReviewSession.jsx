@@ -157,7 +157,7 @@ function MistakeCard({ step, picked, onPick }) {
           <summary className="flex min-h-12 list-none items-center justify-between gap-3 font-bold [&::-webkit-details-marker]:hidden">
             Bài đọc <Icon className="transition-transform group-open:rotate-180" name="chevronDown" />
           </summary>
-          <div className="exam-text max-h-80 overflow-y-auto pb-4 font-paper text-[1.05rem] leading-relaxed text-[#17171c]" dangerouslySetInnerHTML={{ __html: textToHtml(passage) }} lang="en" />
+          <div aria-label="Bài đọc" className="exam-text max-h-80 overflow-y-auto pb-4 font-paper text-[1.05rem] leading-relaxed text-[#17171c]" dangerouslySetInnerHTML={{ __html: textToHtml(passage) }} lang="en" role="region" tabIndex={0} />
         </details>
       )}
       <div className="exam-text mt-4 font-paper text-[1.18rem] font-bold leading-relaxed text-[#17171c]" dangerouslySetInnerHTML={{ __html: textToHtml(item.q) }} />

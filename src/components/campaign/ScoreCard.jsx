@@ -128,7 +128,7 @@ function Review({ round, answers, hideBlank }) {
               <Bubble on={!picked ? undefined : right ? 'right' : 'wrong'} size="1.7rem">{picked && <Icon name={right ? 'check' : 'close'} size="0.9rem" strokeWidth={3.5} />}</Bubble>
               Câu {index + 1} <span className="font-medium text-ice-muted">· {getSkill(question).label}{!picked && ' · chưa làm'}</span>
             </p>
-            {isNewPassage && <ExamText className="mb-3 max-h-64 overflow-y-auto rounded-xl bg-ice-mist p-4 leading-relaxed">{passage}</ExamText>}
+            {isNewPassage && <ExamText className="mb-3 max-h-64 overflow-y-auto rounded-xl bg-ice-mist p-4 leading-relaxed" scroll>{passage}</ExamText>}
             <ExamText className="mb-3 text-[1.12rem] font-bold leading-snug">{question.text}</ExamText>
             <Options picked={picked} question={question} revealed />
             <ExamText className="mt-3 !font-sans leading-relaxed !text-ice-text">{question.explanation}</ExamText>

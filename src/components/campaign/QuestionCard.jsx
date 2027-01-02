@@ -4,8 +4,9 @@ import { Bubble } from '../ui'
 export const LETTERS = ['A', 'B', 'C', 'D']
 
 /** Chữ trong đề đã được escape trong textFormatting, chỉ còn in đậm, nghiêng và gạch chân. */
-export function ExamText({ children, className = '' }) {
-  return <div className={`font-paper text-[#17171c] [&_p+p]:mt-3 ${className}`} dangerouslySetInnerHTML={{ __html: textToHtml(children) }} lang="en" />
+/** `scroll`: khung chữ cuộn riêng, phải tới được bằng bàn phím thì mới đọc hết bài. */
+export function ExamText({ children, className = '', scroll = false }) {
+  return <div className={`font-paper text-[#17171c] [&_p+p]:mt-3 ${className}`} dangerouslySetInnerHTML={{ __html: textToHtml(children) }} lang="en" {...(scroll && { role: 'region', tabIndex: 0, 'aria-label': 'Bài đọc' })} />
 }
 
 function getOptionStyle({ letter, picked, answer, revealed }) {

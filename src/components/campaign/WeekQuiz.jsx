@@ -261,7 +261,7 @@ export function WeekQuiz({ round, showRanks = false }) {
           {passage && (
             <details className="group mb-4 rounded-xl bg-ice-mist px-4 @3xl:mb-0" key={question.passage} open>
               <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 font-bold text-ice-navy">Bài đọc <span className="flex items-center gap-1 text-[0.95rem] font-semibold text-ice-blue"><span className="group-open:hidden">Mở ra</span><span className="hidden group-open:inline">Thu gọn</span><Icon className="transition-transform group-open:rotate-180" name="chevronDown" size="1rem" /></span></summary>
-              <ExamText className="max-h-60 overflow-y-auto pb-4 text-[1.08rem] leading-relaxed @3xl:max-h-[min(34rem,62vh)] @3xl:pr-2">{passage}</ExamText>
+              <ExamText className="max-h-60 overflow-y-auto pb-4 text-[1.08rem] leading-relaxed @3xl:max-h-[min(34rem,62vh)] @3xl:pr-2" scroll>{passage}</ExamText>
             </details>
           )}
           <div className="min-w-0">
