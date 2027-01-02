@@ -51,6 +51,8 @@ function Today({ progress, next, dueCount }) {
   const day = progress.days?.[dayToKey(toDay())] ?? {}
   const done = [day.b > 0, day.s > 0, day.r > 0]
   const count = done.filter(Boolean).length
+  // Biết em yếu chỗ nào thì giao đúng chỗ đó. Hôm nay làm rồi thì trả lại trò tính giờ.
+  const weak = done[1] ? null : getTrapProfile(progress.read).top
   return (
     <section aria-labelledby="today-title" className="panel p-4 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 px-3 sm:px-4">
@@ -59,7 +61,9 @@ function Today({ progress, next, dueCount }) {
       </div>
       <div className="mt-2">
         <QuestRow action="Đọc" done={done[0]} icon="book" text={done[0] ? 'Tàu đã chạy thêm một đoạn' : next.ask} title="Đọc một bài" to={readingPath(next.id)} />
-        <QuestRow action="Soi" done={done[1]} icon="flag" text={progress.read?.best ? `Kỷ lục của em: ${progress.read.best} câu` : 'Xem trong 90 giây em soi được mấy câu'} title="Soi bẫy 90 giây" to="/doc-hieu/soi-bay" />
+        {weak
+          ? <QuestRow action="Gỡ" icon="flag" text={`Bẫy em hay dính nhất, ${weak.left} lần. Luyện riêng 6 câu.`} title={`Gỡ bẫy “${weak.name}”`} to={drillPath(weak.id)} />
+          : <QuestRow action="Soi" done={done[1]} icon="flag" text={progress.read?.best ? `Kỷ lục của em: ${progress.read.best} câu` : 'Xem trong 90 giây em soi được mấy câu'} title="Soi bẫy 90 giây" to="/doc-hieu/soi-bay" />}
         <QuestRow action="Ôn" done={done[2]} icon="refresh" idle={!dueCount && !done[2]} text={dueCount ? `${dueCount} từ sắp quên đang chờ` : done[2] ? 'Từ cũ vẫn còn trong đầu' : 'Lưu từ trong bài đọc, mai ICE nhắc em ôn'} title="Ôn từ đã lưu" to="/on-tap" />
       </div>
     </section>
