@@ -395,7 +395,8 @@ export function MainLayout() {
         onLogout={handleLogout}
       />
       {logoutError && <p className="bg-ice-wrong-soft px-5 py-3 text-center font-semibold text-ice-wrong" role="alert">{logoutError}</p>}
-      <main className="flex-1" id="noi-dung" tabIndex={-1}>{content}</main>
+      {/* Cao ít nhất một màn hình, để chân trang không hiện giữa chừng rồi bị đẩy xuống khi nội dung tới. */}
+      <main className="min-h-[calc(100dvh-4rem)] flex-1" id="noi-dung" tabIndex={-1}>{content}</main>
       <SiteFooter guest={!session?.isLearner || session.isMember} />
       <TabBar tabs={session?.isLearner ? learnerTabs : guestTabs} />
       <ChatWidget raised />
