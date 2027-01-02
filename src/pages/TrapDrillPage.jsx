@@ -2,12 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { IceBurst } from '../components/climb/ClimbBits'
 import { useChoiceKeys } from '../components/climb/ClimbGame'
+import { CourseStrip } from '../components/CourseStrip'
 import { Icon } from '../components/Icon'
 import { Line } from '../components/reading/Passage'
 import { Explain, Stem } from '../components/reading/ReadingPlayer'
 import { Choices } from '../components/study/ReviewSession'
 import { BackLink, Button } from '../components/ui'
 import { loadReading, READINGS } from '../content/reading'
+import { useGuestMode } from '../hooks/useGuestMode'
 import { useQuietChat } from '../hooks/useQuietChat'
 import { useStudy } from '../hooks/useStudy'
 import { drillPath, getContext, getTrapProfile, getTrapQuestions, TRAPS } from '../study/reading'
@@ -76,6 +78,7 @@ function Drill({ trap, onAgain }) {
   const [at, setAt] = useState(0)
   const [picks, setPicks] = useState([])
   const areaRef = useRef(null)
+  const guest = useGuestMode()
   const endRef = useRef(null)
   useQuietChat(areaRef)
   useEffect(() => {
@@ -121,6 +124,7 @@ function Drill({ trap, onAgain }) {
           </div>
         </section>
         <OtherTraps trap={trap} />
+        {guest && <CourseStrip title="Bẫy nào cũng có cách gỡ. Thầy cô chỉ em từng cái." />}
       </>
     )
   }

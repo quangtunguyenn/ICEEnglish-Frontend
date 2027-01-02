@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useGuestMode } from '../../hooks/useGuestMode'
 import { useStudy } from '../../hooks/useStudy'
 import { getCover, getPostcard } from '../../content/reading/stops'
 import { drillPath, formatKm, formatTime, getMinutes, getNewStations, getPair, getPicks, getWords, readingPath, toPlain, TRAPS } from '../../study/reading'
 import { IceBurst, ShareButton, Stars } from '../climb/ClimbBits'
 import { FavoriteToast } from '../FavoriteToast'
+import { CourseStrip } from '../CourseStrip'
 import { Icon } from '../Icon'
 import { KeepProgress } from '../study/StudyBits'
 import { SpeakButton } from '../study/ReviewSession'
@@ -50,6 +52,7 @@ function starNote({ stars, right, total, proven }) {
 }
 
 export function ReadingResult({ reading, result, saver, onRestart }) {
+  const guest = useGuestMode()
   const { progress } = useStudy()
   const [boost, setBoost] = useState(0)
   const [card, setCard] = useState('')
@@ -145,6 +148,7 @@ export function ReadingResult({ reading, result, saver, onRestart }) {
       </section>
 
       <div className="mt-10"><KeepProgress title={`Giữ ${formatKm(after.km)} em đã đi`} /></div>
+      {guest && <CourseStrip title={fell.length ? 'Bẫy nào cũng có cách gỡ. Thầy cô chỉ em từng cái.' : 'Đọc hiểu chiếm gần nửa đề. Học cách đọc, đừng đọc hú họa.'} />}
 
       <footer className="mt-10 border-t border-ice-line pt-5 text-ice-muted">
         <p className="leading-relaxed">ICE viết lại bài này từ nguồn: {reading.sources.map(([name, url], index) => <span key={url}>{index > 0 && '; '}<a className="underline decoration-ice-line underline-offset-3 hover:text-ice-navy" href={url} rel="noreferrer" target="_blank">{name}</a></span>)}.</p>
