@@ -132,7 +132,8 @@ The same pattern, known today as the rebound effect, can be found in ordinary ho
 P| *Phần tiết kiệm bị hao đi chứ thường không mất hết | Các nhà nghiên cứu đã thống nhất một con số
 How serious is the problem? || Vấn đề này nghiêm trọng tới đâu?
 Researchers disagree, since the answer depends on what is measured and where. || Giới nghiên cứu không thống nhất, vì câu trả lời tùy vào việc đo cái gì và ở đâu.
-Reviews of studies on heating and driving in wealthy countries suggest that usually less than a third of the expected saving is lost, although some individual studies report considerably higher figures. || Các tổng quan nghiên cứu về sưởi ấm và lái xe ở nước giàu cho thấy thường chưa tới một phần ba khoản tiết kiệm dự kiến bị mất, dù vài nghiên cứu riêng lẻ báo con số cao hơn đáng kể.
+Reviews of studies on heating and driving in wealthy countries suggest that extra heating and driving usually cancel out less than a third of the expected saving, although some individual studies report considerably higher figures. || Các tổng quan nghiên cứu về sưởi ấm và lái xe ở nước giàu cho thấy việc sưởi nhiều hơn, lái xe nhiều hơn thường làm mất chưa tới một phần ba khoản tiết kiệm dự kiến, dù vài nghiên cứu riêng lẻ báo con số cao hơn đáng kể.
+The loss grows once the money spent on other things is counted as well. || Phần mất đi còn lớn hơn khi tính cả tiền chi cho những thứ khác.
 In other words, the rebound generally takes a bite out of the benefit but rarely swallows it whole. || Nói cách khác, hiệu ứng này thường gặm mất một miếng lợi ích nhưng hiếm khi nuốt trọn.
 Efficient technology is therefore still worth having; what is risky is to assume that {it} can do the job alone. || Vì vậy công nghệ tiết kiệm vẫn đáng có; điều nguy hiểm là cho rằng chỉ mình nó là đủ.
 P| *Máy tốt phải đi cùng giá, giới hạn và lối sống | Ai cũng nên có hai tủ lạnh

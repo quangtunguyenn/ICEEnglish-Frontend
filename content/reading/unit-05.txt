@@ -1,7 +1,7 @@
 === di-lam-nam-muoi-bay | 5 | A | A Job at Seventeen
 sum| Đi làm thêm có hại việc học không? Câu trả lời nằm ở một con số.
 hook| Theo một nghiên cứu ở Mỹ, làm thêm quá bao nhiêu giờ mỗi tuần thì học sinh bắt đầu xa rời việc học? | 5 giờ | 10 giờ | *20 giờ | Dưới 20 giờ, khác biệt gần như không đáng kể. Trên 20 giờ thì có.
-src| Monahan, Lee, Steinberg 2011, Child Development ; https://doi.org/10.1111/j.1467-8624.2010.01543.x
+src| Monahan, Lee, Steinberg 2011, Child Development ; https://doi.org/10.1111/j.1467-8624.2010.01543.x || ScienceDaily: thông cáo về nghiên cứu này ; https://www.sciencedaily.com/releases/2011/02/110204091248.htm
 pic| young waiter cafe tray coffee
 P| *Câu hỏi: làm thêm có hại việc học không? | Ba mẹ nên cho con nhiều tiền hơn
 Many seventeen-year-olds dream of earning their own money. || Nhiều bạn mười bảy tuổi mơ tự kiếm được tiền.

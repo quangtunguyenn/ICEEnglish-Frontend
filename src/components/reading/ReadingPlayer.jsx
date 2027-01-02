@@ -387,7 +387,7 @@ export function ReadingPlayer({ reading }) {
     const stars = getStars({ right, total, proofs, proven: run.proof?.right ? 1 : 0 })
     const traps = wrong.map(([answer, question]) => question.options[answer][1]).filter(Boolean)
     const before = getJourney(read)
-    finishReading(reading.id, { stars, right, total, words: reading.words, traps })
+    finishReading(reading.id, { stars, right, total, words: reading.words, seconds: clock.current, traps })
     const after = getJourney({ done: { ...read?.done, [reading.id]: { w: reading.words } } })
     saveRun(null)
     playSound('done')

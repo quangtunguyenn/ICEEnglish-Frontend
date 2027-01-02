@@ -70,7 +70,7 @@ One day, when she was eleven, her mother found her playing basketball without {i
 P| *Từ huy chương đồng tới ba huy chương vàng | Lý do báo chí chỉ trích Wilma
 What followed was {astonishing}. || Những gì xảy ra sau đó thật đáng kinh ngạc.
 At sixteen, Rudolph won a bronze medal in the relay at the Melbourne Olympics. || Mười sáu tuổi, Rudolph đoạt huy chương đồng tiếp sức ở Thế vận hội Melbourne.
-Four years later, in Rome, she won three gold medals and became the first American woman to do so at a single Games. || Bốn năm sau, ở Rome, cô giành ba huy chương vàng và là nữ vận động viên Mỹ đầu tiên làm được điều đó trong một kỳ Thế vận hội.
+Four years later, in Rome, she won three gold medals and became the first American woman to do so in track and field at a single Games. || Bốn năm sau, ở Rome, cô giành ba huy chương vàng và là nữ vận động viên điền kinh Mỹ đầu tiên làm được điều đó trong một kỳ Thế vận hội.
 P| *Chiến thắng lớn nhất lại ở quê nhà | Thị trấn từ chối đón Wilma trở về
 Yet her most important victory may have happened at home. || Nhưng chiến thắng quan trọng nhất của cô có lẽ lại diễn ra ở quê nhà.
 In those years, Black and white people in her town lived largely separate lives, and local officials were planning separate celebrations in her honour. || Những năm ấy, người da đen và người da trắng trong thị trấn hầu như sống tách biệt, và chính quyền địa phương định tổ chức những buổi mừng công riêng cho từng bên.
@@ -137,8 +137,8 @@ Using simple tools, he took apart about two hundred livers from people who had d
 [II] Each section had its own supply lines, rather like districts of a city served by separate roads. || Mỗi phần có đường cấp máu riêng, giống như các quận trong thành phố có những con đường riêng dẫn tới.
 [III] In other words, a surgeon who knew the map could close one road without cutting off the whole city. [IV] || Nói cách khác, bác sĩ nắm được bản đồ có thể chặn một con đường mà không làm tê liệt cả thành phố.
 P| *Buộc mạch máu trước rồi mới cắt: nhanh và ít mất máu | Chiến tranh giúp việc nghiên cứu dễ hơn
-Decades passed before he could make full use of this knowledge, as war repeatedly interrupted his research. || Phải hàng chục năm sau ông mới dùng được hết hiểu biết này, vì chiến tranh nhiều lần làm gián đoạn nghiên cứu.
-In the 1960s, however, he introduced a new way of operating. || Tuy vậy, trong những năm 1960, ông đưa ra một cách mổ mới.
+In 1939 he and his professor used this knowledge to remove the left part of a patient's liver, but war repeatedly interrupted his research, and decades passed before he could make full use of it. || Năm 1939, ông cùng thầy mình dùng hiểu biết này để cắt phần gan trái cho một bệnh nhân, nhưng chiến tranh nhiều lần làm gián đoạn nghiên cứu, và phải hàng chục năm sau ông mới dùng được hết hiểu biết ấy.
+In the 1960s he finally introduced a new way of operating. || Tới những năm 1960, ông mới đưa ra một cách mổ mới.
 Instead of cutting first and then struggling to control the bleeding, he located and tied the vessels inside the liver beforehand. || Thay vì cắt trước rồi vất vả cầm máu, ông tìm và buộc các mạch máu bên trong gan trước.
 Removing part of the liver, which had once taken hours, could now be done in a matter of minutes, and patients lost far less blood. || Việc cắt một phần gan, trước kia mất hàng giờ, nay có thể làm trong vài phút, và bệnh nhân mất ít máu hơn nhiều.
 Before long, surgeons in several European countries began to {adopt} his method. || Chẳng bao lâu, bác sĩ ở nhiều nước châu Âu bắt đầu áp dụng phương pháp của ông.
@@ -182,7 +182,7 @@ Q| suy-luan | What conclusion can be drawn from paragraph 4? | Nor did he wait f
 - Repetitive work always leads to a medical breakthrough. :: qua | Bài nói lúc ấy không ai dám chắc, nên không thể là always.
 - People who are not born geniuses should avoid research. :: nguoc | Câu cuối nói thói quen đó thuộc về bất cứ ai chịu rèn luyện.
 - Scientists should wait until their equipment is ready. :: nguoc | Ông không chờ điều kiện lý tưởng.
-Q| chi-tiet | Which of the following is true according to the passage? | Decades passed before he could make full use | prove
+Q| chi-tiet | Which of the following is true according to the passage? | decades passed before he could make full use | prove
 * Many years separated Tung's early studies from his new operating method. :: Decades passed: nghiên cứu những năm 1930, phương pháp mới những năm 1960.
 - Tung examined the livers of patients during their operations. :: chep | Ông nghiên cứu gan của người đã mất.
 - Tung developed his technique in a laboratory in Europe. :: nguoc | Ông làm việc ở một bệnh viện tại Hà Nội.

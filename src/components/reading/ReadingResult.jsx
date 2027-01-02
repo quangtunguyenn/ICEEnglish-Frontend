@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
 import { useStudy } from '../../hooks/useStudy'
 import { getCover, getPostcard } from '../../content/reading/stops'
-import { formatKm, formatTime, getMinutes, getNewStations, getPicks, getWords, readingPath, toPlain, TRAPS } from '../../study/reading'
+import { formatKm, formatTime, getMinutes, getNewStations, getPair, getPicks, getWords, readingPath, toPlain, TRAPS } from '../../study/reading'
 import { IceBurst, ShareButton, Stars } from '../climb/ClimbBits'
 import { FavoriteToast } from '../FavoriteToast'
 import { Icon } from '../Icon'
 import { KeepProgress } from '../study/StudyBits'
 import { SpeakButton } from '../study/ReviewSession'
 import { Button } from '../ui'
-import { Credit, PostcardDialog, StoryCard } from './ReadingBits'
+import { Cover, Credit, PostcardDialog, StoryCard } from './ReadingBits'
 import { TrainScene } from './TrainScene'
 
 function NewCard({ station, onOpen }) {
@@ -19,6 +19,26 @@ function NewCard({ station, onOpen }) {
       <img alt="" className="h-20 w-28 shrink-0 rotate-[-3deg] rounded-xl border-3 border-white object-cover shadow-md" height="280" src={`/ga/${station.id}-480.webp`} width="420" />
       <span><span className="block font-extrabold text-ice-navy">Tới ga {station.name}!</span><span className="link">Mở bưu thiếp {card.title}</span></span>
     </button>
+  )
+}
+
+/** Bài khó ngang đề thi: mời làm nốt bài còn lại trong cặp, xong cả hai thì cộng lại như phần đọc hiểu của một đề. */
+function PairCard({ pair, count }) {
+  const { other, full, right, total, minutes, seconds, fresh } = pair
+  const goal = full ? fresh : other
+  return (
+    <section aria-labelledby="pair-title" className="mt-5 flex flex-col overflow-hidden rounded-3xl bg-ice-navy text-white sm:flex-row">
+      <div className="flex-1 p-5 sm:self-center sm:p-7">
+        <h2 className="display-3 text-white" id="pair-title">{full ? `Cả phần đọc hiểu: đúng ${right}/${total} câu` : 'Một bài nữa là trọn phần đọc hiểu'}</h2>
+        <p className="mt-2 max-w-xl leading-relaxed text-white/85">
+          {full
+            ? <>Cộng hai bài, lấy lần em làm tốt nhất{seconds > 0 && `: hết ${formatTime(seconds)}, tính cả lúc đọc lời giải`}. Trong đề thi, {total} câu này nên xong trong {minutes} phút.{!fresh && ' Em đã làm hết các cặp bài khó ngang đề thật.'}</>
+            : `Em vừa xong bài ${count} câu. Thêm “${other.title}”, ${other.questions} câu, là đủ ${total} câu đọc hiểu như một đề thi.`}
+        </p>
+        {goal && <Button className="mt-4" to={readingPath(goal.id)}>{full ? 'Thử cặp bài khác' : `Làm tiếp ${other.questions} câu`} <Icon name="arrowRight" /></Button>}
+      </div>
+      {goal && <Cover className="h-40 w-full object-cover sm:h-auto sm:w-2/5" id={goal.id} sizes="(min-width: 40rem) 30rem, 92vw" />}
+    </section>
   )
 }
 
@@ -38,6 +58,7 @@ export function ReadingResult({ reading, result, saver, onRestart }) {
   const unsaved = list.filter((word) => !saver.isSaved(word))
   const fell = [...new Set(traps)].map((id) => ({ id, ...TRAPS[id], count: traps.filter((trap) => trap === id).length }))
   const picks = getPicks(progress.read).filter((pick) => pick.reading.id !== reading.id)
+  const pair = getPair(progress.read, reading.id)
   const [p, s] = reading.grammar.proof
   const minutes = getMinutes(reading)
   const fast = seconds <= minutes * 60
@@ -63,6 +84,7 @@ export function ReadingResult({ reading, result, saver, onRestart }) {
 
       {stations.length > 0 && <div className="mt-5 grid gap-3 sm:grid-cols-2">{stations.map((station) => <NewCard key={station.id} onOpen={() => setCard(station.id)} station={station} />)}</div>}
       {card && <PostcardDialog id={card} onClose={() => setCard('')} />}
+      {pair && <PairCard count={total} pair={pair} />}
 
       <div className="mt-6 grid gap-4 lg:grid-cols-2 lg:gap-5">
         <section className="panel p-5 sm:p-6">

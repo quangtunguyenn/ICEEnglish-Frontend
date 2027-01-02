@@ -402,16 +402,16 @@ function updateRead(change, { day = '', amount = 1 } = {}) {
 
 /**
  * Đọc xong một bài. Làm lại thì giữ kết quả tốt hơn và không cộng thêm cây số.
- * `traps` là danh sách kiểu bẫy vừa dính, `words` là số từ của bài.
+ * `traps` là danh sách kiểu bẫy vừa dính, `words` là số từ của bài, `seconds` là thời gian làm.
  */
-export function finishReading(id, { stars, right, total, words, traps = [] }) {
+export function finishReading(id, { stars, right, total, words, seconds = 0, traps = [] }) {
   updateRead((read) => {
     const old = read.done?.[id]
     const better = !old || stars * 100 + right >= (old.s ?? 0) * 100 + (old.r ?? 0)
     const counts = { ...read.traps }
     for (const trap of traps) counts[trap] = (counts[trap] ?? 0) + 1
     return {
-      done: { ...read.done, [id]: { ...(better ? { s: stars, r: right, n: total, w: words } : old), at: old?.at ?? toDay(), t: Date.now() } },
+      done: { ...read.done, [id]: { ...(better ? { s: stars, r: right, n: total, w: words, c: Math.round(seconds) } : old), at: old?.at ?? toDay(), t: Date.now() } },
       traps: counts,
     }
   }, { day: 'b' })

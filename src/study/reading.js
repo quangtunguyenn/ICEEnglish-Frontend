@@ -121,6 +121,31 @@ export function getPicks(read) {
   return picks
 }
 
+const REAL = READINGS.filter(({ level }) => level === 'D')
+const LONG = REAL.filter(({ questions }) => questions === 10)
+/** Bài khó ngang đề thi đi theo cặp: bài 8 câu rồi bài 10 câu là trọn phần đọc hiểu của một đề. */
+export const REAL_PAIRS = REAL.filter(({ questions }) => questions === 8).map((short, index) => [short, LONG[index]])
+
+/**
+ * Bài còn lại trong cặp và kết quả gộp của hai bài, lấy lần làm tốt nhất. Trả về `null` nếu bài không thuộc cặp nào.
+ * `seconds` bằng 0 khi có bài làm từ hồi chưa lưu thời gian.
+ */
+export function getPair(read, id) {
+  const pair = REAL_PAIRS.find((items) => items.some((item) => item.id === id))
+  if (!pair) return null
+  const runs = pair.map((item) => read?.done?.[item.id])
+  const sum = (key) => runs.reduce((total, run) => total + (run?.[key] ?? 0), 0)
+  return {
+    other: pair.find((item) => item.id !== id),
+    full: runs.every(Boolean),
+    right: sum('r'),
+    total: pair.reduce((count, { questions }) => count + questions, 0),
+    minutes: pair.reduce((count, item) => count + getMinutes(item), 0),
+    seconds: runs.every((run) => run?.c) ? sum('c') : 0,
+    fresh: REAL_PAIRS.find((items) => items.every((item) => !read?.done?.[item.id]))?.[0] ?? null,
+  }
+}
+
 /** Hồ sơ bẫy: kiểu nào em hay dính nhất. `top` là `null` khi chưa đủ dữ liệu để nói chắc. */
 export function getTrapProfile(read) {
   const rows = Object.keys(TRAPS).map((id) => ({ id, ...TRAPS[id], count: read?.traps?.[id] ?? 0 })).sort((a, b) => b.count - a.count)

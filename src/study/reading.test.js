@@ -10,7 +10,7 @@ import { TRAP_CARDS } from '../content/reading/traps.js'
 import { UNITS } from '../content/reading/units.js'
 import { getPageMeta, getReadingSeo, getRouteSeo, ownsItsSeo } from '../utils/seo.js'
 import { mergeDocs } from './merge.js'
-import { formatTime, getJourney, getLevel, getMinutes, getNewStations, getPicks, getQuote, getStars, getTrapProfile, getWords, STATIONS, toPieces, toPlain, TRAPS, TRIP_KM } from './reading.js'
+import { formatTime, getJourney, getLevel, getMinutes, getNewStations, getPair, getPicks, getQuote, getStars, getTrapProfile, getWords, REAL_PAIRS, STATIONS, toPieces, toPlain, TRAPS, TRIP_KM } from './reading.js'
 import { SKILLS } from './skills.js'
 
 const BANK = new URL('../content/reading/bai/', import.meta.url)
@@ -148,6 +148,24 @@ test('stars need evidence, and suggestions follow what the student can do', () =
   // Đọc hết bài khó rồi thì gợi ý mức gần nhất còn bài.
   const [next] = getPicks(doneAll(READINGS.filter(({ level }) => level === 'C' || level === 'D')))
   assert.deepEqual([next.reading.level, next.reason], ['B', 'Vừa sức em'])
+})
+
+test('exam-level readings come in pairs, and a finished pair adds up to one exam', () => {
+  assert.equal(REAL_PAIRS.length * 2, READINGS.filter(({ level }) => level === 'D').length)
+  for (const [short, long] of REAL_PAIRS) {
+    assert.deepEqual([short.questions, long.questions], [8, 10])
+    assert.equal(getPair(null, short.id).other, long)
+    assert.equal(getPair(null, long.id).other, short)
+  }
+  const [[short, long], [next]] = REAL_PAIRS
+  const first = { [short.id]: { s: 2, r: 6, n: 8, c: 500 } }
+  const half = getPair({ done: first }, short.id)
+  assert.deepEqual([half.full, half.total, half.minutes, half.seconds], [false, 18, 25, 0])
+  const both = getPair({ done: { ...first, [long.id]: { s: 3, r: 9, n: 10, c: 700 } } }, long.id)
+  assert.deepEqual([both.full, both.right, both.seconds, both.fresh], [true, 15, 1200, next])
+  // Bài làm từ hồi chưa lưu thời gian thì không tự nghĩ ra tổng thời gian.
+  assert.equal(getPair({ done: { ...first, [long.id]: { s: 3, r: 9, n: 10 } } }, long.id).seconds, 0)
+  assert.equal(getPair({ done: first }, 'ketchup-tung-la-nuoc-mam'), null)
 })
 
 test('the trap profile only names a favourite trap once there is enough to say so', () => {

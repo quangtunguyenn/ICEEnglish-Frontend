@@ -8,7 +8,7 @@
 | B (Vừa) | 8 | đúng thứ tự kiểu câu của bài 8 câu trong đề thi 2026 |
 | C (Khó) | 10 | đúng thứ tự kiểu câu của bài 10 câu trong đề thi 2026 |
 
-Thêm sáu bài mức D (Như đề thật), ba bài 8 câu và ba bài 10 câu. Cứ một bài 8 câu với một bài 10 câu là đúng phần đọc hiểu của một đề, nên thêm thì thêm theo cặp. Bài mức D dài khoảng 300 hoặc 350 từ và có độ khó Flesch-Kincaid từ 12 đến 13,5 (hai bài trong đề 2026 là 12,6 và 13,0), trong khi ba mức kia nhẹ hơn.
+Thêm sáu bài mức D (Như đề thật), ba bài 8 câu và ba bài 10 câu. Trang kết quả tự mời làm bài còn lại trong cặp rồi cộng lại trên 18 câu. Cứ một bài 8 câu với một bài 10 câu là đúng phần đọc hiểu của một đề, nên thêm thì thêm theo cặp. Bài mức D dài khoảng 300 hoặc 350 từ và có độ khó Flesch-Kincaid từ 12 đến 13,5 (hai bài trong đề 2026 là 12,6 và 13,0), trong khi ba mức kia nhẹ hơn.
 
 Bản thảo nằm trong `unit-XX.txt`. Sửa xong chạy `node scripts/reading-bank.mjs`: script kiểm tra từng bài, dừng lại khi có lỗi, rồi sinh ra `src/content/reading/bai/*.json` và `catalog.js`. Đừng sửa tay các tệp sinh ra.
 

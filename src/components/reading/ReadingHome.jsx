@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { READINGS, UNITS } from '../../content/reading'
 import { useStudy } from '../../hooks/useStudy'
 import { dayToKey, toDay } from '../../study/dates'
-import { formatKm, getJourney, getPicks, getTrapProfile, readingPath, STATIONS, TRAPS } from '../../study/reading'
+import { formatKm, getJourney, getPair, getPicks, getTrapProfile, readingPath, REAL_PAIRS, STATIONS, TRAPS } from '../../study/reading'
 import { QuestRow } from '../climb/ClimbBits'
 import { Icon } from '../Icon'
 import { KeepProgress, WeekStreak } from '../study/StudyBits'
@@ -68,16 +68,21 @@ function Today({ progress, next, dueCount }) {
 // Kho bài theo unit chỉ gồm ba mức đầu. Mấy bài khó ngang đề thi đứng riêng, xếp theo cặp: bài 8 câu rồi bài 10 câu là trọn phần đọc hiểu của một đề.
 // Trên màn hình rộng mỗi cột là một cặp.
 const BANK = READINGS.filter(({ level }) => level !== 'D')
-const ofSize = (count) => READINGS.filter(({ level, questions }) => level === 'D' && questions === count)
-const REAL = ofSize(8).flatMap((short, index) => [short, ofSize(10)[index]])
+const REAL = REAL_PAIRS.flat()
 
-function RealSize({ done }) {
+function realNote(read, { id }) {
+  const run = read?.done?.[id]
+  const pair = run && getPair(read, id)
+  return run && (pair.full ? `Cả cặp đúng ${pair.right}/${pair.total} câu` : `Đã đọc, ${run.s} sao`)
+}
+
+function RealSize({ read }) {
   return (
     <section aria-labelledby="real-title" className="mt-14 rounded-3xl bg-ice-navy px-5 py-7 text-white sm:p-9">
       <h2 className="display-3 text-white" id="real-title">{REAL.length} bài khó ngang đề thật</h2>
       <p className="mt-1.5 max-w-3xl leading-relaxed text-white/85">Câu dài và chữ khó ngang đề thi 2026. Một bài 8 câu ghép với một bài 10 câu là trọn phần đọc hiểu của một đề: 18 câu trong 25 phút. Đọc quen mấy bài Khó rồi hãy thử.</p>
       <ul className="-mx-5 mt-5 flex snap-x gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 *:w-[84%] *:max-w-sm *:shrink-0 *:snap-start sm:-mx-9 sm:scroll-px-9 sm:px-9 lg:mx-0 lg:grid lg:auto-cols-fr lg:grid-flow-col lg:grid-rows-2 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0 lg:*:w-auto lg:*:max-w-none">
-        {REAL.map((reading) => <li key={reading.id}><StoryCard reading={reading} reason={done?.[reading.id] && `Đã đọc, ${done[reading.id].s} sao`} /></li>)}
+        {REAL.map((reading) => <li key={reading.id}><StoryCard reading={reading} reason={realNote(read, reading)} /></li>)}
       </ul>
     </section>
   )
@@ -177,7 +182,7 @@ export function ReadingHome({ children }) {
         <WeekStreak days={progress.days} />
       </div>
       <Library read={read} start={started ? picks[0].reading.unit : 1} />
-      <RealSize done={read?.done} />
+      <RealSize read={read} />
       <section aria-labelledby="cards-title" className="mt-14">
         <h2 className="display-3" id="cards-title">{STATIONS.length - 1} ga, {STATIONS.length - 1} tấm bưu thiếp</h2>
         <p className="mt-1 max-w-2xl leading-relaxed text-ice-muted">Tàu theo đúng cây số của đường sắt Bắc Nam, tới Hà Nội thì rẽ xuống Hải Phòng. Tới ga nào, em mở được tấm ảnh và vài dòng tiếng Anh về nơi đó.</p>
