@@ -271,4 +271,4 @@ Q| y-chinh | Which of the following would be the best title for the passage? | h
 - How Satellites Detect Missiles :: hep | Vệ tinh chỉ được nhắc trong một câu.
 - The Most Obedient Officer in Moscow :: nguoc | Ông không làm theo chỉ thị.
 - Why We Should Never Trust Computers :: qua | Bài nói chuyện này nói về con người không kém gì về máy.
-G| Quá khứ đơn và quá khứ tiếp diễn | was sitting in front of a large red screen | Quá khứ tiếp diễn làm nền (was sitting, was still staring), quá khứ đơn kể việc xen vào (began to howl, followed). Only then đứng đầu câu thì đảo ngữ: only then did he know.
+G| Quá khứ đơn và quá khứ tiếp diễn | was sitting in front of a large red screen | Quá khứ tiếp diễn làm nền (was sitting, was still staring), quá khứ đơn kể việc xen vào (began to howl, followed). Only then đứng đầu mệnh đề thì đảo ngữ: only then did he know.

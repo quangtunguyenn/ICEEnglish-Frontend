@@ -43,7 +43,7 @@ G| Điểm ngữ pháp của unit | vài chữ trong câu ví dụ | Ghi chú ng
 - `{...}` là từ gạch chân như đề thật, `[I] [II] [III] [IV]` là bốn vị trí chèn câu.
 - `prove` đánh dấu câu mà học sinh phải chỉ ra câu chứng minh. Mỗi bài một câu.
 - Kiểu câu: `y-chinh`, `chi-tiet`, `suy-luan`, `dong-nghia`, `trai-nghia`, `quy-chieu`, `khong-nhac-den`, `vi-tri`, `tom-tat`, `muc-dich`, `dien-dat-lai`.
-- Kiểu bẫy: `chep`, `nguoc`, `qua`, `them`, `lac`, `hep`, `nghia`, `gan` (giải thích trong `src/study/reading.js`).
+- Kiểu bẫy: `chep`, `nguoc`, `qua`, `them`, `lac`, `hep`, `nghia`, `gan` (giải thích trong `src/study/reading.js`). Phần “Gỡ bẫy” chọn câu theo đúng các mã này, gắn nhầm mã là em luyện nhầm bẫy.
 
 `nghia-khac.json` giữ nghĩa của từ đúng theo câu trong bài, khi kho từ vựng chỉ có nghĩa khác. Để trống nghĩa của một cụm nghĩa là "đừng gợi ý cụm này ở bài đó".
 
