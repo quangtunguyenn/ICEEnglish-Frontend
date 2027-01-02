@@ -3,7 +3,8 @@ import { toPieces } from '../../study/reading'
 import { speak } from '../../utils/speech'
 import { Icon } from '../Icon'
 
-const WORD = /([A-Za-z]+(?:[-'’][A-Za-z]+)*)/
+// Gồm cả chữ có dấu, để những từ như café, thé không bị cắt đôi.
+const WORD = /(\p{L}+(?:[-'’]\p{L}+)*)/u
 
 /** Chữ của một câu, mỗi từ chạm được. Giữ nguyên từ gạch chân và vị trí [I], [II] như đề. */
 function Words({ text }) {

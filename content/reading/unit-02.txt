@@ -189,3 +189,66 @@ Q| y-chinh | Which of the following best states the main idea of the passage? | 
 - Food is the only part of culture that changes when countries trade. :: qua | Bài dùng món ăn làm ví dụ, không nói là thứ duy nhất.
 - Japanese and Indian customers are harder to please than others. :: hep | Chỉ dựa vào hai ví dụ ở đoạn 2.
 G| Mạo từ a, an, the | a blend of “global” and “local” | Dùng a khi gọi tên một thứ thuộc một loại (a blend, a recipe). Không dùng mạo từ trước danh từ số nhiều nói chung: companies, scholars.
+
+=== mot-la-hai-ten | 2 | D | One Leaf, Two Names
+sum| Vì sao người Pháp gọi trà là thé, người Nga gọi là chai, còn mình thì có cả trà lẫn chè?
+hook| Hầu hết các thứ tiếng gọi “trà” bằng mấy kiểu? | Mỗi nước một kiểu | *Hai kiểu: te và cha | Chỉ một kiểu: tea | Hai kiểu, và cả hai đều bắt nguồn từ Trung Quốc. Nghe kiểu nào là đoán được trà tới nước đó bằng đường nào.
+src| World Atlas of Language Structures, chương 138, Östen Dahl ; https://wals.info/chapter/138 || Etymology of tea ; https://en.wikipedia.org/wiki/Etymology_of_tea
+pic| tea pouring
+P| *Hai âm te và cha đều từ Trung Quốc | Mỗi nước tự nghĩ ra một tên riêng cho trà
+In most of the world's languages, the word for tea resembles one of two sounds: either te, as in French thé and Malay teh, or cha, as in Portuguese chá and Russian chai. || Ở phần lớn các thứ tiếng trên thế giới, từ chỉ trà nghe giống một trong hai âm: hoặc te, như thé trong tiếng Pháp và teh trong tiếng Mã Lai, hoặc cha, như chá trong tiếng Bồ Đào Nha và chai trong tiếng Nga.
+The pattern is far from {accidental}, for both sounds originated in China, where a single written character is pronounced differently from one region to another. || Quy luật này không hề ngẫu nhiên, vì cả hai âm đều bắt nguồn từ Trung Quốc, nơi cùng một chữ viết mà mỗi vùng đọc một khác.
+Which of them a nation adopted depended largely on who delivered its first leaves, and by what route. || Một nước nhận âm nào phần lớn tùy vào việc ai mang những lá trà đầu tiên tới, và đi bằng đường nào.
+P| *Đi tàu Hà Lan thì thành te, qua Ma Cao thì thành cha | Người Bồ Đào Nha học chữ trà từ người Hà Lan
+In the southern province of Fujian the local word was te, and it was there, in the port of Xiamen, that the Dutch traders who were then the main importers of tea into Europe had most of their contacts. || Ở tỉnh Phúc Kiến miền nam, người địa phương gọi là te, và chính ở đó, tại cảng Hạ Môn, các thương nhân Hà Lan, khi ấy là những người nhập trà chính vào châu Âu, có nhiều mối làm ăn nhất.
+Along with the cargo they carried home the word, {which} settled in Dutch, French, German and eventually English. || Cùng với hàng hóa, họ mang về cả cái từ ấy, và nó ở lại trong tiếng Hà Lan, tiếng Pháp, tiếng Đức rồi cuối cùng là tiếng Anh.
+The Portuguese, who had been the first Europeans to import tea, traded through Macao instead, where people said cha, and chá is what tea has been called in Portugal ever since. || Người Bồ Đào Nha, những người châu Âu đầu tiên nhập trà, thì lại buôn bán qua Ma Cao, nơi người ta nói cha, và từ đó tới nay ở Bồ Đào Nha trà vẫn được gọi là chá.
+P| *Đi đường bộ thì cha dần thành chai | Các đoàn lữ hành bán từ điển dọc đường
+Other nations received their tea not by sea but overland, and as caravans transported it westwards across Asia, the cha pronunciation travelled with them and {gradually} became chay or chai in Persian, Turkish, Hindi and Russian. || Các nước khác nhận trà không phải bằng đường biển mà bằng đường bộ, và khi các đoàn lữ hành chở trà về phía tây qua châu Á, cách đọc cha đi cùng họ rồi dần dần thành chay hay chai trong tiếng Ba Tư, tiếng Thổ Nhĩ Kỳ, tiếng Hindi và tiếng Nga.
+{So closely do the words follow the old routes that a dictionary can be read almost like a map of trade.} || Các từ ấy đi sát những con đường cũ tới mức có thể đọc một cuốn từ điển gần như đọc tấm bản đồ buôn bán.
+There are exceptions, of course, particularly in regions where the tea plant grows naturally and people had already given it names of their own. || Tất nhiên cũng có ngoại lệ, nhất là ở những vùng cây trà mọc tự nhiên và người dân đã có sẵn tên riêng cho nó.
+P| *Tiếng Việt có cả trà lẫn chè | Trà và chè là hai loại cây khác nhau
+Vietnamese belongs to the cha family, and it possesses not one member but two. || Tiếng Việt thuộc họ cha, và có tới hai từ chứ không phải một.
+Trà and chè are different pronunciations of the same Chinese character, but whereas trà is understood throughout the country, chè means tea chiefly in the North; order it in Ho Chi Minh City and you will be given a sweet dessert instead. || Trà và chè là hai cách đọc khác nhau của cùng một chữ Hán, nhưng trong khi trà thì cả nước đều hiểu, chè có nghĩa là trà chủ yếu ở miền Bắc; gọi chè ở Thành phố Hồ Chí Minh thì người ta sẽ mang ra một món ngọt.
+Ordinary words may therefore conceal an extraordinary amount of history, and the next time a foreign word sounds strangely familiar, it is worth asking by which road it came. || Vậy nên những từ bình thường có thể giấu cả một kho lịch sử, và lần tới, khi thấy một từ nước ngoài nghe quen quen, em nên thử hỏi nó đã tới bằng con đường nào.
+Q| muc-dich | In paragraph 1, the writer mainly ______. | Which of them a nation adopted depended largely on
+* introduces a pattern in languages and hints at its historical cause :: Có hai âm, và lý do nằm ở chuyện ai mang trà tới, bằng đường nào.
+- argues that Chinese is the oldest language that is still spoken today :: them | Bài không bàn tiếng nào cổ nhất.
+- compares the flavour of the teas that people drink in different nations :: them | Bài nói về cái tên, không nói về vị.
+- teaches readers how to pronounce several words in foreign languages :: chep | Có pronounced và vài từ nước ngoài, nhưng chỉ để làm ví dụ.
+Q| dong-nghia | The word accidental in paragraph 1 is closest in meaning to ______. | The pattern is far from accidental
+* random :: Ngẫu nhiên, không có lý do gì.
+- dangerous :: nghia | Accident là tai nạn, nhưng accidental ở đây là tình cờ.
+- deliberate :: nguoc | Cố ý là ngược hẳn.
+- complicated :: them | Bài không nói quy luật này khó hay dễ.
+Q| trai-nghia | The word gradually in paragraph 3 is OPPOSITE in meaning to ______. | gradually became chay or chai
+* suddenly :: Gradually là dần dần, suddenly là đột ngột.
+- slowly :: nguoc | Gần nghĩa với gradually, mà đề hỏi trái nghĩa.
+- generally :: gan | Chỉ giống mặt chữ, nghĩa là nói chung.
+- correctly :: them | Đọc đúng hay sai là chuyện khác.
+Q| quy-chieu | The word which in paragraph 2 refers to ______. | Along with the cargo they carried home the word
+* the word :: Thứ ở lại trong tiếng Pháp, tiếng Đức, tiếng Anh là cái từ, không phải hàng hóa.
+- the cargo :: gan | Hàng hóa thì không ở lại trong một thứ tiếng được.
+- the port :: lac | Cảng Hạ Môn ở câu trước.
+- the province :: lac | Tỉnh Phúc Kiến cũng ở câu trước.
+Q| dien-dat-lai | Which of the following best paraphrases the underlined sentence in paragraph 3? | So closely do the words follow
+* The words match the trade routes so well that they reveal where the tea travelled. :: So closely... that: khớp tới mức nhìn từ là biết đường.
+- The words are so alike that nobody can tell which route the tea once followed. :: nguoc | Nhìn từ là biết đường, chứ không phải không biết.
+- Maps of the old trade routes were often printed at the back of dictionaries. :: chep | Mượn map, routes, dictionary rồi kể chuyện khác.
+- Traders used dictionaries instead of maps whenever they travelled across Asia. :: chep | Bài chỉ so sánh từ điển với bản đồ, không nói ai mang từ điển đi đường.
+Q| khong-nhac-den | Which of the following statements would the writer NOT agree with? | both sounds originated in China
+* Most nations invented their own word for tea without any outside influence. :: Cả hai âm đều đi từ Trung Quốc theo đường buôn bán.
+- Trade can carry words from one language into another. :: lac | Người viết đồng ý: cái từ đi cùng hàng hóa.
+- A very common word may have a long and interesting past. :: lac | Đồng ý: conceal an extraordinary amount of history.
+- One word may be understood differently within the same country. :: lac | Đồng ý: chè ở miền Bắc và ở Thành phố Hồ Chí Minh.
+Q| vi-tri | In which paragraph does the writer explain what happened to the word when tea was carried by land? | not by sea but overland
+- Paragraph 1 :: lac | Đoạn 1 mới nói có hai âm.
+- Paragraph 2 :: lac | Đoạn 2 kể đường biển của người Hà Lan và người Bồ Đào Nha.
+* Paragraph 3 :: Overland là bằng đường bộ: cha thành chay, chai.
+- Paragraph 4 :: lac | Đoạn 4 nói về tiếng Việt.
+Q| vi-tri | In which paragraph does the writer suggest what readers might do when they come across a foreign word? | it is worth asking by which road it came | prove
+- Paragraph 1 :: lac | Đoạn 1 chỉ nêu quy luật.
+- Paragraph 2 :: lac | Đoạn 2 kể chuyện buôn bán.
+- Paragraph 3 :: lac | Đoạn 3 kể đường bộ và vài ngoại lệ.
+* Paragraph 4 :: It is worth asking là một gợi ý: thử hỏi từ ấy đã đi đường nào tới.
+G| Mạo từ a, an, the | the Dutch traders who were then the main importers of tea into Europe | The đi với danh từ đã được mệnh đề quan hệ xác định. Tên ngôn ngữ không có mạo từ: in Dutch, French, German. Dùng a khi nhắc lần đầu: a dictionary, a map.

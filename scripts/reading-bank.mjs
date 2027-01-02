@@ -172,7 +172,7 @@ function pickSenses(reading, lemmas) {
   const senses = {}
   for (const { lines } of reading.paragraphs) {
     for (const [english] of lines) {
-      for (const token of bare(english).toLowerCase().match(/[a-z]+(?:[-'’][a-z]+)*/g) ?? []) {
+      for (const token of bare(english).toLowerCase().match(/\p{L}+(?:[-'’]\p{L}+)*/gu) ?? []) {
         const key = [token, ...lemmas(token).map(({ base }) => base)].find((form) => own[form])
         if (key) senses[key] = own[key]
       }

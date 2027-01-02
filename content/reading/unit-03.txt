@@ -190,3 +190,78 @@ Q| y-chinh | Which of the following would be the best title for the passage? | T
 - How to Choose the Right Fridge :: hep | Tủ lạnh chỉ là ví dụ cuối bài.
 - Why Efficient Machines Should Be Banned :: nguoc | Bài nói chúng vẫn đáng có.
 G| Mệnh đề quan hệ thay cho cả câu | which pushed total demand up | Which thay cho cả việc nhiều nhà máy lắp máy hơn. Động từ đi với giới từ: depend on, replace with, pay for, combine with.
+
+=== tam-the-treo-cua | 3 | D | The Card on the Door
+sum| Năm loại thẻ treo cửa, một tháng thử. Chỉ một loại khiến người ta bớt tốn điện rõ rệt, mà chính người nhận lại bảo nó ít tác động nhất.
+hook| Tấm thẻ nào khiến người ta bớt dùng điện nhiều nhất? | Thẻ nói sẽ tiết kiệm được tiền | Thẻ nói về bảo vệ môi trường | *Thẻ nói hàng xóm đang tiết kiệm | Chỉ thẻ nhắc tới hàng xóm khiến lượng điện giảm rõ rệt. Vậy mà chính những người nhận thẻ lại chấm nó ít tác động nhất.
+src| Nolan và cộng sự 2008 ; https://pubmed.ncbi.nlm.nih.gov/18550863/ || Robert Cialdini, điều trần trước Hạ viện Mỹ 2007 ; https://science.house.gov/sites/republicans.science.house.gov/files/documents/hearings/092507_cialdini.pdf
+pic| electricity meter
+P| *Thử xem lý lẽ nào thật sự khiến người ta tiết kiệm điện | Chiến dịch nào cũng có tác dụng như nhau
+How can a whole neighbourhood be persuaded to use less electricity? || Làm sao thuyết phục cả một khu xóm dùng ít điện hơn?
+Most campaigns appeal to our wallets, our conscience or our concern for the planet, and most of us would say that these are precisely the arguments which influence us. || Phần lớn các chiến dịch nhắm vào túi tiền, lương tâm hoặc nỗi lo cho trái đất, và phần lớn chúng ta sẽ nói đó chính là những lý lẽ tác động tới mình.
+A team of American psychologists was not so sure, and decided to test the arguments where they mattered most: on the front doors of real homes. || Một nhóm nhà tâm lý học ở Mỹ thì không chắc như vậy, nên quyết định thử các lý lẽ ấy ở nơi chúng quan trọng nhất: trên cửa trước của những ngôi nhà thật.
+P| *Chỉ thẻ nhắc tới hàng xóm làm điện giảm rõ | Thẻ nói về tiền làm điện giảm nhiều nhất
+[I] Once a week for a month, residents of the San Diego area in California found a card hanging on the door, its wording depending on the group to which their home belonged. || Mỗi tuần một lần, suốt một tháng, cư dân vùng San Diego ở California thấy một tấm thẻ treo trên cửa, lời ghi trên thẻ tùy vào nhóm của nhà họ.
+[II] Three groups were given familiar reasons for saving electricity, namely money, the environment or good citizenship, while a fourth was given no reason at all. || Ba nhóm nhận những lý do quen thuộc để tiết kiệm điện, đó là tiền bạc, môi trường hoặc trách nhiệm công dân, còn nhóm thứ tư thì không được cho lý do nào.
+[III] It simply reported that the majority of the residents' neighbours were already making a regular effort to conserve energy. || Nó chỉ báo rằng phần lớn hàng xóm của họ đã và đang thường xuyên cố gắng tiết kiệm năng lượng.
+When electricity consumption was later examined, only the households that had received this message had reduced it significantly, by almost two kilowatt-hours a day. [IV] || Khi kiểm tra lượng điện tiêu thụ sau đó, chỉ những nhà nhận thông điệp này là giảm đáng kể, gần hai ki-lô-oát giờ mỗi ngày.
+P| *Bị người khác ảnh hưởng mà không hay | Ai cũng biết rõ vì sao mình tiết kiệm
+The most revealing result, however, came later: when residents were asked how strongly their card had {moved} them, the message about neighbours received the lowest scores, even though it was the only one that had clearly changed behaviour. || Nhưng kết quả đáng nói nhất thì về sau mới có: khi cư dân được hỏi tấm thẻ của mình tác động tới mình mạnh cỡ nào, thông điệp về hàng xóm bị chấm thấp nhất, dù đó là thông điệp duy nhất làm thay đổi rõ rệt hành vi.
+An earlier survey of 810 Californians had revealed the same contradiction: people rated the behaviour of others as their least important reason for saving energy, yet it was a better guide to the habits they reported than any other reason. || Một cuộc khảo sát trước đó với 810 người California cũng cho thấy đúng nghịch lý ấy: người ta chấm việc người khác làm là lý do ít quan trọng nhất khiến mình tiết kiệm năng lượng, vậy mà chính lý do này lại dự đoán thói quen họ tự kể chính xác hơn mọi lý do khác.
+We imitate the people around us without noticing it, in other words, which may explain why so few campaigns ever mention them. || Nói cách khác, ta bắt chước người xung quanh mà không hay, và có lẽ vì vậy mà ít chiến dịch nào nhắc tới họ.
+P| *Nói về việc tốt đang phổ biến, đừng nói thói xấu phổ biến | Nên dán thật nhiều bảng cấm xả rác
+The discovery can be used badly as well as wisely. || Phát hiện này có thể được dùng khéo, nhưng cũng có thể bị dùng sai cách.
+A notice complaining that most visitors drop litter may do more harm than good, because it quietly informs everyone that dropping litter is normal. || Một tấm bảng than phiền rằng đa số khách xả rác có khi hại nhiều hơn lợi, vì nó âm thầm báo cho mọi người biết xả rác là chuyện bình thường.
+It is wiser to draw attention to those who are already doing the right thing, provided that the claim is true, and to let {them} set the example. || Khôn ngoan hơn là hướng sự chú ý về những người đang làm đúng, miễn là điều đó đúng sự thật, và để chính họ làm gương.
+If nine out of ten students in your class switch off the fans before leaving, say so, because the tenth is likely to respond more readily to classmates than to any poster about the planet. || Nếu lớp em cứ mười bạn thì chín bạn tắt quạt trước khi ra khỏi phòng, hãy nói ra điều đó, vì bạn thứ mười dễ nghe theo bạn bè hơn là nghe theo một tấm áp phích về trái đất.
+Q| dong-nghia | The word moved in paragraph 3 is closest in meaning to ______. | how strongly their card had moved them
+* influenced :: Hỏi thông điệp tác động tới mình mạnh hay yếu.
+- carried :: nghia | Move quen nghĩa là dời chỗ, nhưng tấm thẻ đâu có bê ai đi đâu.
+- annoyed :: them | Bài không nói ai bực mình.
+- confused :: them | Bài không nói ai bị rối.
+Q| chi-tiet | According to paragraph 1, what do most people believe about campaigns to save energy? | these are precisely the arguments which influence us
+* That reasons such as money or the environment persuade them :: Wallets, conscience, planet chính là mấy lý lẽ ai cũng nghĩ có tác dụng với mình.
+- That such campaigns waste more electricity than they save :: them | Bài không nói chiến dịch tốn điện.
+- That their neighbours decide how much electricity they use :: nguoc | Đó mới là điều người ta không nhận ra.
+- That psychologists ought to visit every home in the area :: chep | Có psychologists và homes, nhưng không ai đòi tới từng nhà.
+Q| khong-nhac-den | Which of the following is NOT mentioned in paragraph 2 as part of the experiment? | familiar reasons for saving electricity
+* Paying households that managed to use less energy :: Tiền chỉ là một lý do ghi trên thẻ, không ai được trả tiền.
+- Leaving messages at the homes of residents :: lac | Có: thẻ treo trên cửa.
+- Telling residents what their neighbours were doing :: lac | Có: thẻ của nhóm cuối cùng.
+- Examining how much electricity was consumed :: lac | Có: electricity consumption was later examined.
+Q| vi-tri | Where in paragraph 2 does the following sentence best fit? “The card for the last group took a different approach.” | It simply reported that the majority
+- [I] :: lac | Chưa kể nhóm nào thì chưa thể nói tới nhóm cuối cùng.
+- [II] :: lac | Lúc này mới sắp kể bốn nhóm đầu.
+* [III] :: Vừa kể xong bốn nhóm kia, và It ở câu sau chính là tấm thẻ này.
+- [IV] :: lac | Cuối đoạn đã sang phần kết quả.
+Q| tom-tat | Which of the following best summarises paragraph 3? | We imitate the people around us without noticing it
+* People are influenced by what others do, but they do not realise it. :: Chấm thẻ về hàng xóm thấp nhất mà lại làm theo hàng xóm.
+- People changed their habits because they liked the message about neighbours most. :: nguoc | Họ chấm nó thấp nhất.
+- People save energy mainly because researchers ask them questions. :: chep | Mượn survey và question rồi ghép thành lý do khác.
+- People in California understand exactly why they try to save energy. :: nguoc | Cả đoạn nói họ không hiểu rõ lý do của mình.
+Q| quy-chieu | The word them in paragraph 4 refers to ______. | draw attention to those who are already doing the right thing
+* people who are doing the right thing :: Để chính những người làm đúng làm gương.
+- visitors who drop litter :: nguoc | Đây là nhóm không nên đem ra nói.
+- students in your class :: lac | Students mãi câu sau mới xuất hiện.
+- researchers :: lac | Đoạn này không nhắc tới nhà nghiên cứu nào.
+Q| suy-luan | What conclusion can be drawn from paragraph 4? | it quietly informs everyone that dropping litter is normal
+* Announcing how common a bad habit is may encourage more people to follow it. :: Nghe ai cũng xả rác thì thấy xả rác là bình thường.
+- Every notice about litter should be removed from public places immediately. :: qua | Bài chỉ chê kiểu bảng nói đa số đều xả rác.
+- It is acceptable to invent figures if they help to protect the environment. :: nguoc | Bài ghi rõ: miễn là điều đó đúng sự thật.
+- Students never pay attention to posters that are displayed in classrooms. :: qua | Bài nói bạn bè dễ lay chuyển hơn, không nói chẳng ai đọc.
+Q| chi-tiet | Which of the following is true according to the passage? | only the households that had received this message | prove
+* Just one kind of card led to a clear fall in the use of electricity. :: Only the households...: chỉ nhóm nhận thẻ về hàng xóm giảm rõ rệt.
+- Every household received all the different cards during the month. :: nguoc | Lời ghi trên thẻ tùy từng nhóm: mỗi nhà chỉ nhận một loại.
+- Residents considered the message about their neighbours the most persuasive. :: nguoc | Họ chấm nó thấp nhất.
+- The survey of 810 Californians was carried out after the experiment. :: nguoc | An earlier survey: cuộc khảo sát có trước.
+Q| suy-luan | Which of the following can be inferred from the passage? | the majority of the residents' neighbours were already making
+* A campaign may succeed by showing that many people have already joined in. :: Loại thẻ duy nhất có tác dụng là loại nói đa số hàng xóm đang làm.
+- Saving money is never a good enough reason for using less electricity. :: qua | Bài chỉ nói thẻ về tiền không tạo khác biệt rõ rệt.
+- Californians care less about the environment than other Americans do. :: them | Bài không so California với nơi khác.
+- Residents would have saved more if the cards had been delivered every day. :: them | Bài không nói gì về chuyện treo thẻ mỗi ngày.
+Q| y-chinh | Which of the following would be the best title for the passage? | yet it was a better guide to the habits they reported
+* The Influence We Do Not Notice :: Che được cả bốn đoạn: lý lẽ ai cũng tin, thí nghiệm, điều bất ngờ và cách dùng.
+- How to Lower Your Electricity Bill :: hep | Chuyện điện chỉ là ví dụ để nói về ảnh hưởng của người xung quanh.
+- Why Public Notices Should Be Banned :: qua | Bài chỉ khuyên viết thông báo cho đúng cách.
+- The Friendliest Neighbours in California :: them | Bài không nói hàng xóm nào thân thiện.
+G| Mệnh đề quan hệ thay cho cả câu | which may explain why so few campaigns ever mention them | Which sau dấu phẩy thay cho cả ý phía trước: ta bắt chước người khác mà không hay. Từ đi với giới từ: appeal to, concern for, respond to.

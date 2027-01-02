@@ -27,7 +27,7 @@ test('the bank has an easy, a medium and a hard reading for each of the ten unit
   assert.equal(readings.length, READINGS.length)
   for (const unit of UNITS) assert.deepEqual(READINGS.filter((reading) => reading.unit === unit.id && reading.level !== 'D').map(({ level }) => level).sort(), ['A', 'B', 'C'], unit.english)
   // Bài khó ngang đề thi đi theo cặp: 8 câu với 10 câu là trọn phần đọc hiểu của một đề.
-  assert.deepEqual(READINGS.filter(({ level }) => level === 'D').map(({ questions }) => questions).sort((a, b) => a - b), [8, 8, 10, 10])
+  assert.deepEqual(READINGS.filter(({ level }) => level === 'D').map(({ questions }) => questions).sort((a, b) => a - b), [8, 8, 8, 10, 10, 10])
   for (const { id, words, questions } of READINGS) {
     const reading = readings.find((item) => item.id === id)
     assert.equal(reading.words, words, id)
@@ -83,7 +83,7 @@ test('questions about an underlined word show the sentence that holds it', () =>
     assert.ok(word ? marked.includes(word) : marked.some((text) => text.length > 25), `${reading.id}: ${question.stem}`)
     count += 1
   }
-  assert.equal(count, 92)
+  assert.equal(count, 98)
   assert.equal(toPlain('They [I] were {very} late. [IV] So'), 'They were very late. So')
 })
 
@@ -196,12 +196,12 @@ test('tapping any word in any reading gives a meaning without asking the AI', as
   const { BASIC } = await server.ssrLoadModule('/src/content/reading/basic.js')
   const bank = await loadBank()
   const missing = new Set()
-  for (const reading of readings) for (const { lines } of reading.paragraphs) for (const [english] of lines) for (const [word] of toPlain(english).matchAll(/[A-Za-z]+(?:[-'’][A-Za-z]+)*/g)) {
+  for (const reading of readings) for (const { lines } of reading.paragraphs) for (const [english] of lines) for (const [word] of toPlain(english).matchAll(/\p{L}+(?:[-'’]\p{L}+)*/gu)) {
     const forms = [word.toLowerCase(), ...lemmas(word).map(({ base }) => base)]
-    if (!/^[A-Z]/.test(word) && !forms.some((form) => reading.senses[form] || BASIC.has(form)) && !bank.find(word)) missing.add(word)
+    if (!/^\p{Lu}/u.test(word) && !forms.some((form) => reading.senses[form] || BASIC.has(form)) && !bank.find(word)) missing.add(word)
   }
   // Mấy mảnh này nằm trong tên riêng hoặc từ ghép có dấu, máy tách ra chứ không phải từ tiếng Anh.
-  for (const piece of ['s', 'von', 'nh', 'm', 'b', 'glocalisation']) missing.delete(piece)
+  for (const piece of ['s', 'von', 'glocalisation']) missing.delete(piece)
   assert.deepEqual([...missing], [])
 })
 

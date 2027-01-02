@@ -65,7 +65,8 @@ function Today({ progress, next, dueCount }) {
   )
 }
 
-// Kho bài theo unit chỉ gồm ba mức đầu. Mấy bài khó ngang đề thi đứng riêng, cứ một bài 8 câu cạnh một bài 10 câu là trọn phần đọc hiểu của một đề.
+// Kho bài theo unit chỉ gồm ba mức đầu. Mấy bài khó ngang đề thi đứng riêng, xếp theo cặp: bài 8 câu rồi bài 10 câu là trọn phần đọc hiểu của một đề.
+// Trên màn hình rộng mỗi cột là một cặp.
 const BANK = READINGS.filter(({ level }) => level !== 'D')
 const ofSize = (count) => READINGS.filter(({ level, questions }) => level === 'D' && questions === count)
 const REAL = ofSize(8).flatMap((short, index) => [short, ofSize(10)[index]])
@@ -75,7 +76,7 @@ function RealSize({ done }) {
     <section aria-labelledby="real-title" className="mt-14 rounded-3xl bg-ice-navy px-5 py-7 text-white sm:p-9">
       <h2 className="display-3 text-white" id="real-title">{REAL.length} bài khó ngang đề thật</h2>
       <p className="mt-1.5 max-w-3xl leading-relaxed text-white/85">Câu dài và chữ khó ngang đề thi 2026. Một bài 8 câu ghép với một bài 10 câu là trọn phần đọc hiểu của một đề: 18 câu trong 25 phút. Đọc quen mấy bài Khó rồi hãy thử.</p>
-      <ul className="-mx-5 mt-5 flex snap-x gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 *:w-[84%] *:max-w-sm *:shrink-0 *:snap-start sm:-mx-9 sm:scroll-px-9 sm:px-9 xl:mx-0 xl:grid xl:grid-cols-4 xl:gap-5 xl:overflow-visible xl:px-0 xl:pb-0 xl:*:w-auto xl:*:max-w-none">
+      <ul className="-mx-5 mt-5 flex snap-x gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 *:w-[84%] *:max-w-sm *:shrink-0 *:snap-start sm:-mx-9 sm:scroll-px-9 sm:px-9 lg:mx-0 lg:grid lg:auto-cols-fr lg:grid-flow-col lg:grid-rows-2 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0 lg:*:w-auto lg:*:max-w-none">
         {REAL.map((reading) => <li key={reading.id}><StoryCard reading={reading} reason={done?.[reading.id] && `Đã đọc, ${done[reading.id].s} sao`} /></li>)}
       </ul>
     </section>

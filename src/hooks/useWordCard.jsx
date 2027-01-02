@@ -16,21 +16,23 @@ function findPhrase(list, bases) {
 async function lookUp(reading, raw, place, sentence, signal) {
   const bases = lemmas(raw).map(({ base }) => base)
   const avoid = reading.avoid ?? []
+  // Giữa câu mà vẫn viết hoa thì là tên riêng hoặc tên một thứ tiếng, giữ nguyên: French, Dutch.
+  const show = (form) => (form === raw.toLowerCase() && /^\p{Lu}/u.test(raw) && !sentence.startsWith(raw) ? raw : form)
   const sense = [raw.toLowerCase(), ...bases].find((form) => reading.senses?.[form])
   const near = (reading.vocab ?? []).filter(([, , , , , p, s]) => p === place[0] && s === place[1]).map(toCard)
   const phrase = findPhrase(near, bases)
   if (phrase) return phrase
   const bank = await loadBank().catch(() => null)
   const hit = bank?.find(raw)
-  if (sense) return { word: sense, pos: '', phonetic: hit?.word.word === sense ? hit.word.phonetic : '', meaning: reading.senses[sense] }
+  if (sense) return { word: show(sense), pos: '', phonetic: hit?.word.word === sense ? hit.word.phonetic : '', meaning: reading.senses[sense] }
   const known = (bank?.scan(sentence) ?? []).map(({ word }) => word).filter(({ word }) => !avoid.includes(word))
   const wider = findPhrase(known, bases)
   if (wider) return wider
   if (hit?.sure && !avoid.includes(hit.word.word)) return hit.word
   const { BASIC } = await import('../content/reading/basic')
   const plain = [raw.toLowerCase(), ...bases].find((form) => BASIC.has(form))
-  if (plain) return { word: plain, pos: '', phonetic: '', meaning: BASIC.get(plain), basic: true }
-  if (/^[A-Z]/.test(raw)) return { word: raw, pos: '', phonetic: '', meaning: 'Tên riêng', name: true }
+  if (plain) return { word: show(plain), pos: '', phonetic: '', meaning: BASIC.get(plain), basic: true }
+  if (/^\p{Lu}/u.test(raw)) return { word: raw, pos: '', phonetic: '', meaning: 'Tên riêng', name: true }
   const entry = await lookUpWord(raw, sentence, { signal })
   if (entry) return { word: entry.word, pos: entry.pos ?? '', phonetic: entry.ipa ?? '', meaning: entry.meaning, ai: true }
   return hit?.word ?? null
