@@ -390,4 +390,48 @@ export function recordRace(score) {
   return score > best
 }
 
+/* ── Chuyến tàu đọc hiểu ── */
+
+function updateRead(change, { day = '', amount = 1 } = {}) {
+  update('progress', (progress) => ({
+    ...progress,
+    read: { ...progress.read, ...change(progress.read ?? {}), upd: Date.now() },
+    ...(day && { days: countDay(progress.days, day, amount) }),
+  }))
+}
+
+/**
+ * Đọc xong một bài. Làm lại thì giữ kết quả tốt hơn và không cộng thêm cây số.
+ * `traps` là danh sách kiểu bẫy vừa dính, `words` là số từ của bài.
+ */
+export function finishReading(id, { stars, right, total, words, traps = [] }) {
+  updateRead((read) => {
+    const old = read.done?.[id]
+    const better = !old || stars * 100 + right >= (old.s ?? 0) * 100 + (old.r ?? 0)
+    const counts = { ...read.traps }
+    for (const trap of traps) counts[trap] = (counts[trap] ?? 0) + 1
+    return {
+      done: { ...read.done, [id]: { ...(better ? { s: stars, r: right, n: total, w: words } : old), at: old?.at ?? toDay(), t: Date.now() } },
+      traps: counts,
+    }
+  }, { day: 'b' })
+  track('reading_done', { id, stars, right, total })
+}
+
+/**
+ * Ghi mấy câu soi bẫy vừa làm. Xong cả lượt (`done`) mới tính là có học hôm nay. `score` có khi chơi tính giờ:
+ * trả về `true` nếu phá kỷ lục của chính mình.
+ */
+export function recordTrapCards({ cards, traps = [], score = null, done = score !== null }) {
+  pull()
+  const best = state.docs.progress.data.read?.best ?? 0
+  updateRead((read) => {
+    const counts = { ...read.traps }
+    for (const trap of traps) counts[trap] = (counts[trap] ?? 0) + 1
+    return { traps: counts, cards: (read.cards ?? 0) + cards, best: Math.max(best, score ?? 0) }
+  }, { day: done ? 's' : '' })
+  if (done) track('traps_done', { ...(score !== null && { score }) })
+  return score !== null && score > best
+}
+
 export const countWords = (words) => liveEntries(words).length

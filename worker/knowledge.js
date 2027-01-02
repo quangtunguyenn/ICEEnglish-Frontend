@@ -111,6 +111,7 @@ const ACTIONS = [
   { label: 'Biết điểm trong 5 phút', to: '/gia-su', when: /diem gia su|biet diem|bai (?:cua |tap )?(?:tuan|hang tuan)|de tuan|moi tuan lam|tinh huong/ },
   { label: 'Luyện đề', to: '/luyen-de', when: /luyen de|lam de|de thi|thi thu|de (?:mien phi|minh hoa|on)|lam thu/ },
   { label: 'Cách làm bài', to: '/cach-lam-bai', when: /cach lam|lam sao de lam|meo|chien thuat|dang bai|sap xep|dien tu|dien cau|doc hieu|bai doc|chia thoi gian|phan bo|khong kip|het gio|cloze|reading/ },
+  { label: 'Luyện đọc hiểu', to: '/doc-hieu', when: /doc hieu|bai doc|doc bai|reading|soi bay/ },
   { label: 'Từ vựng', to: '/tu-vung', when: /tu vung|hoc tu|tu moi|vocab|cum dong tu|phrasal verb|collocation/ },
   { label: 'Giữ chỗ học thử', to: '/giu-cho', when: /hoc thu|giu cho|buoi chua|thi thu cuoi tuan|hoc mien phi/ },
   { label: 'Xem khóa Masterclass', to: COURSE.path, when: /khoa hoc|masterclass|hoc phi|bao nhieu tien|gia khoa|lop hoc|lop online|giao vien|giang vien|lich hoc|khai giang|hoc online|mat goc|de aca|extra class/ },
@@ -214,6 +215,7 @@ function describeFacts() {
 - Học thử miễn phí: thi thử trọn một đề, rồi vào buổi giảng viên ICE chữa chung online khi có lịch. Giữ chỗ ở trang "Giữ chỗ học thử", chỉ cần tên gọi và số Zalo; ICE nhắn giờ học qua Zalo.
 - Trang "Điểm giả sử": làm vài câu theo cấu trúc đề thi, xong biết ngay điểm ước lượng, không cần đăng nhập. Mỗi tập có một đề ngắn hoặc trọn đề. Học sinh chọn trường trước khi làm; trường đông bạn làm nhất lúc khóa sổ được vinh danh và lên sóng tập kế tiếp. Đếm số bạn, không đếm điểm.
 - Học từ vựng ở trang "Leo núi từ vựng" (/tu-vung): ${TOTAL_WORDS.toLocaleString('vi-VN')} từ hay gặp trong đề, thuộc một từ là leo một mét, chia thành 7 núi từ Châu Thới (82 m) tới Fansipan (3.143 m). Mỗi màn khoảng 12 từ, 5 phút; web tự nhắc ôn lúc sắp quên. Biết sẵn nhiều từ thì làm bài "Đo độ cao" để vượt cấp. Học liền 3 ngày được áo ấm giữ chuỗi khi lỡ một ngày.
+- Luyện đọc hiểu ở trang "Chuyến tàu đọc hiểu" (/doc-hieu): 30 chuyện thật theo 10 unit Tiếng Anh 12, mỗi unit ba mức Dễ, Vừa, Khó; bài Vừa 8 câu và bài Khó 10 câu theo kiểu câu hỏi của đề thi. Đoán trước khi đọc, chạm từ bất kỳ để xem nghĩa, câu nào sai cũng chỉ ra kiểu bẫy và câu chứng minh. Đọc một từ tàu chạy 200 mét, từ ga Dĩ An tới Hà Nội, tới ga nào mở bưu thiếp ga đó. Trò "Soi bẫy 90 giây" ở /doc-hieu/soi-bay.
 - Miễn phí trên website: đề luyện, kho từ vựng, thẻ ôn tập, lộ trình.`
 }
 

@@ -17,6 +17,7 @@ const PAGE_MODULES = {
   '/tu-vung/chu-de': 'VocabularyPage',
   '/tu-vung/do-do-cao': 'ClimbPages',
   '/doc-hieu': 'ReadingPage',
+  '/doc-hieu/soi-bay': 'TrapRacePage',
   '/ve-chung-toi': 'AboutPage',
   '/chinh-sach-bao-mat': 'PrivacyPage',
   '/gia-su': 'CampaignPage',
@@ -26,7 +27,8 @@ const PAGE_MODULES = {
   '/phu-huynh': 'ParentsPage',
 }
 const getTopicId = (route) => (PAGE_MODULES[route] ? undefined : /^\/tu-vung\/([\w-]+)$/.exec(route)?.[1])
-const getModule = (route) => (getTopicId(route) ? 'VocabularyTopicPage' : PAGE_MODULES[route])
+const getReadingId = (route) => (PAGE_MODULES[route] ? undefined : /^\/doc-hieu\/([\w-]+)$/.exec(route)?.[1])
+const getModule = (route) => (getTopicId(route) ? 'VocabularyTopicPage' : getReadingId(route) ? 'ReadingPage' : PAGE_MODULES[route])
 
 // Bản dựng sẵn luôn là của khách chưa đăng nhập.
 const emptyStorage = { getItem: () => null, setItem() {}, removeItem() {} }
@@ -92,12 +94,15 @@ const server = await createServer({ server: { middlewareMode: true, hmr: false, 
 
 try {
   const { AppRoutes, PRERENDERED_PAGES } = await server.ssrLoadModule('/src/App.jsx')
-  const { getPageMeta, getRouteSeo, getStructuredData, publicPages, SITE_URL } = await server.ssrLoadModule('/src/utils/seo.js')
+  const { getPageMeta, getReadingSeo, getRouteSeo, getStructuredData, publicPages, SITE_URL } = await server.ssrLoadModule('/src/utils/seo.js')
   const { COURSE_FAQ, FAQ } = await server.ssrLoadModule('/src/config/faq.js')
   const { PARENT_FAQ } = await server.ssrLoadModule('/src/components/account/parentFaq.js')
   const faqs = { '/': FAQ, '/khoa-hoc/ice-masterclass': COURSE_FAQ, '/phu-huynh': PARENT_FAQ }
-  const routes = Object.keys(publicPages)
-  const missing = routes.filter((route) => !getTopicId(route) && (!PAGE_MODULES[route] || !PRERENDERED_PAGES[route]))
+  const { READINGS } = await server.ssrLoadModule('/src/content/reading/catalog.js')
+  const readings = new Map(READINGS.map((reading) => [`/doc-hieu/${reading.id}`, reading]))
+  const getSeo = (route) => (readings.has(route) ? getReadingSeo(readings.get(route)) : getRouteSeo(route))
+  const routes = [...Object.keys(publicPages), ...readings.keys()]
+  const missing = routes.filter((route) => !getTopicId(route) && !readings.has(route) && (!PAGE_MODULES[route] || !PRERENDERED_PAGES[route]))
   if (missing.length) throw new Error(`Thiếu trang trong PAGE_MODULES hoặc PRERENDERED_PAGES (App.jsx): ${missing.join(', ')}`)
 
   for (const route of routes) {
@@ -112,13 +117,14 @@ try {
 
     const loaded = new Set([...template.matchAll(/(?:src|href)="\/([^"]+\.js)"/g)].map((match) => match[1]))
     const topic = getTopicId(route)
-    const chunks = [`src/pages/${getModule(route)}.jsx`, topic && `src/content/vocabulary/${topic}.json`].filter(Boolean)
+    const reading = getReadingId(route)
+    const chunks = [`src/pages/${getModule(route)}.jsx`, topic && `src/content/vocabulary/${topic}.json`, reading && `src/content/reading/bai/${reading}.json`].filter(Boolean)
       .reduce((files, key) => collectChunks(manifest, key, files), new Set())
     const preload = [
       ...[...chunks].filter((file) => !loaded.has(file))
         .map((file) => `<link rel="modulepreload" fetchpriority="low" crossorigin href="/${file}" />`),
     ].join('\n    ')
-    const head = getHead(getPageMeta(route, getRouteSeo(route)), getStructuredData(route, faqs[route]))
+    const head = getHead(getPageMeta(route, getSeo(route)), getStructuredData(route, faqs[route]))
     const html = template
       .replace(/<!--seo-->[\s\S]*<!--\/seo-->/, () => `${head}\n    ${preload}\n    ${getGuard(route)}`)
       .replace('<div id="root"></div>', () => `<div id="root">${body}</div>${CLEAR_ROOT}`)

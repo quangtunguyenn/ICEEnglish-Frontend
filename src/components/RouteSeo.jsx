@@ -1,13 +1,14 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { track } from '../services/analytics'
-import { getRouteSeo, updatePageSeo } from '../utils/seo'
+import { getRouteSeo, ownsItsSeo, updatePageSeo } from '../utils/seo'
 
 export function RouteSeo() {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    updatePageSeo(pathname, getRouteSeo(pathname))
+    // Trang một bài đọc tự gắn thẻ của nó. Gắn thẻ chung ở đây sẽ đè mất, Google lại tưởng trang không cho tìm.
+    if (!ownsItsSeo(pathname)) updatePageSeo(pathname, getRouteSeo(pathname))
     track('$pageview')
   }, [pathname])
 

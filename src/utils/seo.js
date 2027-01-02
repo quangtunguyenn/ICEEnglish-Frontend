@@ -66,8 +66,12 @@ export const publicPages = {
     description: `Con học gì mỗi tuần, ai chữa bài, ba mẹ theo dõi bằng cách nào và học phí ${formatPrice(COURSE.price)} gồm những gì.`,
   },
   '/doc-hieu': {
-    title: `Luyện đọc hiểu tiếng Anh THPT có giải thích | ${SITE_NAME}`,
-    description: 'Bài đọc ngắn kèm câu hỏi đọc hiểu, giải thích vì sao đúng, vì sao sai và chỉ ra dẫn chứng ngay trong bài.',
+    title: `Luyện đọc hiểu tiếng Anh 12 có giải thích bẫy | ${SITE_NAME}`,
+    description: '30 chuyện thật theo 10 unit Tiếng Anh 12, câu hỏi kiểu đề THPT, chỉ ra bẫy và bằng chứng từng câu. Đọc một từ, tàu chạy 200 mét. Miễn phí.',
+  },
+  '/doc-hieu/soi-bay': {
+    title: `Soi bẫy đọc hiểu tiếng Anh trong 90 giây | ${SITE_NAME}`,
+    description: 'Đọc hai dòng, đoán xem câu bên dưới đúng ý bài hay có bẫy. Tám kiểu bẫy hay gặp trong đề THPT, sai là được giải thích ngay. Không cần đăng nhập.',
   },
   '/ve-chung-toi': {
     title: `Về ${SITE_NAME}, luyện thi tiếng Anh cho học sinh Bình Dương`,
@@ -105,6 +109,16 @@ const PRIVATE_TITLES = [
   [/^\/doc-hieu\/./, 'Bài đọc tiếng Anh'],
 ]
 
+/** Trang một bài trong kho đọc hiểu tự gắn thẻ bằng getReadingSeo, để danh mục bài không nằm trong mã chung của cả web. */
+export const ownsItsSeo = (pathname) => /^\/doc-hieu\/(?!soi-bay\/?$)[a-z]+(?:-[a-z]+)+\/?$/.test(pathname)
+export const getReadingSeo = ({ id, title, unit, summary, ask, hook }) => ({
+  title: `${title} | Đọc hiểu Tiếng Anh 12 unit ${unit}`,
+  description: `${ask ?? hook.ask} ${summary}`,
+  image: `${SITE_URL}/bai-doc/${id}.jpg`,
+  indexable: true,
+  type: 'article',
+})
+
 export function getRouteSeo(pathname) {
   const page = publicPages[pathname.replace(/(.)\/+$/, '$1')]
   if (page) return { ...page, indexable: true }
@@ -113,7 +127,7 @@ export function getRouteSeo(pathname) {
 }
 
 /** Mọi thẻ meta của một trang, dùng chung cho trình duyệt và cho script dựng sẵn HTML. */
-export function getPageMeta(pathname, { title, description = DEFAULT_DESCRIPTION, indexable = false, type = 'website' }) {
+export function getPageMeta(pathname, { title, description = DEFAULT_DESCRIPTION, indexable = false, type = 'website', image = SOCIAL_IMAGE }) {
   const url = new URL(pathname, `${SITE_URL}/`).toString()
   return {
     title,
@@ -127,7 +141,7 @@ export function getPageMeta(pathname, { title, description = DEFAULT_DESCRIPTION
       ['property', 'og:title', title],
       ['property', 'og:description', description],
       ['property', 'og:url', url],
-      ['property', 'og:image', SOCIAL_IMAGE],
+      ['property', 'og:image', image],
       ['property', 'og:image:width', '1200'],
       ['property', 'og:image:height', '630'],
       ['name', 'twitter:card', 'summary_large_image'],

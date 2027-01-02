@@ -19,3 +19,23 @@ export function speak(text) {
   utterance.rate = 0.9
   window.speechSynthesis.speak(utterance)
 }
+
+/** Đọc lần lượt từng câu rồi báo đang ở câu nào. Đọc cả đoạn một hơi thì vài trình duyệt tự ngắt giữa chừng. */
+export function speakLines(lines, onLine) {
+  if (!('speechSynthesis' in window)) return
+  window.speechSynthesis.cancel()
+  const voice = getEnglishVoice()
+  lines.forEach((text, index) => {
+    const utterance = new SpeechSynthesisUtterance(text)
+    if (voice) utterance.voice = voice
+    utterance.lang = voice?.lang ?? 'en-GB'
+    utterance.rate = 0.9
+    utterance.onstart = () => onLine(index)
+    if (index === lines.length - 1) utterance.onend = () => onLine(-1)
+    window.speechSynthesis.speak(utterance)
+  })
+}
+
+export function stopSpeaking() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel()
+}

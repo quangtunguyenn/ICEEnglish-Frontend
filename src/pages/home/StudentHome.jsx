@@ -25,7 +25,7 @@ const TOOLS = [
   { to: '/luyen-de', icon: 'paper', title: 'Luyện đề', text: 'Không giới hạn giờ' },
   { to: '/thi-thu', icon: 'clock', title: 'Thi thử', text: `${EXAM.minutes} phút như thi thật` },
   { to: '/tu-vung', icon: 'cards', title: 'Leo núi từ vựng', text: 'Mỗi ngày một màn, 5 phút' },
-  { to: '/doc-hieu', icon: 'book', title: 'Đọc hiểu', text: 'Đọc bài, trả lời, xem dẫn chứng' },
+  { to: '/doc-hieu', icon: 'book', title: 'Đọc hiểu', text: 'Đọc một chuyện, soi bẫy trong đề' },
   { to: '/lo-trinh', icon: 'flag', title: 'Lộ trình', text: 'Kế hoạch từng tuần tới ngày thi' },
   { to: '/cach-lam-bai', icon: 'check', title: 'Cách làm bài', text: 'Mẹo và bẫy của từng dạng' },
 ]

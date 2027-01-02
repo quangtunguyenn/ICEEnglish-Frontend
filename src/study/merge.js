@@ -14,7 +14,7 @@ const MAX_DAYS = 400
 export const emptyDoc = (kind) => ({
   words: { items: {} },
   mistakes: { items: {}, passages: {} },
-  progress: { history: {}, days: {}, goal: null, climb: null },
+  progress: { history: {}, days: {}, goal: null, climb: null, read: null },
 })[kind]
 
 function mergeItems(a = {}, b = {}) {
@@ -77,6 +77,26 @@ function mergeClimb(a, b) {
   }
 }
 
+const mergeMax = (a = {}, b = {}) => Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((key) => [key, Math.max(a[key] ?? 0, b[key] ?? 0)]))
+
+/** Chuyến tàu đọc hiểu: bài đọc ở máy nào cũng tính, mỗi bài giữ lần làm tốt nhất; kỷ lục và số lần dính bẫy lấy số cao hơn. */
+function mergeRead(a, b) {
+  if (!a || !b) return a ?? b ?? null
+  const done = { ...a.done }
+  for (const [id, item] of Object.entries(b.done ?? {})) {
+    const other = done[id]
+    const [best, rest] = other && (other.s ?? 0) * 100 + (other.r ?? 0) >= (item.s ?? 0) * 100 + (item.r ?? 0) ? [other, item] : [item, other]
+    done[id] = { ...best, at: Math.min(best.at ?? Infinity, rest?.at ?? Infinity) }
+  }
+  return {
+    ...a, ...b, ...((b.upd ?? 0) > (a.upd ?? 0) ? b : a),
+    done,
+    traps: mergeMax(a.traps, b.traps),
+    best: Math.max(a.best ?? 0, b.best ?? 0),
+    cards: Math.max(a.cards ?? 0, b.cards ?? 0),
+  }
+}
+
 const newest = (entries, limit, rank) => Object.fromEntries(
   entries.length <= limit ? entries : entries.sort((x, y) => rank(y) - rank(x)).slice(0, limit),
 )
@@ -93,6 +113,7 @@ export function tidyDoc(kind, doc, now = Date.now()) {
     days: newest(Object.entries(doc.days ?? {}), MAX_DAYS, ([key]) => Date.parse(key)),
     goal: doc.goal ?? null,
     climb: doc.climb ?? null,
+    read: doc.read ?? null,
   }
 }
 
@@ -102,5 +123,5 @@ export function mergeDocs(kind, a, b, now = Date.now()) {
     return tidyDoc(kind, { items: mergeItems(a.items, b.items), passages: { ...a.passages, ...b.passages } }, now)
   }
   const goal = !a.goal || (b.goal?.upd ?? 0) > (a.goal.upd ?? 0) ? b.goal ?? a.goal : a.goal
-  return tidyDoc(kind, { history: { ...a.history, ...b.history }, days: mergeDays(a.days, b.days), goal, climb: mergeClimb(a.climb, b.climb) }, now)
+  return tidyDoc(kind, { history: { ...a.history, ...b.history }, days: mergeDays(a.days, b.days), goal, climb: mergeClimb(a.climb, b.climb), read: mergeRead(a.read, b.read) }, now)
 }

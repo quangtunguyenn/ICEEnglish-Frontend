@@ -1,0 +1,197 @@
+=== chuyen-tau-thanh-pho-cho-doi | 4 | A | The Train the City Waited For
+sum| Hơn mười năm chờ đợi, tuyến metro đầu tiên của Thành phố Hồ Chí Minh đã thay đổi điều gì?
+hook| Hết tháng đi miễn phí, chuyện gì xảy ra với metro số 1? | Tàu vắng hẳn | *Vẫn đông, vượt mục tiêu cả năm | Tuyến phải tạm đóng | Năm 2025 tuyến chở hơn 20 triệu lượt khách, vượt mục tiêu đề ra.
+src| Wikipedia: Ho Chi Minh City Metro Line 1 ; https://en.wikipedia.org/wiki/Line_1_(Ho_Chi_Minh_City_Metro) || Báo Lao Động: Metro số 1 vượt 20,5 triệu lượt khách ; https://news.laodong.vn/xa-hoi/metro-so-1-vuot-205-trieu-luot-khach-dan-mong-co-them-tuyen-moi-1634770.ldo
+pic| Ho Chi Minh City Metro Line 1 train
+P| *Kẹt xe nhiều năm, rồi metro mở cửa | Người dân không còn muốn đi xe máy
+For years, people in Ho Chi Minh City have complained about the same thing: traffic. || Nhiều năm nay, người dân Thành phố Hồ Chí Minh than phiền về cùng một chuyện: giao thông.
+More and more residents own motorbikes and cars, and during the rush hour many roads are full. || Ngày càng nhiều người có xe máy và ô tô, và vào giờ cao điểm nhiều con đường chật kín.
+Then, on 22 December 2024, the city's first metro line finally opened. || Rồi ngày 22 tháng 12 năm 2024, tuyến metro đầu tiên của thành phố cuối cùng cũng mở cửa.
+P| *Mười bốn ga và những lần trễ hẹn | Cách mua vé tàu cho cả gia đình
+The line is almost twenty kilometres long and has fourteen stations. || Tuyến dài gần hai mươi cây số và có mười bốn ga.
+It connects Ben Thanh, in the city centre, with Suoi Tien in the east, and most of it runs high above the ground. || Tuyến nối Bến Thành ở trung tâm với Suối Tiên ở phía đông, và phần lớn chạy trên cao.
+Construction began in 2012, but the opening was delayed again and again, so some people stopped believing in {it}. || Công trình khởi công năm 2012 nhưng ngày mở cửa bị lùi hết lần này tới lần khác, nên có người thôi không tin vào nó nữa.
+When the first trains finally left the station, huge crowds came just to see what the journey was like. || Khi những chuyến tàu đầu tiên rời ga, rất đông người tới chỉ để xem đi tàu là thế nào.
+P| *Hết miễn phí, khách vẫn đi | Giá vé tăng làm khách bỏ tàu
+In the first month, everyone could travel free. || Trong tháng đầu, ai cũng được đi miễn phí.
+Would people still come when they had to buy tickets? || Khi phải mua vé, người ta có còn tới không?
+They did. || Có.
+In 2025, its first full year, the line carried more than 20 million passengers, well above the target. || Năm 2025, năm hoạt động trọn vẹn đầu tiên, tuyến chở hơn 20 triệu lượt khách, vượt xa mục tiêu.
+P| *Thêm một lựa chọn, chưa phải lời giải cho tất cả | Metro đã giải quyết xong mọi vấn đề
+Of course, one line cannot solve every problem in such a large city. || Tất nhiên, một tuyến không thể giải quyết mọi vấn đề của một thành phố lớn như vậy.
+However, it has given students and workers a new choice, and more lines are being planned. || Nhưng nó đã cho học sinh, sinh viên và người đi làm thêm một lựa chọn, và nhiều tuyến khác đang được lên kế hoạch.
+Electric buses now connect the stations with the streets around them. || Xe buýt điện nay nối các ga với những con đường xung quanh.
+The more people leave their motorbikes at home, the less {crowded} the roads will become. || Càng nhiều người để xe máy ở nhà, đường sẽ càng bớt đông.
+There is also a small bonus: along most of the route, you can see the city from above. || Còn một món quà nhỏ nữa: gần như suốt tuyến, em ngắm được thành phố từ trên cao.
+Q| y-chinh | What is the passage mainly about? | city's first metro line finally opened & a new choice
+* A new way to travel around a busy city :: Cả bài kể về tuyến metro đầu tiên: vì sao cần, mở ra sao, có ích gì.
+- The history of motorbikes and cars in Viet Nam :: hep | Xe máy và ô tô chỉ xuất hiện ở phần mở đầu.
+- The cheapest tickets for visitors to the city :: them | Bài không nói giá vé nào rẻ nhất.
+- The reasons why a metro line had to be closed :: nguoc | Tuyến này vẫn chạy và đông khách.
+Q| quy-chieu | The word it in paragraph 2 refers to ______. | some people stopped believing in it
+* the metro line :: Công trình cứ trễ hẹn nên có người không tin tuyến tàu sẽ chạy.
+- the city centre :: gan | Ở câu trước, nhưng không ai “thôi tin” vào trung tâm thành phố.
+- the rush hour :: lac | Giờ cao điểm nằm ở đoạn 1.
+- the year 2012 :: gan | Đây là năm khởi công, không phải thứ để tin.
+Q| chi-tiet | What happened after the free month had ended? | the line carried more than 20 million passengers | prove
+* People continued to take the metro. :: Năm 2025 tuyến vẫn chở hơn 20 triệu lượt khách.
+- The number of passengers fell below the target. :: nguoc | Lượng khách vượt xa mục tiêu.
+- The line was closed so that it could be repaired. :: them | Bài không nói điều này.
+- Only students were still allowed to travel free. :: them | Bài không nhắc tới ưu đãi nào như vậy.
+Q| dong-nghia | The word crowded in paragraph 4 is closest in meaning to ______. | the less crowded the roads
+* busy :: Crowded là đông đúc, gần nghĩa với busy khi nói về đường phố.
+- empty :: nguoc | Nghĩa ngược lại: vắng.
+- narrow :: gan | Đường hẹp dễ đông nhưng hai từ không cùng nghĩa.
+- dangerous :: them | Câu không nói tới nguy hiểm.
+Q| suy-luan | What does the writer think about the metro line? | one line cannot solve every problem & it has given students
+* It helps, but it is not a complete answer. :: Một tuyến không giải quyết được hết, nhưng đã cho người dân thêm lựa chọn.
+- It has already put an end to traffic jams. :: qua | Bài nói đường sẽ bớt đông nếu nhiều người bỏ xe máy ở nhà.
+- It should have been built under the ground. :: them | Người viết còn khen được ngắm thành phố từ trên cao.
+- It is too expensive for students and workers. :: nguoc | Bài nói tuyến cho họ thêm một lựa chọn.
+G| So sánh kép | The more people leave their motorbikes at home | The + so sánh hơn, the + so sánh hơn: càng thế này thì càng thế kia. Hiện tại hoàn thành nói chuyện kéo dài tới bây giờ: have complained for years.
+
+=== dong-suoi-duoi-duong-cao-toc | 4 | B | The Stream Under the Highway
+sum| Seoul đập một đường cao tốc đang đông xe để tìm lại dòng suối bị chôn bên dưới.
+hook| Seoul phá bỏ một đường cao tốc ngay giữa trung tâm. Giao thông sau đó ra sao? | Tê liệt nhiều năm | *Xe vào trung tâm giảm nhẹ | Xe tăng gấp đôi | Nhiều người chuyển sang xe buýt và tàu điện ngầm, nên xe vào trung tâm còn giảm một chút.
+src| Wikipedia: Cheonggyecheon ; https://en.wikipedia.org/wiki/Cheonggyecheon || Landscape Performance Series ; https://www.landscapeperformance.org/case-study-briefs/cheonggyecheon-stream-restoration
+pic| Cheonggyecheon stream Seoul
+P| *Vì sao con suối biến mất khỏi Seoul | Seoul vừa xây xong một đường cao tốc
+For much of the twentieth century, nobody in Seoul would have called the Cheonggyecheon beautiful. || Suốt phần lớn thế kỷ 20, không ai ở Seoul gọi Cheonggyecheon là đẹp.
+The stream runs through the heart of the South Korean capital, but after the war its banks were lined with slums and its water was filthy, so from 1958 the authorities covered it with concrete. || Con suối chảy qua giữa lòng thủ đô Hàn Quốc, nhưng sau chiến tranh hai bờ đầy nhà ổ chuột và nước thì bẩn thỉu, nên từ năm 1958 chính quyền lấp nó bằng bê tông.
+Later an elevated highway was erected on top, and by the end of the century more than 100,000 vehicles were using this route every day. || Sau đó một đường cao tốc trên cao được dựng lên bên trên, và tới cuối thế kỷ mỗi ngày có hơn 100.000 xe dùng tuyến này.
+The stream had not been destroyed, only hidden, yet a whole generation had grown up without ever seeing it. || Con suối không bị phá hủy, chỉ bị giấu đi, vậy mà cả một thế hệ lớn lên chưa từng nhìn thấy nó.
+P| *Phá đường mà giao thông không sụp đổ | Người dân đòi xây lại đường cao tốc
+In 2003 the city made a choice that many residents considered {reckless}. || Năm 2003, thành phố đưa ra một lựa chọn mà nhiều người dân cho là liều lĩnh.
+Instead of repairing the ageing highway, it began to {demolish} the structure and bring the stream back to the surface. || Thay vì sửa con đường đã cũ, họ bắt đầu đập bỏ nó và đưa dòng suối trở lại mặt đất.
+Shopkeepers feared that they would lose their customers, and drivers predicted that the surrounding streets would come to a standstill. || Chủ cửa hàng sợ mất khách, còn người lái xe đoán các con đường xung quanh sẽ tê liệt.
+The disaster never came. || Thảm họa ấy không hề tới.
+Traffic was carefully redirected, buses and the underground gained passengers, and slightly fewer vehicles entered the centre than before. || Xe cộ được phân luồng cẩn thận, xe buýt và tàu điện ngầm có thêm khách, và số xe vào trung tâm ít hơn trước một chút.
+{The harder it became to drive through the centre, the more people found another way to travel.} || Lái xe qua trung tâm càng khó, càng nhiều người tìm cách đi khác.
+P| *Suối trở lại, trời mát hơn, cá nhiều hơn | Nước suối nóng lên vì quá đông người
+Since the 5.8-kilometre route opened in 2005, it has become one of the best-loved public spaces in the capital. || Từ khi tuyến suối dài 5,8 cây số mở cửa năm 2005, nơi này đã thành một trong những không gian công cộng được yêu thích nhất thủ đô.
+By the end of 2008 the number of fish species had risen from four to twenty-five, and the air along the water was found to be three to six degrees cooler than on a road a few blocks away. || Tới cuối năm 2008, số loài cá tăng từ bốn lên hai mươi lăm, và không khí dọc bờ nước được đo là mát hơn ba tới sáu độ so với một con đường cách đó vài dãy nhà.
+Office workers eat lunch on the steps, and children take off their shoes and paddle. || Dân văn phòng ăn trưa trên bậc thềm, trẻ con cởi giày lội nước.
+Few of {them} realise that trucks once thundered over the very spot where they are sitting. || Ít ai trong số họ biết xe tải từng ầm ầm chạy ngay trên chỗ họ đang ngồi.
+P| *Có lời chê, nhưng bài học vẫn đáng giá | Seoul hối hận vì đã phá đường
+Not everyone celebrates, however. || Tuy vậy, không phải ai cũng vui.
+The project was costly, many small traders had to relocate, and most of the water has to be pumped in from elsewhere, so critics call the stream artificial. || Dự án tốn kém, nhiều người buôn bán nhỏ phải dời đi, và phần lớn nước phải bơm từ nơi khác tới, nên có người chê đây là con suối nhân tạo.
+Even so, it has shown planners around the world that a city can change its mind: a road, however permanent it looks, is only a decision that somebody once made. || Dù vậy, nó cho các nhà quy hoạch khắp thế giới thấy một thành phố có thể đổi ý: một con đường, dù trông vĩnh viễn tới đâu, cũng chỉ là quyết định ai đó từng đưa ra.
+Q| muc-dich | In paragraph 1, the writer mainly ______. | The stream had not been destroyed, only hidden
+* explains how a stream vanished from city life :: Từ bẩn thỉu, bị lấp bê tông tới bị đường cao tốc che lên trên.
+- praises the engineers who built a modern highway :: them | Bài chỉ kể lại việc xây, không khen ai.
+- compares housing in Seoul before and after the war :: hep | Nhà ổ chuột chỉ là một chi tiết giải thích vì sao lấp suối.
+- argues that roads should be built above dirty rivers :: nguoc | Cả bài kể việc làm điều ngược lại.
+Q| dong-nghia | The word demolish in paragraph 2 is closest in meaning to ______. | demolish the structure
+* knock down :: Đập bỏ công trình.
+- put up :: nguoc | Dựng lên, ngược với đập bỏ.
+- clean up :: gan | Dọn sạch, không phải phá đi.
+- look after :: nguoc | Chăm sóc, bảo quản.
+Q| trai-nghia | The word reckless in paragraph 2 is OPPOSITE in meaning to ______. | many residents considered reckless
+* sensible :: Reckless là liều lĩnh, trái nghĩa là hợp lý, biết cân nhắc.
+- careless :: nghia | Gần nghĩa với reckless, đề hỏi trái nghĩa.
+- expensive :: gan | Dự án tốn kém thật, nhưng đó không phải nghĩa trái của reckless.
+- exciting :: them | Exciting là thú vị, không trái với liều lĩnh.
+Q| quy-chieu | The word them in paragraph 3 refers to ______. | Office workers eat lunch on the steps
+* office workers and children :: Chính những người đang ngồi bên suối ở câu ngay trước.
+- the trucks on the old highway :: gan | Xe tải đứng sau them, và không thể “biết” điều gì.
+- the shoes left beside the water :: gan | Đôi giày ở ngay câu trước nhưng cũng không thể “biết”.
+- the fish living in the stream :: lac | Loài cá ở câu xa hơn, không ngồi trên bậc thềm.
+Q| dien-dat-lai | Which of the following best paraphrases the underlined sentence in paragraph 2? | The harder it became to drive
+* As driving there grew more difficult, more people chose other means of transport. :: The harder, the more: khó hơn thì nhiều người đổi cách đi hơn.
+- It was hard to travel through the centre because more people were driving there. :: nguoc | Ít người lái xe qua trung tâm hơn, không phải nhiều hơn.
+- People found it harder to drive after they had tried other ways of travelling. :: chep | Đảo ngược nguyên nhân và kết quả.
+- The more people drove through the centre, the harder it was to find the way. :: chep | Dùng lại chữ find và way nhưng ý khác hẳn.
+Q| khong-nhac-den | Which of the following statements would the writer NOT agree with? | The disaster never came
+* Closing a busy road is likely to bring a city to a halt. :: Seoul bỏ một con đường đông xe mà giao thông không sụp đổ.
+- Public spaces can make a city more pleasant to live in. :: lac | Đúng với đoạn 3 nên không phải đáp án câu NOT.
+- A popular project may still deserve some criticism. :: lac | Đúng với đoạn 4.
+- People's fears about a change may turn out to be wrong. :: lac | Đúng với đoạn 2.
+Q| vi-tri | In which paragraph does the writer mention the worries of local people? | Shopkeepers feared that they would lose
+- Paragraph 1 :: lac | Đoạn 1 kể vì sao suối bị lấp.
+* Paragraph 2 :: Chủ cửa hàng sợ mất khách, lái xe lo kẹt đường.
+- Paragraph 3 :: lac | Đoạn 3 kể lợi ích sau khi suối trở lại.
+- Paragraph 4 :: lac | Đoạn 4 là lời chê sau khi làm xong, không phải nỗi lo lúc đầu.
+Q| vi-tri | In which paragraph does the writer present a negative view of the finished project? | so critics call the stream artificial | prove
+- Paragraph 1 :: lac | Đoạn 1 nói chuyện trước khi có dự án.
+- Paragraph 2 :: lac | Những lời phản đối ở đoạn 2 có từ trước khi dự án hoàn thành.
+- Paragraph 3 :: nguoc | Đoạn 3 toàn điều tích cực.
+* Paragraph 4 :: Tốn kém, người buôn bán phải dời đi, nước phải bơm vào.
+G| So sánh kép | The harder it became to drive | The + so sánh hơn + S + V, the + so sánh hơn + S + V. Since + mốc quá khứ đi với hiện tại hoàn thành: Since it opened in 2005, it has become.
+
+=== duong-tu-lam-day | 4 | C | The Road That Fills Itself
+sum| Đường chật thì mở rộng, nghe hợp lý. Vậy sao mở rộng rồi vẫn kẹt?
+hook| Một thành phố tăng 10% làn đường cao tốc. Quãng đường mọi người lái xe ở đó thay đổi thế nào? | Giảm khoảng 10% | Gần như không đổi | *Tăng khoảng 10% | Nghiên cứu ở các thành phố Mỹ cho thấy thêm bao nhiêu đường thì xe chạy thêm gần bấy nhiêu.
+src| Duranton và Turner 2011, American Economic Review ; https://www.aeaweb.org/articles?id=10.1257/aer.101.6.2616 || Wikipedia: Stockholm congestion tax ; https://en.wikipedia.org/wiki/Stockholm_congestion_tax
+pic| traffic jam highway aerial
+P| *Mở rộng đường nghe hợp lý mà ít khi hiệu quả lâu | Chính trị gia phản đối việc mở rộng đường
+Few urban problems seem to have a more obvious solution than congestion. || Ít vấn đề đô thị nào có vẻ dễ tìm lời giải hơn nạn kẹt xe.
+If a road is too narrow for the vehicles that use it, then surely it should be widened. || Nếu con đường quá hẹp so với lượng xe chạy trên đó thì hẳn nên mở rộng.
+Politicians like this answer because it is visible, construction firms because it is profitable, and drivers stuck in the rush hour because it promises relief. || Chính trị gia thích câu trả lời này vì ai cũng nhìn thấy, công ty xây dựng thích vì có lời, còn người lái xe kẹt giờ cao điểm thích vì nó hứa hẹn sự dễ thở.
+Unfortunately, decades of evidence suggest that the relief seldom lasts. || Tiếc là bằng chứng nhiều thập kỷ cho thấy sự dễ thở ấy hiếm khi kéo dài.
+P| *Thêm bao nhiêu đường, thêm gần bấy nhiêu xe | Xe ở các thành phố Mỹ giảm dần theo năm
+In 2011 the economists Gilles Duranton and Matthew Turner published a study of cities across the United States over a period of twenty years. || Năm 2011, hai nhà kinh tế Gilles Duranton và Matthew Turner công bố nghiên cứu về các thành phố khắp nước Mỹ trong hai mươi năm.
+Wherever the length of motorway lanes had increased by a certain percentage, the distance that people drove had increased by almost exactly the same percentage. || Ở đâu chiều dài làn cao tốc tăng bao nhiêu phần trăm thì quãng đường mọi người lái xe cũng tăng gần đúng bấy nhiêu phần trăm.
+New space, in other words, was {swallowed} as quickly as it was supplied: the more road a city offered, the more its people drove. || Nói cách khác, chỗ trống mới bị nuốt hết nhanh ngang lúc nó được tạo ra: thành phố có thêm càng nhiều đường, người dân càng lái xe nhiều.
+Nor had the extra traffic simply moved over from smaller streets nearby; much of it consisted of journeys that would not otherwise have been made. || Lượng xe tăng thêm cũng không chỉ là xe chuyển từ các đường nhỏ gần đó sang; phần nhiều là những chuyến đi mà nếu không có đường mới thì đã không diễn ra.
+P| *Đường rộng gọi thêm người ra đường | Nhiều người bỏ xe vì đường quá rộng
+[I] The explanation lies in the small choices that people make every day. || Lời giải thích nằm ở những lựa chọn nhỏ mỗi ngày.
+[II] When a road is crowded, some people put off the trip, take the train or stay at home. || Khi đường đông, một số người hoãn chuyến đi, đi tàu hoặc ở nhà.
+[III] Once the road has been widened, they return, companies send out more trucks, and families feel free to settle farther from their work. || Khi đường được mở rộng, họ quay lại, các công ty cho thêm xe tải ra đường, và nhiều gia đình thoải mái dọn tới ở xa chỗ làm hơn.
+[IV] Before long the queue is as long as ever, except that more people are now sitting in it. || Chẳng bao lâu hàng xe lại dài như cũ, chỉ khác là giờ có nhiều người ngồi trong đó hơn.
+P| *Thu phí vào nơi đông nhất mới có tác dụng rõ | Chỉ cần thêm tàu điện là hết kẹt xe
+Does this mean that cities are doomed to endless jams? || Vậy có phải các thành phố phải chịu kẹt xe mãi mãi?
+Not necessarily, but it does rule out the easy answers. || Không hẳn, nhưng điều này loại bỏ những câu trả lời dễ dãi.
+The same study found that new public transport alone did not reduce driving either, since the space it freed was quickly filled. || Cùng nghiên cứu đó cho thấy chỉ thêm giao thông công cộng cũng không làm giảm việc lái xe, vì chỗ trống nó tạo ra nhanh chóng bị lấp đầy.
+What has made a noticeable difference in cities such as Stockholm is charging drivers to enter the busiest districts, which discourages the journeys that matter least. || Điều tạo ra khác biệt rõ rệt ở những thành phố như Stockholm là thu phí xe vào các khu đông nhất, việc này làm người ta bỏ bớt những chuyến đi ít cần thiết nhất.
+Such charges are rarely popular at first, yet they rest on an honest idea that wider roads tend to hide: street space is limited, and when something valuable is given away free, {it} soon runs out. || Những khoản phí như vậy lúc đầu hiếm khi được lòng dân, nhưng chúng dựa trên một ý thẳng thắn mà đường rộng thường che đi: chỗ trên đường là có hạn, và khi một thứ quý được cho không thì nó sớm cạn.
+Q| dong-nghia | The word swallowed in paragraph 2 is closest in meaning to ______. | was swallowed as quickly
+* used up :: Chỗ trống mới bị dùng hết ngay.
+- eaten with pleasure :: nghia | Swallow quen thuộc là nuốt đồ ăn, ở đây dùng theo nghĩa bóng.
+- cleaned up :: gan | Dọn sạch rác, không hợp với chỗ trống trên đường.
+- left empty :: nguoc | Để trống, không hợp với “nhanh ngang lúc nó được tạo ra”.
+Q| chi-tiet | According to paragraph 1, politicians favour widening roads because ______. | Politicians like this answer because it is visible
+* people can easily see the result :: Because it is visible.
+- it brings them a large amount of money :: chep | Có lời là lý do của công ty xây dựng.
+- it takes less time than any other solution :: them | Bài không so thời gian.
+- decades of evidence support the idea :: nguoc | Bằng chứng nhiều thập kỷ cho thấy điều ngược lại.
+Q| khong-nhac-den | Which of the following is NOT implied in paragraph 2? | Nor had the extra traffic simply moved over
+* Most of the new traffic came from nearby streets. :: Bài nói lượng xe tăng thêm không chỉ từ đường nhỏ chuyển sang.
+- The researchers studied more than one American city. :: lac | Có: cities across the United States.
+- Adding lanes encouraged people to drive longer distances. :: lac | Có: thêm đường thì lái xe nhiều hơn.
+- The study looked at changes over a long period of time. :: lac | Có: hai mươi năm.
+Q| vi-tri | Where in paragraph 3 does the following sentence best fit? “Such people are missing from the traffic figures, but they have not gone away.” | some people put off the trip
+- [I] :: lac | Trước [I] chưa có “such people” nào.
+- [II] :: lac | Câu trước [II] nói về những lựa chọn, chưa nói tới nhóm người né đường đông.
+* [III] :: Such people là những người hoãn chuyến, đi tàu hoặc ở nhà, và câu sau nói họ quay lại.
+- [IV] :: lac | Lúc này họ đã quay lại đường rồi.
+Q| tom-tat | Which of the following best summarises paragraph 3? | Once the road has been widened, they return
+* Wider roads attract journeys that crowding used to prevent, so queues soon return. :: Gộp đủ nguyên nhân (người né đường quay lại) và kết quả (lại kẹt).
+- People stuck in traffic should put off their trips, take the train or stay at home instead. :: chep | Bài kể điều người ta làm, không đưa lời khuyên.
+- Families leave city centres because trucks have made the roads there too crowded for them. :: chep | Họ dọn xa vì đường rộng, không phải vì xe tải.
+- Traffic jams disappear for good once companies and families change their daily habits. :: nguoc | Hàng xe lại dài như cũ.
+Q| quy-chieu | The word it in the last sentence refers to ______. | when something valuable is given away free
+* something valuable :: Thứ quý được cho không thì sớm cạn, ở đây là chỗ trên đường.
+- an honest idea :: gan | Ý tưởng không “cạn” đi được.
+- the busiest district :: lac | Nằm ở câu trước, không phải thứ được cho không.
+- public transport :: lac | Ở câu xa hơn, không khớp nghĩa.
+Q| suy-luan | What conclusion can be drawn from paragraph 4? | charging drivers to enter the busiest districts
+* Managing demand can work better than adding space. :: Thu phí giảm nhu cầu thì hiệu quả, còn thêm chỗ thì bị lấp đầy.
+- Public transport is a waste of money in large cities. :: qua | Bài chỉ nói một mình nó không giảm được việc lái xe.
+- Drivers welcome new charges as soon as they are introduced. :: nguoc | Phí hiếm khi được lòng dân lúc đầu.
+- Stockholm has wider roads than any American city. :: them | Bài không so chiều rộng đường.
+Q| chi-tiet | Which of the following is true according to the passage? | journeys that would not otherwise have been made | prove
+* Some journeys would not have taken place without new lanes. :: Nói lại ý journeys that would not otherwise have been made.
+- The study of motorways was carried out in Stockholm in 2011. :: chep | Nghiên cứu ở Mỹ, Stockholm là ví dụ về thu phí.
+- Construction firms are against the idea of widening crowded roads. :: nguoc | Họ thích vì có lời.
+- New railway lines have solved the traffic problem in American cities. :: nguoc | Thêm giao thông công cộng cũng không giảm việc lái xe.
+Q| suy-luan | Which of the following can be inferred from the passage? | families feel free to settle farther
+* New roads may influence where people decide to live. :: Đường rộng khiến nhiều gia đình dọn tới ở xa chỗ làm.
+- Cities with narrow roads have no traffic problems at all. :: qua | Bài không nói đường hẹp thì hết kẹt.
+- Drivers today are less patient than they were twenty years ago. :: them | Bài không so sánh tính cách người lái xe.
+- Trucks should be kept out of motorways during the rush hour. :: them | Bài không đề xuất điều này.
+Q| y-chinh | Which of the following would be the best title for the passage? | decades of evidence suggest that the relief seldom lasts
+* Why Wider Roads Do Not End Traffic Jams :: Đúng câu hỏi mà cả bài trả lời.
+- How to Drive Safely in the Rush Hour :: them | Bài không dạy lái xe.
+- The Success Story of American Motorways :: nguoc | Nghiên cứu cho thấy thêm đường không hết kẹt.
+- A Brief History of Public Transport in Stockholm :: hep | Stockholm chỉ là một ví dụ về thu phí.
+G| So sánh kép | the more road a city offered | The more + danh từ + S + V, the more + S + V. Hiện tại hoàn thành trong bài: What has made a noticeable difference nói kết quả còn tới nay.

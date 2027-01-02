@@ -1,0 +1,194 @@
+=== nguoi-tao-tieng-dong | 9 | A | The Person Behind the Footsteps
+sum| Tiếng bước chân trên tuyết trong phim có khi là một túi bột ngô. Có người làm nghề này mỗi ngày.
+hook| Trong phim, tiếng xương gãy thường được tạo ra từ thứ gì? | Đá cuội | *Rau xà lách đông lạnh | Kính vỡ | Bẻ rau đông lạnh nghe giống hệt xương gãy. Người tạo tiếng động gọi là Foley artist.
+src| Wikipedia: Foley (sound design) ; https://en.wikipedia.org/wiki/Foley_(sound_design)
+pic| foley artist studio
+P| *Tiếng tuyết trong phim có thể là giả | Diễn viên phải đi bộ thật trên tuyết
+When a film hero walks through the snow, the sound you hear is probably not snow. || Khi nhân vật chính đi qua tuyết, tiếng em nghe thấy có lẽ không phải là tuyết.
+It may be a small bag full of corn starch, pressed by someone who is standing in a warm, dark studio. || Nó có thể là một túi nhỏ đầy bột ngô, được ai đó đứng trong phòng thu ấm và tối bóp đều tay.
+That person is called a Foley artist, and making everyday sounds is a full-time job. || Người đó được gọi là Foley artist, và tạo ra những tiếng động thường ngày là một nghề toàn thời gian.
+P| *Nghề mang tên người nghĩ ra nó | Jack Foley là diễn viên nổi tiếng
+The name comes from Jack Foley, who worked in Hollywood in the early days of sound films. || Cái tên tới từ Jack Foley, người làm việc ở Hollywood thời đầu của phim có tiếng.
+Microphones could record the actors' voices but little else, so their steps and clothes made no sound. || Micro khi ấy thu được giọng diễn viên nhưng hầu như không thu được gì khác, nên bước chân và quần áo của họ không có tiếng.
+Foley {came up with} a simple idea: watch the film on a screen and make the missing sounds at exactly the right moment. || Foley nghĩ ra một ý đơn giản: xem phim trên màn hình và tạo ra những tiếng còn thiếu đúng vào lúc cần.
+P| *Đồ vật quen thuộc thành âm thanh lạ | Phòng thu phải mua nhạc cụ đắt tiền
+Today's Foley artists are very creative. || Người làm nghề Foley ngày nay rất sáng tạo.
+They break frozen lettuce when a bone has to break, and they knock coconut shells together when a horse runs past. || Họ bẻ rau xà lách đông lạnh khi cần tiếng xương gãy, và gõ vỏ dừa vào nhau khi có con ngựa chạy qua.
+Even a piece of thin plastic can sound like a fire. || Ngay cả một miếng nhựa mỏng cũng có thể kêu như ngọn lửa.
+If they run out of ideas, they simply walk around the kitchen and listen. || Nếu hết ý tưởng, họ chỉ cần đi quanh bếp và lắng nghe.
+P| *Còn nhiều nghề em chưa từng nghe tên | Nghề này không cần kỹ năng gì
+Few career counsellors ever mention this job, yet it needs real skills: good ears, patience and perfect timing. || Ít người tư vấn hướng nghiệp nào nhắc tới nghề này, nhưng nó cần kỹ năng thật: đôi tai tốt, kiên nhẫn và canh thời gian chuẩn.
+Most people learn {it} by working beside someone more experienced. || Phần lớn học nghề bằng cách làm cạnh một người nhiều kinh nghiệm hơn.
+The world of work is much bigger than the list of jobs in your head. || Thế giới nghề nghiệp lớn hơn nhiều so với danh sách nghề trong đầu em.
+So before you make up your mind about your future, stay in your seat and read the names at the end of the film. || Vậy trước khi quyết định tương lai, hãy ngồi lại và đọc những cái tên ở cuối phim.
+Q| y-chinh | What is the passage mainly about? | making everyday sounds is a full-time job
+* An unusual career in the film industry :: Cả bài giới thiệu nghề tạo tiếng động cho phim.
+- The life of a famous actor in Hollywood :: hep | Jack Foley không phải diễn viên và chỉ xuất hiện ở đoạn 2.
+- The best way to cook with frozen lettuce :: chep | Rau đông lạnh dùng để tạo tiếng động.
+- The reasons why old films had no colour :: them | Bài nói về âm thanh, không nói màu sắc.
+Q| dong-nghia | The phrase came up with in paragraph 2 is closest in meaning to ______. | Foley came up with a simple idea
+* thought of :: Nghĩ ra một ý tưởng.
+- got rid of :: nguoc | Bỏ đi, ngược nghĩa.
+- caught up with :: nghia | Cùng có up with nhưng nghĩa là đuổi kịp.
+- looked forward to :: gan | Cũng là cụm động từ ba từ, nhưng nghĩa là mong chờ.
+Q| quy-chieu | The word it in paragraph 4, in the phrase learn it, refers to ______. | Few career counsellors ever mention this job
+* this job :: Người ta học nghề này bằng cách làm cạnh người đi trước.
+- perfect timing :: gan | Đứng gần nhất nhưng chỉ là một trong ba kỹ năng của nghề.
+- the film :: lac | Phim nằm ở câu cuối.
+- your future :: lac | Tương lai cũng ở câu cuối.
+Q| chi-tiet | Why did early sound films need someone like Jack Foley? | Microphones could record the actors' voices but little else | prove
+* The microphones missed sounds such as footsteps. :: Micro chỉ thu được giọng nói.
+- The actors refused to speak in front of a camera. :: nguoc | Giọng diễn viên vẫn được thu.
+- The studios were too small for horses and fires. :: chep | Ngựa và lửa là ví dụ ở đoạn 3.
+- The audience asked for more songs in each film. :: them | Bài không nói tới bài hát.
+Q| suy-luan | Why does the writer tell readers to stay in their seats? | The world of work is much bigger
+* To discover jobs they have never thought about :: Tên cuối phim cho thấy nhiều nghề ít ai biết.
+- To enjoy the music after everyone has left :: them | Bài không nói về nhạc.
+- To find the names of their favourite actors :: hep | Người viết muốn nói tới nghề nghiệp, không phải diễn viên.
+- To check whether the sounds were recorded well :: them | Bài không bảo đi kiểm tra chất lượng.
+G| Cụm động từ ba từ | came up with a simple idea | Động từ + trạng từ + giới từ, tân ngữ luôn đứng sau cùng: come up with (nghĩ ra), run out of (hết), look forward to (mong chờ), catch up with (đuổi kịp).
+
+=== con-so-khong-ai-tim-thay | 9 | B | The Number Nobody Could Find
+sum| “65% trẻ em sẽ làm những nghề chưa tồn tại.” Ai cũng trích, nhưng không ai tìm ra nguồn.
+hook| “65% học sinh hôm nay sẽ làm nghề chưa tồn tại.” Con số này từ đâu ra? | Liên Hợp Quốc | Một đại học ở Mỹ | *Không ai tìm được nguồn | Chương trình của BBC lần theo con số và không tìm thấy nghiên cứu gốc nào.
+src| BBC More or Less: Have 65% of future jobs not yet been invented? ; https://www.bbc.co.uk/programmes/p053ln9f
+pic| students lecture hall audience
+P| *Một con số quen tai mà không rõ nguồn | Học sinh sợ không tìm được việc làm
+If you have ever sat through a talk about your future, you have probably heard it: 65 per cent of the children starting school today will end up in jobs that do not yet exist. || Nếu từng ngồi nghe một buổi nói chuyện về tương lai, chắc em đã nghe câu này: 65 phần trăm trẻ em vào lớp một hôm nay sẽ làm những nghề chưa tồn tại.
+The sentence has been quoted in speeches and reports in many countries. || Câu này được trích trong các bài phát biểu và báo cáo ở nhiều nước.
+It sounds {precise}, it sounds modern, and it makes the listener slightly nervous. || Nghe nó chính xác, nghe nó hiện đại, và nó làm người nghe hơi lo.
+There is only one problem: nobody seems to know where it comes from. || Chỉ có một vấn đề: dường như không ai biết nó từ đâu ra.
+P| *Lần theo dấu con số, chỉ gặp những bản sao | Tìm thấy nghiên cứu gốc ở Mỹ
+In 2017 a BBC radio programme that checks statistics decided to track the number down. || Năm 2017, một chương trình phát thanh của BBC chuyên kiểm tra số liệu quyết định truy tìm con số này.
+One report led to another, and each simply {pointed to} an earlier one. || Báo cáo này dẫn tới báo cáo khác, và cái nào cũng chỉ trỏ về một cái trước đó.
+An American professor who had once used the figure had stopped repeating it years before, because its source could not be confirmed. || Một giáo sư người Mỹ từng dùng con số này đã thôi nhắc tới nó từ nhiều năm trước, vì không xác nhận được nguồn.
+{The further back the reporters went, the less evidence they found.} || Các phóng viên càng lần ngược về trước, họ càng tìm thấy ít bằng chứng.
+P| *Nghề mới có, nhưng phần lớn nghề vẫn quen thuộc | Mọi nghề cũ đều sắp biến mất
+What would a careful estimate look like? || Một ước tính cẩn thận sẽ ra sao?
+When the programme compared today's jobs with those of the past, the answer came closer to one third, and even that was considered generous. || Khi chương trình so nghề hôm nay với nghề ngày trước, câu trả lời gần với một phần ba hơn, và ngay cả mức đó cũng bị coi là rộng tay.
+New occupations do appear, of course: nobody was employed as an app developer in 1985. || Tất nhiên nghề mới có xuất hiện: năm 1985 chẳng ai được thuê làm người viết ứng dụng điện thoại.
+Most people, however, still earn their living in ways that their grandparents would recognise, such as teaching, nursing, farming, cooking and selling. || Nhưng phần lớn mọi người vẫn kiếm sống theo những cách ông bà họ nhận ra, như dạy học, điều dưỡng, làm nông, nấu ăn và bán hàng.
+P| *Đừng để một con số làm em bỏ cuộc | Diễn giả nên nói những con số lớn hơn
+Some speakers shrug and say that the figure, even if it is wrong, at least encourages young people to be adaptable. || Có diễn giả nhún vai và nói con số ấy, dù sai, ít ra cũng khuyến khích người trẻ dễ thích nghi.
+That is a poor excuse. || Đó là một lời bào chữa kém.
+Students who are told that the future is completely unknown may give up on choosing a path at all, whereas those who know that most skills last can prepare for {it} with confidence. || Học sinh bị bảo rằng tương lai hoàn toàn mù mịt có thể bỏ luôn việc chọn hướng đi, còn những bạn biết rằng phần lớn kỹ năng vẫn còn dùng được thì có thể chuẩn bị cho nó với sự tự tin.
+Careful numbers help us to plan; careless ones only help us to worry. || Con số cẩn thận giúp ta lên kế hoạch; con số cẩu thả chỉ giúp ta thêm lo.
+So the next time a number makes you nervous, ask the question that the audience forgot: who counted? || Vậy lần tới khi một con số làm em lo, hãy hỏi câu mà khán giả quên hỏi: ai đã đếm?
+Q| muc-dich | In paragraph 1, the writer mainly ______. | nobody seems to know where it comes from
+* casts doubt on a figure that is often repeated :: Câu cuối đoạn: ai cũng nghe nhưng không ai biết nguồn.
+- encourages students to attend more career talks :: chep | Buổi nói chuyện chỉ là nơi con số được nhắc.
+- predicts which jobs children will do in the future :: nguoc | Bài nghi ngờ lời dự đoán đó.
+- proves that modern schools make pupils nervous :: qua | Con số làm người nghe hơi lo, không phải trường học.
+Q| dong-nghia | The phrase pointed to in paragraph 2 is closest in meaning to ______. | each simply pointed to an earlier one
+* mentioned as its source :: Báo cáo sau dẫn lại báo cáo trước làm nguồn.
+- aimed a finger at :: nghia | Nghĩa đen là chỉ tay, không hợp với báo cáo.
+- disagreed with :: nguoc | Chúng lặp lại nhau chứ không phản bác nhau.
+- explained in detail :: nguoc | Simply cho thấy chúng chỉ dẫn lại, không giải thích.
+Q| trai-nghia | The word precise in paragraph 1 is OPPOSITE in meaning to ______. | It sounds precise
+* vague :: Precise là chính xác, trái nghĩa là mơ hồ.
+- exact :: nghia | Từ đồng nghĩa, đề hỏi trái nghĩa.
+- boring :: gan | Nhàm chán, không trái với chính xác.
+- old-fashioned :: gan | Trái nghĩa với modern đứng ngay sau đó, không phải precise.
+Q| quy-chieu | The word it in paragraph 4, in the phrase prepare for it, refers to ______. | the future is completely unknown
+* the future :: Một nhóm nghĩ tương lai mù mịt, nhóm kia chuẩn bị được cho nó.
+- the figure :: lac | Con số ở câu đầu đoạn.
+- a poor excuse :: lac | Không ai chuẩn bị cho một lời bào chữa.
+- confidence :: gan | Đứng ngay sau it nhưng là cách chuẩn bị, không phải thứ để chuẩn bị.
+Q| dien-dat-lai | Which of the following best paraphrases the underlined sentence in paragraph 2? | The further back the reporters went
+* As the reporters searched earlier sources, the evidence became weaker. :: The further, the less: càng lùi về trước càng ít bằng chứng.
+- The reporters found less evidence because they did not go back far enough. :: nguoc | Họ càng đi xa càng thấy ít.
+- The evidence that the reporters found went further back than they had expected. :: chep | Dùng lại further back nhưng đổi nghĩa.
+- The reporters went back to the office when they could find no more evidence. :: chep | Went back ở đây không phải quay về chỗ làm.
+Q| khong-nhac-den | Which of the following statements would the writer NOT agree with? | That is a poor excuse
+* A false figure is acceptable if it motivates young people. :: Người viết gọi đó là một lời bào chữa kém.
+- Many of today's jobs would be familiar to older generations. :: lac | Đúng với đoạn 3.
+- A statement can be widely repeated and still lack evidence. :: lac | Đúng với đoạn 1 và 2.
+- Some completely new jobs have appeared in recent decades. :: lac | Đúng với đoạn 3: người viết ứng dụng.
+Q| vi-tri | In which paragraph does the writer give examples of jobs that have lasted? | such as teaching, nursing, farming
+- Paragraph 1 :: lac | Đoạn 1 nói những nghề chưa tồn tại.
+- Paragraph 2 :: lac | Đoạn 2 kể việc truy tìm nguồn.
+* Paragraph 3 :: Dạy học, điều dưỡng, làm nông, nấu ăn, bán hàng.
+- Paragraph 4 :: lac | Đoạn 4 nói về kỹ năng chung, không nêu tên nghề.
+Q| vi-tri | In which paragraph does the writer describe the harm the figure may do? | may give up on choosing a path at all | prove
+- Paragraph 1 :: lac | Đoạn 1 chỉ nói nó làm người nghe hơi lo.
+- Paragraph 2 :: lac | Đoạn 2 nói về nguồn.
+- Paragraph 3 :: lac | Đoạn 3 đưa ước tính khác.
+* Paragraph 4 :: Học sinh có thể bỏ luôn việc chọn hướng đi.
+G| Cụm động từ ba từ | may give up on choosing a path | Give up on (buông bỏ), end up in (rốt cuộc rơi vào), look up to (kính trọng), keep up with (theo kịp). Sau giới từ cuối là danh từ hoặc V-ing.
+
+=== chon-som-hay-thu-da | 9 | C | Choose Early or Look Around First?
+sum| Anh bắt chọn ngành sớm, Scotland cho học thử vài ngành. Ai ít phải đổi nghề hơn?
+hook| Nhóm nào hay chuyển sang nghề không liên quan tới ngành đã học hơn? | *Người phải chọn ngành sớm | Người được học thử trước | Hai nhóm như nhau | Sinh viên Anh chọn ngành sớm nên dễ chọn nhầm hơn sinh viên Scotland.
+src| Malamud, NBER w15522: Discovering one's talent ; https://www.nber.org/papers/w15522
+pic| university campus students Scotland
+P| *Nên chọn ngành sớm hay thử trước đã? | Ai chọn ngành muộn cũng thất nghiệp
+Ask a group of eighteen-year-olds what they want to study, and you will meet two kinds of anxiety. || Hỏi một nhóm mười tám tuổi muốn học gì, em sẽ gặp hai kiểu lo lắng.
+Some are afraid of falling behind because they have no idea; others, who made up their minds years ago, secretly wonder whether they chose too soon. || Có bạn sợ tụt lại vì chưa biết chọn gì; có bạn đã quyết từ nhiều năm trước lại thầm tự hỏi mình có chọn quá sớm không.
+Behind both lies the same question: is it better to specialise early, or to look around first? || Đằng sau cả hai là cùng một câu hỏi: nên đi vào chuyên ngành sớm, hay nên nhìn quanh trước đã?
+P| *Anh và Scotland như một thí nghiệm có sẵn | Scotland không có trường đại học
+The question is hard to test fairly, since people who decide early may differ in many ways from those who wait. || Câu hỏi này khó kiểm tra công bằng, vì người quyết định sớm có thể khác người chờ đợi ở nhiều điểm.
+The economist Ofer Malamud, however, realised that two neighbouring countries had been running the experiment for him. || Nhưng nhà kinh tế Ofer Malamud nhận ra hai nước láng giềng đã làm sẵn thí nghiệm ấy cho ông.
+[I] In England, students normally choose one subject before they even arrive at university. || Ở Anh, sinh viên thường phải chọn một ngành trước cả khi vào đại học.
+[II] In Scotland, by contrast, they usually take courses in several fields for two years before they settle on one. || Ở Scotland thì ngược lại, họ thường học vài lĩnh vực trong hai năm rồi mới chọn một.
+[III] The two groups earn similar degrees and look for work in the same labour market. [IV] || Hai nhóm lấy bằng tương tự nhau và tìm việc trong cùng một thị trường lao động.
+P| *Chọn sớm thì dễ nhầm và phải đổi nghề hơn | Sinh viên Scotland đổi nghề nhiều nhất
+When Malamud followed graduates into work, he found that those from England were noticeably more likely to switch to an occupation that had nothing to do with their degree. || Khi theo dõi người tốt nghiệp đi làm, Malamud thấy những người từ Anh có khả năng chuyển sang nghề không liên quan gì tới bằng cấp cao hơn rõ rệt.
+Since nobody willingly throws away years of training, this suggests that many of them had discovered too late that the subject did not suit them. || Vì chẳng ai tự nguyện bỏ phí nhiều năm học, điều này cho thấy nhiều người trong số họ phát hiện quá muộn rằng ngành đó không hợp với mình.
+Switching also had a price, for those who did so earned less at first, although within a few years they had largely caught up with those who had stayed. || Đổi nghề cũng có cái giá, vì người đổi lúc đầu kiếm được ít hơn, dù sau vài năm họ gần như đuổi kịp những người ở lại.
+P| *Thử sớm khi còn rẻ, trước khi phải điền đơn | Nên chờ tới khi ra trường mới nghĩ
+None of this means that deciding early is a mistake. || Nói vậy không có nghĩa quyết định sớm là sai.
+Someone who has wanted to be a nurse since childhood gains little by pretending to be {undecided}. || Một người muốn làm điều dưỡng từ nhỏ chẳng được gì khi giả vờ còn phân vân.
+What the comparison does show is that exploring is not the same as wasting time, because it supplies information about yourself that no aptitude test can provide. || Điều phép so sánh này cho thấy là tìm hiểu không giống với phí thời gian, vì nó cho em thông tin về chính mình mà không bài kiểm tra năng khiếu nào có được.
+Where students must put a subject on a form at eighteen, the exploring simply has to happen sooner, in clubs, in short courses and in conversations with people who actually do the job. || Ở nơi học sinh phải ghi một ngành vào đơn năm mười tám tuổi, việc tìm hiểu chỉ là phải diễn ra sớm hơn: trong câu lạc bộ, trong khóa học ngắn, và trong những cuộc trò chuyện với người đang thật sự làm nghề.
+A wrong turn is not the end of a career, but a careful look at the map costs far less than {one}. || Rẽ nhầm không phải dấu chấm hết cho một sự nghiệp, nhưng nhìn kỹ bản đồ thì rẻ hơn nhiều so với một lần rẽ nhầm.
+Q| dong-nghia | The word undecided in paragraph 4 is closest in meaning to ______. | pretending to be undecided
+* unsure :: Còn phân vân, chưa quyết.
+- unhappy :: gan | Cùng tiền tố un- nhưng nghĩa là không vui.
+- determined :: nguoc | Đã quyết tâm, ngược nghĩa.
+- unskilled :: gan | Cùng tiền tố un- nhưng nghĩa là không có tay nghề.
+Q| chi-tiet | According to paragraph 2, students in Scotland usually ______. | take courses in several fields for two years
+* try more than one field before choosing :: Several fields for two years before they settle on one.
+- decide on a subject while still at school :: lac | Đó là sinh viên ở Anh.
+- take two years longer to get their degrees :: chep | Hai năm là thời gian học thử, bài không nói học lâu hơn hai năm.
+- look for work in a different labour market :: nguoc | Hai nhóm tìm việc trong cùng một thị trường.
+Q| khong-nhac-den | Which of the following is NOT implied in paragraph 2? | The two groups earn similar degrees
+* Employers value Scottish degrees more highly than English ones. :: Bài chỉ nói hai nhóm lấy bằng tương tự nhau.
+- England and Scotland organise university study differently. :: lac | Có: một bên chọn trước, một bên học thử.
+- Comparing any two groups of people is not always fair. :: lac | Có: câu đầu đoạn.
+- Malamud did not have to arrange the experiment himself. :: lac | Có: hai nước đã làm sẵn cho ông.
+Q| vi-tri | Where in paragraph 2 does the following sentence best fit? “If the timing of the choice mattered, it should therefore show up in their later careers.” | look for work in the same labour market
+- [I] :: lac | Chưa nói hai nước khác nhau ở điểm nào.
+- [II] :: lac | Mới nói về nước Anh.
+- [III] :: lac | Chưa nói hai nhóm giống nhau ở bằng cấp và thị trường lao động nên chưa thể therefore.
+* [IV] :: Hai nhóm giống nhau mọi thứ trừ lúc chọn ngành, nên nếu có khác biệt thì do thời điểm chọn.
+Q| tom-tat | Which of the following best summarises paragraph 3? | more likely to switch to an occupation
+* Early choosers changed direction more often, which cost them money for a while. :: Đủ hai ý: đổi nghề nhiều hơn và lúc đầu thu nhập thấp hơn.
+- Graduates from Scotland earned less because they had spent two years looking around. :: nguoc | Người thu nhập thấp lúc đầu là người đổi nghề.
+- People who change their occupation never earn as much as those who stay in one field. :: nguoc | Vài năm sau họ gần như đuổi kịp.
+- Most English graduates willingly throw away their training soon after they start work. :: nguoc | Chẳng ai tự nguyện bỏ phí nhiều năm học.
+Q| quy-chieu | The word one in the last sentence refers to ______. | A wrong turn is not the end of a career
+* a wrong turn :: Nhìn bản đồ rẻ hơn một lần rẽ nhầm.
+- a career :: gan | So nhìn bản đồ với cả sự nghiệp thì không hợp nghĩa.
+- a map :: gan | Đứng gần nhất nhưng bản đồ nằm ở vế được so sánh.
+- a form :: lac | Lá đơn ở câu trước.
+Q| suy-luan | What conclusion can be drawn from paragraph 4? | the exploring simply has to happen sooner
+* Students who must choose early should start exploring earlier. :: Phải điền đơn năm 18 tuổi thì việc tìm hiểu phải diễn ra trước đó.
+- Students who already know what they want are making a mistake. :: nguoc | Bài nói quyết định sớm không hẳn là sai.
+- Aptitude tests are the most reliable way of choosing a career. :: nguoc | Có những thông tin bài kiểm tra không cho được.
+- Nobody should choose a subject before they leave university. :: qua | Bài không khuyên như vậy.
+Q| chi-tiet | Which of the following is true according to the passage? | those who did so earned less at first | prove
+* People who switched occupations began on lower pay. :: Those who did so earned less at first.
+- Malamud brought students from two countries to one university. :: nguoc | Ông quan sát hai hệ thống có sẵn.
+- English students study several subjects before choosing one. :: lac | Đó là sinh viên Scotland.
+- All eighteen-year-olds are afraid of having chosen too soon. :: qua | Chỉ một nhóm lo điều đó.
+Q| suy-luan | Which of the following can be inferred from the passage? | the subject did not suit them
+* Knowing yourself better may help you to choose more wisely. :: Học thử giúp hiểu mình hơn nên ít chọn nhầm.
+- The education system in England is cheaper than in Scotland. :: them | Bài không so học phí.
+- Nurses are more satisfied with their work than other people. :: chep | Điều dưỡng chỉ là một ví dụ.
+- Choosing the wrong subject will destroy a person's future. :: nguoc | Rẽ nhầm không phải dấu chấm hết.
+Q| y-chinh | Which of the following best states the main idea of the passage? | exploring is not the same as wasting time
+* Exploring before choosing can prevent costly changes later. :: Đúng kết quả so sánh và lời khuyên cuối bài.
+- Scottish universities offer better courses than English ones. :: them | Bài không xếp hạng chất lượng.
+- It is impossible to study how people choose their careers. :: nguoc | Malamud đã làm được.
+- Young people worry too much about choosing what to study. :: hep | Chỉ là ý mở đầu.
+G| Cụm động từ ba từ | caught up with those who had stayed | Catch up with (đuổi kịp), settle down to (bắt tay vào), drop out of (bỏ học giữa chừng), make up for (bù lại). Lưu ý make up one's mind (quyết định) có tân ngữ ở giữa.

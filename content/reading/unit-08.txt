@@ -1,0 +1,191 @@
+=== anh-den-sai-cho | 8 | A | The Wrong Light
+sum| Rùa con mới nở tìm đường ra biển bằng ánh sáng. Vậy một bóng đèn trên bờ có thể làm gì chúng?
+hook| Cứ một nghìn rùa biển con mới nở thì khoảng bao nhiêu con sống tới lúc trưởng thành? | *1 con | 100 con | 500 con | Khoảng một trong một nghìn. Vì vậy mỗi con đi lạc đều đáng tiếc.
+src| Sài Gòn Giải Phóng: Con Dao National Park releases 120,000 baby turtles ; https://en.sggp.org.vn/con-dao-national-park-releases-120000-baby-turtles-into-sea-post121290.html || Nghiên cứu ánh đèn và rùa con ở Lan Tự, Đài Loan ; https://pmc.ncbi.nlm.nih.gov/articles/PMC10641428/
+pic| sea turtle hatchling beach
+P| *Rùa con chạy về phía biển | Du khách chạy theo rùa mẹ
+On a quiet beach in Con Dao, the sand begins to move. || Trên một bãi biển vắng ở Côn Đảo, mặt cát bắt đầu động đậy.
+One by one, baby sea turtles climb out of their nest and hurry towards the water. || Từng con một, rùa biển con trèo ra khỏi tổ và hối hả bò về phía nước.
+The sea is full of enemies, and only about one baby in a thousand will live long enough to become an adult. || Biển đầy kẻ thù, và chỉ khoảng một trong một nghìn rùa con sống được tới lúc trưởng thành.
+P| *Chúng đi theo nơi sáng nhất | Chúng nghe tiếng rùa mẹ gọi
+How do {they} know where to go? || Làm sao chúng biết phải đi đâu?
+If a beach is dark, the brightest place at night is the sea, because the water reflects the moon and the stars. || Nếu bãi biển tối, nơi sáng nhất ban đêm là mặt biển, vì nước phản chiếu trăng và sao.
+The babies simply follow the light, and for millions of years this has worked well. || Rùa con chỉ việc đi theo ánh sáng, và hàng triệu năm nay cách này vẫn hiệu quả.
+P| *Đèn trên bờ dẫn rùa đi lạc | Khách sạn nuôi rùa trong hồ bơi
+Then people built hotels, roads and restaurants beside the sea. || Rồi con người xây khách sạn, đường sá và nhà hàng bên bờ biển.
+If a lamp is brighter than the water, the turtles turn around and go the wrong way. || Nếu một ngọn đèn sáng hơn mặt nước, rùa con quay lại và đi nhầm hướng.
+They become {exhausted}, and if they have not reached the sea by sunrise, they may be eaten by birds or die in the heat. || Chúng kiệt sức, và nếu tới lúc mặt trời mọc vẫn chưa ra được biển, chúng có thể bị chim ăn hoặc chết vì nóng.
+P| *Cách giúp rùa khá đơn giản | Nên bật thêm đèn cho rùa thấy đường
+Luckily, this problem is easier to solve than many others. || May là vấn đề này dễ giải quyết hơn nhiều vấn đề khác.
+Yellow lights confuse turtles less than white ones do, and a simple cover can keep the light off the sand. || Đèn vàng làm rùa nhầm ít hơn đèn trắng, và một tấm che đơn giản có thể giữ ánh sáng không chiếu xuống cát.
+In 2025, rangers in Con Dao also moved about 1,800 nests to safer places and helped some 120,000 baby turtles to reach the sea. || Năm 2025, kiểm lâm Côn Đảo còn dời khoảng 1.800 tổ tới nơi an toàn hơn và giúp chừng 120.000 rùa con ra biển.
+If you ever stay near a nesting beach, you can help too: close the curtains and switch off the lights you do not need. || Nếu có dịp ở gần bãi rùa đẻ, em cũng giúp được: kéo rèm lại và tắt những bóng đèn không cần.
+Q| y-chinh | What is the main idea of the passage? | the turtles turn around & this problem is easier to solve
+* Lights on the shore harm baby turtles, but people can help. :: Nửa đầu nêu tác hại của ánh đèn, nửa sau nêu cách giúp.
+- Baby turtles should be kept in hotels until they grow up. :: them | Bài không nói nuôi rùa trong khách sạn.
+- Con Dao is the best island in the world for a holiday. :: them | Bài không quảng cáo du lịch.
+- Sea turtles are stronger than all their natural enemies. :: nguoc | Chỉ một trong một nghìn con sống tới trưởng thành.
+Q| quy-chieu | The word they in paragraph 2 refers to ______. | baby sea turtles climb out
+* baby sea turtles :: Câu hỏi nói về đường ra biển của rùa con vừa nhắc ở đoạn 1.
+- enemies in the sea :: gan | Ở ngay câu trước nhưng kẻ thù không cần tìm đường ra biển.
+- the moon and the stars :: gan | Trăng sao ở câu sau.
+- visitors to Con Dao :: them | Bài chưa nhắc tới du khách.
+Q| dong-nghia | The word exhausted in paragraph 3 is closest in meaning to ______. | They become exhausted
+* very tired :: Kiệt sức vì đi nhầm hướng.
+- very excited :: gan | Nhìn hơi giống nhưng nghĩa là rất hào hứng.
+- very hungry :: them | Câu không nói đói.
+- very warm :: lac | Cái nóng chỉ tới sau khi mặt trời mọc.
+Q| chi-tiet | Why do some baby turtles go the wrong way? | If a lamp is brighter than the water | prove
+* The lights on land are brighter than the sea. :: Đèn sáng hơn mặt nước nên rùa con quay lại.
+- They cannot see the moon when the sky is clear. :: nguoc | Trời quang thì mặt biển càng sáng.
+- Birds push them away from the edge of the water. :: chep | Chim có thể ăn rùa, không phải lý do chúng đi lạc.
+- Rangers have moved their nests too far from the sea. :: nguoc | Kiểm lâm dời tổ để giúp chúng.
+Q| suy-luan | Which of the following would the writer most probably support? | a simple cover can keep the light off the sand
+* Covering the lamps along a beach road :: Che đèn giữ ánh sáng không chiếu xuống cát.
+- Replacing yellow lamps with white ones :: nguoc | Đèn trắng làm rùa nhầm nhiều hơn đèn vàng.
+- Leaving hotel curtains open to light the way :: nguoc | Bài khuyên kéo rèm lại.
+- Moving the nests closer to the restaurants :: nguoc | Gần nhà hàng thì càng nhiều ánh đèn.
+G| Mệnh đề điều kiện và so sánh | If a lamp is brighter than the water | If + hiện tại đơn cho điều luôn đúng. So sánh đi với than có thể thêm trợ động từ: Yellow lights confuse turtles less than white ones do.
+
+=== ca-sau-tro-lai-bau-sau | 8 | B | The Return of an Unloved Animal
+sum| Cá sấu xiêm từng biến mất khỏi tự nhiên ở Việt Nam. Ở Bàu Sấu, chúng đã trở lại.
+hook| Người ta thả 60 con cá sấu xiêm xuống Bàu Sấu. Khoảng hai mươi năm sau còn bao nhiêu con? | Gần như không còn | Khoảng 60 | *Hơn 500 | Từ 60 con thả tới năm 2004, nay quần thể ở Cát Tiên đã hơn 500.
+src| Tạp chí Khoa học Lâm nghiệp (VNUF): Siamese crocodile in Cat Tien ; https://journal.vnuf.edu.vn/vi/article/view/2070 || Wikipedia: Siamese crocodile ; https://en.wikipedia.org/wiki/Siamese_crocodile
+pic| Siamese crocodile
+P| *Con vật ít ai thương suýt biến mất | Cá sấu được yêu thích hơn gấu trúc
+Few animals are harder to love than a crocodile. || Ít con vật nào khó thương hơn cá sấu.
+Pandas appear on T-shirts and dolphins star in films, but hardly anyone feels sorry for a creature that looks as if it would enjoy eating its visitors. || Gấu trúc được in lên áo thun, cá heo đóng phim, nhưng hầu như chẳng ai thương cảm một con vật trông như thể thích ăn thịt khách tham quan.
+For the Siamese crocodile, this lack of {sympathy} was nearly fatal. || Với cá sấu xiêm, sự thiếu cảm thông ấy suýt nữa là chí mạng.
+Hunted for its skin and driven out of its wetlands, it had disappeared from the wild in Viet Nam by the end of the twentieth century. || Bị săn lấy da và mất dần đất ngập nước, nó đã biến mất khỏi tự nhiên ở Việt Nam vào cuối thế kỷ 20.
+P| *Kiểm tra từng con rồi mới thả về tự nhiên | Bắt cá sấu ở nước ngoài về bán
+The plan to bring it back centred on Bau Sau, a lake in Cat Tien National Park whose name means “crocodile lake”. || Kế hoạch đưa nó trở lại đặt ở Bàu Sấu, một hồ nước trong Vườn quốc gia Cát Tiên mà cái tên nghĩa là “hồ cá sấu”.
+By 2004, sixty animals had been {released} there. || Tới năm 2004, sáu mươi con đã được thả ở đó.
+They had come from farms, but they could not simply be chosen at random, because farmed crocodiles are often mixed with other species. || Chúng tới từ trại nuôi, nhưng không thể chọn bừa, vì cá sấu nuôi thường lai với loài khác.
+{If the animals had not been tested first, the new population might have been weakened from the very beginning.} || Nếu không kiểm tra các con vật trước, quần thể mới có thể đã yếu ngay từ đầu.
+P| *Chờ đợi, canh giữ, rồi đàn sinh sôi | Người ta phải cho cá sấu ăn mỗi ngày
+Then came the hardest part, which was waiting. || Rồi tới phần khó nhất: chờ đợi.
+Rangers patrolled the area, hunting remained strictly forbidden, and the crocodiles were largely left alone. || Kiểm lâm tuần tra khu vực, săn bắn bị cấm nghiêm ngặt, và đàn cá sấu hầu như được để yên.
+A survey in 2019 counted 286 of them, and recent studies put the number at more than five hundred. || Cuộc khảo sát năm 2019 đếm được 286 con, và các nghiên cứu gần đây cho con số hơn năm trăm.
+Since only sixty had been set free, {this} could mean only one thing: the animals were not merely surviving but breeding. || Vì chỉ có sáu mươi con được thả, điều này chỉ có thể có một nghĩa: chúng không chỉ sống sót mà còn sinh sản.
+P| *Vì sao nên mừng cho năm trăm con cá sấu | Cá sấu làm du khách sợ không dám tới
+Why should anyone be pleased about five hundred crocodiles? || Vì sao phải mừng vì có năm trăm con cá sấu?
+Top predators help to keep the rest of the food chain in balance, and the lake now attracts visitors, whose money gives local people a reason to protect the forest around it. || Loài săn mồi đứng đầu giúp giữ cân bằng cho cả chuỗi thức ăn, và hồ nay thu hút du khách, số tiền họ mang tới cho người dân địa phương lý do để giữ rừng.
+There is a wider lesson too. || Còn có một bài học rộng hơn.
+A species does not have to be as charming as a panda to deserve a future, and conservation works best when it protects what nature needs, not only what people find adorable. || Một loài không cần dễ thương như gấu trúc mới xứng đáng có tương lai, và bảo tồn hiệu quả nhất khi giữ điều thiên nhiên cần, không chỉ điều con người thấy đáng yêu.
+Q| muc-dich | In paragraph 1, the writer mainly ______. | this lack of sympathy was nearly fatal
+* suggests that being unpopular made the species less safe :: Ít ai thương cảm nên việc nó biến mất cũng ít người để ý.
+- complains that pandas and dolphins are given too much money :: them | Bài không than phiền chuyện tiền cho gấu trúc.
+- warns tourists about dangerous animals living in Viet Nam :: them | Không có lời cảnh báo nào cho du khách.
+- explains how products are made from the skin of crocodiles :: hep | Lấy da chỉ là lý do chúng bị săn.
+Q| dong-nghia | The word released in paragraph 2 is closest in meaning to ______. | sixty animals had been released there
+* set free :: Thả về tự nhiên, đoạn 3 cũng dùng set free.
+- made public :: nghia | Release a film hay release news là công bố, không hợp với con vật.
+- locked up :: nguoc | Nhốt lại, ngược nghĩa.
+- put on sale :: gan | Bán ra, không phải thả ra.
+Q| trai-nghia | The word sympathy in paragraph 1 is OPPOSITE in meaning to ______. | this lack of sympathy
+* indifference :: Sympathy là sự cảm thông, trái nghĩa là sự thờ ơ.
+- pity :: nghia | Pity là thương hại, gần nghĩa với sympathy.
+- hunger :: chep | Câu trước nhắc chuyện ăn nhưng không liên quan nghĩa.
+- courage :: them | Lòng can đảm, không trái với cảm thông.
+Q| quy-chieu | The word this in paragraph 3 refers to ______. | recent studies put the number
+* the rise in the number of crocodiles :: Từ 60 lên 286 rồi hơn 500, điều này chứng tỏ chúng sinh sản.
+- the law that forbids hunting near the lake :: lac | Luật cấm săn ở câu xa hơn và không “chỉ có một nghĩa”.
+- the long wait before the first survey :: lac | Chờ đợi là câu đầu đoạn.
+- the release of sixty animals into the lake :: gan | Vế này là lý do để suy luận, không phải điều được suy luận.
+Q| dien-dat-lai | Which of the following best paraphrases the underlined sentence in paragraph 2? | If the animals had not been tested first
+* Testing was carried out first, which helped the new population to start out strong. :: If + had not: thực tế là đã kiểm tra, nhờ vậy quần thể không yếu từ đầu.
+- The animals were not tested, so the population was weak right from the beginning. :: nguoc | Câu điều kiện loại 3 nói ngược với sự thật.
+- Testing the animals made them weaker than they had been when they lived on farms. :: chep | Kiểm tra không làm chúng yếu đi.
+- The population would be tested if it turned out to be weaker than had been expected. :: chep | Đảo điều kiện và kết quả.
+Q| khong-nhac-den | Which of the following statements would the writer NOT agree with? | does not have to be as charming as a panda
+* Only animals that people like should receive protection. :: Câu cuối bài nói điều ngược lại.
+- A small group of animals can grow into a healthy population. :: lac | Đúng với đoạn 3: từ 60 thành hơn 500.
+- Protecting an animal can also bring money to local people. :: lac | Đúng với đoạn 4.
+- Saving a species takes patience as well as careful planning. :: lac | Đúng với đoạn 2 và 3.
+Q| vi-tri | In which paragraph does the writer explain why the species had vanished? | Hunted for its skin and driven out
+* Paragraph 1 :: Bị săn lấy da và mất đất ngập nước.
+- Paragraph 2 :: lac | Đoạn 2 nói cách đưa chúng trở lại.
+- Paragraph 3 :: lac | Đoạn 3 nói quá trình hồi phục.
+- Paragraph 4 :: lac | Đoạn 4 nói ý nghĩa.
+Q| vi-tri | In which paragraph does the writer mention the results of a count? | A survey in 2019 counted 286 | prove
+- Paragraph 1 :: lac | Đoạn 1 chưa có con số nào.
+- Paragraph 2 :: lac | 60 là số con được thả, không phải kết quả đếm.
+* Paragraph 3 :: Khảo sát năm 2019 đếm được 286 con.
+- Paragraph 4 :: lac | Đoạn 4 chỉ nhắc lại con số năm trăm.
+G| Mệnh đề điều kiện và so sánh | If the animals had not been tested first | If + had + V3, would/might have + V3 nói điều trái với quá khứ: thực tế là đã kiểm tra. So sánh ngang bằng: as charming as a panda.
+
+=== khi-ken-ken-bien-mat | 8 | C | The Birds Nobody Missed
+sum| Kền kền ở Ấn Độ biến mất gần hết. Vài năm sau, số người chết tăng lên. Hai chuyện nối nhau thế nào?
+hook| Khi kền kền ở Ấn Độ gần như biến mất, tỉ lệ người chết ở những vùng từng có nhiều kền kền thay đổi ra sao? | Giảm nhẹ | Không đổi | *Tăng hơn 4% | Không còn ai dọn xác gia súc, chó hoang và nguồn nước bẩn tăng lên, kéo theo bệnh tật.
+src| Frank và Sudarshan, American Economic Review: The social costs of keystone species collapse ; https://epic.uchicago.edu/research/the-social-costs-of-keystone-species-collapse-evidence-from-the-decline-of-vultures-in-india/
+pic| vulture India
+P| *Loài chim bị xem thường biến mất rất nhanh | Kền kền được nhiều người yêu mến
+Vultures have never enjoyed a good reputation. || Kền kền chưa bao giờ có tiếng tốt.
+They are bald and noisy, and they make their living from the dead, so when their numbers in India began to fall in the 1990s, few people outside scientific circles paid much attention. || Chúng hói, ồn ào, và sống nhờ xác chết, nên khi số lượng ở Ấn Độ bắt đầu giảm vào những năm 1990, ít người ngoài giới khoa học để tâm.
+Yet it was one of the fastest declines ever recorded for any bird: of perhaps fifty million animals, more than 95 per cent vanished within little more than a decade. || Vậy mà đó là một trong những đợt suy giảm nhanh nhất từng ghi nhận ở loài chim: trong khoảng năm mươi triệu con, hơn 95 phần trăm biến mất chỉ trong hơn mười năm.
+P| *Thủ phạm là một loại thuốc rẻ cho bò | Một loại virus giết chết cả đàn chim
+For years the cause remained a mystery. || Nhiều năm trời, nguyên nhân vẫn là bí ẩn.
+[I] Researchers at first suspected a disease, before they finally identified a cheap painkiller that farmers were giving to sick cattle. || Lúc đầu các nhà nghiên cứu nghi là bệnh dịch, rồi cuối cùng mới tìm ra một loại thuốc giảm đau rẻ tiền nông dân dùng cho bò bệnh.
+[II] The drug did no harm to cows, but any vulture that fed on a recently treated animal was likely to die of kidney failure. || Thuốc không hại bò, nhưng con kền kền nào ăn xác con vật vừa dùng thuốc thì rất dễ chết vì suy thận.
+[III] Since a single body could attract dozens of birds, even a small number of treated cattle was enough to wipe out whole colonies. [IV] || Vì một cái xác có thể thu hút hàng chục con chim, chỉ một số ít bò dùng thuốc cũng đủ xóa sổ cả đàn.
+P| *Mất người dọn vệ sinh, bệnh tật tăng lên | Chó hoang cũng biến mất theo kền kền
+The consequences reached far beyond the birds themselves. || Hậu quả lan xa hơn nhiều so với bản thân loài chim.
+For centuries vultures had provided a free cleaning service, and without it bodies lay rotting in fields or were thrown into rivers, while the number of stray dogs, which can {carry} deadly diseases, increased. || Hàng thế kỷ, kền kền làm dịch vụ vệ sinh miễn phí, và khi không còn dịch vụ ấy, xác vật thối rữa ngoài đồng hoặc bị ném xuống sông, còn số chó hoang, loài có thể mang bệnh chết người, thì tăng lên.
+Two economists compared districts that had once had many vultures with districts that had never had many. || Hai nhà kinh tế so sánh những huyện từng có nhiều kền kền với những huyện chưa bao giờ có nhiều.
+In the former, human death rates had risen by more than 4 per cent, which was equivalent to about 100,000 additional deaths a year between 2000 and 2005. || Ở nhóm thứ nhất, tỉ lệ người chết tăng hơn 4 phần trăm, tương đương khoảng 100.000 ca tử vong thêm mỗi năm từ 2000 tới 2005.
+P| *Đừng đợi mất rồi mới biết một loài có ích | Nên bảo vệ những loài đẹp trước tiên
+India banned the drug for animals in 2006, but vultures breed slowly, and there has been little sign of a full recovery. || Ấn Độ cấm dùng thuốc này cho động vật năm 2006, nhưng kền kền sinh sản chậm, và chưa có mấy dấu hiệu hồi phục hoàn toàn.
+The case is often quoted because it challenges a comfortable habit of mind: we tend to protect animals that are beautiful, as if conservation were a beauty contest. || Trường hợp này hay được nhắc tới vì nó thách thức một thói quen dễ chịu trong đầu ta: ta hay bảo vệ những con vật đẹp, như thể bảo tồn là cuộc thi sắc đẹp.
+Had anyone asked beforehand what a vulture was worth, the honest answer would have been that nobody knew. || Nếu trước đó có ai hỏi một con kền kền đáng giá bao nhiêu, câu trả lời thành thật hẳn là không ai biết.
+A species may be doing work that no one has noticed, and by the time the bill arrives, it may be too late to hire {it} back. || Một loài có thể đang làm một việc không ai để ý, và tới lúc hóa đơn gửi tới thì có thể đã quá muộn để thuê nó trở lại.
+Q| dong-nghia | The word carry in paragraph 3 is closest in meaning to ______. | can carry deadly diseases
+* spread :: Chó hoang mang mầm bệnh và lây sang người.
+- lift :: nghia | Carry quen thuộc là mang vác, không hợp với bệnh.
+- cure :: nguoc | Chữa khỏi bệnh, ngược nghĩa.
+- avoid :: nguoc | Tránh được bệnh, ngược nghĩa.
+Q| chi-tiet | According to paragraph 1, the fall in vulture numbers attracted little interest because ______. | Vultures have never enjoyed a good reputation
+* people had a low opinion of the birds :: Never enjoyed a good reputation.
+- it happened too slowly to be noticed :: nguoc | Đây là một trong những đợt giảm nhanh nhất.
+- scientists kept their discovery secret :: them | Bài không nói giấu giếm.
+- only a small number of birds had died :: nguoc | Hơn 95% trong khoảng năm mươi triệu con.
+Q| khong-nhac-den | Which of the following is NOT implied in paragraph 2? | The drug did no harm to cows
+* Farmers gave the drug to cattle in order to get rid of vultures. :: Họ dùng để giảm đau cho bò bệnh.
+- It took scientists a long time to discover the real cause. :: lac | Có: nhiều năm trời vẫn là bí ẩn.
+- A substance that is safe for one animal may kill another. :: lac | Có: không hại bò nhưng giết kền kền.
+- Many vultures could be poisoned by the body of one animal. :: lac | Có: một cái xác thu hút hàng chục con.
+Q| vi-tri | Where in paragraph 2 does the following sentence best fit? “It was an answer that nobody had expected.” | they finally identified a cheap painkiller
+- [I] :: lac | Lúc này nguyên nhân vẫn là bí ẩn, chưa có câu trả lời.
+* [II] :: Câu ngay trước vừa nêu câu trả lời: thuốc giảm đau cho bò.
+- [III] :: lac | Câu trước [III] đã giải thích cách thuốc gây chết.
+- [IV] :: lac | Câu cuối nói quy mô tác hại, không phải câu trả lời.
+Q| tom-tat | Which of the following best summarises paragraph 3? | The consequences reached far beyond
+* Losing the birds' cleaning service made the environment less healthy and cost human lives. :: Đủ nguyên nhân, hệ quả với môi trường và với con người.
+- Two economists discovered that districts with many vultures were dirtier than other districts. :: nguoc | Nơi có kền kền được dọn sạch miễn phí.
+- Stray dogs replaced vultures and kept the fields of India almost as clean as they had been before. :: nguoc | Chó hoang tăng kèm theo bệnh tật.
+- More than 4 per cent of the people in India died each year between 2000 and 2005 because of bad water. :: chep | 4% là mức tăng của tỉ lệ tử vong, không phải tỉ lệ dân số chết.
+Q| quy-chieu | The word it in the last sentence, in the phrase hire it back, refers to ______. | A species may be doing work
+* a species :: Loài vật làm việc không ai để ý, mất rồi thì không thuê lại được.
+- the bill :: gan | Đứng gần nhất nhưng hóa đơn không phải thứ để thuê.
+- the work :: gan | Người ta thuê người làm, không thuê công việc.
+- the drug :: lac | Thuốc ở câu đầu đoạn.
+Q| suy-luan | What conclusion can be drawn from paragraph 4? | as if conservation were a beauty contest
+* Beauty is a poor guide to which species we should protect. :: Kền kền không đẹp mà mất đi thì hậu quả rất lớn.
+- Banning a harmful drug brings a species back immediately. :: nguoc | Cấm từ 2006 mà chưa hồi phục hoàn toàn.
+- The value of every species can be calculated in advance. :: nguoc | Không ai biết trước kền kền đáng giá bao nhiêu.
+- People should be paid to clean the fields instead of birds. :: them | Bài không đề xuất điều này.
+Q| chi-tiet | Which of the following is true according to the passage? | India banned the drug for animals in 2006 | prove
+* The drug is no longer allowed for animals in India. :: India banned the drug for animals in 2006.
+- Vultures in India have now returned to their earlier numbers. :: nguoc | Chưa có mấy dấu hiệu hồi phục hoàn toàn.
+- The number of stray dogs fell when the vultures disappeared. :: nguoc | Số chó hoang tăng lên.
+- The two economists studied one district over several centuries. :: nguoc | Họ so sánh nhiều huyện với nhau.
+Q| suy-luan | Which of the following can be inferred from the passage? | For centuries vultures had provided a free cleaning service
+* Nature provides services that people may take for granted. :: Dịch vụ miễn phí hàng thế kỷ mà không ai để ý.
+- Cattle should never be given medicine when they are sick. :: qua | Chỉ một loại thuốc gây hại cho kền kền.
+- Vultures are more useful to people than any other bird. :: qua | Bài không so với mọi loài chim.
+- Death rates rose by the same amount in all parts of India. :: nguoc | Mức tăng ở những huyện từng có nhiều kền kền.
+Q| y-chinh | Which of the following would be the best title for the passage? | few people outside scientific circles paid much attention
+* The High Price of Losing an Unloved Bird :: Gom cả việc bị xem thường lẫn cái giá phải trả.
+- How Farmers in India Look After Sick Cattle :: hep | Thuốc cho bò chỉ là nguyên nhân.
+- Why Vultures Are the Ugliest Birds in Nature :: hep | Ngoại hình chỉ là ý dẫn vào.
+- The Complete Recovery of Vultures Across Asia :: nguoc | Chúng chưa hồi phục hoàn toàn.
+G| Mệnh đề điều kiện và so sánh | Had anyone asked beforehand | Đảo ngữ điều kiện loại 3: Had + S + V3 thay cho If + S + had + V3. As if + quá khứ giả định: as if conservation were a beauty contest.

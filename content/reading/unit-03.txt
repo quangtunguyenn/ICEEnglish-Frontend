@@ -1,0 +1,192 @@
+=== chiec-tui-khong-chiu-bien-mat | 3 | A | The Bag That Refused to Disappear
+sum| Túi ghi “tự phân hủy sinh học” chôn ba năm vẫn xách được đồ đi chợ.
+hook| Chôn một chiếc túi ghi “phân hủy sinh học” ba năm rồi đào lên, chuyện gì xảy ra? | Nó biến mất | Nó vụn thành bột | *Nó vẫn xách được đồ | Các nhà khoa học ở Anh đã thử, và chiếc túi vẫn chở nổi một túi đồ đầy.
+src| University of Plymouth ; https://www.plymouth.ac.uk/news/biodegradable-bags-can-hold-a-full-load-of-shopping-three-years-after-being-discarded-in-the-environment || The Conversation ; https://theconversation.com/when-biodegradable-plastic-is-not-biodegradable-116368
+pic| plastic bag litter beach
+P| *Một cái nhãn khiến người mua yên tâm | Siêu thị ở Anh ngừng phát túi
+The label on the bag says “biodegradable”, {which} makes many shoppers feel better about throwing it away. || Nhãn trên túi ghi “phân hủy sinh học”, điều đó khiến nhiều người mua thấy yên tâm hơn khi vứt nó đi.
+But what really happens to the bag after that? || Nhưng sau đó chuyện gì thật sự xảy ra với chiếc túi?
+Two scientists at the University of Plymouth in England decided to find out. || Hai nhà khoa học ở Đại học Plymouth, nước Anh, quyết định tìm hiểu.
+P| *Thử túi trong đất, dưới biển và ngoài trời | Cách làm ra túi phân hủy sinh học
+They collected several kinds of shopping bags, including ordinary plastic, biodegradable and compostable ones. || Họ thu thập nhiều loại túi mua hàng, gồm túi nhựa thường, túi phân hủy sinh học và túi ủ được thành phân.
+Then they buried some of them in the soil, put some in the sea and left others in the open air. || Rồi họ chôn một số xuống đất, thả một số xuống biển và để số khác ngoài trời.
+The test lasted for three years. || Thí nghiệm kéo dài ba năm.
+P| *Kết quả: túi vẫn còn đó hoặc vụn thành mảnh | Túi nhựa thường biến mất nhanh nhất
+The results were surprising. || Kết quả thật bất ngờ.
+In the open air, every bag broke into pieces within nine months, but the tiny pieces left behind can still {harm} wildlife. || Ngoài trời, túi nào cũng vỡ vụn trong chín tháng, nhưng những mảnh nhỏ còn lại vẫn có thể gây hại cho động vật hoang dã.
+After three years in the soil or the sea, the biodegradable bag was dirty, but it could still carry a full load of shopping. || Sau ba năm trong đất hoặc dưới biển, chiếc túi phân hủy sinh học bẩn đi nhưng vẫn chở được một túi đồ đầy.
+The compostable bag did better: it disappeared from the sea within three months, although it was still present in the soil after two years. || Túi ủ được thành phân khá hơn: nó biến mất dưới biển trong ba tháng, dù sau hai năm vẫn còn trong đất.
+P| *Một chữ xanh không làm rác biến mất | Nên đem túi cũ bỏ xuống biển
+The lesson is not that new materials are useless. || Bài học không phải là vật liệu mới vô dụng.
+It is that a green word on a label does not make rubbish disappear. || Bài học là một chữ “xanh” trên nhãn không làm rác biến mất.
+If you care about the environment, rely on a simpler habit: take a bag you already have, and use it again and again. || Nếu em quan tâm tới môi trường, hãy dựa vào một thói quen đơn giản hơn: lấy chiếc túi em đã có và dùng đi dùng lại.
+Q| y-chinh | What is the main idea of the passage? | a green word on a label does not make
+* A bag called biodegradable may last much longer than people expect. :: Cả bài đi từ cái nhãn, thí nghiệm tới kết luận này.
+- Scientists in England have invented a bag that never breaks. :: chep | Họ thử túi có sẵn, không phát minh túi mới.
+- Supermarkets should stop selling food in plastic packaging. :: them | Bài không nói về bao bì thực phẩm.
+- Compostable bags are worse for the sea than ordinary ones. :: nguoc | Túi này biến mất dưới biển trong ba tháng.
+Q| quy-chieu | The word which in paragraph 1 refers to ______. | makes many shoppers feel better
+* the fact that the label says “biodegradable” :: Which đứng sau dấu phẩy, thay cho cả mệnh đề phía trước.
+- the university where the scientists work :: lac | Trường đại học ở câu thứ ba.
+- the shoppers who throw the bag away :: gan | Shoppers đứng sau which, và which không chỉ người.
+- the place where the bag is thrown away :: them | Câu không nhắc tới địa điểm nào.
+Q| chi-tiet | What happened to the biodegradable bag after three years in the soil? | it could still carry a full load | prove
+* It was still strong enough to hold shopping. :: Could still carry a full load nói lại thành strong enough.
+- It broke into pieces within nine months. :: lac | Đó là chuyện của túi để ngoài trời.
+- It disappeared completely in three months. :: lac | Đó là túi ủ được, và là ở dưới biển.
+- It changed into food for plants. :: them | Bài không nói điều này.
+Q| dong-nghia | The word harm in paragraph 3 is closest in meaning to ______. | can still harm wildlife
+* damage :: Gây hại.
+- protect :: nguoc | Nghĩa ngược lại: bảo vệ.
+- feed :: gan | Dễ đoán theo động vật, nhưng nghĩa là cho ăn.
+- attract :: them | Attract là thu hút.
+Q| suy-luan | What does the writer suggest about a word such as “biodegradable” on a label? | a green word on a label does not make rubbish disappear
+* It tells us little about what will happen to the bag. :: Một chữ trên nhãn không làm rác biến mất.
+- It means that the bag can safely be thrown into the sea. :: nguoc | Ba năm dưới biển, túi vẫn chở được đồ.
+- It proves that the bag has been tested by scientists. :: them | Hai nhà khoa học tự thử để tìm hiểu, nhãn không nói gì về việc này.
+- It should be printed in green so that shoppers notice it. :: chep | Chữ “xanh” ở đây nghĩa là thân thiện với môi trường.
+G| Mệnh đề quan hệ thay cho cả câu | which makes many shoppers feel better | Which sau dấu phẩy thay cho cả ý phía trước, động từ luôn chia số ít. Động từ đi với giới từ trong bài: care about, rely on, break into.
+
+=== thuc-an-thua-va-bau-troi | 3 | B | What Your Leftovers Do to the Sky
+sum| Thức ăn bỏ đi thải ra nhiều khí nhà kính hơn mọi chuyến bay trên thế giới cộng lại.
+hook| Thứ nào thải nhiều khí nhà kính hơn? | Mọi chuyến bay trên thế giới | *Thức ăn bị bỏ phí | Hai thứ bằng nhau | Theo Liên Hợp Quốc, thức ăn bị mất và bỏ phí thải gần gấp năm lần ngành hàng không.
+src| UNEP Food Waste Index 2024 ; https://www.unep.org/news-and-stories/press-release/world-squanders-over-1-billion-meals-day-un-report
+pic| food waste vegetables bin
+P| *Thùng rác trong bếp cũng làm nóng trái đất | Máy bay là nguồn ô nhiễm lớn nhất
+Ask people what damages the climate, and most will mention planes, cars or factories. || Hỏi mọi người điều gì gây hại cho khí hậu, phần lớn sẽ nhắc tới máy bay, ô tô hoặc nhà máy.
+Very few will point at the bin in their own kitchen. || Rất ít người chỉ vào thùng rác trong bếp nhà mình.
+Yet according to the United Nations, food that is lost or wasted is responsible for 8 to 10 per cent of the greenhouse gases released by human activity, almost five times as much as the world's flights. || Vậy mà theo Liên Hợp Quốc, thức ăn bị mất hoặc bỏ phí chịu trách nhiệm cho 8 tới 10 phần trăm khí nhà kính do con người thải ra, gần gấp năm lần các chuyến bay trên thế giới.
+P| *Gây hại cả trước và sau khi bị vứt | Cách chở thực phẩm bằng xe lạnh
+Part of the damage is done long before the food reaches our plates. || Một phần tác hại xảy ra từ lâu trước khi thức ăn tới đĩa của ta.
+Growing rice, raising animals and transporting goods in refrigerated trucks all consume water, land and fuel, so when a meal is thrown away, everything that went into it is thrown away as well. || Trồng lúa, nuôi gia súc và chở hàng bằng xe lạnh đều tốn nước, đất và nhiên liệu, nên khi một bữa ăn bị đổ đi thì mọi thứ làm ra nó cũng bị đổ đi.
+The rest of the damage comes later. || Phần còn lại tới sau.
+Buried in a landfill, leftovers rot without oxygen, which produces methane, a gas that {traps} far more heat than carbon dioxide does. || Bị chôn ở bãi rác, thức ăn thừa phân hủy khi không có oxy, điều đó sinh ra khí mê-tan, loại khí giữ nhiệt mạnh hơn CO₂ rất nhiều.
+P| *Phần lớn thức ăn bỏ phí tới từ các gia đình | Nhà hàng bỏ phí nhiều hơn mọi gia đình
+It would be convenient to blame supermarkets and restaurants for {this}. || Đổ lỗi chuyện này cho siêu thị và nhà hàng thì thật tiện.
+{However, about 60 per cent of the food wasted in 2022 came from ordinary homes, where nobody measures what goes into the bin.} || Nhưng khoảng 60 phần trăm thức ăn bỏ phí năm 2022 tới từ các gia đình bình thường, nơi chẳng ai đo xem mình đổ đi bao nhiêu.
+Together, households throw away more than one billion meals every day, while hundreds of millions of people go hungry. || Cộng lại, các gia đình đổ đi hơn một tỉ bữa ăn mỗi ngày, trong khi hàng trăm triệu người bị đói.
+Nor is the problem limited to rich countries: the amount wasted per person at home is surprisingly similar in richer and poorer ones. || Vấn đề cũng không chỉ có ở nước giàu: lượng thức ăn mỗi người bỏ phí ở nhà giống nhau tới bất ngờ giữa nước giàu và nước nghèo hơn.
+P| *Giải pháp rẻ, bắt đầu từ tủ lạnh nhà mình | Phải chờ công nghệ mới của các thành phố
+The encouraging news is that no new technology is required. || Tin đáng mừng là không cần công nghệ mới nào.
+Planning meals before going shopping, serving smaller portions and eating the oldest food in the fridge first can all reduce waste {noticeably}. || Lên thực đơn trước khi đi chợ, lấy phần ăn nhỏ hơn và ăn trước những món để lâu nhất trong tủ lạnh đều giảm được lượng bỏ phí rõ rệt.
+Some cities also collect food scraps and turn them into compost, which returns nutrients to the soil. || Một số thành phố còn thu gom thức ăn thừa và biến thành phân hữu cơ, điều đó trả chất dinh dưỡng về cho đất.
+These habits cost almost nothing, and they all begin with a question that anyone can ask: what will happen to this if I do not eat it? || Những thói quen này gần như không tốn gì, và đều bắt đầu từ một câu ai cũng hỏi được: món này sẽ ra sao nếu mình không ăn?
+Q| muc-dich | In paragraph 1, the writer mainly ______. | Very few will point at the bin
+* draws attention to a cause of climate change that people overlook :: Ít ai nghĩ tới thùng rác, trong khi con số lại rất lớn.
+- persuades readers to stop travelling by plane :: chep | Máy bay chỉ để so sánh.
+- lists the main sources of pollution in modern cities :: hep | Chỉ là câu dẫn, không phải mục đích.
+- questions the accuracy of figures from the United Nations :: nguoc | Bài dùng số liệu đó làm bằng chứng.
+Q| dong-nghia | The word traps in paragraph 2 is closest in meaning to ______. | traps far more heat
+* holds in :: Giữ nhiệt lại, không cho thoát ra.
+- hunts for :: nghia | Trap quen thuộc là bẫy thú, không hợp với heat.
+- gives off :: nguoc | Tỏa ra, ngược với giữ lại.
+- uses up :: gan | Dùng hết, không phải giữ lại.
+Q| trai-nghia | The word noticeably in paragraph 4 is OPPOSITE in meaning to ______. | can all reduce waste noticeably
+* slightly :: Noticeably là rõ rệt, trái nghĩa là chỉ một chút.
+- clearly :: nghia | Từ đồng nghĩa, đề hỏi trái nghĩa.
+- rapidly :: gan | Nhanh chóng, không trái với rõ rệt.
+- wrongly :: gan | Sai, không liên quan mức độ.
+Q| quy-chieu | The word this in paragraph 3 refers to ______. | It would be convenient to blame & when a meal is thrown away
+* the harm caused by wasted food :: Hai đoạn trước vừa nói tác hại của thức ăn bỏ phí, blame for this là đổ lỗi cho chuyện đó.
+- the heat kept by carbon dioxide :: gan | Đứng gần nhất nhưng không ai đổ lỗi cho siêu thị về chuyện này.
+- the number of restaurants in cities :: them | Bài không nói số nhà hàng.
+- the cost of refrigerated trucks :: lac | Xe lạnh chỉ là một chi tiết, và bài không nói giá.
+Q| dien-dat-lai | Which of the following best paraphrases the underlined sentence in paragraph 3? | about 60 per cent of the food wasted in 2022
+* More than half of the food wasted in 2022 was thrown out by households, which do not keep track of it. :: Giữ đủ hai vế: hơn một nửa từ gia đình, và không ai theo dõi.
+- In 2022, 60 per cent of ordinary households wasted food because their bins could not be measured. :: chep | 60% là lượng thức ăn, không phải số gia đình.
+- Ordinary homes wasted 60 per cent more food in 2022 than supermarkets and restaurants did. :: chep | 60% tổng lượng khác với nhiều hơn 60%.
+- Households measured their waste in 2022 and found that 60 per cent of it was food. :: nguoc | Bài nói không ai đo cả.
+Q| khong-nhac-den | Which of the following statements would the writer NOT agree with? | Nor is the problem limited to rich countries
+* Food waste at home is mainly a problem of wealthy nations. :: Bài nói lượng bỏ phí mỗi người giống nhau giữa nước giàu và nước nghèo hơn.
+- Throwing food away also wastes the resources used to produce it. :: lac | Đúng với đoạn 2.
+- Simple changes in daily habits can make a difference. :: lac | Đúng với đoạn 4.
+- Most people do not think of food when they think of the climate. :: lac | Đúng với đoạn 1.
+Q| vi-tri | In which paragraph does the writer explain a chemical process? | rot without oxygen | prove
+- Paragraph 1 :: lac | Đoạn 1 chỉ nêu con số.
+* Paragraph 2 :: Thức ăn phân hủy khi thiếu oxy, sinh ra mê-tan.
+- Paragraph 3 :: lac | Đoạn 3 nói ai bỏ phí nhiều nhất.
+- Paragraph 4 :: lac | Đoạn 4 nêu giải pháp.
+Q| vi-tri | In which paragraph does the writer contrast waste with hunger? | hundreds of millions of people go hungry
+- Paragraph 1 :: lac | Đoạn 1 so với máy bay.
+- Paragraph 2 :: lac | Đoạn 2 nói tài nguyên và mê-tan.
+* Paragraph 3 :: Hơn một tỉ bữa ăn bị đổ đi trong khi hàng trăm triệu người đói.
+- Paragraph 4 :: lac | Đoạn 4 nêu thói quen tốt.
+G| Mệnh đề quan hệ thay cho cả câu | which returns nutrients to the soil | Which thay cho cả việc biến thức ăn thừa thành phân. Cụm động từ và giới từ: throw away, turn into, blame for, point at.
+
+=== tiet-kiem-ma-lai-ton-hon | 3 | C | When Saving Energy Uses More of It
+sum| Máy móc tiết kiệm hơn mà tổng điện năng vẫn tăng. Nghịch lý này có từ thời máy hơi nước.
+hook| Năm 1865, động cơ hơi nước tốn ít than hơn trước. Lượng than nước Anh đốt sau đó thế nào? | Giảm mạnh | Không đổi | *Tăng lên | Chạy máy rẻ hơn nên nhiều nơi lắp máy hơn, và tổng lượng than tăng.
+src| Wikipedia: Jevons paradox ; https://en.wikipedia.org/wiki/Jevons_paradox || UK Energy Research Centre: Rebound effect ; https://ukerc.ac.uk/publications/ukerc-review-of-evidence-for-the-rebound-effect-technical-report-2-econometric-studies/download || Chitnis, Fouquet, Sorrell 2020 ; https://researchonline.lse.ac.uk/id/eprint/102529
+pic| LED light bulb
+P| *Máy tiết kiệm hơn, than lại đốt nhiều hơn | Nước Anh hết than vào năm 1865
+In 1865 the economist William Stanley Jevons noticed something odd about coal. || Năm 1865, nhà kinh tế William Stanley Jevons để ý thấy một điều kỳ lạ về than đá.
+Steam engines had become far more efficient, so each of them needed less fuel to do the same amount of work, and common sense suggested that Britain would burn less coal as a result. || Động cơ hơi nước đã hiệu quả hơn nhiều, nên mỗi chiếc cần ít nhiên liệu hơn để làm cùng một lượng việc, và theo lẽ thường thì nước Anh sẽ đốt ít than hơn.
+Instead, it burned more. || Thay vào đó, họ đốt nhiều hơn.
+Because engines were now cheaper to run, factories that could never have afforded them before began to install them, which pushed total demand up rather than down. || Vì máy giờ chạy rẻ hơn, những nhà máy trước kia không kham nổi bắt đầu lắp đặt, điều đó đẩy tổng nhu cầu lên chứ không hạ xuống.
+P| *Hiệu ứng bật ngược trong mỗi gia đình | Nên mua một chiếc ti vi lớn hơn
+The same pattern, known today as the rebound effect, can be found in ordinary households. || Cùng kiểu đó, ngày nay gọi là hiệu ứng bật ngược, có thể thấy trong các gia đình bình thường.
+[I] A family that replaces an old car with an economical one may find each journey cheaper and therefore drive more often. || Một gia đình thay xe cũ bằng xe ít tốn xăng có thể thấy mỗi chuyến đi rẻ hơn, và vì vậy lái xe thường hơn.
+[II] Someone who installs energy-saving light bulbs may no longer bother to switch them off. || Người lắp bóng đèn tiết kiệm điện có thể chẳng buồn tắt đèn nữa.
+[III] And the money saved on the electricity bill does not simply {vanish} either; it may help to pay for a larger television or an extra flight. [IV] || Tiền điện tiết kiệm được cũng không tự nhiên biến mất; nó có thể góp vào một chiếc ti vi lớn hơn hoặc thêm một chuyến bay.
+
+P| *Phần tiết kiệm bị hao đi chứ thường không mất hết | Các nhà nghiên cứu đã thống nhất một con số
+How serious is the problem? || Vấn đề này nghiêm trọng tới đâu?
+Researchers disagree, since the answer depends on what is measured and where. || Giới nghiên cứu không thống nhất, vì câu trả lời tùy vào việc đo cái gì và ở đâu.
+Reviews of studies on heating and driving in wealthy countries suggest that usually less than a third of the expected saving is lost, although some individual studies report considerably higher figures. || Các tổng quan nghiên cứu về sưởi ấm và lái xe ở nước giàu cho thấy thường chưa tới một phần ba khoản tiết kiệm dự kiến bị mất, dù vài nghiên cứu riêng lẻ báo con số cao hơn đáng kể.
+In other words, the rebound generally takes a bite out of the benefit but rarely swallows it whole. || Nói cách khác, hiệu ứng này thường gặm mất một miếng lợi ích nhưng hiếm khi nuốt trọn.
+Efficient technology is therefore still worth having; what is risky is to assume that {it} can do the job alone. || Vì vậy công nghệ tiết kiệm vẫn đáng có; điều nguy hiểm là cho rằng chỉ mình nó là đủ.
+P| *Máy tốt phải đi cùng giá, giới hạn và lối sống | Ai cũng nên có hai tủ lạnh
+For governments, the lesson is to combine better machines with other measures, such as fair energy prices or clear limits on emissions, so that what is saved in one place is not spent in another. || Với chính phủ, bài học là kết hợp máy móc tốt hơn với các biện pháp khác, như giá năng lượng hợp lý hoặc giới hạn khí thải rõ ràng, để thứ tiết kiệm được ở chỗ này không bị tiêu ở chỗ khác.
+For the rest of us, it is a reminder that “efficient” describes a machine, not a lifestyle. || Với chúng ta, đó là lời nhắc rằng “tiết kiệm” là nói về cái máy, không phải về lối sống.
+A fridge that uses half as much electricity is good news; a second fridge in the garage, bought because running one had become so cheap, is not. || Một chiếc tủ lạnh tốn nửa số điện là tin vui; chiếc tủ lạnh thứ hai trong nhà xe, mua vì chạy một chiếc đã quá rẻ, thì không.
+Q| dong-nghia | The word vanish in paragraph 2 is closest in meaning to ______. | does not simply vanish either
+* go away :: Biến mất.
+- pay off :: gan | Cùng nói chuyện tiền nhưng nghĩa là trả hết nợ hoặc đem lại kết quả.
+- add up :: nguoc | Cộng dồn lên, ngược với biến mất.
+- break down :: nghia | Hỏng hóc, không dùng cho tiền.
+Q| chi-tiet | According to paragraph 1, more coal was burned after engines improved because ______. | factories that could never have afforded them before | prove
+* lower running costs allowed more factories to use them :: Chạy rẻ hơn nên nhiều nhà máy lắp hơn.
+- each new engine needed more fuel than an old one :: nguoc | Mỗi chiếc cần ít nhiên liệu hơn.
+- coal became cheaper than any other source of energy :: them | Bài không so giá than với nguồn khác.
+- factories had to do the same amount of work twice :: chep | Mượn chữ same amount of work nhưng đổi ý.
+Q| khong-nhac-den | Which of the following is NOT implied in paragraph 2? | drive more often
+* Families with economical cars spend less time on the road than others. :: Bài nói ngược lại: họ có thể lái xe thường hơn.
+- Saving money in one area can increase spending in another. :: lac | Có: tiền điện góp vào ti vi hoặc chuyến bay.
+- People may become careless when something costs less to use. :: lac | Có: chẳng buồn tắt đèn.
+- The rebound effect is not limited to factories. :: lac | Có: thấy cả trong gia đình.
+Q| vi-tri | Where in paragraph 2 does the following sentence best fit? “In both cases, part of the expected saving is quietly lost.” | may no longer bother to switch them off
+- [I] :: lac | Trước [I] chưa có ví dụ nào.
+- [II] :: lac | Mới có một ví dụ, chưa thể nói both.
+* [III] :: Hai ví dụ xe và bóng đèn vừa nêu xong nên In both cases khớp, câu sau chuyển sang chuyện tiền.
+- [IV] :: lac | Lúc này đã có thêm ví dụ thứ ba về tiền điện.
+Q| tom-tat | Which of the following best summarises paragraph 3? | takes a bite out of the benefit
+* Estimates vary, but efficiency usually saves energy overall, though less than expected. :: Có đủ: chưa thống nhất, thường chỉ mất một phần, vẫn đáng dùng.
+- Most researchers now agree that the rebound cancels out all savings. :: nguoc | Hiếm khi nuốt trọn, và giới nghiên cứu chưa thống nhất.
+- Heating and driving waste a third of the energy used in wealthy countries. :: chep | Một phần ba là phần tiết kiệm bị mất.
+- Studies of the rebound effect are too different from one another to be useful. :: qua | Bài vẫn rút ra kết luận từ chúng.
+Q| quy-chieu | The word it in the last sentence of paragraph 3 refers to ______. | Efficient technology is therefore still worth having
+* efficient technology :: Không nên cho rằng chỉ mình công nghệ tiết kiệm là đủ.
+- the rebound :: lac | Nằm ở câu trước, và nó không “làm việc” giúp ta.
+- the benefit :: lac | Ở câu trước, không hợp nghĩa.
+- the risk :: gan | Câu có chữ risky nhưng không có danh từ risk.
+Q| suy-luan | What conclusion can be drawn from paragraph 4? | so that what is saved in one place
+* Better machines work best when rules and habits change as well. :: Kết hợp máy tốt với giá, giới hạn, và lối sống.
+- Governments should stop investing in efficient machines. :: nguoc | Bài nói kết hợp, không nói dừng.
+- People who own two fridges always use more energy than factories do. :: qua | Bài không so gia đình với nhà máy.
+- Energy should be free so that everyone can benefit from it. :: nguoc | Bài đề xuất giá năng lượng hợp lý.
+Q| chi-tiet | Which of the following is true according to the passage? | “efficient” describes a machine
+* Owning an efficient machine is not the same as living efficiently. :: Câu “efficient” describes a machine, not a lifestyle.
+- Jevons advised factories to replace coal with other fuels. :: them | Ông chỉ nhận ra hiện tượng.
+- Energy-saving bulbs use more electricity than ordinary ones. :: nguoc | Chúng tốn ít hơn, chỉ là người ta quên tắt.
+- The rebound effect was first discovered in family homes. :: nguoc | Nhận ra đầu tiên với máy hơi nước.
+Q| suy-luan | Which of the following can be inferred from the passage? | cheaper to run
+* When something becomes cheaper to use, people may use more of it. :: Ý chung của cả ví dụ than, xe, bóng đèn và tủ lạnh.
+- Wealthy countries lose more of their savings than poorer ones do. :: them | Bài chỉ nhắc nghiên cứu ở nước giàu, không so sánh.
+- Factories have learned to avoid the rebound effect since 1865. :: them | Bài không nói điều này.
+- Replacing an old car always increases the energy a family uses. :: qua | Bài nói có thể lái nhiều hơn, không nói luôn tốn hơn.
+Q| y-chinh | Which of the following would be the best title for the passage? | The same pattern, known today as the rebound effect
+* The Hidden Cost of Cheaper Energy :: Máy chạy rẻ kéo theo dùng nhiều hơn, đúng ý xuyên suốt.
+- Coal: The Fuel That Built Britain :: hep | Than chỉ là ví dụ mở đầu.
+- How to Choose the Right Fridge :: hep | Tủ lạnh chỉ là ví dụ cuối bài.
+- Why Efficient Machines Should Be Banned :: nguoc | Bài nói chúng vẫn đáng có.
+G| Mệnh đề quan hệ thay cho cả câu | which pushed total demand up | Which thay cho cả việc nhiều nhà máy lắp máy hơn. Động từ đi với giới từ: depend on, replace with, pay for, combine with.

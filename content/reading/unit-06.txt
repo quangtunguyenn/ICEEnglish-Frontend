@@ -1,0 +1,192 @@
+=== bai-kiem-tra-day-may-doc | 6 | A | The Test That Taught Computers to Read
+sum| Ô “I am not a robot” từng khiến hàng triệu người gõ lại báo cũ mà không hay biết.
+hook| Ngày trước, khi em gõ hai chữ méo mó để chứng minh mình là người, một chữ trong đó lấy từ đâu? | Một trò chơi | *Một trang sách báo cũ | Máy tự nghĩ ra | Chữ thứ hai là chữ máy không đọc nổi trong trang scan. Người gõ đọc giúp máy.
+src| Wikipedia: reCAPTCHA ; https://en.wikipedia.org/wiki/ReCAPTCHA || von Ahn 2008, Science ; https://www.science.org/doi/10.1126/science.1160379
+pic| old newspapers archive
+P| *Bài kiểm tra nhỏ này còn là một công việc | Robot giờ đã đi xe buýt được
+You have probably ticked the box “I am not a robot” many times. || Chắc em đã nhiều lần đánh dấu vào ô “Tôi không phải là robot”.
+Sometimes the website also asks you to choose every picture with a bus or a traffic light. || Đôi khi trang web còn bắt em chọn mọi tấm hình có xe buýt hoặc đèn giao thông.
+It feels like a boring little test, but for years people have been doing useful work in it without knowing. || Nó giống một bài kiểm tra nhỏ chán ngắt, nhưng nhiều năm nay người ta đã làm việc có ích trong đó mà không biết.
+P| *Hai vấn đề: phí thời gian và chữ mờ | Một nhà báo già mất trí nhớ
+The idea came from a computer scientist called Luis von Ahn. || Ý tưởng tới từ một nhà khoa học máy tính tên Luis von Ahn.
+He had helped to invent online tests that could tell humans from machines. || Ông góp phần nghĩ ra những bài kiểm tra trực tuyến phân biệt được người với máy.
+Then he realised that people were spending about ten seconds on each of {them}, and he hated the waste of time. || Rồi ông nhận ra mỗi bài như vậy tốn của người ta khoảng mười giây, và ông ghét sự lãng phí ấy.
+At the same time, old books and newspapers were being scanned, but computers could not read many of the {faded} words. || Cùng lúc đó, sách báo cũ đang được scan, nhưng máy không đọc nổi nhiều chữ đã phai.
+P| *Một chữ để kiểm tra, một chữ để nhờ đọc | Google mua lại một tòa soạn báo
+So he put the two problems together. || Vậy là ông ghép hai vấn đề lại.
+His new test, reCAPTCHA, showed two words: one that the computer already knew, and one from an old page. || Bài kiểm tra mới của ông, reCAPTCHA, hiện hai chữ: một chữ máy đã biết, và một chữ lấy từ trang báo cũ.
+The first word checked that you were human, and the second got you to read something for the machine. || Chữ thứ nhất kiểm tra em có phải là người không, chữ thứ hai nhờ em đọc giúp máy.
+In this way, The New York Times had its old newspapers turned into digital text by millions of strangers. || Bằng cách này, tờ New York Times đã nhờ hàng triệu người xa lạ chuyển báo cũ của mình thành văn bản số.
+P| *Thông minh hay bất công? | Trí tuệ nhân tạo không cần con người nữa
+Google bought the system in 2009 and later used photos of streets to improve its maps. || Google mua hệ thống này năm 2009 và về sau dùng ảnh đường phố để cải thiện bản đồ.
+Is that clever or unfair? || Vậy là thông minh hay bất công?
+Some people are happy to help, while others say that companies should be honest about the work they get us to do. || Có người vui vẻ giúp, người khác nói các công ty nên thẳng thắn về việc họ nhờ ta làm.
+One thing is clear: artificial intelligence often learns from human answers, and some of those answers may be yours. || Một điều rõ ràng: trí tuệ nhân tạo thường học từ câu trả lời của con người, và vài câu trong đó có thể là của em.
+Q| y-chinh | Which of the following would be the best title for the passage? | people have been doing useful work in it
+* The Hidden Work Inside an Online Test :: Cả bài kể bài kiểm tra này giấu một công việc bên trong.
+- Why Old Newspapers Are So Hard to Read :: hep | Báo cũ chỉ là một nửa câu chuyện.
+- How to Pass Any Computer Test Quickly :: them | Bài không dạy mẹo làm bài.
+- The Robot That Learned to Drive a Bus :: chep | Xe buýt chỉ là hình trong bài kiểm tra.
+Q| quy-chieu | The word them in paragraph 2 refers to ______. | about ten seconds on each of them
+* online tests :: Mỗi bài kiểm tra tốn khoảng mười giây.
+- machines :: gan | Đứng gần nhất nhưng người ta không “tốn mười giây” cho mỗi cái máy.
+- humans :: gan | Con người là bên bỏ thời gian ra.
+- old books :: lac | Sách cũ được nhắc ở câu sau.
+Q| dong-nghia | The word faded in paragraph 2 is closest in meaning to ______. | many of the faded words
+* unclear :: Chữ đã phai màu nên khó đọc.
+- foreign :: them | Bài không nói đó là tiếng nước ngoài.
+- modern :: nguoc | Đây là sách báo cũ.
+- common :: gan | Common là thông dụng, không làm máy khó đọc.
+Q| chi-tiet | What was the purpose of the word taken from an old page? | the second got you to read something for the machine | prove
+* To have a person read what the computer could not :: The second got you to read something for the machine.
+- To check whether the user was a human being :: lac | Đó là việc của chữ thứ nhất.
+- To teach the user a word that nobody uses today :: them | Bài không nói dạy từ cho người dùng.
+- To make people buy copies of old newspapers :: chep | Chữ lấy từ báo cũ nhưng không phải để bán báo.
+Q| suy-luan | What can be inferred from the last paragraph? | while others say that companies should be honest
+* People do not agree about whether this is fair. :: Người vui vẻ giúp, người đòi công ty phải thẳng thắn.
+- Every company now pays users for their answers. :: qua | Bài không nói tới việc trả tiền.
+- Computers can now learn without help from people. :: nguoc | Câu cuối nói máy thường học từ câu trả lời của con người.
+- Google has stopped using photos to improve its maps. :: nguoc | Bài nói Google dùng ảnh để cải thiện bản đồ.
+G| Thể sai khiến (chủ động và bị động) | had its old newspapers turned into digital text | Bị động: have/get + vật + V3, nghĩa là nhờ người khác làm. Chủ động: get + người + to V, have + người + V: the second got you to read something.
+
+=== dien-thoai-cu-canh-rung | 6 | B | Old Phones That Listen to the Forest
+sum| Điện thoại bỏ đi được đưa lên ngọn cây để nghe tiếng cưa máy thay cho kiểm lâm.
+hook| Đặt chiếc điện thoại cũ lên cây canh lâm tặc, mất bao lâu để lần thử thật đầu tiên có kết quả? | Một năm | Một tháng | *Hai ngày | Ngày thứ hai, hệ thống báo có tiếng cưa và đội đã bắt gặp nhóm chặt trộm.
+src| Topher White, TED: What can save the rainforest? Your used cell phone ; https://www.ted.com/talks/topher_white_what_can_save_the_rainforest_your_used_cell_phone || Rainforest Connection ; https://rfcx.org/
+pic| rainforest canopy Borneo
+P| *Tiếng rừng che mất tiếng cưa máy | Khách du lịch không được vào rừng
+A rainforest is one of the noisiest places on Earth, and that is exactly what illegal loggers depend on. || Rừng mưa là một trong những nơi ồn ào nhất trên Trái Đất, và bọn chặt gỗ trái phép dựa vào đúng điều đó.
+In 2011 Topher White, a young engineer, was visiting a reserve for gibbons, a kind of small ape, in Borneo when he came across a man sawing down a tree. || Năm 2011, kỹ sư trẻ Topher White đang tham quan khu bảo tồn vượn ở Borneo thì bắt gặp một người đang cưa cây.
+The ranger station was only a few hundred metres away, yet the guards had heard nothing, because insects, birds and the gibbons themselves had {drowned out} the chainsaw. || Trạm kiểm lâm chỉ cách vài trăm mét, vậy mà những người gác không nghe thấy gì, vì côn trùng, chim và chính lũ vượn đã át mất tiếng cưa.
+P| *Biến điện thoại bỏ đi thành đôi tai trong rừng | Phát điện thoại mới cho người đi rừng
+White did not try to invent an expensive machine. || White không cố chế ra một cỗ máy đắt tiền.
+He had noticed that the forest, although it had no electricity, had a surprisingly good phone signal, and that people were throwing away hundreds of millions of phones a year. || Anh để ý rằng khu rừng tuy không có điện nhưng sóng điện thoại tốt tới bất ngờ, và mỗi năm người ta vứt đi hàng trăm triệu chiếc điện thoại.
+In his parents' garage he built a solar-powered box, and inside it he got an old phone to do what no guard could: listen to the forest day and night. || Trong nhà xe của ba mẹ, anh làm một chiếc hộp chạy bằng năng lượng mặt trời, và bên trong anh bắt chiếc điện thoại cũ làm việc không người gác nào làm nổi: lắng nghe khu rừng cả ngày lẫn đêm.
+Whenever a chainsaw started within about a kilometre, the system recognised the sound and sent the rangers a warning at once. || Cứ có cưa máy nổ trong vòng khoảng một cây số, hệ thống nhận ra âm thanh và báo ngay cho kiểm lâm.
+P| *Ngày thứ hai đã bắt gặp nhóm chặt trộm | Bọn chặt cây phá hỏng thiết bị
+The first real test took place at another reserve in Indonesia, and on only the second day an email arrived on White's phone. || Lần thử thật đầu tiên diễn ra ở một khu bảo tồn khác tại Indonesia, và mới ngày thứ hai, một email đã tới điện thoại của White.
+{Not until he and his companions stopped talking could they hear a saw in the distance.} || Mãi tới khi anh và các bạn đồng hành ngừng nói, họ mới nghe được tiếng cưa ở đằng xa.
+They hurried towards it and surprised the loggers, who had never been interrupted before and, according to White's partners, did not return. || Họ vội chạy về phía đó và khiến nhóm chặt gỗ bất ngờ, những kẻ chưa từng bị ai cắt ngang và, theo các cộng sự của White, đã không quay lại.
+Today his organisation uses artificial intelligence not only to detect logging but also to identify thousands of animal species by their calls. || Ngày nay tổ chức của anh dùng trí tuệ nhân tạo không chỉ để phát hiện việc chặt gỗ mà còn để nhận ra hàng nghìn loài vật qua tiếng kêu.
+P| *Máy chỉ nghe, con người mới hành động | Máy đã thay thế hết kiểm lâm
+It would be {naive}, however, to think that a clever box can save a forest by itself. || Nhưng nghĩ rằng một chiếc hộp thông minh tự nó cứu được cả khu rừng thì thật ngây thơ.
+A phone can hear a tree falling, but it cannot stop anyone, or offer a poor family another way to earn a living. || Điện thoại nghe được tiếng cây đổ, nhưng không ngăn được ai, cũng không cho một gia đình nghèo cách kiếm sống khác.
+The system works only where there are people willing to run towards the noise. || Hệ thống chỉ có tác dụng ở nơi có những người sẵn lòng chạy về phía tiếng động.
+Artificial intelligence, it seems, is at its best when {it} gives determined people better ears, not when it takes their place. || Có vẻ trí tuệ nhân tạo hữu ích nhất khi nó cho những người quyết tâm đôi tai tốt hơn, chứ không phải khi nó thế chỗ họ.
+Q| muc-dich | In paragraph 1, the writer mainly ______. | yet the guards had heard nothing
+* shows why illegal logging was difficult to notice :: Rừng quá ồn nên cưa máy cách vài trăm mét mà không ai nghe.
+- warns tourists not to walk through forests alone :: them | Bài không có lời cảnh báo nào cho du khách.
+- criticises the guards for not doing their duty :: nguoc | Bài giải thích vì sao họ không nghe được, không trách họ.
+- describes how gibbons communicate with each other :: hep | Tiếng vượn chỉ là một phần tiếng ồn.
+Q| dong-nghia | The phrase drowned out in paragraph 1 is closest in meaning to ______. | had drowned out the chainsaw
+* been louder than :: Tiếng rừng to hơn nên át mất tiếng cưa.
+- sunk in water :: nghia | Drown quen thuộc là chết đuối, nhưng drown out nói về âm thanh.
+- run away from :: gan | Bài không nói con vật bỏ chạy.
+- sounded like :: gan | Nghe giống, khác với át tiếng.
+Q| trai-nghia | The word naive in paragraph 4 is OPPOSITE in meaning to ______. | It would be naive
+* realistic :: Naive là ngây thơ, trái nghĩa là thực tế.
+- innocent :: nghia | Gần nghĩa với naive, đề hỏi trái nghĩa.
+- hopeless :: gan | Hopeless là vô vọng, không trái với ngây thơ.
+- careful :: gan | Careful là cẩn thận, không phải nghĩa trái trực tiếp.
+Q| quy-chieu | The word it in the last sentence refers to ______. | Artificial intelligence, it seems, is at its best
+* artificial intelligence :: Chủ ngữ của cả câu, thứ cho con người đôi tai tốt hơn.
+- a poor family :: lac | Gia đình nghèo ở câu xa hơn.
+- the noise :: gan | Đứng ngay cuối câu trước nhưng tiếng động không cho ai đôi tai.
+- the forest :: lac | Khu rừng ở đầu đoạn, không khớp nghĩa.
+Q| dien-dat-lai | Which of the following best paraphrases the underlined sentence in paragraph 3? | Not until he and his companions stopped talking
+* They heard the distant saw only after everyone had become quiet. :: Not until... could they = chỉ sau khi... mới.
+- Everybody stopped talking because the sound of the saw was so loud. :: nguoc | Tiếng cưa rất nhỏ, và họ im lặng trước rồi mới nghe thấy.
+- They went on talking until the saw in the distance stopped working. :: chep | Dùng lại until, talking, saw nhưng đổi hẳn ý.
+- Nobody was able to hear the saw, even when the forest was quiet. :: nguoc | Cuối cùng họ nghe được.
+Q| khong-nhac-den | Which of the following statements would the writer NOT agree with? | not when it takes their place
+* Listening devices make human guards less necessary. :: Người viết nói hệ thống chỉ có tác dụng khi có người chạy tới.
+- Cheap equipment can help with a serious problem. :: lac | Đúng với đoạn 2: điện thoại cũ.
+- A quick response matters when a crime is taking place. :: lac | Đúng với đoạn 3: chạy tới ngay nên bắt gặp.
+- Some people cut down trees because they need money. :: lac | Suy ra từ đoạn 4: gia đình nghèo cần cách kiếm sống khác.
+Q| vi-tri | In which paragraph does the writer explain how the device works? | the system recognised the sound
+- Paragraph 1 :: lac | Đoạn 1 nêu vấn đề.
+* Paragraph 2 :: Hộp chạy năng lượng mặt trời, nhận ra tiếng cưa rồi gửi cảnh báo.
+- Paragraph 3 :: lac | Đoạn 3 kể lần thử và kết quả.
+- Paragraph 4 :: lac | Đoạn 4 bàn về giới hạn.
+Q| vi-tri | In which paragraph does the writer mention a further use of the technology? | to identify thousands of animal species | prove
+- Paragraph 1 :: lac | Đoạn 1 chưa có công nghệ nào.
+- Paragraph 2 :: lac | Đoạn 2 chỉ nói việc nghe tiếng cưa.
+* Paragraph 3 :: Còn dùng để nhận ra hàng nghìn loài vật qua tiếng kêu.
+- Paragraph 4 :: lac | Đoạn 4 không nêu thêm công dụng nào.
+G| Thể sai khiến (chủ động và bị động) | he got an old phone to do what no guard could | Get + ai/cái gì + to V: khiến, nhờ làm việc gì. Have + ai + V cũng cùng nghĩa. Bị động: get/have + vật + V3.
+
+=== gia-su-giup-qua-tay | 6 | C | The Tutor That Helped Too Much
+sum| Gần một nghìn học sinh có trợ lý AI khi luyện toán. Rồi tới bài kiểm tra không có trợ lý.
+hook| Học sinh luyện toán với chatbot, sau đó thi không có chatbot. So với nhóm chưa từng dùng, điểm của các bạn ấy thế nào? | Cao hơn 48% | Bằng nhau | *Thấp hơn 17% | Lúc luyện thì cao hơn hẳn, nhưng bỏ trợ lý ra thì thấp hơn 17%.
+src| Bastani và cộng sự 2025, PNAS: Generative AI without guardrails can harm learning ; https://www.pnas.org/doi/10.1073/pnas.2422633122
+pic| student studying laptop night desk
+P| *AI giúp học hay chỉ giúp làm xong bài? | Chatbot chỉ hoạt động lúc nửa đêm
+Imagine a tutor who never sleeps, never sighs and answers every question within seconds. || Hãy tưởng tượng một gia sư không bao giờ ngủ, không bao giờ thở dài và trả lời mọi câu hỏi trong vài giây.
+For millions of students this is no longer a dream, since a chatbot can explain a difficult formula in the middle of the night at the touch of a button. || Với hàng triệu học sinh, đó không còn là mơ, vì một chatbot có thể giải thích công thức khó giữa đêm chỉ bằng một cú chạm.
+Whether such generous help leads to genuine learning, however, is a different matter, and a group of researchers set out to investigate it in a high school in Turkey. || Nhưng sự giúp đỡ hào phóng như vậy có dẫn tới việc học thật hay không lại là chuyện khác, và một nhóm nghiên cứu đã tìm hiểu điều này ở một trường trung học tại Thổ Nhĩ Kỳ.
+P| *Lúc luyện thì giỏi hơn, lúc thi lại kém hơn | Nhóm dùng sách giáo khoa bỏ cuộc giữa chừng
+Nearly a thousand students took part. || Gần một nghìn học sinh tham gia.
+During practice sessions in mathematics, some had only their textbooks and notes, some were allowed to use an ordinary chatbot, and others were given a specially designed tutor that offered hints instead of complete solutions. || Trong các buổi luyện toán, một số chỉ có sách và vở, một số được dùng chatbot thông thường, số còn lại có một gia sư được thiết kế riêng, chỉ đưa gợi ý chứ không đưa lời giải trọn vẹn.
+At first the machines looked like a triumph, because students with the ordinary chatbot scored 48 per cent higher in practice than those with only books, and those with the tutor did better still. || Lúc đầu máy móc trông như một thắng lợi, vì nhóm dùng chatbot thông thường đạt điểm luyện tập cao hơn nhóm chỉ có sách 48 phần trăm, và nhóm có gia sư còn cao hơn nữa.
+Then the help was taken away for an examination, and those who had relied on the ordinary chatbot scored 17 per cent lower than classmates who had never used one. || Rồi mọi trợ giúp bị bỏ ra để làm bài kiểm tra, và những bạn từng dựa vào chatbot thông thường bị điểm thấp hơn 17 phần trăm so với các bạn chưa từng dùng.
+P| *Nhờ máy nghĩ hộ, lại tưởng mình đã hiểu | Chatbot liên tục đưa ra đáp án sai
+[I] What had gone wrong? || Đã có chuyện gì sai?
+[II] Many of them had simply got the machine to supply the answer and then copied it, so the thinking had been done by somebody else. || Nhiều bạn chỉ nhờ máy đưa đáp án rồi chép lại, thành ra phần suy nghĩ đã do kẻ khác làm.
+[III] Worse still, they had no idea that this was happening: when they were questioned afterwards, they did not believe that they had learned any less. || Tệ hơn, các bạn không hề biết chuyện đó đang xảy ra: khi được hỏi sau đó, các bạn không tin là mình học được ít hơn.
+[IV] Students who had received only hints, by contrast, performed about as well in the examination as those who had studied without any machine. || Ngược lại, những bạn chỉ nhận gợi ý làm bài kiểm tra tốt ngang những bạn học không có máy.
+P| *Cách dùng AI mà vẫn học được thật | Mọi trường học nên cấm chatbot
+It would be wrong to conclude that artificial intelligence has no place in education, for this was one subject in one school, and the more carefully designed tutor did little harm. || Kết luận rằng trí tuệ nhân tạo không có chỗ trong giáo dục thì sai, vì đây chỉ là một môn ở một trường, và gia sư được thiết kế cẩn thận hơn hầu như không gây hại.
+The results do, however, suggest a rule that any student can apply. || Nhưng kết quả gợi ra một quy tắc học sinh nào cũng dùng được.
+Before you {turn to} a machine, attempt the problem; when you are stuck, request a hint rather than a solution; and when you have finished, close the window and solve a similar question without anyone's help. || Trước khi cậy tới máy, hãy thử tự làm; khi bí, hãy xin gợi ý thay vì lời giải; và khi xong, hãy đóng cửa sổ lại rồi tự giải một câu tương tự không ai giúp.
+If you can, the tool has taught you something; if you cannot, {it} has merely kept you company. || Nếu em làm được, công cụ ấy đã dạy em điều gì đó; nếu không, nó chỉ mới ngồi chơi cùng em mà thôi.
+Q| dong-nghia | The phrase turn to in paragraph 4 is closest in meaning to ______. | Before you turn to a machine
+* ask for help from :: Cậy nhờ tới máy.
+- look back at :: nghia | Hiểu turn là quay đầu lại nên sai.
+- change into :: nghia | Turn into mới là biến thành.
+- switch off :: nguoc | Turn off mới là tắt.
+Q| chi-tiet | According to paragraph 2, the specially designed tutor was different because it ______. | offered hints instead of complete solutions
+* did not hand out full answers :: Hints instead of complete solutions.
+- was used only during the examination :: nguoc | Bài kiểm tra không được dùng trợ giúp nào.
+- replaced all the textbooks and notes :: them | Bài không nói nó thay sách vở.
+- was less useful than the ordinary chatbot :: nguoc | Nhóm có gia sư luyện tập còn tốt hơn.
+Q| khong-nhac-den | Which of the following is NOT implied in paragraph 2? | Then the help was taken away for an examination
+* Students with the ordinary chatbot practised for longer than the others. :: Bài không nói gì về thời gian luyện của các nhóm.
+- Some of the students had no digital help at all while they were practising. :: lac | Có: chỉ có sách và vở.
+- High scores in practice did not lead to high scores in the examination. :: lac | Có: luyện cao hơn 48%, thi thấp hơn 17%.
+- Nobody was allowed to use a chatbot during the examination. :: lac | Có: mọi trợ giúp bị bỏ ra.
+Q| vi-tri | Where in paragraph 3 does the following sentence best fit? “Their conversations with the chatbot provided a clue.” | What had gone wrong?
+- [I] :: lac | Chưa nêu câu hỏi nào để cần manh mối.
+* [II] :: A clue trả lời cho câu hỏi What had gone wrong, và câu sau nói rõ manh mối đó.
+- [III] :: lac | Nguyên nhân đã được nói ra rồi, không còn là manh mối.
+- [IV] :: lac | Câu sau [IV] đã chuyển sang nhóm chỉ nhận gợi ý.
+Q| tom-tat | Which of the following best summarises paragraph 3? | the thinking had been done by somebody else
+* Copying answers harmed learning unnoticed, while receiving hints did not. :: Đủ cả ba ý: chép thì hại, không tự biết, gợi ý thì không hại.
+- Students who copied answers knew they were learning less but could not stop. :: nguoc | Họ không hề biết.
+- Hints helped students to do far better in the examination than studying alone. :: qua | Hai nhóm này làm tốt ngang nhau.
+- The chatbot gave many wrong answers, so the students who copied them failed. :: them | Bài không nói chatbot trả lời sai.
+Q| quy-chieu | The word it in the last sentence refers to ______. | the tool has taught you something
+* the tool :: Nếu em làm được thì công cụ đã dạy em; nếu không thì nó chỉ ngồi chơi cùng.
+- the window :: lac | Cửa sổ ở câu trước, đã đóng lại.
+- a similar question :: lac | Câu hỏi tương tự là thứ để tự làm.
+- the examination :: lac | Bài kiểm tra ở đoạn trước.
+Q| suy-luan | What conclusion can be drawn from paragraph 4? | request a hint rather than a solution
+* How a tool is used matters as much as the tool itself. :: Cùng là máy, xin gợi ý và xin lời giải cho kết quả khác nhau.
+- Chatbots should be banned from every school subject. :: qua | Bài nói kết luận như vậy là sai.
+- Students learn best when they never ask for any help. :: qua | Bài khuyên xin gợi ý khi bí.
+- One study in one school is enough to settle the argument for good. :: nguoc | Bài nhắc đây chỉ là một môn ở một trường.
+Q| chi-tiet | Which of the following is true according to the passage? | they did not believe that they had learned any less | prove
+* Some students failed to notice that they had learned less. :: They had no idea that this was happening.
+- The students who used only textbooks got the lowest exam scores. :: nguoc | Nhóm thấp nhất là nhóm dựa vào chatbot thông thường.
+- The study compared high schools in several different countries. :: nguoc | Chỉ một trường ở Thổ Nhĩ Kỳ.
+- The tutor gave complete solutions when students asked politely. :: them | Nó chỉ đưa gợi ý.
+Q| suy-luan | Which of the following can be inferred from the passage? | the help was taken away for an examination
+* Doing well with help does not prove that you can do it alone. :: Điểm luyện tập cao không kéo theo điểm thi cao.
+- Mathematics is the only subject in which chatbots can be useful. :: qua | Bài chỉ nói nghiên cứu làm với môn toán.
+- Students who study in the middle of the night learn more quickly. :: them | Nửa đêm chỉ là ví dụ về sự tiện lợi.
+- Human tutors are going to disappear from schools in Turkey. :: them | Bài không dự đoán như vậy.
+Q| y-chinh | Which of the following would be the best title for the passage? | Whether such generous help leads to genuine learning
+* Hints or Answers: What Really Helps Us Learn? :: Đúng sự đối lập giữa hai loại trợ giúp trong bài.
+- How to Build Your Own Chatbot for Mathematics :: them | Bài không dạy làm chatbot.
+- Why Students in Turkey Are So Good at Mathematics :: chep | Bài không khen học sinh nước nào giỏi toán.
+- The End of Teachers and Textbooks in Modern Schools :: qua | Bài không nói thầy cô hay sách sẽ biến mất.
+G| Thể sai khiến (chủ động và bị động) | got the machine to supply the answer | Get + tân ngữ + to V: nhờ, khiến máy làm. Nếu dùng have thì bỏ to: had the machine supply the answer.

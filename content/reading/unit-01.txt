@@ -1,0 +1,200 @@
+=== ban-chan-ky-dieu | 1 | A | The Boy Who Wrote with His Feet
+sum| Cậu bé trong truyện “Bàn chân kì diệu” đã học viết, vào đại học rồi thành thầy giáo như thế nào.
+hook| Cậu bé viết bằng chân trong truyện “Bàn chân kì diệu” lớn lên làm nghề gì? | Họa sĩ | *Thầy giáo | Bác sĩ | Nguyễn Ngọc Ký học Ngữ văn ở Hà Nội rồi về quê dạy học.
+src| VTC News: Cuộc đời thầy Nguyễn Ngọc Ký ; https://www.vtcnews.vn/cuoc-doi-thay-nguyen-ngoc-ky-nha-giao-viet-nam-dau-tien-dung-chan-de-viet-ar703632.html || Sài Gòn Giải Phóng ; https://www.sggp.org.vn/vinh-biet-thay-giao-nguyen-ngoc-ky-nguoi-thay-dau-tien-viet-chu-bang-chan-post652904.html
+pic| chalk blackboard classroom
+P| *Căn bệnh chặn đường tới trường | Cậu bé không thích đi học
+When Nguyen Ngoc Ky was four years old, a serious illness left both his arms paralysed. || Khi Nguyễn Ngọc Ký lên bốn, một cơn bệnh nặng khiến hai cánh tay cậu bị liệt.
+At seven, while other children in his village in Nam Dinh were walking to school, he was staying at home. || Lên bảy, trong khi những đứa trẻ khác trong làng ở Nam Định đang đi bộ tới trường thì cậu ở nhà.
+He wanted to join {them}, but how could a boy learn to write without using his hands? || Cậu muốn đi cùng các bạn, nhưng làm sao một cậu bé học viết được mà không dùng tới tay?
+P| *Tập viết bằng chân cho tới khi viết rõ | Cô giáo dạy Ký cầm bút bằng tay
+Ky found his own answer. || Ký tự tìm ra câu trả lời.
+He held a pencil between his toes and tried to draw lines on paper. || Cậu kẹp bút chì giữa các ngón chân và thử kẻ những đường trên giấy.
+His feet hurt so much that several times he almost {gave up}. || Chân cậu đau tới mức mấy lần suýt bỏ cuộc.
+However, he practised day after day until people could read his letters. || Nhưng cậu tập ngày này qua ngày khác, cho tới khi mọi người đọc được chữ của mình.
+When a teacher finally let him sit in her class, she did not believe that he could write at all. || Khi một cô giáo cuối cùng cũng cho cậu ngồi trong lớp, cô không tin là cậu viết được.
+He soon proved her wrong. || Chẳng bao lâu sau, cậu cho cô thấy cô đã nhầm.
+P| *Từ học sinh giỏi tới người thầy | Chuyến đi thăm Hà Nội cùng gia đình
+In 1963, Ky won fifth prize in a national mathematics competition, and President Ho Chi Minh sent him a badge to honour his determination. || Năm 1963, Ký đoạt giải năm kỳ thi học sinh giỏi toán toàn quốc, và Chủ tịch Hồ Chí Minh gửi tặng cậu huy hiệu để ghi nhận ý chí của cậu.
+Three years later, he went to university in Ha Noi to study literature. || Ba năm sau, anh vào đại học ở Hà Nội, theo ngành Ngữ văn.
+After he graduated, he returned to his home district and became a teacher. || Tốt nghiệp xong, anh trở về huyện nhà và làm thầy giáo.
+P| *Câu chuyện vẫn được kể tới hôm nay | Lý do thầy Ký thôi viết sách
+Ky taught for many years and wrote several books, including two about his own school days. || Thầy Ký dạy học nhiều năm và viết nhiều cuốn sách, trong đó có hai cuốn về thời đi học của mình.
+He passed away in 2022, but his story is still told in classrooms across the country. || Thầy mất năm 2022, nhưng câu chuyện của thầy vẫn được kể trong các lớp học khắp cả nước.
+It reminds students that hardship can slow people down, but it does not have to stop them. || Câu chuyện nhắc học sinh rằng khó khăn có thể làm ta chậm lại, nhưng không nhất thiết khiến ta dừng bước.
+Q| y-chinh | What is the passage mainly about? | honour his determination & hardship can slow people down
+* A man whose determination helped him overcome a serious hardship :: Cả bốn đoạn đều nói về việc Ký vượt qua tật nguyền nhờ kiên trì.
+- How children in Nam Dinh travelled to school in the past :: hep | Chỉ là một chi tiết ở đoạn 1.
+- The reasons why mathematics is more useful than literature :: them | Bài có nhắc toán và văn nhưng không so sánh hai môn.
+- The books that President Ho Chi Minh sent to good students :: chep | Bác Hồ gửi tặng huy hiệu, không phải sách.
+Q| dong-nghia | The phrase gave up in paragraph 2 is closest in meaning to ______. | he almost gave up
+* stopped trying :: Chân đau quá nên suýt không tập nữa.
+- fell asleep :: them | Câu này nói về chân đau, không nói buồn ngủ.
+- stood up :: nghia | Cùng có chữ up nhưng nghĩa khác hẳn.
+- felt better :: nguoc | Chân đang rất đau, không phải đỡ hơn.
+Q| quy-chieu | The word them in paragraph 1 refers to ______. | wanted to join them
+* other children :: Ký muốn đi học cùng những đứa trẻ khác vừa nhắc ở câu trước.
+- his arms :: gan | Arms cũng là số nhiều nhưng không ai “đi cùng” cánh tay của mình.
+- his parents :: them | Đoạn 1 không nhắc tới ba mẹ Ký.
+- his hands :: gan | Hands đứng sau them nên không thể là từ được thay.
+Q| chi-tiet | What did the teacher think when she first let Ky sit in her class? | she did not believe that he could write at all | prove
+* She doubted that he was able to write. :: Did not believe that he could write nói lại thành doubted.
+- She was certain that he would become a teacher. :: lac | Việc Ký làm thầy giáo nằm ở đoạn 3, không phải suy nghĩ của cô.
+- She believed that he wrote better than the others. :: nguoc | Cô không tin là Ký viết được.
+- She hoped that he would teach her to draw. :: them | Bài không nói điều này.
+Q| suy-luan | What can be inferred from the last paragraph? | his story is still told in classrooms
+* People continue to find inspiration in Ky's life. :: Câu chuyện vẫn được kể trong lớp học và vẫn nhắc nhở học sinh.
+- Ky's books are read in every country in the world. :: qua | Bài chỉ nói câu chuyện được kể khắp cả nước.
+- Hardship always makes people more successful. :: qua | Bài nói khó khăn không nhất thiết làm ta dừng lại, không nói nó luôn giúp thành công.
+- Students today have never heard of Ky. :: nguoc | Câu chuyện của thầy vẫn được kể trong lớp.
+G| Quá khứ đơn và quá khứ tiếp diễn | were walking to school, he was staying at home | Hai việc cùng kéo dài song song trong quá khứ nên cả hai dùng was/were + V-ing. Việc xảy ra rồi xong thì dùng quá khứ đơn: won, went, returned.
+
+=== nguoi-chay-nhanh-nhat | 1 | B | From a Leg Brace to Olympic Gold
+sum| Bác sĩ nói Wilma Rudolph sẽ không đi lại được. Mười mấy năm sau, cô thành người phụ nữ chạy nhanh nhất thế giới.
+hook| Bác sĩ nói cô bé sẽ không bao giờ đi lại được. Ai là người cô bé tin? | Bác sĩ | *Mẹ | Cô giáo | “Mẹ nói tôi sẽ đi được. Tôi tin mẹ tôi.”
+src| National Women's History Museum ; https://www.womenshistory.org/education-resources/biographies/wilma-rudolph || ESPN ; https://www.espn.com/gen/s/bhm2001/wilmarudolph.html
+pic| Wilma Rudolph 1960
+P| *Khởi đầu không ai ngờ của một nhà vô địch | Cách chữa bệnh bại liệt ngày nay
+Few people who met Wilma Rudolph as a child would have guessed that she would one day be called the fastest woman in the world. || Ít ai từng gặp Wilma Rudolph hồi nhỏ lại đoán được có ngày cô được gọi là người phụ nữ chạy nhanh nhất thế giới.
+Born too early in Tennessee in 1940, she was the twentieth of twenty-two children in a family that struggled to {make ends meet}. || Sinh non ở bang Tennessee năm 1940, cô là con thứ hai mươi trong hai mươi hai anh chị em của một gia đình phải chật vật mới đủ sống.
+Before she was old enough for school, she caught polio, a disease that left her unable to use her left leg properly. || Chưa tới tuổi đi học, cô mắc bệnh bại liệt, căn bệnh khiến chân trái của cô không còn cử động bình thường.
+“My doctor told me I would never walk again,” she later recalled. || “Bác sĩ nói tôi sẽ không bao giờ đi lại được,” sau này cô nhớ lại.
+“My mother told me I would. || “Mẹ nói tôi sẽ đi được.
+I believed my mother.” || Tôi tin mẹ tôi.”
+P| *Cả nhà thay nhau giúp cô đứng dậy | Wilma ghét môn bóng rổ ở trường
+Her family turned that belief into daily work. || Gia đình biến niềm tin ấy thành việc làm mỗi ngày.
+At home, her parents, brothers and sisters took turns removing her metal leg brace and massaging the weak leg. || Ở nhà, ba mẹ và các anh chị em thay nhau tháo nẹp sắt và xoa bóp cho cái chân yếu.
+{While her classmates were running around the playground, she was sitting on the side, watching and waiting.} || Trong khi các bạn cùng lớp đang chạy quanh sân, cô ngồi bên lề, nhìn và chờ đợi.
+Progress was slow, but it came: first she hopped on one leg, then she walked with the brace. || Tiến bộ tới chậm, nhưng có tới: đầu tiên cô nhảy lò cò một chân, rồi đi được với nẹp.
+One day, when she was eleven, her mother found her playing basketball without {it}. || Một ngày nọ, khi cô mười một tuổi, mẹ bắt gặp cô đang chơi bóng rổ mà không cần nẹp.
+P| *Từ huy chương đồng tới ba huy chương vàng | Lý do báo chí chỉ trích Wilma
+What followed was {astonishing}. || Những gì xảy ra sau đó thật đáng kinh ngạc.
+At sixteen, Rudolph won a bronze medal in the relay at the Melbourne Olympics. || Mười sáu tuổi, Rudolph đoạt huy chương đồng tiếp sức ở Thế vận hội Melbourne.
+Four years later, in Rome, she won three gold medals and became the first American woman to do so at a single Games. || Bốn năm sau, ở Rome, cô giành ba huy chương vàng và là nữ vận động viên Mỹ đầu tiên làm được điều đó trong một kỳ Thế vận hội.
+P| *Chiến thắng lớn nhất lại ở quê nhà | Thị trấn từ chối đón Wilma trở về
+Yet her most important victory may have happened at home. || Nhưng chiến thắng quan trọng nhất của cô có lẽ lại diễn ra ở quê nhà.
+In those years, Black and white people in her town lived largely separate lives, and local officials were planning separate celebrations in her honour. || Những năm ấy, người da đen và người da trắng trong thị trấn hầu như sống tách biệt, và chính quyền địa phương định tổ chức những buổi mừng công riêng cho từng bên.
+Rudolph said that she would not take part unless everyone could attend together. || Rudolph nói cô sẽ không tham gia nếu mọi người không được dự chung.
+The town changed its plan, and her welcome-home parade became the first large event there that people of all colours shared. || Thị trấn đổi kế hoạch, và buổi diễu hành đón cô trở thành sự kiện lớn đầu tiên ở đó mà người thuộc mọi màu da cùng chung vui.
+She had shown that a champion could do more than win races: she could also change the place she came from. || Cô đã cho thấy một nhà vô địch làm được nhiều hơn là thắng cuộc đua: cô còn có thể thay đổi nơi mình sinh ra.
+Q| muc-dich | In paragraph 1, the writer mainly ______. | Few people who met Wilma Rudolph
+* shows how unlikely Wilma's later success once seemed :: Câu đầu nói ít ai đoán được, các câu sau kể hoàn cảnh khó khăn.
+- criticises doctors for giving poor advice to patients :: them | Bài có nhắc bác sĩ nhưng không phê phán ai.
+- explains why children in large families often get ill :: them | Bài không nối chuyện đông con với bệnh.
+- describes the modern treatment of a serious disease :: lac | Bài không nói về cách chữa ngày nay.
+Q| dong-nghia | The phrase make ends meet in paragraph 1 is closest in meaning to ______. | struggled to make ends meet
+* have enough money to live :: Gia đình 22 người con phải chật vật mới đủ sống.
+- spend time together :: nghia | Nghe chữ meet tưởng là gặp nhau, nhưng cả cụm nói về tiền.
+- keep the family healthy :: them | Câu này nói hoàn cảnh gia đình, chưa nói tới sức khỏe.
+- bring up many children :: gan | Câu có nhắc đông con nhưng cụm này không mang nghĩa đó.
+Q| trai-nghia | The word astonishing in paragraph 3 is OPPOSITE in meaning to ______. | What followed was astonishing
+* ordinary :: Astonishing là đáng kinh ngạc, trái nghĩa là bình thường.
+- surprising :: nghia | Đây là từ đồng nghĩa, đề hỏi trái nghĩa.
+- sudden :: gan | Sudden là đột ngột, không trái với kinh ngạc.
+- disappointing :: gan | Disappointing là đáng thất vọng, trái với đáng hài lòng chứ không trái với kinh ngạc.
+Q| quy-chieu | The word it in paragraph 2 refers to ______. | playing basketball without it
+* the brace :: Câu trước nói cô đi được với nẹp, câu này là chơi bóng không cần nẹp.
+- basketball :: gan | Đứng gần nhất nhưng không thể chơi bóng rổ mà không có bóng rổ.
+- one leg :: gan | Câu trước có nhắc nhưng chơi bóng không có một chân thì vô lý.
+- progress :: lac | Từ it ở đầu câu trước mới thay cho progress.
+Q| dien-dat-lai | Which of the following best paraphrases the underlined sentence in paragraph 2? | While her classmates were running
+* Wilma could only look on as the other children played actively. :: Giữ đủ hai vế: các bạn chạy chơi, còn cô ngồi nhìn.
+- Wilma preferred watching games to playing with her classmates. :: them | Cô ngồi vì chân yếu, bài không nói cô thích thế.
+- Her classmates stopped running whenever Wilma joined them. :: nguoc | Các bạn đang chạy, và Wilma không chơi cùng.
+- Wilma waited for her classmates to help her cross the playground. :: chep | Dùng lại waiting và playground nhưng ý khác.
+Q| khong-nhac-den | Which of the following statements would the writer NOT agree with? | took turns removing her metal leg brace
+* Wilma's success was the result of her natural gift alone. :: Bài kể gia đình kiên trì giúp cô từng ngày, nên không thể chỉ nhờ năng khiếu.
+- The support of Wilma's family mattered to her recovery. :: lac | Đúng với đoạn 2 nên không phải đáp án của câu NOT.
+- Wilma's influence reached beyond the running track. :: lac | Đúng với đoạn 4 nên không phải đáp án.
+- Wilma's early years gave little sign of a sporting career. :: lac | Đúng với đoạn 1 nên không phải đáp án.
+Q| vi-tri | In which paragraph does the writer mention a step-by-step recovery? | first she hopped on one leg
+- Paragraph 1 :: lac | Đoạn 1 nói lúc mắc bệnh.
+* Paragraph 2 :: Nhảy lò cò, rồi đi với nẹp, rồi chơi bóng không cần nẹp.
+- Paragraph 3 :: lac | Đoạn 3 kể các huy chương.
+- Paragraph 4 :: lac | Đoạn 4 kể chuyện ở quê nhà.
+Q| vi-tri | In which paragraph does the writer describe a condition set by Wilma? | she would not take part unless | prove
+- Paragraph 1 :: lac | Đoạn 1 chưa có điều kiện nào của cô.
+- Paragraph 2 :: lac | Đoạn 2 nói về gia đình chăm sóc.
+- Paragraph 3 :: lac | Đoạn 3 kể thành tích.
+* Paragraph 4 :: Cô chỉ tham gia nếu mọi người được dự chung, chữ unless là dấu hiệu.
+G| Quá khứ đơn và quá khứ tiếp diễn | While her classmates were running | While + quá khứ tiếp diễn: hai việc diễn ra cùng lúc. Nếu một việc chen ngang thì việc chen ngang dùng quá khứ đơn: her mother found her playing.
+
+=== ban-do-la-gan | 1 | C | The Surgeon Who Mapped the Liver
+sum| Bác sĩ Tôn Thất Tùng mất nhiều năm vẽ “bản đồ” bên trong lá gan, rồi biến ca mổ hàng giờ thành vài phút.
+hook| Trước khi có cách mổ gan mới, bác sĩ Tôn Thất Tùng đã làm gì trong nhiều năm? | Sang châu Âu học mổ gan | *Lần theo từng mạch máu trong khoảng 200 lá gan | Chế tạo một con dao mổ đặc biệt | Ông phẫu tích khoảng 200 lá gan để biết từng mạch máu đi đâu.
+src| HepatoBiliary Surgery and Nutrition: Ton That Tung, a pioneer in hepatic surgery ; https://hbsn.amegroups.org/article/view/133543/html || Asia Research News: Giants in History ; https://www.asiaresearchnews.com/content/t%C3%B4n-th%E1%BA%A5t-t%C3%B9ng
+pic| surgical instruments operating room
+P| *Vì sao ngày trước bác sĩ sợ mổ gan | Lá gan quan trọng hơn trái tim
+For most of medical history, surgeons were afraid of the liver. || Trong phần lớn lịch sử y học, bác sĩ phẫu thuật sợ lá gan.
+The organ holds so much blood that a careless cut could kill a patient within minutes, and its inner structure was poorly understood. || Cơ quan này chứa nhiều máu tới mức một nhát cắt bất cẩn có thể giết chết bệnh nhân trong vài phút, và cấu trúc bên trong của nó còn ít được hiểu rõ.
+Removing part of it was therefore considered a last resort. || Vì vậy cắt bỏ một phần gan được xem là lựa chọn cuối cùng.
+The person who did much to change this was not working in a wealthy laboratory in Europe, but in a hospital in Ha Noi. || Người góp nhiều công thay đổi điều đó không làm việc trong một phòng thí nghiệm giàu có ở châu Âu, mà ở một bệnh viện tại Hà Nội.
+P| *Lần theo mạch máu để vẽ bản đồ lá gan | Bác sĩ Tùng thiết kế đường phố Hà Nội
+Ton That Tung was born in 1912 and grew up in Hue. || Tôn Thất Tùng sinh năm 1912 và lớn lên ở Huế.
+While he was training at Phu Doan Hospital in the 1930s, he set himself a task that few of his peers would have had the patience for. || Khi đang thực tập ở bệnh viện Phủ Doãn những năm 1930, ông tự giao cho mình một việc mà ít đồng nghiệp nào đủ kiên nhẫn để làm.
+Using simple tools, he took apart about two hundred livers from people who had died, following every blood vessel and recording where it led. || Với dụng cụ đơn giản, ông phẫu tích khoảng hai trăm lá gan của người đã mất, lần theo từng mạch máu và ghi lại nó dẫn tới đâu.
+[I] What had looked like a solid, uniform mass turned out to have a hidden order. || Thứ tưởng như một khối đặc, chỗ nào cũng như nhau, hóa ra lại có một trật tự ẩn bên trong.
+[II] Each section had its own supply lines, rather like districts of a city served by separate roads. || Mỗi phần có đường cấp máu riêng, giống như các quận trong thành phố có những con đường riêng dẫn tới.
+[III] In other words, a surgeon who knew the map could close one road without cutting off the whole city. [IV] || Nói cách khác, bác sĩ nắm được bản đồ có thể chặn một con đường mà không làm tê liệt cả thành phố.
+P| *Buộc mạch máu trước rồi mới cắt: nhanh và ít mất máu | Chiến tranh giúp việc nghiên cứu dễ hơn
+Decades passed before he could make full use of this knowledge, as war repeatedly interrupted his research. || Phải hàng chục năm sau ông mới dùng được hết hiểu biết này, vì chiến tranh nhiều lần làm gián đoạn nghiên cứu.
+In the 1960s, however, he introduced a new way of operating. || Tuy vậy, trong những năm 1960, ông đưa ra một cách mổ mới.
+Instead of cutting first and then struggling to control the bleeding, he located and tied the vessels inside the liver beforehand. || Thay vì cắt trước rồi vất vả cầm máu, ông tìm và buộc các mạch máu bên trong gan trước.
+Removing part of the liver, which had once taken hours, could now be done in a matter of minutes, and patients lost far less blood. || Việc cắt một phần gan, trước kia mất hàng giờ, nay có thể làm trong vài phút, và bệnh nhân mất ít máu hơn nhiều.
+Before long, surgeons in several European countries began to {adopt} his method. || Chẳng bao lâu, bác sĩ ở nhiều nước châu Âu bắt đầu áp dụng phương pháp của ông.
+P| *Thành công tới từ nhiều năm làm việc lặng lẽ | Ai sinh ra là thiên tài mới nghiên cứu được
+It would be easy to call Tung a genius and leave it at that, but his own career suggests a less glamorous explanation. || Gọi ông Tùng là thiên tài rồi dừng ở đó thì dễ, nhưng chính sự nghiệp của ông gợi ra một lời giải thích ít hào nhoáng hơn.
+His breakthrough did not arrive in a flash of inspiration; it rested on years of slow, repetitive work whose value nobody could have guaranteed at the time. || Bước đột phá không tới từ một khoảnh khắc lóe sáng; nó dựa trên nhiều năm làm việc chậm rãi, lặp đi lặp lại mà lúc ấy không ai dám chắc là có giá trị.
+Nor did he wait for ideal conditions, because had he done so, the work might never have been finished. || Ông cũng không chờ tới khi có điều kiện lý tưởng, vì nếu chờ, có lẽ công trình đã chẳng bao giờ hoàn thành.
+The technique bears his name today, but the habit behind {it}, looking closely at what others avoid, belongs to anyone willing to practise it. || Kỹ thuật ấy ngày nay mang tên ông, còn thói quen đứng sau nó, nhìn thật kỹ vào điều người khác né tránh, thuộc về bất cứ ai chịu rèn luyện.
+Q| dong-nghia | The word adopt in paragraph 3 is closest in meaning to ______. | began to adopt his method
+* start using :: Bác sĩ nhiều nước bắt đầu dùng phương pháp của ông.
+- bring up :: nghia | Adopt còn có nghĩa nhận con nuôi, nhưng ở đây đối tượng là một phương pháp.
+- look down on :: nguoc | Nếu coi thường thì họ đã không dùng.
+- carry out tests on :: them | Câu không nói họ đem phương pháp đi thử nghiệm.
+Q| chi-tiet | According to paragraph 1, surgeons used to avoid operating on the liver because ______. | so much blood that a careless cut
+* it bled heavily and little was known about its structure :: Câu 2 nêu đủ hai lý do: nhiều máu và cấu trúc ít được hiểu rõ.
+- hospitals in Ha Noi had no wealthy laboratories :: chep | Ghép chữ trong câu cuối đoạn, không phải lý do.
+- patients refused to have any part of the organ removed :: them | Bài không nói bệnh nhân từ chối.
+- it was regarded as less important than other organs :: them | Bài không so gan với cơ quan khác.
+Q| khong-nhac-den | Which of the following is NOT implied in paragraph 2? | few of his peers would have had the patience
+* Other trainees were mapping the liver in the same way as Tung. :: Bài nói ít đồng nghiệp đủ kiên nhẫn làm việc này, ngược với ý trong đáp án.
+- Different parts of the liver receive blood separately. :: lac | Có trong bài: mỗi phần có đường cấp máu riêng.
+- Tung's task required a great deal of patience. :: lac | Có trong bài: ít người đủ kiên nhẫn.
+- Knowing the structure could make operations less dangerous. :: lac | Suy ra được từ câu chặn một con đường mà không tê liệt cả thành phố.
+Q| vi-tri | Where in paragraph 2 does the following sentence best fit? “Such careful work was eventually rewarded.” | following every blood vessel and recording
+* [I] :: Such careful work nhắc lại việc lần theo từng mạch máu ở câu ngay trước, và câu sau nêu phần thưởng: tìm ra trật tự ẩn.
+- [II] :: lac | Câu trước [II] đã là kết quả, không còn là công việc tỉ mỉ.
+- [III] :: lac | Hai câu quanh [III] đang nối nhau bằng hình ảnh thành phố, chèn vào sẽ đứt ý.
+- [IV] :: lac | Câu cuối đoạn nói lợi ích khi biết bản đồ, không phải công việc tỉ mỉ.
+Q| tom-tat | Which of the following best summarises paragraph 3? | he located and tied the vessels & surgeons in several European countries
+* By controlling blood vessels before cutting, Tung made liver surgery quicker and safer, and his method spread abroad. :: Đủ ba ý: cách mới, kết quả, lan ra nước ngoài.
+- War stopped Tung's research, so European surgeons had to complete his method for him. :: nguoc | Chiến tranh làm gián đoạn nhưng chính ông hoàn thành.
+- Tung's operations used to take hours because he struggled to find the vessels inside the liver. :: chep | Ghép lại chữ trong bài thành ý khác.
+- Patients lose less blood when an operation is completed in a matter of minutes. :: hep | Chỉ là một chi tiết, thiếu cách làm và ảnh hưởng.
+Q| quy-chieu | The word it in the last sentence, in the phrase the habit behind it, refers to ______. | The technique bears his name today
+* the technique :: Kỹ thuật mang tên ông, và thói quen đứng sau kỹ thuật ấy.
+- his name :: gan | Đứng gần it nhất nhưng thói quen đứng sau cái tên thì không hợp nghĩa.
+- the habit :: gan | Thói quen không thể đứng sau chính nó.
+- inspiration :: lac | Nằm ở câu khác, đã bị bác bỏ: không phải khoảnh khắc lóe sáng.
+Q| suy-luan | What conclusion can be drawn from paragraph 4? | Nor did he wait for ideal conditions
+* Great results can grow out of steady effort in imperfect conditions. :: Ghép hai ý: nhiều năm làm việc chậm rãi và không chờ điều kiện lý tưởng.
+- Repetitive work always leads to a medical breakthrough. :: qua | Bài nói lúc ấy không ai dám chắc, nên không thể là always.
+- People who are not born geniuses should avoid research. :: nguoc | Câu cuối nói thói quen đó thuộc về bất cứ ai chịu rèn luyện.
+- Scientists should wait until their equipment is ready. :: nguoc | Ông không chờ điều kiện lý tưởng.
+Q| chi-tiet | Which of the following is true according to the passage? | Decades passed before he could make full use | prove
+* Many years separated Tung's early studies from his new operating method. :: Decades passed: nghiên cứu những năm 1930, phương pháp mới những năm 1960.
+- Tung examined the livers of patients during their operations. :: chep | Ông nghiên cứu gan của người đã mất.
+- Tung developed his technique in a laboratory in Europe. :: nguoc | Ông làm việc ở một bệnh viện tại Hà Nội.
+- Surgeons outside Viet Nam refused to use his method. :: nguoc | Bác sĩ nhiều nước châu Âu đã áp dụng.
+Q| suy-luan | Which of the following can be inferred from the passage? | whose value nobody could have guaranteed
+* When Tung began mapping the liver, he could not be sure it would prove useful. :: Giá trị của việc này lúc ấy không ai dám chắc.
+- Liver surgery no longer carries any risk for patients. :: qua | Bài nói mất ít máu hơn, không nói hết rủi ro.
+- Tung would have achieved more if he had moved to Europe. :: them | Bài không hề so sánh như vậy.
+- Earlier surgeons did not care about the safety of their patients. :: nguoc | Họ né mổ gan chính vì sợ bệnh nhân tử vong.
+Q| y-chinh | Which of the following would be the best title for the passage? | years of slow, repetitive work
+* A Map Drawn with Patience :: Gom được cả việc vẽ bản đồ lá gan lẫn sự kiên nhẫn ở đoạn cuối.
+- The Dangers of Liver Disease :: lac | Bài nói về phẫu thuật gan, không nói về bệnh gan.
+- Hospitals in Wartime Viet Nam :: hep | Chiến tranh chỉ được nhắc trong một câu.
+- How a Genius Is Born :: nguoc | Đoạn 4 nói ngược lại: không chỉ nhờ thiên tài.
+G| Quá khứ đơn và quá khứ tiếp diễn | While he was training at Phu Doan | While he was training là bối cảnh đang kéo dài, he set himself a task là việc xảy ra trong bối cảnh đó.

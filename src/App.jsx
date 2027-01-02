@@ -46,6 +46,7 @@ const TeacherPage = page(() => import('./pages/TeacherPage'), 'TeacherPage')
 const ReadingListPage = page(readingPages, 'ReadingListPage')
 const ReadingDetailPage = page(readingPages, 'ReadingDetailPage')
 const ReadingVocabularyPage = page(readingPages, 'ReadingVocabularyPage')
+const TrapRacePage = page(() => import('./pages/TrapRacePage'), 'TrapRacePage')
 
 const TopicListPage = page(() => import('./pages/VocabularyPage'), 'TopicListPage')
 const climbPages = () => import('./pages/ClimbPages')
@@ -85,6 +86,7 @@ export const PRERENDERED_PAGES = {
   '/tu-vung/chu-de': TopicListPage,
   '/tu-vung/do-do-cao': PlacementPage,
   '/doc-hieu': ReadingListPage,
+  '/doc-hieu/soi-bay': TrapRacePage,
   '/gia-su': CampaignPage,
   '/giu-cho': ReservePage,
   '/cach-lam-bai': StrategiesPage,
@@ -97,6 +99,8 @@ export function preloadPage(pathname) {
   const path = pathname.replace(/(.)\/+$/, '$1')
   const topic = /^\/tu-vung\/([\w-]+)$/.exec(path)?.[1]
   if (topic && !PRERENDERED_PAGES[path] && path !== '/tu-vung/dua') return VocabularyTopicPage.preload().then((module) => module.preloadTopic(topic))
+  const reading = /^\/doc-hieu\/([\w-]+)$/.exec(path)?.[1]
+  if (reading && !PRERENDERED_PAGES[path]) return ReadingDetailPage.preload().then((module) => module.preloadReading(reading))
   return PRERENDERED_PAGES[path]?.preload() ?? Promise.resolve()
 }
 
@@ -156,6 +160,7 @@ export function AppRoutes() {
                 <Route path="/bao-cao/:token" element={<ReportPage />} />
                 <Route path="/tai-khoan" element={<AccountPage />} />
                 <Route path="/doc-hieu" element={<ReadingListPage />} />
+                <Route path="/doc-hieu/soi-bay" element={<TrapRacePage />} />
                 <Route path="/doc-hieu/:blogId" element={<ReadingDetailPage />} />
                 <Route path="/doc-hieu/:blogId/tu-vung" element={<ReadingVocabularyPage />} />
               </Route>

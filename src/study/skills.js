@@ -24,6 +24,7 @@ export const SKILLS = {
   'khong-nhac-den': { label: 'Câu NOT, EXCEPT', tip: 'Tìm dẫn chứng cho ba đáp án có trong bài, cái còn lại là đáp án.' },
   'suy-luan': { label: 'Câu suy luận', tip: 'Đáp án vẫn phải có dẫn chứng. Không chỉ ra được dòng nào thì đừng chọn.' },
   'dien-dat-lai': { label: 'Diễn đạt lại câu', tip: 'Giữ đủ hai vế và đúng quan hệ giữa chúng: nguyên nhân, tương phản hay điều kiện.' },
+  'muc-dich': { label: 'Người viết muốn làm gì', tip: 'Hỏi: đoạn này để kể, để giải thích, để phản đối hay để khuyên? Chọn động từ khớp với cả đoạn.' },
   'tom-tat': { label: 'Tóm tắt', tip: 'Loại đáp án thêm ý không có trong bài hoặc chỉ kể một chi tiết nhỏ.' },
   'vi-tri': { label: 'Tìm đoạn, chèn câu', tip: 'Dựa vào từ nối và đại từ trong câu cần chèn, nó phải khớp với câu ngay trước.' },
   'chi-tiet': { label: 'Tìm chi tiết trong bài', tip: 'Gạch từ khóa trong câu hỏi, quay lại đúng đoạn, so từng đáp án với câu trong bài.' },

@@ -1,0 +1,197 @@
+=== hoc-sinh-lon-tuoi-nhat | 10 | A | The Oldest Boy in Class
+sum| Ngày đầu tiên vào lớp một, ông Kimani Maruge đã 84 tuổi.
+hook| Người lớn tuổi nhất từng vào học lớp một bao nhiêu tuổi? | 64 | 74 | *84 | Ông Kimani Maruge ở Kenya vào lớp một năm 2004, khi đã 84 tuổi.
+src| Guinness World Records ; https://www.guinnessworldrecords.com/world-records/oldest-person-to-begin-primary-school || Wikipedia: Kimani Maruge ; https://en.wikipedia.org/wiki/Kimani_Maruge
+pic| Kenya primary school classroom
+P| *Một học sinh mới 84 tuổi | Một thầy giáo mới tới trường
+On 12 January 2004, a new pupil walked into a primary school in Eldoret, Kenya. || Ngày 12 tháng 1 năm 2004, một học sinh mới bước vào một trường tiểu học ở Eldoret, Kenya.
+Like his classmates, he had come to learn how to read and write. || Giống các bạn cùng lớp, ông tới để học đọc và viết.
+Unlike {them}, he was eighty-four years old. || Khác các bạn, ông đã tám mươi tư tuổi.
+P| *Học phí được miễn nên ông quyết định đi học | Ông bị thầy cô bắt nghỉ học
+Kimani Maruge had never had the chance to go to school. || Kimani Maruge chưa từng có cơ hội tới trường.
+Then, in 2003, the government announced that primary education would be free for everyone. || Rồi năm 2003, chính phủ thông báo giáo dục tiểu học sẽ miễn phí cho mọi người.
+Maruge said that this news had made him decide to {enrol}. || Ông Maruge nói chính tin đó khiến ông quyết định ghi danh.
+He sat beside children who were young enough to be his great-grandchildren, and he studied so well that in 2005 he became head boy. || Ông ngồi cạnh những đứa trẻ đáng tuổi chắt mình, và học tốt tới mức năm 2005 ông được làm học sinh đứng đầu trường.
+P| *Từ lớp học tới Liên Hợp Quốc | Ông chuyển sang sống ở New York
+In September 2005, he got on a plane for the first time in his life. || Tháng 9 năm 2005, lần đầu tiên trong đời ông lên máy bay.
+He flew to New York to speak at the United Nations, where he asked world leaders to give every child a free education. || Ông bay tới New York phát biểu tại Liên Hợp Quốc, nơi ông đề nghị các nhà lãnh đạo thế giới cho mọi trẻ em được học miễn phí.
+Life was not always kind to him. || Cuộc sống không phải lúc nào cũng dịu dàng với ông.
+In 2008, when violence broke out in his region, he lost his belongings and had to live in a camp four kilometres from the school, but he still went to class every day. || Năm 2008, khi bạo lực nổ ra trong vùng, ông mất hết đồ đạc và phải sống trong một khu trại cách trường bốn cây số, nhưng ngày nào ông cũng tới lớp.
+P| *Không bao giờ quá muộn để học | Chỉ người trẻ mới học được
+Maruge died in 2009, before he could finish primary school. || Ông Maruge mất năm 2009, khi chưa kịp học xong tiểu học.
+Two years later, a film told his story to people around the world. || Hai năm sau, một bộ phim kể câu chuyện của ông cho mọi người khắp thế giới.
+Perhaps the best time to start learning is when you are young, but the second-best time is today. || Có lẽ lúc tốt nhất để bắt đầu học là khi còn trẻ, nhưng lúc tốt thứ nhì là hôm nay.
+Q| y-chinh | Which of the following would be the best title for the passage? | the second-best time is today
+* Never Too Late to Start School :: Cả bài kể người đi học lúc 84 tuổi và bài học ở cuối.
+- A Free Trip to the United Nations :: hep | Chuyến đi chỉ là một chi tiết ở đoạn 3.
+- The History of Schools in Kenya :: hep | Bài kể về một người, không kể lịch sử trường học.
+- Why Old People Dislike Studying :: nguoc | Ông Maruge rất ham học.
+Q| quy-chieu | The word them in paragraph 1 refers to ______. | Like his classmates
+* his classmates :: Like his classmates rồi Unlike them: giống một điểm, khác một điểm.
+- his teachers :: them | Đoạn 1 chưa nhắc tới thầy cô.
+- his great-grandchildren :: lac | Từ này nằm ở đoạn 2.
+- new schools :: them | Đoạn 1 chỉ có một trường.
+Q| dong-nghia | The word enrol in paragraph 2 is closest in meaning to ______. | made him decide to enrol
+* join the school :: Ghi danh vào học.
+- leave home :: them | Bài không nói ông rời nhà.
+- teach children :: nguoc | Ông đi học, không đi dạy.
+- travel abroad :: lac | Chuyến đi nước ngoài ở đoạn 3.
+Q| chi-tiet | What did Maruge ask for at the United Nations? | he asked world leaders to give every child | prove
+* Free schooling for all children :: Asked world leaders to give every child a free education.
+- More teachers for his own school :: them | Bài không nhắc chuyện thiếu thầy cô.
+- Special schools for older learners :: them | Ông học chung với trẻ em và nói về mọi trẻ em.
+- Safer homes for families in camps :: lac | Chuyện phải ở trại xảy ra ba năm sau đó.
+Q| suy-luan | What does the story of 2008 show about Maruge? | he still went to class every day
+* He did not let trouble stop his studies. :: Mất đồ đạc, ở trại cách trường bốn cây số mà vẫn đi học mỗi ngày.
+- He wanted to move closer to the city centre. :: them | Ông phải ở trại vì bạo lực.
+- He was no longer interested in learning. :: nguoc | Ngày nào ông cũng tới lớp.
+- He became a teacher in the camp he lived in. :: them | Bài không nói ông đi dạy.
+G| Câu tường thuật | Maruge said that this news had made him decide | Thuật lại lời nói thì lùi thì: made thành had made. Lời đề nghị dùng ask/tell + người + to V: he asked world leaders to give every child a free education.
+
+=== cach-hoc-de-chiu-ma-mau-quen | 10 | B | The Comfortable Way to Forget
+sum| Đọc lại bài bốn lần hay đọc một lần rồi tự kiểm tra? Một tuần sau mới biết cách nào thắng.
+hook| Một tuần sau khi học, nhóm nào nhớ nhiều hơn? | Nhóm đọc lại bài nhiều lần | *Nhóm đọc rồi tự nhớ lại | Hai nhóm như nhau | Nhóm tự nhớ lại còn giữ được 61%, nhóm đọc đi đọc lại chỉ còn 40%.
+src| Roediger và Karpicke 2006, Psychological Science: Test-enhanced learning ; https://doi.org/10.1111/j.1467-9280.2006.01693.x
+pic| student notebook reading desk lamp
+P| *Đọc lại bài thấy dễ chịu nhưng dễ bị đánh lừa | Đêm trước kỳ thi nên ngủ thật sớm
+On the night before a test, many students open their notebook and read the lesson again, and then again. || Đêm trước bài kiểm tra, nhiều học sinh mở vở đọc lại bài, rồi đọc lại lần nữa.
+It is a pleasant way to study. || Đó là cách học dễ chịu.
+The words look {familiar}, the ideas seem clear, and with every reading the feeling of knowing grows stronger. || Chữ nghĩa trông quen thuộc, ý nào cũng có vẻ rõ, và sau mỗi lần đọc cảm giác “mình thuộc rồi” càng mạnh.
+Unfortunately, that feeling is not a reliable guide. || Tiếc là cảm giác ấy không đáng tin.
+P| *Một nhóm đọc lại, một nhóm tự nhớ lại | Cả hai nhóm đều được mở sách
+In 2006 two American psychologists, Henry Roediger and Jeffrey Karpicke, asked students to learn a short scientific text. || Năm 2006, hai nhà tâm lý học người Mỹ Henry Roediger và Jeffrey Karpicke yêu cầu sinh viên học một văn bản khoa học ngắn.
+One group studied the text in all four sessions. || Một nhóm học văn bản trong cả bốn buổi.
+Another group studied it in the first session only. || Nhóm khác chỉ học nó trong buổi đầu.
+{In the other three, they were told to put the text away and write down everything they could remember.} || Trong ba buổi còn lại, họ được yêu cầu cất văn bản đi và viết ra mọi thứ còn nhớ.
+Nobody told them whether their answers were right. || Không ai cho họ biết câu trả lời đúng hay sai.
+P| *Nhóm đọc lại thắng năm phút, thua một tuần | Nhóm tự nhớ lại quên sạch sau một tuần
+Five minutes after the last session, the readers did better. || Năm phút sau buổi cuối, nhóm đọc lại làm tốt hơn.
+A week later, however, the picture was {reversed}: those who had tested themselves still remembered 61 per cent of the text, while those who had kept reading remembered only 40 per cent. || Nhưng một tuần sau, tình thế đảo ngược: những người tự kiểm tra còn nhớ 61 phần trăm văn bản, còn những người đọc đi đọc lại chỉ nhớ 40 phần trăm.
+The students themselves had not expected {this}. || Chính các sinh viên cũng không ngờ tới điều này.
+When they were asked how well they would remember the text, the readers were the more confident group. || Khi được hỏi mình sẽ nhớ văn bản tốt tới đâu, nhóm đọc lại là nhóm tự tin hơn.
+They had mistaken ease for learning. || Họ đã nhầm sự dễ dàng với việc học được.
+P| *Đóng sách lại, tự nhớ, rồi mới mở ra kiểm | Nên nhờ bạn đọc bài cho nghe
+Why does testing help? || Vì sao tự kiểm tra lại có ích?
+Every time we pull a fact out of our memory, we make it easier to find again, as if we were walking the same path through tall grass. || Mỗi lần ta lôi một điều ra khỏi trí nhớ, ta khiến nó dễ tìm lại hơn, như thể đang đi lại cùng một lối mòn qua đám cỏ cao.
+Rereading shows us the path but does not make us walk it. || Đọc lại chỉ cho ta thấy lối đi chứ không bắt ta bước đi.
+The lesson costs nothing and can be used tonight: read a page, close the book, and write down what you remember before you look again. || Bài học này không tốn gì và dùng được ngay tối nay: đọc một trang, gấp sách lại, viết ra điều em nhớ rồi mới nhìn lại.
+If you cannot remember much, do not worry, because the search itself makes the memory stronger. || Nếu không nhớ được nhiều, em đừng lo, vì chính việc lục tìm làm trí nhớ mạnh hơn.
+It will feel slower and less pleasant, and that is a sign that it is working. || Em sẽ thấy chậm hơn và kém dễ chịu hơn, và đó là dấu hiệu nó đang có tác dụng.
+Q| muc-dich | In paragraph 1, the writer mainly ______. | that feeling is not a reliable guide
+* questions a popular way of preparing for tests :: Tả cách đọc đi đọc lại rồi nói cảm giác thuộc bài không đáng tin.
+- advises students to study with a friend at night :: them | Bài không nói học cùng bạn.
+- explains why students are often afraid of tests :: them | Bài không nói về nỗi sợ.
+- shows that notebooks are better than textbooks :: them | Bài không so vở với sách.
+Q| dong-nghia | The word reversed in paragraph 3 is closest in meaning to ______. | the picture was reversed
+* turned around :: Đảo ngược: nhóm thua thành nhóm thắng.
+- made clear :: gan | Làm rõ, không phải đảo ngược.
+- drawn again :: nghia | Picture ở đây là tình thế, không phải bức tranh.
+- put away :: lac | Put away là cất đi, dùng ở đoạn 2.
+Q| trai-nghia | The word familiar in paragraph 1 is OPPOSITE in meaning to ______. | The words look familiar
+* strange :: Familiar là quen thuộc, trái nghĩa là lạ.
+- well-known :: nghia | Từ gần nghĩa, đề hỏi trái nghĩa.
+- difficult :: gan | Khó chưa chắc đã lạ, hai từ không trái nhau.
+- friendly :: gan | Nghe gần với family nhưng nghĩa là thân thiện.
+Q| quy-chieu | The word this in paragraph 3 refers to ______. | those who had tested themselves still remembered 61
+* the result after a week :: Nhóm tự kiểm tra thắng sau một tuần, điều sinh viên không ngờ.
+- the last study session :: lac | Buổi cuối ở câu đầu đoạn.
+- the length of the text :: them | Bài không bàn độ dài văn bản.
+- the students' confidence :: gan | Sự tự tin được nhắc ở câu sau.
+Q| dien-dat-lai | Which of the following best paraphrases the underlined sentence in paragraph 2? | they were told to put the text away
+* In the remaining sessions, they had to recall the text without looking at it. :: Put the text away và write down everything they could remember.
+- In the remaining sessions, they told the others to put away what they had written. :: nguoc | Họ được yêu cầu, không phải đi yêu cầu người khác.
+- After three sessions, they could remember everything that was written in the text. :: chep | Viết mọi thứ còn nhớ khác với nhớ được mọi thứ.
+- They were asked to copy the whole text three times before putting it away. :: them | Họ không được nhìn văn bản nên không thể chép.
+Q| khong-nhac-den | Which of the following statements would the writer NOT agree with? | They had mistaken ease for learning
+* The easier a study method feels, the better it works. :: Nhóm thấy dễ hơn lại nhớ ít hơn.
+- Feeling confident does not always mean knowing more. :: lac | Đúng với đoạn 3.
+- A method can look successful at first and fail later. :: lac | Đúng với đoạn 3: thắng sau năm phút, thua sau một tuần.
+- Good study habits do not have to be expensive. :: lac | Đúng với đoạn 4: không tốn gì.
+Q| vi-tri | In which paragraph does the writer use an everyday image to explain an idea? | walking the same path through tall grass
+- Paragraph 1 :: lac | Đoạn 1 không có hình ảnh so sánh.
+- Paragraph 2 :: lac | Đoạn 2 mô tả cách làm thí nghiệm.
+- Paragraph 3 :: lac | Đoạn 3 so số liệu hai nhóm, không dùng hình ảnh để giải thích.
+* Paragraph 4 :: Trí nhớ như lối mòn qua đám cỏ cao, dấu hiệu là as if.
+Q| vi-tri | In which paragraph does the writer say how the students judged themselves? | the readers were the more confident group | prove
+- Paragraph 1 :: lac | Đoạn 1 nói về học sinh nói chung, không phải người tham gia.
+- Paragraph 2 :: lac | Đoạn 2 mô tả các buổi học.
+* Paragraph 3 :: Khi được hỏi sẽ nhớ tốt tới đâu, nhóm đọc lại tự tin hơn.
+- Paragraph 4 :: lac | Đoạn 4 giải thích và đưa lời khuyên.
+G| Câu tường thuật | they were told to put the text away | Thuật lại mệnh lệnh, lời khuyên: tell/advise/ask + người + to V. Câu hỏi thuật lại không đảo ngữ: they were asked how well they would remember.
+
+=== bo-nao-thuoc-ca-thanh-pho | 10 | C | 25,000 Streets in One Head
+sum| Tài xế taxi London phải thuộc 25.000 con đường. Việc học ấy làm não họ thay đổi thật.
+hook| Học thuộc 25.000 con đường trong vài năm, điều gì xảy ra với bộ não người lớn? | Không đổi, não chỉ lớn lúc nhỏ | *Một vùng trí nhớ lớn lên | Toàn bộ não lớn lên | Phần sau của hồi hải mã lớn lên, nhưng chỉ ở những người học tới cùng.
+src| Woollett và Maguire 2011, Current Biology ; https://pmc.ncbi.nlm.nih.gov/articles/PMC3268356/
+pic| London black taxi cab
+P| *Kỳ thi thuộc lòng cả thành phố | Taxi London không cần biết đường
+Before they are allowed to drive one of London's black taxis, candidates have to pass a series of examinations known simply as “the Knowledge”. || Trước khi được lái một chiếc taxi đen ở London, thí sinh phải vượt qua một loạt kỳ thi được gọi đơn giản là “the Knowledge”.
+They must {memorise} around 25,000 streets and thousands of places of interest, and be ready to describe the best route between any two of them without looking at a map. || Họ phải thuộc khoảng 25.000 con đường và hàng nghìn địa điểm, và sẵn sàng tả đường đi tốt nhất giữa hai nơi bất kỳ mà không nhìn bản đồ.
+The training usually takes three to four years, and more than half of those who begin it never qualify. || Việc học thường mất ba tới bốn năm, và hơn một nửa số người bắt đầu không bao giờ đậu.
+P| *Não lớn nên học được, hay học nên não lớn? | Ai có não lớn cũng thích lái taxi
+To a scientist, such people are a gift. || Với nhà khoa học, những người như vậy là một món quà.
+[I] Earlier research had shown that the back part of the hippocampus, a region of the brain that is essential for memory, was larger in London taxi drivers than in other people. || Nghiên cứu trước đó cho thấy phần sau của hồi hải mã, một vùng não thiết yếu cho trí nhớ, ở tài xế taxi London lớn hơn ở người khác.
+[II] It was possible, however, that people who had been born with an unusually large hippocampus were simply better at finding their way, and therefore more likely to take up the job. || Nhưng cũng có thể những người sinh ra đã có hồi hải mã lớn khác thường chỉ đơn giản là giỏi tìm đường hơn, và vì thế dễ chọn nghề này hơn.
+[III] To settle the matter, the researchers Katherine Woollett and Eleanor Maguire decided to follow a group of trainees from the very beginning. [IV] || Để làm rõ, hai nhà nghiên cứu Katherine Woollett và Eleanor Maguire quyết định theo dõi một nhóm học viên ngay từ đầu.
+P| *Chỉ người học tới cùng mới có thay đổi | Não của mọi học viên đều lớn lên
+They scanned the brains of seventy-nine trainees and of thirty-one people who were not training, and found no difference between the groups. || Họ chụp não bảy mươi chín học viên và ba mươi mốt người không theo học, và không thấy khác biệt giữa các nhóm.
+Three to four years later, when thirty-nine of the trainees had qualified, {they} repeated the scans. || Ba tới bốn năm sau, khi ba mươi chín học viên đã đậu, họ chụp lại.
+In those who had succeeded, the back of the hippocampus had grown; in those who had failed, and in those who had never trained, nothing had changed. || Ở những người đã đậu, phần sau của hồi hải mã lớn lên; ở những người không đậu và những người chưa từng học, không có gì thay đổi.
+The adult brain, it appeared, had been reshaped by what its owner had asked it to do. || Bộ não người lớn dường như đã được định hình lại bởi chính điều chủ nhân yêu cầu nó làm.
+P| *Học muộn vẫn được, nhưng phải trả giá và bền bỉ | Cứ ghi danh là não sẽ tự lớn lên
+The findings are encouraging for anyone who has been told that it is too late to learn something difficult, but two details deserve attention. || Kết quả này đáng mừng cho bất cứ ai từng bị bảo là đã quá muộn để học điều khó, nhưng có hai chi tiết đáng chú ý.
+First, the change did not come free: in certain tests of other kinds of memory, the newly qualified drivers did worse than people who had never trained. || Thứ nhất, thay đổi ấy không miễn phí: trong một số bài kiểm tra các loại trí nhớ khác, những tài xế vừa đậu làm kém hơn người chưa từng học.
+Second, all the trainees had started the same course, yet only those who persisted showed the effect, and they had studied for far more hours a week than those who failed. || Thứ hai, mọi học viên đều bắt đầu cùng một khóa học, nhưng chỉ người bền bỉ mới có thay đổi, và mỗi tuần họ học nhiều giờ hơn hẳn những người không đậu.
+Enrolling, in other words, is not enough. || Nói cách khác, ghi danh thôi là chưa đủ.
+The brain does not reward us for what we intend to learn, but for what we return to day after day. || Bộ não không thưởng cho ta vì điều ta định học, mà vì điều ta quay lại ngày này qua ngày khác.
+Q| dong-nghia | The word memorise in paragraph 1 is closest in meaning to ______. | They must memorise around 25,000 streets
+* learn by heart :: Học thuộc lòng.
+- write down :: nguoc | Họ phải thuộc mà không nhìn bản đồ, không phải ghi ra.
+- clean up :: them | Dọn dẹp, không liên quan.
+- drive along :: gan | Lái xe qua 25.000 con đường không phải nghĩa của từ này.
+Q| chi-tiet | According to paragraph 1, candidates have to ______. | without looking at a map
+* give directions from memory :: Tả đường đi tốt nhất mà không nhìn bản đồ.
+- draw a map of the whole city :: chep | Map chỉ xuất hiện ở ý không được nhìn bản đồ.
+- drive a taxi for at least three years :: chep | Ba tới bốn năm là thời gian học.
+- pass one short examination :: nguoc | Họ phải qua một loạt kỳ thi.
+Q| khong-nhac-den | Which of the following is NOT implied in paragraph 2? | were simply better at finding their way
+* The earlier research had proved that training makes the brain grow. :: Nghiên cứu trước chỉ thấy não tài xế lớn hơn, chưa biết vì sao.
+- A difference between two groups may have more than one explanation. :: lac | Có: có thể do học, có thể do bẩm sinh.
+- The back of the hippocampus had been measured in drivers before. :: lac | Có: câu earlier research.
+- Following people over time can answer questions about cause. :: lac | Có: theo dõi học viên từ đầu để làm rõ.
+Q| vi-tri | Where in paragraph 2 does the following sentence best fit? “Had the job changed the brain, or had the brain chosen the job?” | To settle the matter
+- [I] :: lac | Chưa nhắc gì tới bộ não của tài xế.
+- [II] :: lac | Mới có một cách hiểu, chưa nêu khả năng thứ hai.
+* [III] :: Hai khả năng vừa được nêu đủ, và câu sau mở đầu bằng to settle the matter.
+- [IV] :: lac | Câu trước [IV] đã nói cách giải quyết rồi, hỏi lại thì muộn.
+Q| tom-tat | Which of the following best summarises paragraph 3? | In those who had succeeded
+* Only trainees who completed the training showed growth in the brain. :: Ban đầu như nhau, về sau chỉ nhóm đậu có thay đổi.
+- Trainees had larger brains than other people before the course began. :: nguoc | Lúc đầu không có khác biệt.
+- Everyone who was scanned twice showed some change in the hippocampus. :: nguoc | Nhóm không đậu và nhóm không học không thay đổi.
+- Thirty-nine people failed because their brains had stopped growing. :: nguoc | Ba mươi chín là số người đậu.
+Q| quy-chieu | The word they in paragraph 3 refers to ______. | They scanned the brains of seventy-nine trainees
+* the researchers :: Người chụp lần đầu cũng là người chụp lại.
+- the trainees who had qualified :: gan | Đứng gần nhất nhưng họ là người được chụp.
+- the people who were not training :: lac | Họ cũng là người được chụp.
+- the brain scans :: gan | Scans là vật được lặp lại, không phải người làm.
+Q| suy-luan | What conclusion can be drawn from paragraph 4? | Enrolling, in other words, is not enough
+* Steady effort matters more than good intentions. :: Bộ não không thưởng cho điều ta định học mà cho điều ta quay lại mỗi ngày.
+- Learning one skill improves every kind of memory. :: nguoc | Tài xế mới làm kém hơn ở vài loại trí nhớ khác.
+- Adults should avoid learning anything difficult. :: nguoc | Kết quả đáng mừng cho người học muộn.
+- The course was easier for those who passed it. :: them | Bài nói họ học nhiều giờ hơn, không nói dễ hơn.
+Q| chi-tiet | Which of the following is true according to the passage? | found no difference between the groups | prove
+* The groups' brains were similar when the study began. :: Lần chụp đầu không thấy khác biệt.
+- Most of the trainees in the study were women over forty. :: them | Bài không nói tuổi hay giới tính.
+- New drivers did better than others in all memory tests. :: nguoc | Họ kém hơn ở một số bài.
+- The researchers scanned each person's brain every month. :: nguoc | Hai lần, cách nhau ba tới bốn năm.
+Q| suy-luan | Which of the following can be inferred from the passage? | reshaped by what its owner had asked it to do
+* The brain can go on changing after childhood. :: Người trưởng thành học mà não vẫn đổi.
+- Maps will soon be useless to drivers in London. :: them | Bài không dự đoán về bản đồ.
+- A large hippocampus guarantees success in any job. :: qua | Bài không nói như vậy.
+- People who fail an examination have weaker brains. :: nguoc | Lúc đầu não các nhóm như nhau.
+Q| y-chinh | Which of the following would be the best title for the passage? | The adult brain, it appeared, had been reshaped
+* How Learning a City Reshaped the Brain :: Đúng câu chuyện và kết quả của nghiên cứu.
+- How to Become a Taxi Driver in One Year :: nguoc | Việc học mất ba tới bốn năm.
+- The Fastest Routes Through Central London :: hep | Đường đi chỉ là nội dung họ phải thuộc.
+- Why People With Large Brains Love Driving :: nguoc | Giả thuyết này đã bị bác bỏ.
+G| Câu tường thuật | anyone who has been told that it is too late | Thuật lại lời nói bằng tell + người + that; thuật lại yêu cầu bằng ask + người + to V: what its owner had asked it to do.
