@@ -82,6 +82,32 @@ export function buildChannels(events) {
   }
 }
 
+const FEATURES = [
+  { id: 'reading', label: 'Đọc xong một bài đọc hiểu', events: ['reading_done'] },
+  { id: 'traps', label: 'Chơi hết một lượt Soi bẫy', events: ['traps_done'] },
+  { id: 'climb', label: 'Xong một màn leo núi từ vựng', events: ['stage_done'] },
+  { id: 'review', label: 'Ôn xong một buổi', events: ['review_done'] },
+  { id: 'exam', label: 'Nộp một đề', events: ['exam_submitted'] },
+  { id: 'mini', label: 'Làm xong Điểm giả sử', events: ['mini_test_finished'] },
+  { id: 'ai', label: 'Hỏi trợ lý AI', events: ['chat_asked', 'ai_explained'] },
+]
+
+/** Phần nào của web được dùng nhiều nhất. `finished` là tỉ lệ bài đọc hiểu được đọc tới cuối, null khi còn quá ít lượt. */
+export function buildUsage(events, previous) {
+  const rows = FEATURES.map(({ id, label, events: names }) => {
+    const count = sum(events, names)
+    return { id, label, count, change: describeChange(count, sum(previous, names)) }
+  })
+  const largest = Math.max(1, ...rows.map((row) => row.count))
+  const started = sum(events, ['reading_started'])
+  return {
+    total: rows.reduce((all, row) => all + row.count, 0),
+    rows: rows.sort((a, b) => b.count - a.count).map((row) => ({ ...row, width: (row.count / largest) * 100 })),
+    started,
+    finished: started >= MIN_BASE ? formatPercent(Math.min(1, sum(events, ['reading_done']) / started)) : null,
+  }
+}
+
 export const DAILY_METRICS = [
   { id: 'visits', label: 'Vào web', unit: 'lượt vào web' },
   { id: 'exams', label: 'Nộp đề', unit: 'đề đã nộp' },

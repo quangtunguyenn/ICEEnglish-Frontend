@@ -325,8 +325,8 @@ async function* bySentence(parts) {
 
 function describeLevel(level) {
   if (typeof level !== 'number' || !(level >= 0 && level <= 10)) return ''
-  if (level < 5) return 'Bạn ấy đang ở mức dưới 5 điểm: giảng thật căn bản, giải thích cả thuật ngữ ngữ pháp.'
-  return level < 8 ? 'Bạn ấy đang ở mức khá.' : 'Bạn ấy đã học tốt: đi thẳng vào điểm khó.'
+  if (level < 5) return 'Em ấy đang ở mức dưới 5 điểm: giảng thật căn bản, giải thích cả thuật ngữ ngữ pháp.'
+  return level < 8 ? 'Em ấy đang ở mức khá.' : 'Em ấy đã học tốt: đi thẳng vào điểm khó.'
 }
 
 async function explain(request, env, ctx) {
@@ -344,13 +344,13 @@ async function explain(request, env, ctx) {
     throw new HttpError(400, 'Thiếu câu hỏi, đáp án hoặc lời giải.')
   }
 
-  const key = await cacheKey(request, 'explain', item)
+  const key = await cacheKey(request, 'explain-em', item)
   const saved = await readCache(key)
   if (saved) return sse(say((await saved.json()).text))
   await checkLimit(request, env)
 
-  const picked = !item.picked ? 'Bạn ấy bỏ trống câu này.'
-    : item.picked === item.correct ? `Bạn ấy chọn đúng ${item.picked}.` : `Bạn ấy chọn ${item.picked}, chưa đúng.`
+  const picked = !item.picked ? 'Em ấy bỏ trống câu này.'
+    : item.picked === item.correct ? `Em ấy chọn đúng ${item.picked}.` : `Em ấy chọn ${item.picked}, chưa đúng.`
   // Chặn việc nội dung tự đóng thẻ rồi chèn lời dặn giả ở bên ngoài.
   const exercise = [
     item.passage && `Bài đọc:\n${item.passage}`,
@@ -360,7 +360,7 @@ async function explain(request, env, ctx) {
   ].filter(Boolean).join('\n').replace(/<\/?\s*bai_tap/gi, '')
   const answer = await openAnswer(env, [
     { role: 'system', content: EXPLAIN_PROMPT },
-    { role: 'user', content: `<bai_tap>\n${exercise}\n</bai_tap>\nĐáp án chính thức: ${item.correct}. ${picked} ${item.level}\nGiảng lại giúp bạn ấy.` },
+    { role: 'user', content: `<bai_tap>\n${exercise}\n</bai_tap>\nĐáp án chính thức: ${item.correct}. ${picked} ${item.level}\nGiảng lại giúp em ấy.` },
   ])
   if (!answer) return unavailable()
 
@@ -372,7 +372,7 @@ async function explain(request, env, ctx) {
       for await (const sentence of bySentence(answer.texts)) {
         if (contradicts(sentence, item.correct)) {
           answer.stop()
-          yield { text: '\n\nPhần giảng của AI không khớp với đáp án chính thức nên dừng ở đây. Bạn theo lời giải ở trên nhé.' }
+          yield { text: '\n\nPhần giảng của AI không khớp với đáp án chính thức nên dừng ở đây. Em theo lời giải ở trên nhé.' }
           yield { done: true, actions: [] }
           return
         }

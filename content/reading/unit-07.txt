@@ -152,7 +152,7 @@ Q| chi-tiet | According to paragraph 1, traditional media gave people ______. | 
 - longer chapters than modern readers enjoy :: chep | Mượn chữ longest và chapters nhưng đổi ý.
 Q| khong-nhac-den | Which of the following is NOT implied in paragraph 2? | His intention was harmless
 * Raskin designed infinite scroll in order to sell more advertising. :: Bài nói ý định của ông vô hại: chỉ muốn đỡ một cú bấm.
-- The technique is used by many companies besides the one he worked for. :: lac | Có: lan ra gần như mọi nền tảng lớn.
+- Most large platforms now make use of the technique. :: lac | Có: lan ra gần như mọi nền tảng lớn.
 - An invention can have effects that its inventor did not intend. :: lac | Có: ý định vô hại nhưng về sau hối tiếc.
 - People may not realise how long they have been scrolling. :: lac | Có: như người uống không biết mình đã uống bao nhiêu.
 Q| vi-tri | Where in paragraph 2 does the following sentence best fit? “What he overlooked was that the click had also been a moment to think.” | the trouble of clicking on

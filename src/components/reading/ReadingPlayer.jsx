@@ -8,6 +8,7 @@ import { useStudy } from '../../hooks/useStudy'
 import { useWordCard } from '../../hooks/useWordCard'
 import { getJourney, getQuote, getStars, LEVELS, loadRun, saveRun, toPlain, TRAPS } from '../../study/reading'
 import { SKILLS } from '../../study/skills'
+import { track } from '../../services/analytics'
 import { finishReading } from '../../study/store'
 import { playSound } from '../../utils/sound'
 import { canListen, speakLines, stopSpeaking } from '../../utils/speech'
@@ -404,6 +405,7 @@ export function ReadingPlayer({ reading }) {
   function start() {
     clock.current = 0
     playSound('tap')
+    track('reading_started', { id: reading.id })
     change({ ...START, guess: run.guess, stage: 'read' })
   }
 

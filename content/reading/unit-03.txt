@@ -127,7 +127,7 @@ P| *Hiệu ứng bật ngược trong mỗi gia đình | Nên mua một chiếc 
 The same pattern, known today as the rebound effect, can be found in ordinary households. || Cùng kiểu đó, ngày nay gọi là hiệu ứng bật ngược, có thể thấy trong các gia đình bình thường.
 [I] A family that replaces an old car with an economical one may find each journey cheaper and therefore drive more often. || Một gia đình thay xe cũ bằng xe ít tốn xăng có thể thấy mỗi chuyến đi rẻ hơn, và vì vậy lái xe thường hơn.
 [II] Someone who installs energy-saving light bulbs may no longer bother to switch them off. || Người lắp bóng đèn tiết kiệm điện có thể chẳng buồn tắt đèn nữa.
-[III] And the money saved on the electricity bill does not simply {vanish} either; it may help to pay for a larger television or an extra flight. [IV] || Tiền điện tiết kiệm được cũng không tự nhiên biến mất; nó có thể góp vào một chiếc ti vi lớn hơn hoặc thêm một chuyến bay.
+[III] The money saved on the electricity bill matters as well: it does not simply {vanish}, but may help to pay for a larger television or an extra flight. [IV] || Tiền điện tiết kiệm được cũng đáng nói: nó không tự nhiên biến mất mà có thể góp vào một chiếc ti vi lớn hơn hoặc thêm một chuyến bay.
 
 P| *Phần tiết kiệm bị hao đi chứ thường không mất hết | Các nhà nghiên cứu đã thống nhất một con số
 How serious is the problem? || Vấn đề này nghiêm trọng tới đâu?
@@ -139,7 +139,7 @@ P| *Máy tốt phải đi cùng giá, giới hạn và lối sống | Ai cũng n
 For governments, the lesson is to combine better machines with other measures, such as fair energy prices or clear limits on emissions, so that what is saved in one place is not spent in another. || Với chính phủ, bài học là kết hợp máy móc tốt hơn với các biện pháp khác, như giá năng lượng hợp lý hoặc giới hạn khí thải rõ ràng, để thứ tiết kiệm được ở chỗ này không bị tiêu ở chỗ khác.
 For the rest of us, it is a reminder that “efficient” describes a machine, not a lifestyle. || Với chúng ta, đó là lời nhắc rằng “tiết kiệm” là nói về cái máy, không phải về lối sống.
 A fridge that uses half as much electricity is good news; a second fridge in the garage, bought because running one had become so cheap, is not. || Một chiếc tủ lạnh tốn nửa số điện là tin vui; chiếc tủ lạnh thứ hai trong nhà xe, mua vì chạy một chiếc đã quá rẻ, thì không.
-Q| dong-nghia | The word vanish in paragraph 2 is closest in meaning to ______. | does not simply vanish either
+Q| dong-nghia | The word vanish in paragraph 2 is closest in meaning to ______. | does not simply vanish
 * go away :: Biến mất.
 - pay off :: gan | Cùng nói chuyện tiền nhưng nghĩa là trả hết nợ hoặc đem lại kết quả.
 - add up :: nguoc | Cộng dồn lên, ngược với biến mất.
@@ -185,7 +185,7 @@ Q| suy-luan | Which of the following can be inferred from the passage? | cheaper
 - Factories have learned to avoid the rebound effect since 1865. :: them | Bài không nói điều này.
 - Replacing an old car always increases the energy a family uses. :: qua | Bài nói có thể lái nhiều hơn, không nói luôn tốn hơn.
 Q| y-chinh | Which of the following would be the best title for the passage? | The same pattern, known today as the rebound effect
-* The Hidden Cost of Cheaper Energy :: Máy chạy rẻ kéo theo dùng nhiều hơn, đúng ý xuyên suốt.
+* When Saving Energy Makes Us Use More :: Máy chạy rẻ kéo theo dùng nhiều hơn, đúng ý xuyên suốt.
 - Coal: The Fuel That Built Britain :: hep | Than chỉ là ví dụ mở đầu.
 - How to Choose the Right Fridge :: hep | Tủ lạnh chỉ là ví dụ cuối bài.
 - Why Efficient Machines Should Be Banned :: nguoc | Bài nói chúng vẫn đáng có.

@@ -47,6 +47,17 @@ test('empty data never produces NaN', () => {
   assert.equal(growth.buildDailyChart([], 'visits').area, '')
 })
 
+test('usage ranks the features and tells how many readings are read to the end', () => {
+  const few = growth.buildUsage({ reading_started: 20, reading_done: 12, traps_done: 15, stage_done: 9 }, {})
+  assert.deepEqual(few.rows.slice(0, 3).map((row) => [row.id, row.count]), [['traps', 15], ['reading', 12], ['climb', 9]])
+  assert.equal(few.finished, null)
+  const many = growth.buildUsage({ reading_started: 80, reading_done: 60, chat_asked: 5, ai_explained: 7 }, { reading_done: 40 })
+  assert.equal(many.finished, '75%')
+  assert.deepEqual(many.rows[0].change, { tone: 'up', text: 'tăng 50%' })
+  assert.equal(many.rows[1].count, 12)
+  assert.ok(growth.buildUsage({}, undefined).rows.every((row) => row.count === 0 && row.width === 0))
+})
+
 test('channels are ranked and hide shares while numbers are small', () => {
   const small = growth.buildChannels({ from_tiktok: 3, from_zalo: 9 })
   assert.deepEqual(small.rows.slice(0, 2).map((row) => [row.label, row.share]), [['Zalo', null], ['TikTok', null]])

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { getAdminError, getOverview, getSiteSettings } from '../../services/adminSite'
 import { Icon } from '../Icon'
 import { SkeletonRows } from '../ui'
-import { buildChannels, buildDailyChart, buildFunnel, DAILY_METRICS, formatCount, formatShortDay, NOT_ENOUGH } from './growth'
+import { buildChannels, buildDailyChart, buildFunnel, buildUsage, DAILY_METRICS, formatCount, formatShortDay, NOT_ENOUGH } from './growth'
 
 const PERIODS = [7, 30, 90]
 const cardClass = 'rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(16,43,92,0.04)] sm:p-6'
@@ -90,6 +90,34 @@ function Channels({ events }) {
               </div>
               <div aria-hidden="true" className="mt-1 h-2">
                 <div className="h-full rounded-r bg-ice-blue" style={{ width: `${row.width}%` }} />
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}
+
+function Usage({ data }) {
+  const { rows, total, started, finished } = buildUsage(data.events, data.previous)
+  return (
+    <section aria-labelledby="growth-usage" className={cardClass}>
+      <h2 className="text-lg font-extrabold" id="growth-usage">Các em dùng gì nhiều nhất</h2>
+      <p className="mt-1 text-sm leading-6 text-slate-500">
+        {total ? 'Đếm số lượt làm xong, không đếm số người.' : 'Chưa có lượt nào trong khoảng này.'}
+        {started > 0 && ` Bài đọc hiểu được mở làm ${formatCount(started)} lượt, tỉ lệ đọc tới cuối ${finished ?? NOT_ENOUGH}.`}
+      </p>
+      {total > 0 && (
+        <ul className="mt-4 space-y-3.5">
+          {rows.map((row) => (
+            <li key={row.id}>
+              <div className="flex justify-between gap-4 text-sm">
+                <span className="font-semibold text-slate-800">{row.label}</span>
+                <span className="tabular-nums text-slate-700">{formatCount(row.count)}{row.change.tone !== 'unknown' && <span className={`font-semibold ${CHANGE_TONE[row.change.tone]}`}> ({row.change.text})</span>}</span>
+              </div>
+              <div aria-hidden="true" className="mt-1 h-2">
+                <div className="h-full rounded-r bg-ice-blue" style={{ width: `${row.width}%`, minWidth: row.count ? 2 : 0 }} />
               </div>
             </li>
           ))}
@@ -219,6 +247,7 @@ export function GrowthReport({ data, onOpen }) {
       <Funnel data={data} />
       <DailyChart daily={data.daily} />
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
+        <Usage data={data} />
         <Channels events={data.events} />
         <section aria-labelledby="growth-accounts" className={cardClass}>
           <h2 className="text-lg font-extrabold" id="growth-accounts">Tài khoản lúc này</h2>

@@ -655,6 +655,7 @@
   will-change: transform;
 }
 
-.rail-layer > svg { flex: none; width: 50%; height: 100%; }
+/* Ngọn dừa cao hơn khung của lớp cảnh, không cho lộ ra thì bị cắt phẳng. */
+.rail-layer > svg { flex: none; width: 50%; height: 100%; overflow: visible; }
 .rail-wheel { transform-box: fill-box; transform-origin: center; animation: rail-turn 1.1s linear infinite; }
 .rail-bob { animation: rail-bob 0.7s ease-in-out infinite; }

@@ -23,7 +23,7 @@ export function TrapQuestion({ card, answer, onAnswer }) {
       <div className="mt-4 grid grid-cols-2 gap-2.5">
         {[[false, 'check', 'Đúng ý bài'], [true, 'flag', 'Có bẫy']].map(([isTrap, icon, label]) => (
           <button className={`flex min-h-14 items-center justify-center gap-2 rounded-2xl px-2 font-bold transition-colors disabled:cursor-default ${tone(isTrap)}`} disabled={Boolean(answer)} key={label} onClick={() => onAnswer(isTrap)} type="button">
-            <Icon name={icon} /> {label}
+            <Icon name={!answer ? icon : isTrap === Boolean(card.trap) ? 'check' : answer.isTrap === isTrap ? 'close' : icon} /> {label}
           </button>
         ))}
       </div>
