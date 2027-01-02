@@ -1,4 +1,5 @@
 import { EXAM } from '../../config/site'
+import { useNow } from '../../hooks/useNow'
 import { useSession } from '../../hooks/useSession'
 import { getStreak, getWeek } from '../../study/progress'
 import { getReminderUrl } from '../../utils/calendar'
@@ -11,6 +12,8 @@ const DAY_LETTERS = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7']
 /** Chuỗi ngày học và 7 ngày gần nhất. */
 export function WeekStreak({ days, className = '' }) {
   const { streak, today } = getStreak(days)
+  // HTML dựng sẵn mang ngày của hôm đưa web lên, nên tên thứ chỉ điền khi đã biết hôm nay là ngày nào.
+  const ready = useNow() !== null
   return (
     <section aria-labelledby="streak-title" className={`panel flex flex-col p-6 ${className}`}>
       <h2 className="flex items-center gap-2 text-xl font-bold" id="streak-title">
@@ -24,7 +27,7 @@ export function WeekStreak({ days, className = '' }) {
         {getWeek(days).map(({ day, done, coat }) => (
           <li className="grid justify-items-center gap-1.5" key={day}>
             <Bubble className={coat ? 'bg-ice-gold-100' : ''} on={done ? 'gold' : undefined} size="2.2rem">{done ? <Icon name="check" size="1rem" strokeWidth={3.4} /> : coat ? <Icon name="shield" size="1.1rem" /> : null}</Bubble>
-            <span className="text-xs font-semibold text-ice-muted">{DAY_LETTERS[(day + 4) % 7]}<span className="sr-only">{done ? ' có học' : coat ? ' áo ấm giữ chuỗi' : ' chưa học'}</span></span>
+            <span className="text-xs font-semibold text-ice-muted">{ready ? DAY_LETTERS[(day + 4) % 7] : '\u00a0'}<span className="sr-only">{done ? ' có học' : coat ? ' áo ấm giữ chuỗi' : ' chưa học'}</span></span>
           </li>
         ))}
       </ol>
