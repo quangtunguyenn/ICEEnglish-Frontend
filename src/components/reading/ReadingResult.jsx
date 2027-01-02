@@ -54,7 +54,7 @@ export function ReadingResult({ reading, result, saver, onRestart }) {
         {stars === 3 && <IceBurst />}
         <div className="relative z-10 px-5 pt-7 sm:pt-9">
           <Stars className="animate-pop" count={stars} size="3rem" />
-          <h1 className="display-2 mt-2">{again ? 'Đọc lại xong rồi!' : `Tàu chạy thêm ${formatKm(after.km - before.km)}`}</h1>
+          <h1 className="display-2 mt-2">{again ? 'Đọc lại xong rồi!' : after.km > before.km ? `Tàu chạy thêm ${formatKm(after.km - before.km)}` : 'Đọc xong rồi!'}</h1>
           <p className="lead mt-1 font-medium text-ice-navy">Đúng {right}/{total} câu, hết {formatTime(seconds)}.</p>
           <p className="mx-auto mt-1 max-w-lg leading-relaxed">{starNote(result)} {after.next ? `Còn ${formatKm(after.left)} nữa tới ga ${after.next.name}.` : 'Tàu đã tới ga cuối!'}</p>
         </div>

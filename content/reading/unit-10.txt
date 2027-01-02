@@ -195,3 +195,66 @@ Q| y-chinh | Which of the following would be the best title for the passage? | T
 - The Fastest Routes Through Central London :: hep | Đường đi chỉ là nội dung họ phải thuộc.
 - Why People With Large Brains Love Driving :: nguoc | Giả thuyết này đã bị bác bỏ.
 G| Câu tường thuật | anyone who has been told that it is too late | Thuật lại lời nói bằng tell + người + that; thuật lại yêu cầu bằng ask + người + to V: what its owner had asked it to do.
+
+=== ve-mot-chiec-xe-dap | 10 | D | The Bicycle Test
+sum| Vẽ thử chiếc xe đạp rồi hãy đọc. Bài này chỉ cách biết mình đã hiểu bài hay chưa mà không tốn đồng nào.
+hook| Vẽ xe đạp theo trí nhớ, người ta hay sai chỗ nào? | Quên vẽ yên xe | *Cho xích chạy quanh cả hai bánh | Vẽ bánh to bánh nhỏ | Nhiều người vẽ sợi xích ôm luôn cả bánh trước. Xe như vậy thì không bẻ lái được.
+src| Lawson 2006, Memory & Cognition ; https://pubmed.ncbi.nlm.nih.gov/17489293/ || Rozenblit và Keil 2002, Cognitive Science ; https://pubmed.ncbi.nlm.nih.gov/21442007/ || Waytz 2017, Edge ; https://www.edge.org/response-detail/27117
+pic| bicycle
+P| *Ai cũng tưởng mình rành xe đạp | Ít người lớn còn biết đi xe đạp
+Hardly any adult would admit to being puzzled by a bicycle, an object so familiar that we stopped examining it long ago, and many of us have even put a slipped chain back on at the side of the road. || Hiếm người lớn nào chịu nhận là mình không hiểu chiếc xe đạp, một thứ quen tới mức từ lâu ta chẳng còn nhìn kỹ nữa, và nhiều người trong chúng ta còn từng tự mắc lại sợi xích bị tuột ngay bên đường.
+Ask people to draw a bicycle from memory, however, and their confidence soon turns out to be {misplaced}. || Nhưng cứ bảo họ vẽ xe đạp theo trí nhớ mà xem, sự tự tin ấy sẽ sớm lộ ra là không có cơ sở.
+P| *Vẽ ra mới thấy sai, người đạp xe nhiều cũng vậy | Người đạp xe nhiều vẽ đúng hết
+In a study published in 2006, the psychologist Rebecca Lawson gave participants an incomplete picture of a bicycle and asked them to add the pedals, the chain and the missing parts of the frame. || Trong một nghiên cứu công bố năm 2006, nhà tâm lý học Rebecca Lawson đưa cho người tham gia một hình xe đạp vẽ dở và nhờ họ vẽ thêm bàn đạp, sợi xích và phần khung còn thiếu.
+The mistakes were far from {trivial}: many believed that the chain ran around both wheels, and others connected the wheels in a way that would have made steering impossible. || Những chỗ sai không hề vặt vãnh: nhiều người tưởng sợi xích chạy quanh cả hai bánh, người khác thì nối hai bánh theo cách khiến xe không thể bẻ lái.
+Errors became rarer, but did not disappear, among experienced cyclists and even among volunteers who were shown a real bicycle while {they} were answering. || Lỗi ít đi nhưng không hết hẳn ở những người đạp xe lâu năm, và cả ở những người tình nguyện được cho xem một chiếc xe thật trong lúc trả lời.
+P| *Phải giải thích ra lời mới biết mình hiểu ít | Viết nhiều thì hiểu biết giảm đi
+Four years earlier, two researchers at Yale University had given this weakness a name: the illusion of explanatory depth. || Bốn năm trước đó, hai nhà nghiên cứu ở Đại học Yale đã đặt tên cho điểm yếu này: ảo tưởng rằng mình hiểu tường tận.
+They had asked people to evaluate their understanding of familiar devices such as sewing machines, and then told them to write a detailed, step-by-step explanation of how each one operated; when the same people evaluated themselves again, their ratings had fallen dramatically. || Họ nhờ người ta tự chấm xem mình hiểu các đồ vật quen thuộc như máy may tới đâu, rồi bảo viết lời giải thích chi tiết từng bước cách mỗi thứ hoạt động; khi tự chấm lại, điểm những người ấy cho mình tụt hẳn.
+{Not until they had to put their knowledge into words did they notice how little of it there was.} || Mãi tới lúc phải nói kiến thức của mình ra thành lời, họ mới nhận ra nó ít ỏi tới đâu.
+Familiar objects hide our ignorance well, because they go on working whether or not we understand them. || Đồ vật quen thuộc che giấu sự không biết của ta rất khéo, vì ta hiểu hay không thì chúng vẫn chạy.
+P| *Gấp sách, giải thích lại là biết hổng chỗ nào | Đọc một trang ba lần là đủ hiểu
+The same illusion follows us into the classroom, where a page that has been read three times seems perfectly clear until somebody asks what it means. || Ảo tưởng ấy theo ta vào tận lớp học, nơi một trang sách đọc ba lần thấy rõ mồn một, cho tới khi có người hỏi trang ấy nói gì.
+Fortunately, the remedy costs nothing: close the book, take a blank sheet of paper and explain the idea as simply as if you were teaching a younger cousin. || May là cách chữa không tốn đồng nào: gấp sách lại, lấy một tờ giấy trắng và giải thích ý đó thật đơn giản, như đang dạy cho đứa em họ.
+Wherever your explanation breaks down, you have discovered precisely what needs to be studied next, and although such discoveries are rarely comfortable, it is far better to make them at your own desk than in an examination room. || Giải thích tới đâu thì tắc, đó chính là chỗ em cần học tiếp, và tuy phát hiện như vậy ít khi dễ chịu, gặp ở bàn học nhà mình vẫn hơn nhiều so với gặp trong phòng thi.
+Q| muc-dich | In paragraph 1, the writer mainly ______. | their confidence soon turns out to be misplaced
+* suggests that we may know an everyday object less well than we think :: Ai cũng tự tin, tới lúc vẽ thì lộ ra là chưa hiểu.
+- complains that most adults no longer want to ride a bicycle to work :: them | Bài không nói gì về chuyện người lớn bỏ xe đạp.
+- explains how a slipped chain can be put back at the side of the road :: chep | Có slipped chain và side of the road, nhưng chỉ là ví dụ.
+- encourages readers to practise drawing common objects from memory :: chep | Vẽ theo trí nhớ là phép thử, không phải lời khuyên tập vẽ.
+Q| dong-nghia | The word misplaced in paragraph 1 is closest in meaning to ______. | turns out to be misplaced
+* unjustified :: Tự tin mà không có cơ sở.
+- lost :: nghia | Misplace đồ vật là để thất lạc, nhưng ở đây thứ đặt sai chỗ là sự tự tin.
+- deserved :: nguoc | Xứng đáng là ngược hẳn.
+- increasing :: nguoc | Vẽ xong thì bớt tự tin chứ không tăng.
+Q| trai-nghia | The word trivial in paragraph 2 is OPPOSITE in meaning to ______. | The mistakes were far from trivial
+* serious :: Trivial là vặt vãnh, serious là nghiêm trọng.
+- minor :: nguoc | Cùng nghĩa với trivial, mà đề hỏi trái nghĩa.
+- amusing :: them | Buồn cười hay không là chuyện khác.
+- common :: lac | Thường gặp hay hiếm gặp không đối với vặt vãnh.
+Q| quy-chieu | The word they in paragraph 2 refers to ______. | while they were answering
+* volunteers :: Người được cho xem xe thật cũng chính là người đang trả lời.
+- experienced cyclists :: gan | Nhóm này kể trước đó, bài không nói họ được xem xe thật.
+- errors :: lac | Lỗi thì không trả lời được.
+- pedals :: lac | Pedals nằm tận câu đầu đoạn.
+Q| dien-dat-lai | Which of the following best paraphrases the underlined sentence in paragraph 3? | Not until they had to put
+* Only when they tried to explain what they knew did they see how limited it was. :: Not until... did they = Only when... did they.
+- They knew a great deal about the devices but could not find the right words. :: them | Bài nói hiểu biết ít, không phải thiếu từ.
+- They saw how little they knew before they had written a single word. :: nguoc | Phải tới lúc viết ra mới nhận ra.
+- They refused to explain the devices until they had learned more about them. :: chep | Mượn until và little rồi kể chuyện khác.
+Q| khong-nhac-den | Which of the following statements would the writer NOT agree with? | they go on working whether or not we understand them
+* Using an object every day is enough to understand how it works. :: Đồ vật vẫn chạy dù ta có hiểu hay không.
+- A person can feel sure of something and still be wrong about it. :: lac | Người viết đồng ý: đó là chuyện của cả đoạn 1.
+- Even people who cycle a great deal can make mistakes about bicycles. :: lac | Đồng ý: lỗi ít đi nhưng không hết.
+- Finding out what we do not know is useful, though unpleasant. :: lac | Đồng ý: rarely comfortable, nhưng tìm ra sớm vẫn hơn.
+Q| vi-tri | In which paragraph does the writer mention people who changed their opinion of themselves? | their ratings had fallen dramatically
+- Paragraph 1 :: lac | Đoạn 1 nói sự tự tin chung chung, chưa ai chấm lại mình.
+- Paragraph 2 :: lac | Đoạn 2 kể các lỗi khi vẽ.
+* Paragraph 3 :: Họ tự chấm hai lần, lần sau thấp hơn hẳn.
+- Paragraph 4 :: lac | Đoạn 4 đưa lời khuyên.
+Q| vi-tri | In which paragraph does the writer recommend a free way of checking what we know? | the remedy costs nothing | prove
+- Paragraph 1 :: lac | Đoạn 1 chỉ mở đầu.
+- Paragraph 2 :: lac | Đoạn 2 kể nghiên cứu về xe đạp.
+- Paragraph 3 :: lac | Đoạn 3 giải thích hiện tượng.
+* Paragraph 4 :: Costs nothing là không tốn đồng nào: gấp sách và tự giải thích lại.
+G| Câu tường thuật | told them to write a detailed, step-by-step explanation | Thuật lại lời nhờ, lời yêu cầu: ask/tell + người + to V. Sau how well, how each one worked không đảo ngữ vì là câu hỏi thuật lại.

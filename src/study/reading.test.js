@@ -26,8 +26,8 @@ after(async () => { await server?.close() })
 test('the bank has an easy, a medium and a hard reading for each of the ten units', () => {
   assert.equal(readings.length, READINGS.length)
   for (const unit of UNITS) assert.deepEqual(READINGS.filter((reading) => reading.unit === unit.id && reading.level !== 'D').map(({ level }) => level).sort(), ['A', 'B', 'C'], unit.english)
-  // Hai bài khó ngang đề thi cộng lại đúng bằng phần đọc hiểu của một đề.
-  assert.deepEqual(READINGS.filter(({ level }) => level === 'D').map(({ questions }) => questions).sort((a, b) => a - b), [8, 10])
+  // Bài khó ngang đề thi đi theo cặp: 8 câu với 10 câu là trọn phần đọc hiểu của một đề.
+  assert.deepEqual(READINGS.filter(({ level }) => level === 'D').map(({ questions }) => questions).sort((a, b) => a - b), [8, 8, 10, 10])
   for (const { id, words, questions } of READINGS) {
     const reading = readings.find((item) => item.id === id)
     assert.equal(reading.words, words, id)
@@ -83,7 +83,7 @@ test('questions about an underlined word show the sentence that holds it', () =>
     assert.ok(word ? marked.includes(word) : marked.some((text) => text.length > 25), `${reading.id}: ${question.stem}`)
     count += 1
   }
-  assert.equal(count, 86)
+  assert.equal(count, 92)
   assert.equal(toPlain('They [I] were {very} late. [IV] So'), 'They were very late. So')
 })
 
@@ -112,14 +112,14 @@ test('trap cards quote a real reading and mix true statements with traps', () =>
   assert.equal(new Set(TRAP_CARDS.map(({ id }) => id)).size, TRAP_CARDS.length)
 })
 
-test('the train starts at Di An, never runs backwards and reaches Hai Phong with the last reading', () => {
+test('the train starts at Di An, never runs backwards and reaches Hai Phong before the readings run out', () => {
   const start = getJourney(null)
   assert.deepEqual([start.km, start.station.id, start.next.id, start.count], [0, 'di-an', 'binh-thuan', 0])
   let before = start
   const passed = []
   READINGS.forEach((_, index) => {
     const now = getJourney(doneAll(READINGS.slice(0, index + 1)))
-    assert.ok(now.km > before.km)
+    assert.ok(now.km > before.km || before.next === null)
     passed.push(...getNewStations(before, now).map(({ id }) => id))
     before = now
   })

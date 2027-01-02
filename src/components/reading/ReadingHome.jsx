@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { READINGS, UNITS } from '../../content/reading'
 import { useStudy } from '../../hooks/useStudy'
 import { dayToKey, toDay } from '../../study/dates'
-import { formatKm, getJourney, getMinutes, getPicks, getTrapProfile, readingPath, STATIONS, TRAPS } from '../../study/reading'
+import { formatKm, getJourney, getPicks, getTrapProfile, readingPath, STATIONS, TRAPS } from '../../study/reading'
 import { QuestRow } from '../climb/ClimbBits'
 import { Icon } from '../Icon'
 import { KeepProgress, WeekStreak } from '../study/StudyBits'
@@ -65,17 +65,17 @@ function Today({ progress, next, dueCount }) {
   )
 }
 
-// Kho bài theo unit chỉ gồm ba mức đầu. Hai bài khó ngang đề thi đứng riêng, bài 8 câu trước, bài 10 câu sau.
+// Kho bài theo unit chỉ gồm ba mức đầu. Mấy bài khó ngang đề thi đứng riêng, cứ một bài 8 câu cạnh một bài 10 câu là trọn phần đọc hiểu của một đề.
 const BANK = READINGS.filter(({ level }) => level !== 'D')
-const REAL = READINGS.filter(({ level }) => level === 'D').sort((a, b) => a.questions - b.questions)
-const sum = (pick) => REAL.reduce((total, reading) => total + pick(reading), 0)
+const ofSize = (count) => READINGS.filter(({ level, questions }) => level === 'D' && questions === count)
+const REAL = ofSize(8).flatMap((short, index) => [short, ofSize(10)[index]])
 
 function RealSize({ done }) {
   return (
     <section aria-labelledby="real-title" className="mt-14 rounded-3xl bg-ice-navy px-5 py-7 text-white sm:p-9">
-      <h2 className="display-3 text-white" id="real-title">Khó ngang đề thật: {sum(({ questions }) => questions)} câu, {sum(getMinutes)} phút</h2>
-      <p className="mt-1.5 max-w-2xl leading-relaxed text-white/85">Hai bài này câu dài và chữ khó ngang đề thi 2026, cộng lại vừa tròn phần đọc hiểu của một đề. Đọc quen mấy bài Khó rồi hãy thử.</p>
-      <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:gap-6">
+      <h2 className="display-3 text-white" id="real-title">{REAL.length} bài khó ngang đề thật</h2>
+      <p className="mt-1.5 max-w-3xl leading-relaxed text-white/85">Câu dài và chữ khó ngang đề thi 2026. Một bài 8 câu ghép với một bài 10 câu là trọn phần đọc hiểu của một đề: 18 câu trong 25 phút. Đọc quen mấy bài Khó rồi hãy thử.</p>
+      <ul className="-mx-5 mt-5 flex snap-x gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 *:w-[84%] *:max-w-sm *:shrink-0 *:snap-start sm:-mx-9 sm:scroll-px-9 sm:px-9 xl:mx-0 xl:grid xl:grid-cols-4 xl:gap-5 xl:overflow-visible xl:px-0 xl:pb-0 xl:*:w-auto xl:*:max-w-none">
         {REAL.map((reading) => <li key={reading.id}><StoryCard reading={reading} reason={done?.[reading.id] && `Đã đọc, ${done[reading.id].s} sao`} /></li>)}
       </ul>
     </section>
@@ -150,7 +150,7 @@ function Traps({ read }) {
 const REASONS = [
   ['Đoán trước rồi mới đọc', 'Đoán một câu trước khi đọc khiến em đọc để tìm câu trả lời chứ không lướt cho xong. Gộp nhiều thí nghiệm, người đoán trước nhớ tốt hơn rõ rệt, kể cả khi đoán sai.'],
   ['Mỗi câu sai có tên', 'Biết mình sai vì “nói quá” hay “chép chữ” thì lần sau mới tránh được. Lời giải có giải thích giúp nhớ hơn hẳn chỉ báo đúng sai.'],
-  ['Đúng kiểu câu của đề', 'Đọc hiểu chiếm 18 trên 40 câu, gần nửa đề. Bài Vừa và bài Khó xếp kiểu câu y như đề 2026, chữ nhẹ hơn một chút để em luyện cách nghĩ trước. Quen rồi thì thử hai bài khó ngang đề thật.'],
+  ['Đúng kiểu câu của đề', 'Đọc hiểu chiếm 18 trên 40 câu, gần nửa đề. Bài Vừa và bài Khó xếp kiểu câu y như đề 2026, chữ nhẹ hơn một chút để em luyện cách nghĩ trước. Quen rồi thì thử mấy bài khó ngang đề thật.'],
 ]
 
 /** Trang chính của phần đọc hiểu. `children` là phần bài do thầy cô đăng thêm. */

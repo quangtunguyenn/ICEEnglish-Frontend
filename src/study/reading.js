@@ -2,7 +2,7 @@
 // Mọi con số tính lại từ danh sách bài đã đọc, không lưu riêng, nên đổi máy hay gộp dữ liệu không bao giờ lệch.
 import { READINGS } from '../content/reading/catalog.js'
 
-/** Ba mức đầu mỗi unit đều có. Mức D chỉ hai bài, câu dài và chữ khó ngang đề thi, cộng lại đúng bằng phần đọc hiểu của một đề. */
+/** Ba mức đầu mỗi unit đều có. Mức D đứng riêng: câu dài và chữ khó ngang đề thi, một bài 8 câu với một bài 10 câu là trọn phần đọc hiểu của một đề. */
 export const LEVELS = {
   A: { label: 'Dễ' },
   B: { label: 'Vừa' },

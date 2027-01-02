@@ -67,7 +67,7 @@ export const publicPages = {
   },
   '/doc-hieu': {
     title: `Luyện đọc hiểu tiếng Anh 12 có giải thích bẫy | ${SITE_NAME}`,
-    description: '32 chuyện thật theo 10 unit Tiếng Anh 12, câu hỏi kiểu đề THPT, chỉ ra bẫy và bằng chứng từng câu. Đọc một từ, tàu chạy 200 mét. Miễn phí.',
+    description: '34 chuyện thật theo 10 unit Tiếng Anh 12, câu hỏi kiểu đề THPT, chỉ ra bẫy và bằng chứng từng câu. Đọc một từ, tàu chạy 200 mét. Miễn phí.',
   },
   '/doc-hieu/soi-bay': {
     title: `Soi bẫy đọc hiểu tiếng Anh trong 90 giây | ${SITE_NAME}`,
