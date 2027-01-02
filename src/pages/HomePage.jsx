@@ -19,6 +19,7 @@ import { Teacher } from './home/Teacher'
 import { Tour } from './home/Tour'
 import { loadPage } from '../utils/loadPage'
 
+const StoryTeaser = lazy(() => loadPage(() => import('../components/reading/StoryTeaser')).then((module) => ({ default: module.StoryTeaser })))
 const StudentHome = lazy(() => loadPage(() => import('./home/StudentHome')).then((module) => ({ default: module.StudentHome })))
 
 function animateHome({ gsap, scope }) {
@@ -58,6 +59,7 @@ function GuestHome() {
       <Quiz campaign={campaign} />
       {isWeekly(campaign.round) ? <SchoolBoard campaign={campaign} compact /> : null}
       <SolveDemo />
+      <Suspense fallback={<div className="min-h-[36rem]" />}><StoryTeaser /></Suspense>
       <Teacher />
       <LessonVideo />
       <Results />

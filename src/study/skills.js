@@ -30,6 +30,10 @@ export const SKILLS = {
   'chi-tiet': { label: 'Tìm chi tiết trong bài', tip: 'Gạch từ khóa trong câu hỏi, quay lại đúng đoạn, so từng đáp án với câu trong bài.' },
 }
 
+const READING_SKILLS = new Set(['y-chinh', 'dong-nghia', 'trai-nghia', 'quy-chieu', 'khong-nhac-den', 'suy-luan', 'dien-dat-lai', 'muc-dich', 'tom-tat', 'vi-tri', 'chi-tiet'])
+/** Dạng này luyện được trong kho bài đọc hiểu. */
+export const isReadingSkill = (id) => READING_SKILLS.has(id)
+
 const set = (words) => new Set(words.split(' '))
 const PREPOSITIONS = set('in on at for with by about of from to into onto over under between among through during without against towards toward across behind beyond off upon within around after before since until')
 const QUANTIFIERS = set('a an the few little many much several some any another other others each every all both most none no enough either neither lot lots plenty number amount deal variety range majority of')

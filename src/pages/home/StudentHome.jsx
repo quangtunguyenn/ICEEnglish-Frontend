@@ -17,6 +17,7 @@ import { getStats } from '../../study/srs'
 import { getPartLabel } from '../../utils/examList'
 import { formatDate } from '../../utils/mockScoreFormat'
 import { getScoreTone } from '../../utils/scoreTone'
+import { formatKm, getJourney, getPicks, readingPath } from '../../study/reading'
 import { getVideoId, getVideoTitle, sortVideoTitles } from '../../utils/videoTitles'
 
 const MIN_ANSWERED = 5
@@ -178,16 +179,18 @@ function HomeworkList() {
   )
 }
 
-/** Hai việc ngắn trong ngày: bài của tập mới nhất và thẻ tới hạn ôn. */
+/** Ba việc ngắn trong ngày: bài của tập mới nhất, thẻ tới hạn ôn và một chuyện để đọc. */
 function Today() {
   const { round } = useCampaign()
-  const { words, mistakes } = useStudy()
+  const { words, mistakes, progress } = useStudy()
+  const journey = getJourney(progress.read)
+  const { reading } = getPicks(progress.read)[0]
   const due = getStats(words).due + getStats(mistakes.items).due
   const weekly = isWeekly(round)
   const isDone = weekly && getRun(round)?.step === 'score'
   const rowClass = 'panel flex min-h-20 items-center gap-4 p-4 hover:bg-ice-gold-50 sm:px-6'
   return (
-    <div className="mt-5 grid gap-3 sm:gap-5 lg:grid-cols-2" id="de-tuan">
+    <div className="mt-5 grid gap-3 sm:gap-5 lg:grid-cols-3" id="de-tuan">
       <Link className={rowClass} to={weekly ? `/gia-su/${round.week}` : '/gia-su'}>
         <Bubble on={isDone ? 'right' : 'gold'} size="2.9rem"><Icon name={isDone ? 'check' : 'paper'} /></Bubble>
         <span className="min-w-0 flex-1">
@@ -201,6 +204,14 @@ function Today() {
         <span className="min-w-0 flex-1">
           <span className="block text-lg font-bold leading-snug text-ice-navy">{due ? `${due} thẻ cần ôn hôm nay` : 'Ôn tập'}</span>
           <span className="text-ice-muted">{due ? 'Từ sắp quên và câu từng sai' : 'Hôm nay chưa có thẻ nào tới hạn'}</span>
+        </span>
+        <Icon className="text-ice-muted" name="chevronRight" />
+      </Link>
+      <Link className={rowClass} to={readingPath(reading.id)}>
+        <Bubble on="gold" size="2.9rem"><Icon name="book" /></Bubble>
+        <span className="min-w-0 flex-1">
+          <span className="block text-lg font-bold leading-snug text-ice-navy">{journey.next && journey.count ? `Còn ${formatKm(journey.left)} tới ga ${journey.next.name}` : 'Đọc một chuyện'}</span>
+          <span className="text-ice-muted">{reading.ask}</span>
         </span>
         <Icon className="text-ice-muted" name="chevronRight" />
       </Link>

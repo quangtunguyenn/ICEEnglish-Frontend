@@ -4,7 +4,7 @@ import { formatScore } from '../../config/site'
 import { useStudy } from '../../hooks/useStudy'
 import { loadBank } from '../../study/bank'
 import { getExamWords, getFocus, getMistakes, toAttempt } from '../../study/pack'
-import { SKILLS } from '../../study/skills'
+import { isReadingSkill, SKILLS } from '../../study/skills'
 import { recordExam, removeWord, saveExamMistakes, saveWords, wordKey } from '../../study/store'
 import { speak } from '../../utils/speech'
 import { Icon } from '../Icon'
@@ -28,6 +28,7 @@ function FocusCard({ focus, position }) {
           <li className="border-l-4 border-ice-gold pl-3 leading-relaxed" key={id}>
             <strong className="text-ice-navy">{SKILLS[id].label}{skills.length > 1 && ` (${count} câu)`}:</strong> {SKILLS[id].tip}{' '}
             {SKILLS[id].topic && <Link className="link whitespace-nowrap" to={`/tu-vung/${SKILLS[id].topic}`}>Học bộ từ này</Link>}
+            {isReadingSkill(id) && <Link className="link whitespace-nowrap" to="/doc-hieu">Luyện đọc hiểu</Link>}
           </li>
         ))}
       </ul>

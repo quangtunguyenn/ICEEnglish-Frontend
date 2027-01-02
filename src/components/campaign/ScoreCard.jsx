@@ -175,6 +175,7 @@ export function ScoreCard({ round, run, onRestart, onResume, onTellExam }) {
   const { answered, correct, wrong } = gradeAnswers(round.questions, answers)
   const estimate = estimateScore(correct, answered)
   const weak = getWeakSkills(round.questions, answers)
+  const missedReading = round.questions.some((question, index) => answers[index] && answers[index] !== question.answer && /^READING/.test(question.type ?? ''))
   const style = STYLES[getStyle({ questions: round.questions, answers, seconds, minutes: round.minutes })]
   const styleId = Object.keys(STYLES).find((id) => STYLES[id] === style)
   const target = suggestTarget(estimate.score)
@@ -237,7 +238,7 @@ export function ScoreCard({ round, run, onRestart, onResume, onTellExam }) {
       {canReserve && <SchoolResult receipt={receipt} round={round} />}
 
       <section className="panel px-5 py-5 sm:p-7">
-        {wrong > 0 && <p className="mb-3 leading-relaxed"><strong className="text-ice-navy">{wrong} câu sai đã vào sổ của em.</strong> Mai mở <Link className="link" to="/on-tap">Ôn tập</Link>, ICE hỏi lại đúng mấy câu này.</p>}
+        {wrong > 0 && <p className="mb-3 leading-relaxed"><strong className="text-ice-navy">{wrong} câu sai đã vào sổ của em.</strong> Mai mở <Link className="link" to="/on-tap">Ôn tập</Link>, ICE hỏi lại đúng mấy câu này.{missedReading && <> Câu đọc hiểu thì luyện thêm ở <Link className="link" to="/doc-hieu">Chuyến tàu đọc hiểu</Link>, bài nào cũng chỉ ra bẫy.</>}</p>}
         <button aria-expanded={open} className="flex min-h-12 w-full items-center justify-between gap-3 text-left text-lg font-bold text-ice-navy" onClick={() => setOpen(!open)} type="button">
           Xem lời giải từng câu <Icon className={`transition-transform ${open ? 'rotate-180' : ''}`} name="chevronDown" />
         </button>

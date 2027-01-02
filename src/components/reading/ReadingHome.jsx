@@ -150,7 +150,7 @@ export function ReadingHome({ children }) {
       <section aria-labelledby="picks-title" className="mt-10">
         <h2 className="display-3" id="picks-title">{started ? 'Ga kế tiếp, em đọc chuyện nào?' : 'Em tò mò chuyện nào?'}</h2>
         <ul className="-mx-5 mt-4 flex snap-x gap-4 overflow-x-auto scroll-px-5 px-5 pb-3 *:w-[82%] *:max-w-sm *:shrink-0 *:snap-start lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-5 lg:overflow-visible lg:px-0 lg:*:w-auto lg:*:max-w-none">
-          {picks.map(({ reading, reason }) => <li key={reading.id}><StoryCard reading={reading} reason={started ? reason : undefined} /></li>)}
+          {picks.map(({ reading, reason }, index) => <li key={reading.id}><StoryCard eager={index === 0} reading={reading} reason={started ? reason : undefined} /></li>)}
         </ul>
       </section>
       <div className="mt-10 grid gap-5 *:min-w-0 lg:grid-cols-[1.5fr_1fr]">
