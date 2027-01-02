@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { READINGS, UNITS } from '../../content/reading'
 import { useStudy } from '../../hooks/useStudy'
 import { dayToKey, toDay } from '../../study/dates'
-import { formatKm, getJourney, getPicks, getTrapProfile, readingPath, STATIONS, TRAPS } from '../../study/reading'
+import { formatKm, getJourney, getMinutes, getPicks, getTrapProfile, readingPath, STATIONS, TRAPS } from '../../study/reading'
 import { QuestRow } from '../climb/ClimbBits'
 import { Icon } from '../Icon'
 import { KeepProgress, WeekStreak } from '../study/StudyBits'
@@ -25,11 +25,11 @@ function Hero({ journey, picks, cards }) {
             <>
               <p className="display-1 tabular-nums text-ice-navy">{formatKm(journey.km)}</p>
               <p className="lead mt-1 max-w-md font-medium text-ice-navy">
-                {journey.next ? <>Vừa qua ga {journey.station.name}. Còn {formatKm(journey.left)} nữa tới {journey.next.name}.</> : 'Tàu đã tới ga Hà Nội. Em đã đọc một mạch dọc đất nước!'}
+                {journey.next ? <>Vừa qua ga {journey.station.name}. Còn {formatKm(journey.left)} nữa tới {journey.next.name}.</> : 'Tàu đã tới ga cuối, Hải Phòng. Em đã đọc một mạch dọc đất nước!'}
               </p>
             </>
           ) : (
-            <p className="lead mt-1.5 max-w-md font-medium text-ice-navy max-sm:text-base!">Đọc một từ, tàu chạy 200 mét. Đủ {READINGS.length} chuyện là từ Dĩ An ra tới Hà Nội.</p>
+            <p className="lead mt-1.5 max-w-md font-medium text-ice-navy max-sm:text-base!">Đọc một từ, tàu chạy 200 mét. Đủ {READINGS.length} chuyện là từ Dĩ An ra tới tận Hải Phòng.</p>
           )}
           <div className="mt-5 flex flex-wrap gap-3 max-lg:hidden">
             <Button size="lg" to={readingPath(reading.id)}>{started ? 'Đọc tiếp' : 'Lên tàu'} <Icon name="arrowRight" /></Button>
@@ -64,6 +64,23 @@ function Today({ progress, next, dueCount }) {
   )
 }
 
+// Kho bài theo unit chỉ gồm ba mức đầu. Hai bài khó ngang đề thi đứng riêng, bài 8 câu trước, bài 10 câu sau.
+const BANK = READINGS.filter(({ level }) => level !== 'D')
+const REAL = READINGS.filter(({ level }) => level === 'D').sort((a, b) => a.questions - b.questions)
+const sum = (pick) => REAL.reduce((total, reading) => total + pick(reading), 0)
+
+function RealSize({ done }) {
+  return (
+    <section aria-labelledby="real-title" className="mt-14 rounded-3xl bg-ice-navy px-5 py-7 text-white sm:p-9">
+      <h2 className="display-3 text-white" id="real-title">Khó ngang đề thật: {sum(({ questions }) => questions)} câu, {sum(getMinutes)} phút</h2>
+      <p className="mt-1.5 max-w-2xl leading-relaxed text-white/85">Hai bài này câu dài và chữ khó ngang đề thi 2026, cộng lại vừa tròn phần đọc hiểu của một đề. Đọc quen mấy bài Khó rồi hãy thử.</p>
+      <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:gap-6">
+        {REAL.map((reading) => <li key={reading.id}><StoryCard reading={reading} reason={done?.[reading.id] && `Đã đọc, ${done[reading.id].s} sao`} /></li>)}
+      </ul>
+    </section>
+  )
+}
+
 function Library({ read, start }) {
   const [chosen, setChosen] = useState(null)
   const active = chosen ?? start
@@ -76,11 +93,11 @@ function Library({ read, start }) {
   }, [active])
   return (
     <section aria-labelledby="kho-bai" className="mt-14">
-      <h2 className="display-3 scroll-mt-28" id="kho-bai">{READINGS.length} bài theo 10 unit Tiếng Anh 12</h2>
+      <h2 className="display-3 scroll-mt-28" id="kho-bai">{BANK.length} bài theo 10 unit Tiếng Anh 12</h2>
       <p className="mt-1 max-w-2xl leading-relaxed text-ice-muted">Chủ đề bám đúng sách đang học. Mỗi unit một bài dễ để làm quen, một bài kiểu 8 câu và một bài kiểu 10 câu như đề thi. Mở hết, thích bài nào đọc bài đó.</p>
       <div aria-label="Chọn unit" className="-mx-5 mt-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:px-0" ref={tabsRef} role="tablist">
         {UNITS.map((unit) => {
-          const finished = READINGS.filter((reading) => reading.unit === unit.id && read?.done?.[reading.id]).length
+          const finished = BANK.filter((reading) => reading.unit === unit.id && read?.done?.[reading.id]).length
           const on = unit.id === active
           return (
             <button aria-controls={`unit-${unit.id}`} aria-selected={on} className={`flex min-h-12 shrink-0 items-center gap-2 rounded-2xl px-4 font-semibold transition-colors ${on ? 'bg-ice-navy text-white' : 'bg-white text-ice-navy shadow-[inset_0_0_0_0.1rem_var(--color-ice-line)] hover:bg-ice-sky'}`} id={`tab-${unit.id}`} key={unit.id} onClick={() => setChosen(unit.id)} role="tab" type="button">
@@ -94,7 +111,7 @@ function Library({ read, start }) {
         <div aria-labelledby={`tab-${unit.id}`} className="mt-4" hidden={unit.id !== active} id={`unit-${unit.id}`} key={unit.id} role="tabpanel">
           <p className="mb-3 font-semibold text-ice-muted">Unit {unit.id}: <span lang="en">{unit.english}</span></p>
           <ul className="grid gap-3 sm:grid-cols-3 sm:gap-5">
-            {READINGS.filter((reading) => reading.unit === unit.id).map((reading) => <li key={reading.id}><ReadingRow reading={reading} result={read?.done?.[reading.id]} /></li>)}
+            {BANK.filter((reading) => reading.unit === unit.id).map((reading) => <li key={reading.id}><ReadingRow reading={reading} result={read?.done?.[reading.id]} /></li>)}
           </ul>
         </div>
       ))}
@@ -132,7 +149,7 @@ function Traps({ read }) {
 const REASONS = [
   ['Đoán trước rồi mới đọc', 'Đoán một câu trước khi đọc khiến em đọc để tìm câu trả lời chứ không lướt cho xong. Gộp nhiều thí nghiệm, người đoán trước nhớ tốt hơn rõ rệt, kể cả khi đoán sai.'],
   ['Mỗi câu sai có tên', 'Biết mình sai vì “nói quá” hay “chép chữ” thì lần sau mới tránh được. Lời giải có giải thích giúp nhớ hơn hẳn chỉ báo đúng sai.'],
-  ['Đúng kiểu câu của đề', 'Đọc hiểu chiếm 18 trên 40 câu, gần nửa đề. Bài Vừa và bài Khó xếp kiểu câu y như đề 2026. Chữ trong bài nhẹ hơn đề thật một chút, để em luyện cách nghĩ trước.'],
+  ['Đúng kiểu câu của đề', 'Đọc hiểu chiếm 18 trên 40 câu, gần nửa đề. Bài Vừa và bài Khó xếp kiểu câu y như đề 2026, chữ nhẹ hơn một chút để em luyện cách nghĩ trước. Quen rồi thì thử hai bài khó ngang đề thật.'],
 ]
 
 /** Trang chính của phần đọc hiểu. `children` là phần bài do thầy cô đăng thêm. */
@@ -158,9 +175,10 @@ export function ReadingHome({ children }) {
         <WeekStreak days={progress.days} />
       </div>
       <Library read={read} start={started ? picks[0].reading.unit : 1} />
+      <RealSize done={read?.done} />
       <section aria-labelledby="cards-title" className="mt-14">
         <h2 className="display-3" id="cards-title">{STATIONS.length - 1} ga, {STATIONS.length - 1} tấm bưu thiếp</h2>
-        <p className="mt-1 max-w-2xl leading-relaxed text-ice-muted">Tàu theo đúng cây số của đường sắt Bắc Nam. Tới ga nào, em mở được tấm ảnh và vài dòng tiếng Anh về nơi đó.</p>
+        <p className="mt-1 max-w-2xl leading-relaxed text-ice-muted">Tàu theo đúng cây số của đường sắt Bắc Nam, tới Hà Nội thì rẽ xuống Hải Phòng. Tới ga nào, em mở được tấm ảnh và vài dòng tiếng Anh về nơi đó.</p>
         <RailLine className="mt-5" journey={journey} />
         <Postcards journey={journey} />
       </section>

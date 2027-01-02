@@ -6,7 +6,7 @@ import { useQuietChat } from '../../hooks/useQuietChat'
 import { useSaveWords } from '../../hooks/useSaveWords'
 import { useStudy } from '../../hooks/useStudy'
 import { useWordCard } from '../../hooks/useWordCard'
-import { getJourney, getQuote, getStars, LEVELS, loadRun, saveRun, toPlain, TRAPS } from '../../study/reading'
+import { getJourney, getMinutes, getQuote, getStars, LEVELS, loadRun, saveRun, toPlain, TRAPS } from '../../study/reading'
 import { SKILLS } from '../../study/skills'
 import { track } from '../../services/analytics'
 import { finishReading } from '../../study/store'
@@ -58,7 +58,7 @@ function GuessStage({ reading, run, saved, done, onGuess, onStart, onResume }) {
             <h1 className="display-3 mt-1" lang="en">{reading.title}</h1>
           </div>
           <p className="flex flex-wrap lg:mt-2 flex-wrap items-center gap-x-3 font-semibold text-ice-navy">
-            <span>{level.label}: {reading.words} từ, {reading.questions.length} câu, khoảng {level.minutes} phút</span>
+            <span>{level.label}: {reading.words} từ, {reading.questions.length} câu, khoảng {getMinutes(reading)} phút</span>
             {done && <Stars count={done.s} />}
           </p>
           <p className="mt-3 leading-relaxed max-lg:order-last max-lg:mt-5">{reading.summary}</p>
@@ -430,6 +430,7 @@ export function ReadingPlayer({ reading }) {
       {playing && (
         <Running clock={clock}>
           <div className="min-h-[calc(100dvh-4rem)] pb-28 pt-3 sm:pt-5 lg:pb-14">
+            <h1 className="sr-only" lang="en">{reading.title}</h1>
             <GameBar label="Đã xong" onExit={() => { words.close(); setRun({ ...START, guess: run.guess }) }} streak={streak} total={reading.paragraphs.length + reading.questions.length} value={run.gists.length + run.answers.length}><SoundToggle /></GameBar>
             {stage === 'read'
               ? <ReadStage key={part} onGist={pickGist} onNext={next} reading={reading} run={run} words={words} />

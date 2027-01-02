@@ -31,7 +31,7 @@ const STEPS = [
 
 const TOOLS = [
   { to: '/tu-vung', icon: 'cards', label: `${TOTAL_WORDS.toLocaleString('vi-VN')} từ, chia màn như leo núi` },
-  { to: '/doc-hieu', icon: 'book', label: '30 chuyện thật, soi bẫy đọc hiểu' },
+  { to: '/doc-hieu', icon: 'book', label: '32 chuyện thật, soi bẫy đọc hiểu' },
   { to: '/cach-lam-bai', icon: 'target', label: 'Cách làm từng dạng' },
   { to: '/lo-trinh', icon: 'flag', label: 'Lộ trình tới ngày thi' },
 ]

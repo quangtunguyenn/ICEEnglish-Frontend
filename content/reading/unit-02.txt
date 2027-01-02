@@ -44,7 +44,7 @@ Q| chi-tiet | Which of the following is true about ketchup, according to the pas
 * One early tomato version still had fish in it. :: Công thức năm 1817 có cả cà chua lẫn cá.
 - It has contained tomatoes since it was first made. :: nguoc | Ban đầu không hề có cà chua.
 - The first ketchup was made by an American company. :: nguoc | Heinz chỉ bán loại sánh ngọt từ năm 1876.
-- All British versions were made from fermented fish. :: qua | Người dùng nấm, người dùng hạt hoặc hàu.
+- All British versions were made from fermented fish. :: qua | Có người dùng nấm, có người dùng các loại hạt hoặc hàu.
 G| Mạo từ a, an, the | British traders tasted this sauce | Lần đầu nhắc tới thì dùng a (a sauce made from fish). Khi người đọc đã biết là thứ nào thì dùng the hoặc this (the recipe, this sauce).
 
 === duong-cong-soc-van-hoa | 2 | B | The Curve of Culture Shock
@@ -127,7 +127,7 @@ P| *Hàng toàn cầu phải đổi theo khẩu vị từng nơi | Vì sao ngư�
 Companies that expand abroad soon discover that what succeeds at home may fail elsewhere. || Các công ty mở rộng ra nước ngoài sớm nhận ra thứ thành công ở nhà có thể thất bại ở nơi khác.
 In India, where a large part of the population does not eat beef, an American burger chain had to build its menu around chicken, fish and a spicy potato burger designed for local customers. || Ở Ấn Độ, nơi phần lớn dân số không ăn thịt bò, một chuỗi burger Mỹ phải xây thực đơn quanh thịt gà, cá và một loại burger khoai tây cay thiết kế cho khách bản địa.
 In Japan, a chocolate bar first made in Britain has appeared in more than four hundred seasonal and regional flavours since 2000, including soy sauce. || Ở Nhật, một thanh sô-cô-la ra đời ở Anh đã có hơn bốn trăm vị theo mùa và theo vùng từ năm 2000, kể cả vị nước tương.
-Scholars call this process glocalisation, a blend of “global” and “local”, and the idea grew out of a Japanese term for adapting farming techniques to local conditions. || Giới nghiên cứu gọi quá trình này là glocalisation, ghép từ “global” và “local”, và ý tưởng ấy lớn lên từ một từ tiếng Nhật chỉ việc điều chỉnh kỹ thuật canh tác theo điều kiện địa phương.
+Scholars call this process glocalisation, a blend of “global” and “local”, and the idea grew out of a Japanese term for adapting farming techniques to local conditions. || Giới nghiên cứu gọi quá trình này là glocalisation, ghép từ “global” và “local”, và ý tưởng ấy bắt nguồn từ một từ tiếng Nhật chỉ việc điều chỉnh kỹ thuật canh tác theo điều kiện địa phương.
 P| *Văn hóa vay mượn rồi viết lại thành của mình | Bánh mì nên được giữ trong viện bảo tàng
 [I] Nor is this adaptation the work of companies alone. || Sự điều chỉnh này cũng không chỉ là việc của các công ty.
 [II] Bread arrived in Viet Nam with the French, yet bánh mì, filled with herbs, pickled vegetables and chilli, is now sold in London and New York as a distinctively Vietnamese speciality. || Bánh mì tới Việt Nam cùng người Pháp, vậy mà ổ bánh mì kẹp rau thơm, đồ chua và ớt nay được bán ở London và New York như một đặc sản rất Việt Nam.
@@ -137,7 +137,7 @@ P| *Câu hỏi thật sự: ai được lợi? | Thương hiệu toàn cầu nê
 None of this means that the critics are entirely wrong. || Nói vậy không có nghĩa là những người phê phán sai hoàn toàn.
 Changing a flavour is not the same as sharing power, and a menu designed for local tastes may still send its profits abroad and drive family restaurants out of business. || Đổi vị không giống với chia sẻ quyền lực, và một thực đơn hợp khẩu vị bản địa vẫn có thể chuyển lợi nhuận ra nước ngoài và khiến quán ăn gia đình phải đóng cửa.
 The sensible question, therefore, is not whether global brands should adapt, but who benefits when {they} do. || Vì vậy câu hỏi hợp lý không phải là các thương hiệu toàn cầu có nên thay đổi không, mà là khi họ thay đổi thì ai được lợi.
-A city that offers dozens of international tastes, but whose own cooks can no longer afford to open a shop, has gained variety and lost something harder to replace. || Một thành phố có hàng chục hương vị quốc tế nhưng đầu bếp của chính nó không còn đủ tiền mở quán thì đã được sự đa dạng và mất đi thứ khó thay thế hơn.
+A city that offers dozens of international tastes, but whose own cooks can no longer afford to open a shop, has gained variety and lost something harder to replace. || Một thành phố có hàng chục hương vị quốc tế nhưng đầu bếp của chính nó không còn đủ tiền mở quán thì tuy có thêm sự đa dạng nhưng đã mất đi một thứ khó thay thế hơn.
 Q| dong-nghia | The phrase a handful of in paragraph 1 is closest in meaning to ______. | a handful of powerful companies
 * a small number of :: Một nhúm, tức là rất ít công ty.
 - a wide variety of :: nguoc | Nghĩa ngược lại: rất nhiều loại.
@@ -174,7 +174,7 @@ Q| suy-luan | What conclusion can be drawn from paragraph 4? | not the same as s
 - Cities with many international restaurants have no local culture left. :: qua | Bài nói mất một thứ khó thay thế, không nói mất hết văn hóa.
 - Critics of global brands have misunderstood the whole situation. :: nguoc | Câu đầu nói họ không sai hoàn toàn.
 Q| chi-tiet | Which of the following is true according to the passage? | adapting farming techniques to local conditions
-* The idea behind glocalisation is connected with farming in Japan. :: Lớn lên từ một từ tiếng Nhật chỉ kỹ thuật canh tác.
+* The idea behind glocalisation is connected with farming in Japan. :: Bắt nguồn từ một từ tiếng Nhật chỉ kỹ thuật canh tác.
 - Soy sauce chocolate was first created in Britain. :: chep | Thanh sô-cô-la ra đời ở Anh, còn vị nước tương có ở Nhật.
 - The French brought bánh mì with herbs and chilli to Viet Nam. :: chep | Người Pháp mang bánh mì tới, phần rau thơm và ớt là của người Việt.
 - Burger chains sell the same menu in every country they enter. :: nguoc | Ở Ấn Độ họ phải đổi thực đơn.

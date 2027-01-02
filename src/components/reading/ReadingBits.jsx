@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getCover, getPostcard } from '../../content/reading/stops'
-import { formatKm, LEVELS, readingPath, STATIONS } from '../../study/reading'
+import { formatKm, getMinutes, LEVELS, readingPath, STATIONS } from '../../study/reading'
 import { canListen, speak } from '../../utils/speech'
 import { Stars } from '../climb/ClimbBits'
 import { Icon } from '../Icon'
@@ -36,7 +36,7 @@ export function Credit({ photo, sample = false, className = '' }) {
   )
 }
 
-const meta = (reading) => `${LEVELS[reading.level].label}, ${reading.questions} câu, khoảng ${LEVELS[reading.level].minutes} phút`
+const meta = (reading) => `${LEVELS[reading.level].label}, ${reading.questions} câu, khoảng ${getMinutes(reading)} phút`
 
 /** Thẻ lớn: câu hỏi gây tò mò nằm ngay trên ảnh. */
 export function StoryCard({ reading, reason, eager = false }) {
@@ -107,12 +107,12 @@ export function PostcardDialog({ id, onClose }) {
   )
 }
 
-/** Dải bưu thiếp 12 ga. Ga chưa tới thì chỉ thấy tên và quãng đường còn lại. */
+/** Dải bưu thiếp các ga. Ga chưa tới thì chỉ thấy tên và quãng đường còn lại. */
 export function Postcards({ journey }) {
   const [open, setOpen] = useState('')
   return (
     <>
-      <ul className="-mx-5 mt-5 flex snap-x gap-3 overflow-x-auto scroll-px-5 px-5 pb-3 sm:mx-0 sm:scroll-px-0 sm:px-0 lg:grid lg:grid-cols-6 lg:gap-4 lg:overflow-visible">
+      <ul aria-label="Bưu thiếp các ga" className="-mx-5 mt-5 flex snap-x gap-3 overflow-x-auto scroll-px-5 px-5 pb-3 sm:mx-0 sm:scroll-px-0 sm:px-0 lg:grid lg:grid-cols-5 lg:gap-4 lg:overflow-visible xl:grid-cols-7" tabIndex={0}>
         {STATIONS.slice(1).map((station) => {
           const reached = station.at <= journey.km
           const card = getPostcard(station.id)

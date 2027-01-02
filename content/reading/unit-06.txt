@@ -116,7 +116,7 @@ Q| vi-tri | In which paragraph does the writer mention a further use of the tech
 G| Thể sai khiến (chủ động và bị động) | he got an old phone to do what no guard could | Get + ai/cái gì + to V: khiến, nhờ làm việc gì. Have + ai + V cũng cùng nghĩa. Bị động: get/have + vật + V3.
 
 === gia-su-giup-qua-tay | 6 | C | The Tutor That Helped Too Much
-sum| Gần một nghìn học sinh có trợ lý AI khi luyện toán. Rồi tới bài kiểm tra không có trợ lý.
+sum| Gần một nghìn học sinh luyện toán, một số bạn được dùng trợ lý AI. Rồi tới bài kiểm tra không có trợ lý.
 hook| Học sinh luyện toán với chatbot, sau đó thi không có chatbot. So với nhóm chưa từng dùng, điểm của các bạn ấy thế nào? | Cao hơn 48% | Bằng nhau | *Thấp hơn 17% | Lúc luyện thì cao hơn hẳn, nhưng bỏ trợ lý ra thì thấp hơn 17%.
 src| Bastani và cộng sự 2025, PNAS: Generative AI without guardrails can harm learning ; https://www.pnas.org/doi/10.1073/pnas.2422633122
 pic| student studying laptop night desk
@@ -128,7 +128,7 @@ P| *Lúc luyện thì giỏi hơn, lúc thi lại kém hơn | Nhóm dùng sách 
 Nearly a thousand students took part. || Gần một nghìn học sinh tham gia.
 During practice sessions in mathematics, some had only their textbooks and notes, some were allowed to use an ordinary chatbot, and others were given a specially designed tutor that offered hints instead of complete solutions. || Trong các buổi luyện toán, một số chỉ có sách và vở, một số được dùng chatbot thông thường, số còn lại có một gia sư được thiết kế riêng, chỉ đưa gợi ý chứ không đưa lời giải trọn vẹn.
 At first the machines looked like a triumph, because students with the ordinary chatbot scored 48 per cent higher in practice than those with only books, and those with the tutor did better still. || Lúc đầu máy móc trông như một thắng lợi, vì nhóm dùng chatbot thông thường đạt điểm luyện tập cao hơn nhóm chỉ có sách 48 phần trăm, và nhóm có gia sư còn cao hơn nữa.
-Then the help was taken away for an examination, and those who had relied on the ordinary chatbot scored 17 per cent lower than classmates who had never used one. || Rồi mọi trợ giúp bị bỏ ra để làm bài kiểm tra, và những bạn từng dựa vào chatbot thông thường bị điểm thấp hơn 17 phần trăm so với các bạn chưa từng dùng.
+Then the help was taken away for an examination, and those who had relied on the ordinary chatbot scored 17 per cent lower than classmates who had never used one. || Rồi tới bài kiểm tra, mọi trợ giúp bị cắt, và những bạn từng dựa vào chatbot thông thường bị điểm thấp hơn 17 phần trăm so với các bạn chưa từng dùng.
 P| *Nhờ máy nghĩ hộ, lại tưởng mình đã hiểu | Chatbot liên tục đưa ra đáp án sai
 [I] What had gone wrong? || Đã có chuyện gì sai?
 [II] Many of them had simply got the machine to supply the answer and then copied it, so the thinking had been done by somebody else. || Nhiều bạn chỉ nhờ máy đưa đáp án rồi chép lại, thành ra phần suy nghĩ đã do kẻ khác làm.
@@ -153,7 +153,7 @@ Q| khong-nhac-den | Which of the following is NOT implied in paragraph 2? | Then
 * Students with the ordinary chatbot practised for longer than the others. :: Bài không nói gì về thời gian luyện của các nhóm.
 - Some of the students had no digital help at all while they were practising. :: lac | Có: chỉ có sách và vở.
 - High scores in practice did not lead to high scores in the examination. :: lac | Có: luyện cao hơn 48%, thi thấp hơn 17%.
-- Nobody was allowed to use a chatbot during the examination. :: lac | Có: mọi trợ giúp bị bỏ ra.
+- Nobody was allowed to use a chatbot during the examination. :: lac | Có: mọi trợ giúp bị cắt.
 Q| vi-tri | Where in paragraph 3 does the following sentence best fit? “Their conversations with the chatbot provided a clue.” | What had gone wrong?
 - [I] :: lac | Chưa nêu câu hỏi nào để cần manh mối.
 * [II] :: A clue trả lời cho câu hỏi What had gone wrong, và câu sau nói rõ manh mối đó.
@@ -190,3 +190,78 @@ Q| y-chinh | Which of the following would be the best title for the passage? | W
 - Why Students in Turkey Are So Good at Mathematics :: chep | Bài không khen học sinh nước nào giỏi toán.
 - The End of Teachers and Textbooks in Modern Schools :: qua | Bài không nói thầy cô hay sách sẽ biến mất.
 G| Thể sai khiến (chủ động và bị động) | got the machine to supply the answer | Get + tân ngữ + to V: nhờ, khiến máy làm. Nếu dùng have thì bỏ to: had the machine supply the answer.
+
+=== robot-va-chiec-khan | 6 | D | The Robot and the Towel
+sum| Máy tính thắng vua cờ từ năm 1997. Mười ba năm sau, robot vẫn chật vật với một chiếc khăn.
+hook| Năm 2010, một con robot mất bao lâu để gấp xong một chiếc khăn? | Khoảng 3 giây | Khoảng 2 phút | *Gần 25 phút | Trung bình 1.478 giây, tức gần 25 phút một chiếc. Trước đó mười ba năm, máy tính đã thắng vua cờ rồi.
+src| Maitin-Shepard và cộng sự 2010, Đại học California, Berkeley ; https://rll.berkeley.edu/pr/icra10/cloth-grasp-geometric-towel-folding-icra2010.pdf || Hans Moravec 1988, Mind Children, trích trong Moravec's paradox ; https://en.wikipedia.org/wiki/Moravec%27s_paradox || Britannica: Deep Blue ; https://www.britannica.com/topic/Deep-Blue
+pic| colourful folded towels
+P| *Máy giỏi việc trí óc nhưng vẫn vụng việc nhà | Máy tính học chơi cờ từ các gia đình
+When a computer called Deep Blue defeated the world chess champion, Garry Kasparov, in May 1997, many observers concluded that machines would soon take over everything else. || Khi một máy tính tên Deep Blue đánh bại nhà vô địch cờ vua thế giới Garry Kasparov vào tháng 5 năm 1997, nhiều người theo dõi kết luận rằng máy móc sẽ sớm làm thay mọi việc khác.
+If they could outthink the strongest player alive, surely they could also clear a table or make a bed. || Nếu chúng nghĩ giỏi hơn cả kỳ thủ mạnh nhất còn sống thì hẳn cũng dọn được bàn hay trải được giường.
+Nearly three decades later, computers compose essays and pass law examinations, yet hardly any family owns a robot that can be trusted with the ironing. || Gần ba thập kỷ sau, máy tính viết được bài luận và thi đậu các kỳ thi luật, vậy mà hầu như chẳng nhà nào có con robot đủ tin cậy để giao việc ủi đồ.
+P| *Robot gấp được khăn, nhưng chậm khủng khiếp | Robot gấp khăn nhanh hơn người
+[I] The contrast was already visible in 2010, when engineers at the University of California, Berkeley, got a robot to fold towels that it had never encountered before. || Sự trái ngược ấy đã lộ ra từ năm 2010, khi các kỹ sư ở Đại học California, Berkeley cho một con robot gấp những chiếc khăn nó chưa từng gặp.
+[II] It succeeded in all fifty attempts, an achievement which was rightly celebrated as a technological breakthrough. || Nó thành công cả năm mươi lần thử, và người ta ăn mừng thành tích ấy như một đột phá công nghệ cũng phải.
+[III] Folding a single towel had taken the machine almost twenty-five minutes, whereas a teenager whose eyes never leave the television can complete the same job in a few seconds. [IV] || Gấp một chiếc khăn ngốn của cỗ máy gần hai mươi lăm phút, trong khi một bạn tuổi teen mắt không rời ti vi cũng làm xong việc đó trong vài giây.
+P| *Việc thấy dễ là nhờ hàng triệu năm rèn giũa | Con người không hợp với việc suy luận
+The puzzle is known as Moravec's paradox, after the roboticist who observed in 1988 that it is comparatively easy to give computers the skills of an adult in intelligence tests, but difficult or impossible to give them {those} of a one-year-old when it comes to seeing and moving. || Điều khó hiểu này mang tên nghịch lý Moravec, theo tên nhà chế tạo robot đã nhận xét năm 1988 rằng cho máy tính khả năng của một người lớn trong bài kiểm tra trí tuệ thì tương đối dễ, nhưng cho chúng khả năng của một đứa trẻ một tuổi trong việc nhìn và cử động thì khó, thậm chí không thể.
+His explanation was drawn from evolution: our ancestors spent millions of years recognising faces, judging distances and picking up objects, so these abilities have been refined until they feel effortless. || Lời giải thích của ông lấy từ sự tiến hóa: tổ tiên ta đã nhận mặt người, ước lượng khoảng cách và nhặt đồ vật suốt hàng triệu năm, nên các khả năng này được mài giũa tới mức làm mà như không.
+Abstract reasoning, by contrast, is a recent arrival, and we find it hard precisely because our species has had so little practice. || Ngược lại, suy luận trừu tượng mới xuất hiện gần đây, và ta thấy nó khó chính vì loài người chưa luyện được bao nhiêu.
+P| *Lời nhắc cho người đang chọn nghề | Nên bỏ hết những nghề cần học lâu
+The paradox is an observation rather than a law, and engineers are having robots trained on vast quantities of data in the hope of {overturning} it. || Nghịch lý này là một nhận xét chứ không phải định luật, và các kỹ sư đang cho huấn luyện robot bằng lượng dữ liệu khổng lồ với hy vọng lật đổ nó.
+Even so, it offers a valuable warning to anyone choosing a career. || Dù vậy, nó vẫn là lời nhắc quý cho bất cứ ai đang chọn nghề.
+We tend to assume that occupations which demand years of education are the safest from automation, whereas anything that “anybody can do” will be the first to disappear. || Ta hay cho rằng những nghề đòi hỏi nhiều năm học hành thì an toàn nhất trước máy móc, còn việc “ai cũng làm được” sẽ biến mất trước tiên.
+It may be the other way round: software can already draft a contract, while no machine can yet be sent to repair a leaking pipe under an old sink. || Có khi lại ngược lại: phần mềm đã soạn được hợp đồng, còn chưa có cỗ máy nào được cử đi sửa ống nước rò dưới một bồn rửa cũ.
+Hands, it turns out, know a great deal that no program has learned. || Hóa ra đôi tay biết rất nhiều điều mà chưa chương trình nào học được.
+Q| dong-nghia | The word overturning in paragraph 4 is closest in meaning to ______. | in the hope of overturning it
+* disproving :: Lật đổ một nhận xét là chứng minh nó không còn đúng.
+- turning round :: nghia | Overturn vật gì là lật úp, nhưng ở đây thứ bị lật là một nhận xét.
+- explaining :: them | Giải thích thì đã có Moravec làm ở đoạn 3.
+- supporting :: nguoc | Ủng hộ là ngược hẳn với lật đổ.
+Q| chi-tiet | According to paragraph 1, what did many people expect after the match in 1997? | machines would soon take over everything else & clear a table or make a bed
+* That machines would soon be able to do ordinary housework :: Clear a table, make a bed chính là việc nhà.
+- That chess champions would start learning from robots :: them | Bài không nói kỳ thủ học theo máy.
+- That families would rather buy computers than robots :: chep | Có family và robot, nhưng đó là chuyện của gần ba thập kỷ sau.
+- That computers would need thirty more years to improve :: nguoc | Họ nghĩ chuyện đó sẽ tới rất sớm.
+Q| khong-nhac-den | Which of the following is NOT implied in paragraph 3? | the skills of an adult in intelligence tests
+* Adults do worse than one-year-olds in intelligence tests. :: Bài nói về khả năng trao cho máy, không hề so điểm người lớn với em bé.
+- Recognising a face is more complicated than it feels. :: lac | Có: phải mài giũa hàng triệu năm mới thấy dễ.
+- Abstract reasoning appeared late in human history. :: lac | Có: a recent arrival.
+- Small children can do things that computers find very hard. :: lac | Có: nhìn và cử động như trẻ một tuổi.
+Q| vi-tri | Where in paragraph 2 does the following sentence best fit? “The headlines, though, tended to leave out one detail.” | rightly celebrated as a technological breakthrough
+- [I] :: lac | Chưa có sự kiện nào để lên báo.
+- [II] :: lac | Câu sau là lời khen, không phải chi tiết bị bỏ quên.
+* [III] :: Vừa nói chuyện ăn mừng xong, và câu sau chính là chi tiết bị bỏ quên: gần 25 phút một chiếc.
+- [IV] :: lac | Lúc này chi tiết ấy đã nói ra rồi.
+Q| tom-tat | Which of the following best summarises paragraph 3? | these abilities have been refined until they feel effortless
+* What feels easy to us took ages to develop, so it is hard to give to a machine. :: Đủ cả nhận xét của Moravec lẫn lời giải thích từ tiến hóa.
+- Computers learn to see and move quickly but struggle with intelligence tests. :: nguoc | Đảo ngược: bài kiểm tra trí tuệ mới là phần dễ với máy.
+- Our ancestors were better at picking up objects than at recognising faces. :: chep | Bài kể cả hai, không so cái nào giỏi hơn.
+- Reasoning is hard for machines because humans have had little practice. :: nguoc | Suy luận khó với người, còn với máy thì tương đối dễ.
+Q| quy-chieu | The word those in paragraph 3 refers to ______. | the skills of an adult in intelligence tests
+* the skills :: Give computers the skills of an adult, give them the skills of a one-year-old: hai vế song song.
+- computers :: gan | Computers đã được thay bằng them ngay trước đó.
+- intelligence tests :: gan | Trẻ một tuổi không có “bài kiểm tra trí tuệ” nào để trao cho máy.
+- faces :: lac | Faces nằm ở câu phía sau.
+Q| suy-luan | What conclusion can be drawn from paragraph 4? | It may be the other way round
+* Jobs that need little schooling may be harder to automate than they look. :: Ống nước rò chưa có máy nào sửa, còn hợp đồng thì phần mềm đã soạn được.
+- Nobody should study law, because software already drafts contracts. :: qua | Bài chỉ đưa một ví dụ, không khuyên bỏ ngành luật.
+- People who repair pipes will never have to compete with machines. :: qua | Bài nói “yet”, tức là tới lúc này thôi.
+- The longer people study, the safer their jobs are from machines. :: nguoc | Đó là điều ta hay cho là đúng, và bài đang nghi ngờ nó.
+Q| chi-tiet | Which of the following is true according to the passage? | It succeeded in all fifty attempts & almost twenty-five minutes | prove
+* The Berkeley robot always finished its task, though very slowly. :: Thành công cả 50 lần, mỗi lần gần 25 phút.
+- The robot had practised with the same towels before the test. :: nguoc | Nó chưa từng gặp những chiếc khăn đó.
+- Moravec described his idea after watching the towel robot. :: nguoc | Ông viết năm 1988, robot gấp khăn là năm 2010.
+- Deep Blue was later taught to do simple housework. :: them | Bài không nói Deep Blue làm gì sau trận cờ.
+Q| suy-luan | Which of the following can be inferred from the passage? | we find it hard precisely because our species
+* How hard a task feels to us says little about how hard it is for a machine. :: Cờ vua khó với ta mà máy làm được, gấp khăn dễ với ta mà máy chật vật.
+- Machines will never become any better at handling objects. :: qua | Bài nói các kỹ sư đang cố, và nghịch lý không phải định luật.
+- The robot folded towels more neatly than a teenager would. :: them | Bài chỉ so thời gian, không so độ gọn.
+- Chess is no longer worth playing now that computers can win. :: them | Bài không bàn có nên chơi cờ nữa hay không.
+Q| y-chinh | Which of the following would be the best title for the passage? | difficult or impossible to give them those of a one-year-old
+* Easy for Us, Hard for Machines :: Che được cả bốn đoạn: cờ, khăn, lời giải thích và chuyện chọn nghề.
+- How Deep Blue Beat a Champion :: hep | Trận cờ chỉ là câu mở đầu.
+- Folding Fifty Towels in Record Time :: nguoc | Robot làm rất chậm.
+- Why Every Home Will Soon Have a Robot :: nguoc | Bài nói hầu như chưa nhà nào có robot tin cậy được.
+G| Thể sai khiến (chủ động và bị động) | are having robots trained | Have + tân ngữ + V3: cho người khác làm việc đó. Đoạn 2 có dạng chủ động: got a robot to fold, tức get + tân ngữ + to V.

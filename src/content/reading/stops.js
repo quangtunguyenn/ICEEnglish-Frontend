@@ -14,6 +14,7 @@ const CARDS = {
   vinh: ['Mùa sen xứ Nghệ', 'Not far from Vinh is Lang Sen, “Lotus Village”, where President Ho Chi Minh spent part of his childhood. Lotus flowers open there every summer.', 'Cách Vinh không xa là Làng Sen, nơi Chủ tịch Hồ Chí Minh sống một phần tuổi thơ. Hè nào sen ở đó cũng nở.', true],
   'ninh-binh': ['Tràng An', 'In Trang An, small boats slip through caves from one valley to the next. In 2014 UNESCO listed it for both its nature and its culture.', 'Ở Tràng An, những chiếc thuyền nhỏ luồn qua hang từ thung này sang thung khác. Năm 2014, UNESCO công nhận nơi đây vì cả thiên nhiên lẫn văn hóa.'],
   'ha-noi': ['Tháp Rùa', 'The Turtle Tower stands on a small island in Hoan Kiem Lake, “the Lake of the Returned Sword”. You have read your way across the country.', 'Tháp Rùa đứng trên một hòn đảo nhỏ giữa hồ Hoàn Kiếm. Em đã đọc một mạch dọc đất nước.'],
+  'hai-phong': ['Nhà hát lớn', 'The opera house stands in the centre of Hai Phong, a port known as the city of red flamboyant trees. They flower in early summer, just as students take their final exams.', 'Nhà hát lớn nằm giữa trung tâm Hải Phòng, thành phố cảng được gọi là thành phố hoa phượng đỏ. Hoa nở đầu hè, đúng lúc học sinh vào mùa thi cuối cấp.'],
 }
 
 export const getPostcard = (id) => {

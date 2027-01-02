@@ -56,7 +56,7 @@ pic| empty office desk window
 P| *Tuần làm năm ngày là do con người đặt ra | Các nhà máy Anh đóng cửa năm 2022
 For about a century, the five-day week has seemed as natural as the calendar itself. || Khoảng một trăm năm nay, tuần làm việc năm ngày có vẻ tự nhiên như chính tờ lịch.
 It is, however, a human invention: factories introduced it to replace a six-day week, and many employers of the time objected loudly. || Nhưng nó là thứ do con người đặt ra: các nhà máy đưa vào để thay cho tuần sáu ngày, và nhiều ông chủ thời ấy phản đối ầm ĩ.
-In 2022, sixty-one British companies decided to ask whether the tradition had lasted long enough. || Năm 2022, sáu mươi mốt công ty Anh quyết định đặt câu hỏi: truyền thống này đã đủ lâu chưa?
+In 2022, sixty-one British companies decided to ask whether the tradition had lasted long enough. || Năm 2022, sáu mươi mốt công ty Anh quyết định đặt câu hỏi: truyền thống này tồn tại như vậy đã đủ lâu chưa?
 P| *Làm ít hơn, giữ lương, mỗi nơi một cách | Mọi công ty đều phải nghỉ thứ Sáu
 Their experiment was simple to describe but difficult to {carry out}. || Thử nghiệm của họ dễ mô tả nhưng khó thực hiện.
 For six months, about 2,900 employees worked shorter weeks for exactly the same pay, and in return they were expected to produce as much as before. || Trong sáu tháng, khoảng 2.900 nhân viên làm tuần ngắn hơn với đúng mức lương cũ, đổi lại họ được kỳ vọng làm ra kết quả như trước.
@@ -126,7 +126,7 @@ Yet there is another kind of effort that leaves no dust on the hands and seldom 
 A receptionist must sound delighted for the fiftieth time that morning; a nurse must stay calm while a frightened relative shouts. || Người lễ tân phải nói giọng vui vẻ lần thứ năm mươi trong buổi sáng; người y tá phải giữ bình tĩnh khi người nhà bệnh nhân hoảng sợ mà quát tháo.
 In 1983 the sociologist Arlie Hochschild gave this effort a name: emotional labour. || Năm 1983, nhà xã hội học Arlie Hochschild đặt tên cho công sức ấy: lao động cảm xúc.
 P| *Hai cách để có nụ cười: giả vờ hoặc đổi cảm xúc thật | Tiếp viên được trả thêm tiền khi cười
-Hochschild had studied flight attendants, whose employer expected a warm smile to be part of the service, like the seat or the meal. || Hochschild đã nghiên cứu các tiếp viên hàng không, những người mà hãng bay coi nụ cười ấm áp là một phần dịch vụ, giống như ghế ngồi hay bữa ăn.
+Hochschild had studied flight attendants, whose employer expected a warm smile to be part of the service, like the seat or the meal. || Hochschild đã nghiên cứu các tiếp viên hàng không. Hãng bay của họ coi nụ cười ấm áp là một phần dịch vụ, giống như ghế ngồi hay bữa ăn.
 [I] She noticed that they produced it in two different ways. || Bà nhận ra họ tạo ra nụ cười theo hai cách khác nhau.
 [II] Some simply put on the expression they were required to wear, whatever they felt underneath. || Một số chỉ khoác lên vẻ mặt được yêu cầu, bất kể bên trong họ cảm thấy gì.
 [III] Others tried to change the feeling itself, for example by telling themselves that a rude passenger was probably afraid of flying. [IV] || Số khác cố thay đổi chính cảm xúc của mình, chẳng hạn tự nhủ rằng vị khách thô lỗ kia có lẽ đang sợ đi máy bay.

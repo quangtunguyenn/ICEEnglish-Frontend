@@ -69,7 +69,7 @@ Nor is the problem limited to rich countries: the amount wasted per person at ho
 P| *Giải pháp rẻ, bắt đầu từ tủ lạnh nhà mình | Phải chờ công nghệ mới của các thành phố
 The encouraging news is that no new technology is required. || Tin đáng mừng là không cần công nghệ mới nào.
 Planning meals before going shopping, serving smaller portions and eating the oldest food in the fridge first can all reduce waste {noticeably}. || Lên thực đơn trước khi đi chợ, lấy phần ăn nhỏ hơn và ăn trước những món để lâu nhất trong tủ lạnh đều giảm được lượng bỏ phí rõ rệt.
-Some cities also collect food scraps and turn them into compost, which returns nutrients to the soil. || Một số thành phố còn thu gom thức ăn thừa và biến thành phân hữu cơ, điều đó trả chất dinh dưỡng về cho đất.
+Some cities also collect food scraps and turn them into compost, which returns nutrients to the soil. || Một số thành phố còn thu gom thức ăn thừa và biến thành phân hữu cơ, loại phân trả chất dinh dưỡng về cho đất.
 These habits cost almost nothing, and they all begin with a question that anyone can ask: what will happen to this if I do not eat it? || Những thói quen này gần như không tốn gì, và đều bắt đầu từ một câu ai cũng hỏi được: món này sẽ ra sao nếu mình không ăn?
 Q| muc-dich | In paragraph 1, the writer mainly ______. | Very few will point at the bin
 * draws attention to a cause of climate change that people overlook :: Ít ai nghĩ tới thùng rác, trong khi con số lại rất lớn.
@@ -111,10 +111,10 @@ Q| vi-tri | In which paragraph does the writer contrast waste with hunger? | hun
 - Paragraph 2 :: lac | Đoạn 2 nói tài nguyên và mê-tan.
 * Paragraph 3 :: Hơn một tỉ bữa ăn bị đổ đi trong khi hàng trăm triệu người đói.
 - Paragraph 4 :: lac | Đoạn 4 nêu thói quen tốt.
-G| Mệnh đề quan hệ thay cho cả câu | which returns nutrients to the soil | Which thay cho cả việc biến thức ăn thừa thành phân. Cụm động từ và giới từ: throw away, turn into, blame for, point at.
+G| Mệnh đề quan hệ thay cho cả câu | which produces methane | Which thay cho cả việc thức ăn thừa phân hủy khi thiếu oxy, không thay cho riêng chữ oxygen. Cụm động từ và giới từ: throw away, turn into, blame for, point at.
 
 === tiet-kiem-ma-lai-ton-hon | 3 | C | When Saving Energy Uses More of It
-sum| Máy móc tiết kiệm hơn mà tổng điện năng vẫn tăng. Nghịch lý này có từ thời máy hơi nước.
+sum| Máy móc tiết kiệm hơn mà tổng năng lượng dùng vẫn tăng. Nghịch lý này có từ thời máy hơi nước.
 hook| Năm 1865, động cơ hơi nước tốn ít than hơn trước. Lượng than nước Anh đốt sau đó thế nào? | Giảm mạnh | Không đổi | *Tăng lên | Chạy máy rẻ hơn nên nhiều nơi lắp máy hơn, và tổng lượng than tăng.
 src| Wikipedia: Jevons paradox ; https://en.wikipedia.org/wiki/Jevons_paradox || UK Energy Research Centre: Rebound effect ; https://ukerc.ac.uk/publications/ukerc-review-of-evidence-for-the-rebound-effect-technical-report-2-econometric-studies/download || Chitnis, Fouquet, Sorrell 2020 ; https://researchonline.lse.ac.uk/id/eprint/102529
 pic| LED light bulb

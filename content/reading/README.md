@@ -1,12 +1,14 @@
 # Kho bài đọc hiểu
 
-30 bài theo 10 unit của *Tiếng Anh 12 Global Success* (bộ Kết nối tri thức với cuộc sống, bộ sách dùng chung cả nước từ năm học 2026–2027). Mỗi unit có ba bài:
+32 bài theo 10 unit của *Tiếng Anh 12 Global Success* (bộ Kết nối tri thức với cuộc sống, bộ sách dùng chung cả nước từ năm học 2026–2027). Mỗi unit có ba bài:
 
 | Mức | Số câu | Dùng để |
 |---|---|---|
 | A (Dễ) | 5 | làm quen chủ đề |
 | B (Vừa) | 8 | đúng thứ tự kiểu câu của bài 8 câu trong đề thi 2026 |
 | C (Khó) | 10 | đúng thứ tự kiểu câu của bài 10 câu trong đề thi 2026 |
+
+Thêm hai bài mức D (Như đề thật), một bài 8 câu và một bài 10 câu, cộng lại đúng bằng phần đọc hiểu của một đề. Bài mức D dài khoảng 300 hoặc 350 từ và có độ khó Flesch-Kincaid từ 12 đến 13,5 (hai bài trong đề 2026 là 12,6 và 13,0), trong khi ba mức kia nhẹ hơn.
 
 Bản thảo nằm trong `unit-XX.txt`. Sửa xong chạy `node scripts/reading-bank.mjs`: script kiểm tra từng bài, dừng lại khi có lỗi, rồi sinh ra `src/content/reading/bai/*.json` và `catalog.js`. Đừng sửa tay các tệp sinh ra.
 
@@ -21,7 +23,7 @@ Bản thảo nằm trong `unit-XX.txt`. Sửa xong chạy `node scripts/reading-
 ## Cách viết bản thảo
 
 ```
-=== id-khong-dau | số unit | A, B hoặc C | English Title
+=== id-khong-dau | số unit | A, B, C hoặc D | English Title
 sum| Một câu tiếng Việt giới thiệu bài
 hook| Câu đố trước khi đọc? | lựa chọn | *lựa chọn đúng | lựa chọn | Lời đáp hiện sau khi đọc xong
 src| Tên nguồn ; https://... || Nguồn khác ; https://...

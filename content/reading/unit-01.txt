@@ -96,7 +96,7 @@ Q| quy-chieu | The word it in paragraph 2 refers to ______. | playing basketball
 * the brace :: Câu trước nói cô đi được với nẹp, câu này là chơi bóng không cần nẹp.
 - basketball :: gan | Đứng gần nhất nhưng không thể chơi bóng rổ mà không có bóng rổ.
 - one leg :: gan | Câu trước có nhắc nhưng chơi bóng không có một chân thì vô lý.
-- progress :: lac | Từ it ở đầu câu trước mới thay cho progress.
+- progress :: lac | Từ it trong câu “Progress was slow, but it came” mới thay cho progress.
 Q| dien-dat-lai | Which of the following best paraphrases the underlined sentence in paragraph 2? | While her classmates were running
 * Wilma could only look on as the other children played actively. :: Giữ đủ hai vế: các bạn chạy chơi, còn cô ngồi nhìn.
 - Wilma preferred watching games to playing with her classmates. :: them | Cô ngồi vì chân yếu, bài không nói cô thích thế.

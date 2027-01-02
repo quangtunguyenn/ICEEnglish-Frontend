@@ -207,6 +207,19 @@
    "lic": "CC BY-SA 3.0",
    "page": "https://commons.wikimedia.org/wiki/File:Austin_FX4_at_St_Pauls_cathedral.jpg",
    "url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "robot-va-chiec-khan": {
+   "alt": "Chồng khăn tắm nhiều màu đã gấp gọn",
+   "by": "Mattes",
+   "lic": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Zusammengelegte_Handt%C3%BCcher.jpg"
+  },
+  "cau-noi-cu-quay-lai": {
+   "alt": "Con vẹt xanh vàng nhìn nghiêng",
+   "by": "H. Zell",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ara_ararauna_01.jpg",
+   "url": "https://creativecommons.org/licenses/by-sa/3.0"
   }
  },
  "stops": {
@@ -293,6 +306,13 @@
    "lic": "CC BY 4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Hanoi_-_Turtle_Tower_(Th%C3%A1p_R%C3%B9a),_Ho%C3%A0n_Ki%E1%BA%BFm_Lake.jpg",
    "url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "hai-phong": {
+   "alt": "Nhà hát lớn Hải Phòng buổi tối, phía trước là vườn hoa",
+   "by": "Akira",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_h%C3%A1t_th%C3%A0nh_ph%E1%BB%91_H%E1%BA%A3i_Ph%C3%B2ng_(2019).png",
+   "url": "https://creativecommons.org/licenses/by-sa/4.0"
   }
  }
 }

@@ -36,7 +36,7 @@ function parse(file, text) {
     const bad = (message) => errors.push(`${at} ${message}: ${line.slice(0, 80)}`)
     if (line.startsWith('===')) {
       const [id, unit, level, title] = cells(line.slice(3))
-      if (!/^[a-z0-9-]+$/.test(id) || !title || !/^[ABC]$/.test(level)) bad('dòng đầu bài sai')
+      if (!/^[a-z0-9-]+$/.test(id) || !title || !/^[ABCD]$/.test(level)) bad('dòng đầu bài sai')
       reading = { id, unit: Number(unit), level, title, summary: '', hook: null, sources: [], paragraphs: [], questions: [], grammar: null }
       readings.push(reading)
       paragraph = question = null

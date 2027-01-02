@@ -1,12 +1,20 @@
-// Chuyến tàu đọc hiểu: đọc một từ, tàu chạy 200 mét, từ ga Dĩ An ra ga Hà Nội theo đúng cây số của đường sắt thật.
+// Chuyến tàu đọc hiểu: đọc một từ, tàu chạy 200 mét, từ ga Dĩ An ra ga Hà Nội rồi rẽ xuống Hải Phòng, theo đúng cây số của đường sắt thật.
 // Mọi con số tính lại từ danh sách bài đã đọc, không lưu riêng, nên đổi máy hay gộp dữ liệu không bao giờ lệch.
 import { READINGS } from '../content/reading/catalog.js'
 
-/** `minutes` là mốc nên đạt trong phòng thi: bài 8 câu mười phút, bài 10 câu mười lăm phút. */
+/** Ba mức đầu mỗi unit đều có. Mức D chỉ hai bài, câu dài và chữ khó ngang đề thi, cộng lại đúng bằng phần đọc hiểu của một đề. */
 export const LEVELS = {
-  A: { label: 'Dễ', note: '5 câu làm quen', minutes: 6 },
-  B: { label: 'Vừa', note: '8 câu như đề thi', minutes: 10 },
-  C: { label: 'Khó', note: '10 câu như đề thi', minutes: 15 },
+  A: { label: 'Dễ' },
+  B: { label: 'Vừa' },
+  C: { label: 'Khó' },
+  D: { label: 'Như đề thật' },
+}
+
+/** Mốc nên đạt trong phòng thi. `questions` là danh sách câu hỏi hoặc số câu. */
+export function getMinutes({ questions }) {
+  const count = questions.length ?? questions
+  if (count >= 10) return 15
+  return count >= 8 ? 10 : 6
 }
 
 /** Tám kiểu đáp án nhiễu hay gặp. Câu sai nào trong kho bài cũng được gắn một kiểu. */
@@ -21,7 +29,7 @@ export const TRAPS = {
   gan: { name: 'Thấy gần là chọn', text: 'Chọn danh từ đứng gần nhất hoặc chữ trông giống nhất.', tip: 'Thay vào chỗ của it, they, this rồi đọc thử xem có xuôi không.' },
 }
 
-/** Ga thật trên tuyến đường sắt Bắc Nam, `km` tính từ ga Hà Nội. */
+/** Ga thật trên tuyến Bắc Nam và tuyến Hà Nội, Hải Phòng. `km` tính từ ga Hà Nội, `branch` là ga nằm trên tuyến rẽ. */
 export const STATIONS = [
   { id: 'di-an', name: 'Dĩ An', km: 1707 },
   { id: 'binh-thuan', name: 'Bình Thuận', km: 1551 },
@@ -36,12 +44,13 @@ export const STATIONS = [
   { id: 'vinh', name: 'Vinh', km: 319 },
   { id: 'ninh-binh', name: 'Ninh Bình', km: 115 },
   { id: 'ha-noi', name: 'Hà Nội', km: 0 },
-].map((station, index, all) => ({ ...station, at: all[0].km - station.km }))
+  { id: 'hai-phong', name: 'Hải Phòng', km: 102, branch: true },
+].map((station, index, all) => ({ ...station, at: all[0].km + (station.branch ? station.km : -station.km) }))
 
 export const readingPath = (id) => `/doc-hieu/${encodeURIComponent(id)}`
 export const formatKm = (value) => `${Math.round(value).toLocaleString('vi-VN')} km`
 
-export const TRIP_KM = STATIONS[0].km
+export const TRIP_KM = STATIONS.at(-1).at
 const KM_PER_WORD = 0.2
 export const toKm = (words) => Math.round(words * KM_PER_WORD)
 
@@ -67,7 +76,7 @@ export function getStars({ right, total, proofs = 0, proven = 0 }) {
   return share >= 0.6 ? 2 : 1
 }
 
-const LEVEL_ORDER = ['A', 'B', 'C']
+const LEVEL_ORDER = ['A', 'B', 'C', 'D']
 // Ba bài mở màn: chuyện lạ, chữ dễ, đọc xong là muốn kể lại.
 const FIRST_PICKS = ['ketchup-tung-la-nuoc-mam', 'noi-so-bao-chi-dung-len', 'nguoi-tao-tieng-dong']
 
@@ -78,7 +87,7 @@ export function getLevel(read) {
   const level = READINGS.find(({ id }) => id === recent[0][0]).level
   const share = recent.reduce((sum, [, item]) => sum + item.r, 0) / recent.reduce((sum, [, item]) => sum + item.n, 0)
   const index = LEVEL_ORDER.indexOf(level)
-  return LEVEL_ORDER[Math.max(0, Math.min(2, index + (share >= 0.8 ? 1 : share < 0.5 ? -1 : 0)))]
+  return LEVEL_ORDER[Math.max(0, Math.min(3, index + (share >= 0.8 ? 1 : share < 0.5 ? -1 : 0)))]
 }
 
 /**
@@ -94,6 +103,8 @@ export function getPicks(read) {
       .map((reading) => ({ reading, reason: done[reading.id].s < 3 ? `Mới ${done[reading.id].s} sao, lấy nốt nhé` : 'Đọc lại cho nhớ' }))
   }
   const level = getLevel(read)
+  // Hết bài đúng mức thì lùi xuống mức gần nhất còn bài.
+  const fit = LEVEL_ORDER.slice(0, LEVEL_ORDER.indexOf(level) + 1).reverse().find((item) => fresh.some((reading) => reading.level === item))
   const last = Object.entries(done).filter(([id]) => WORDS_OF.has(id)).sort(([, a], [, b]) => (b.at ?? 0) - (a.at ?? 0) || (b.t ?? 0) - (a.t ?? 0))[0]
   const lastUnit = READINGS.find(({ id }) => id === last[0]).unit
   const unitsRead = new Set(READINGS.filter(({ id }) => done[id]).map(({ unit }) => unit))
@@ -102,9 +113,9 @@ export function getPicks(read) {
     const reading = fresh.find((item) => !picks.some((pick) => pick.reading === item) && test(item))
     if (reading) picks.push({ reading, reason })
   }
-  take((item) => item.level === level && item.unit > lastUnit, 'Vừa sức em')
-  if (!picks.length) take((item) => item.level === level, 'Vừa sức em')
-  take((item) => !unitsRead.has(item.unit) && item.level !== 'C' && item.unit !== picks[0]?.reading.unit, 'Chủ đề mới')
+  take((item) => item.level === fit && item.unit > lastUnit, 'Vừa sức em')
+  if (!picks.length) take((item) => item.level === fit, 'Vừa sức em')
+  take((item) => !unitsRead.has(item.unit) && LEVEL_ORDER.indexOf(item.level) < 2 && item.unit !== picks[0]?.reading.unit, 'Chủ đề mới')
   take((item) => LEVEL_ORDER.indexOf(item.level) > LEVEL_ORDER.indexOf(level), 'Thử sức')
   while (picks.length < 3 && picks.length < fresh.length) take(() => true, 'Chưa đọc')
   return picks

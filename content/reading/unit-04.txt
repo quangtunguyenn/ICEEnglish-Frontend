@@ -57,7 +57,7 @@ src| Wikipedia: Cheonggyecheon ; https://en.wikipedia.org/wiki/Cheonggyecheon ||
 pic| Cheonggyecheon stream Seoul
 P| *Vì sao con suối biến mất khỏi Seoul | Seoul vừa xây xong một đường cao tốc
 For much of the twentieth century, nobody in Seoul would have called the Cheonggyecheon beautiful. || Suốt phần lớn thế kỷ 20, không ai ở Seoul gọi Cheonggyecheon là đẹp.
-The stream runs through the heart of the South Korean capital, but after the war its banks were lined with slums and its water was filthy, so from 1958 the authorities covered it with concrete. || Con suối chảy qua giữa lòng thủ đô Hàn Quốc, nhưng sau chiến tranh hai bờ đầy nhà ổ chuột và nước thì bẩn thỉu, nên từ năm 1958 chính quyền lấp nó bằng bê tông.
+The stream runs through the heart of the South Korean capital, but after the war its banks were lined with slums and its water was filthy, so from 1958 the authorities covered it with concrete. || Con suối chảy qua giữa lòng thủ đô Hàn Quốc, nhưng sau chiến tranh hai bờ đầy nhà ổ chuột và nước thì bẩn thỉu, nên từ năm 1958 chính quyền đổ bê tông che kín nó.
 Later an elevated highway was erected on top, and by the end of the century more than 100,000 vehicles were using this route every day. || Sau đó một đường cao tốc trên cao được dựng lên bên trên, và tới cuối thế kỷ mỗi ngày có hơn 100.000 xe dùng tuyến này.
 The stream had not been destroyed, only hidden, yet a whole generation had grown up without ever seeing it. || Con suối không bị phá hủy, chỉ bị giấu đi, vậy mà cả một thế hệ lớn lên chưa từng nhìn thấy nó.
 P| *Phá đường mà giao thông không sụp đổ | Người dân đòi xây lại đường cao tốc
@@ -77,9 +77,9 @@ Not everyone celebrates, however. || Tuy vậy, không phải ai cũng vui.
 The project was costly, many small traders had to relocate, and most of the water has to be pumped in from elsewhere, so critics call the stream artificial. || Dự án tốn kém, nhiều người buôn bán nhỏ phải dời đi, và phần lớn nước phải bơm từ nơi khác tới, nên có người chê đây là con suối nhân tạo.
 Even so, it has shown planners around the world that a city can change its mind: a road, however permanent it looks, is only a decision that somebody once made. || Dù vậy, nó cho các nhà quy hoạch khắp thế giới thấy một thành phố có thể đổi ý: một con đường, dù trông vĩnh viễn tới đâu, cũng chỉ là quyết định ai đó từng đưa ra.
 Q| muc-dich | In paragraph 1, the writer mainly ______. | The stream had not been destroyed, only hidden
-* explains how a stream vanished from city life :: Từ bẩn thỉu, bị lấp bê tông tới bị đường cao tốc che lên trên.
+* explains how a stream vanished from city life :: Từ bẩn thỉu, bị bê tông che kín tới bị đường cao tốc đè lên trên.
 - praises the engineers who built a modern highway :: them | Bài chỉ kể lại việc xây, không khen ai.
-- compares housing in Seoul before and after the war :: hep | Nhà ổ chuột chỉ là một chi tiết giải thích vì sao lấp suối.
+- compares housing in Seoul before and after the war :: hep | Nhà ổ chuột chỉ là một chi tiết giải thích vì sao che suối.
 - argues that roads should be built above dirty rivers :: nguoc | Cả bài kể việc làm điều ngược lại.
 Q| dong-nghia | The word demolish in paragraph 2 is closest in meaning to ______. | demolish the structure
 * knock down :: Đập bỏ công trình.
@@ -131,7 +131,7 @@ Unfortunately, decades of evidence suggest that the relief seldom lasts. || Ti�
 P| *Thêm bao nhiêu đường, thêm gần bấy nhiêu xe | Xe ở các thành phố Mỹ giảm dần theo năm
 In 2011 the economists Gilles Duranton and Matthew Turner published a study of cities across the United States over a period of twenty years. || Năm 2011, hai nhà kinh tế Gilles Duranton và Matthew Turner công bố nghiên cứu về các thành phố khắp nước Mỹ trong hai mươi năm.
 Wherever the length of motorway lanes had increased by a certain percentage, the distance that people drove had increased by almost exactly the same percentage. || Ở đâu chiều dài làn cao tốc tăng bao nhiêu phần trăm thì quãng đường mọi người lái xe cũng tăng gần đúng bấy nhiêu phần trăm.
-New space, in other words, was {swallowed} as quickly as it was supplied: the more road a city offered, the more its people drove. || Nói cách khác, chỗ trống mới bị nuốt hết nhanh ngang lúc nó được tạo ra: thành phố có thêm càng nhiều đường, người dân càng lái xe nhiều.
+New space, in other words, was {swallowed} as quickly as it was supplied: the more road a city offered, the more its people drove. || Nói cách khác, chỗ trống mới vừa tạo ra đã bị nuốt hết: thành phố có thêm càng nhiều đường, người dân càng lái xe nhiều.
 Nor had the extra traffic simply moved over from smaller streets nearby; much of it consisted of journeys that would not otherwise have been made. || Lượng xe tăng thêm cũng không chỉ là xe chuyển từ các đường nhỏ gần đó sang; phần nhiều là những chuyến đi mà nếu không có đường mới thì đã không diễn ra.
 P| *Đường rộng gọi thêm người ra đường | Nhiều người bỏ xe vì đường quá rộng
 [I] The explanation lies in the small choices that people make every day. || Lời giải thích nằm ở những lựa chọn nhỏ mỗi ngày.
@@ -148,7 +148,7 @@ Q| dong-nghia | The word swallowed in paragraph 2 is closest in meaning to _____
 * used up :: Chỗ trống mới bị dùng hết ngay.
 - eaten with pleasure :: nghia | Swallow quen thuộc là nuốt đồ ăn, ở đây dùng theo nghĩa bóng.
 - cleaned up :: gan | Dọn sạch rác, không hợp với chỗ trống trên đường.
-- left empty :: nguoc | Để trống, không hợp với “nhanh ngang lúc nó được tạo ra”.
+- left empty :: nguoc | Để trống thì không hợp với as quickly as it was supplied.
 Q| chi-tiet | According to paragraph 1, politicians favour widening roads because ______. | Politicians like this answer because it is visible
 * people can easily see the result :: Because it is visible.
 - it brings them a large amount of money :: chep | Có lời là lý do của công ty xây dựng.

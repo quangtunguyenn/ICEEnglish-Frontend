@@ -52,6 +52,7 @@ function Race({ from, onDone, onExit }) {
 
   return (
     <div className="mx-auto min-h-[calc(100dvh-4rem)] max-w-xl pb-16 pt-3 sm:pt-6">
+      <h1 className="sr-only">Soi bẫy 90 giây</h1>
       <div className="flex items-center gap-3">
         <button aria-label="Dừng lại" className="-ml-2 grid size-11 shrink-0 place-items-center rounded-full text-ice-muted hover:bg-ice-sky hover:text-ice-navy" onClick={onExit} type="button"><Icon name="close" size="1.5rem" /></button>
         <div aria-hidden="true" className="h-3.5 flex-1 overflow-hidden rounded-full bg-ice-line/70"><div className={`h-full rounded-full transition-[width] duration-1000 ease-linear ${left <= 10 ? 'bg-ice-wrong' : 'bg-ice-gold'}`} style={{ width: `${(left / SECONDS) * 100}%` }} /></div>

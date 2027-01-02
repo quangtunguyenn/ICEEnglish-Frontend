@@ -10,7 +10,7 @@ import { TRAP_CARDS } from '../content/reading/traps.js'
 import { UNITS } from '../content/reading/units.js'
 import { getPageMeta, getReadingSeo, getRouteSeo, ownsItsSeo } from '../utils/seo.js'
 import { mergeDocs } from './merge.js'
-import { formatTime, getJourney, getLevel, getNewStations, getPicks, getQuote, getStars, getTrapProfile, getWords, LEVELS, STATIONS, toPieces, toPlain, TRAPS, TRIP_KM } from './reading.js'
+import { formatTime, getJourney, getLevel, getMinutes, getNewStations, getPicks, getQuote, getStars, getTrapProfile, getWords, STATIONS, toPieces, toPlain, TRAPS, TRIP_KM } from './reading.js'
 import { SKILLS } from './skills.js'
 
 const BANK = new URL('../content/reading/bai/', import.meta.url)
@@ -25,12 +25,15 @@ after(async () => { await server?.close() })
 
 test('the bank has an easy, a medium and a hard reading for each of the ten units', () => {
   assert.equal(readings.length, READINGS.length)
-  for (const unit of UNITS) assert.deepEqual(READINGS.filter((reading) => reading.unit === unit.id).map(({ level }) => level).sort(), ['A', 'B', 'C'], unit.english)
+  for (const unit of UNITS) assert.deepEqual(READINGS.filter((reading) => reading.unit === unit.id && reading.level !== 'D').map(({ level }) => level).sort(), ['A', 'B', 'C'], unit.english)
+  // Hai bài khó ngang đề thi cộng lại đúng bằng phần đọc hiểu của một đề.
+  assert.deepEqual(READINGS.filter(({ level }) => level === 'D').map(({ questions }) => questions).sort((a, b) => a - b), [8, 10])
   for (const { id, words, questions } of READINGS) {
     const reading = readings.find((item) => item.id === id)
     assert.equal(reading.words, words, id)
     assert.equal(reading.questions.length, questions, id)
-    assert.equal(questions, { A: 5, B: 8, C: 10 }[reading.level], id)
+    assert.ok({ A: [5], B: [8], C: [10], D: [8, 10] }[reading.level].includes(questions), id)
+    assert.equal(getMinutes(reading), getMinutes({ questions }), id)
   }
 })
 
@@ -80,7 +83,7 @@ test('questions about an underlined word show the sentence that holds it', () =>
     assert.ok(word ? marked.includes(word) : marked.some((text) => text.length > 25), `${reading.id}: ${question.stem}`)
     count += 1
   }
-  assert.equal(count, 80)
+  assert.equal(count, 86)
   assert.equal(toPlain('They [I] were {very} late. [IV] So'), 'They were very late. So')
 })
 
@@ -109,7 +112,7 @@ test('trap cards quote a real reading and mix true statements with traps', () =>
   assert.equal(new Set(TRAP_CARDS.map(({ id }) => id)).size, TRAP_CARDS.length)
 })
 
-test('the train starts at Di An, never runs backwards and reaches Ha Noi with the last reading', () => {
+test('the train starts at Di An, never runs backwards and reaches Hai Phong with the last reading', () => {
   const start = getJourney(null)
   assert.deepEqual([start.km, start.station.id, start.next.id, start.count], [0, 'di-an', 'binh-thuan', 0])
   let before = start
@@ -122,6 +125,7 @@ test('the train starts at Di An, never runs backwards and reaches Ha Noi with th
   })
   assert.deepEqual([before.km, before.next, before.share], [TRIP_KM, null, 1])
   assert.deepEqual(passed, STATIONS.slice(1).map(({ id }) => id))
+  assert.equal(getJourney(doneAll(READINGS.filter(({ level }) => level !== 'D'))).station.id, 'ha-noi')
 })
 
 test('stars need evidence, and suggestions follow what the student can do', () => {
@@ -141,6 +145,9 @@ test('stars need evidence, and suggestions follow what the student can do', () =
     assert.equal(new Set(picks.map(({ reading }) => reading.id)).size, Math.min(3, count === READINGS.length ? 3 : READINGS.length - count), `đã đọc ${count} bài`)
     if (count < READINGS.length) assert.ok(picks.every(({ reading }) => !read.done[reading.id]))
   }
+  // Đọc hết bài khó rồi thì gợi ý mức gần nhất còn bài.
+  const [next] = getPicks(doneAll(READINGS.filter(({ level }) => level === 'C' || level === 'D')))
+  assert.deepEqual([next.reading.level, next.reason], ['B', 'Vừa sức em'])
 })
 
 test('the trap profile only names a favourite trap once there is enough to say so', () => {
@@ -151,7 +158,7 @@ test('the trap profile only names a favourite trap once there is enough to say s
   assert.equal(formatTime(59), '59 giây')
   assert.equal(formatTime(120), '2 phút')
   assert.equal(formatTime(425), '7 phút 5 giây')
-  assert.deepEqual(Object.values(LEVELS).map(({ minutes }) => minutes), [6, 10, 15])
+  assert.deepEqual([5, 8, 10].map((questions) => getMinutes({ questions })), [6, 10, 15])
 })
 
 test('reading on two devices keeps the better attempt and loses nothing', () => {

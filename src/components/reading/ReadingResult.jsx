@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useStudy } from '../../hooks/useStudy'
 import { getCover, getPostcard } from '../../content/reading/stops'
-import { formatKm, formatTime, getNewStations, getPicks, getWords, LEVELS, readingPath, toPlain, TRAPS } from '../../study/reading'
+import { formatKm, formatTime, getMinutes, getNewStations, getPicks, getWords, readingPath, toPlain, TRAPS } from '../../study/reading'
 import { IceBurst, ShareButton, Stars } from '../climb/ClimbBits'
 import { FavoriteToast } from '../FavoriteToast'
 import { Icon } from '../Icon'
@@ -33,14 +33,14 @@ export function ReadingResult({ reading, result, saver, onRestart }) {
   const [boost, setBoost] = useState(0)
   const [card, setCard] = useState('')
   const { right, total, stars, traps, before, after, again, seconds, guess } = result
-  const level = LEVELS[reading.level]
   const stations = getNewStations(before, after)
   const list = getWords(reading)
   const unsaved = list.filter((word) => !saver.isSaved(word))
   const fell = [...new Set(traps)].map((id) => ({ id, ...TRAPS[id], count: traps.filter((trap) => trap === id).length }))
   const picks = getPicks(progress.read).filter((pick) => pick.reading.id !== reading.id)
   const [p, s] = reading.grammar.proof
-  const fast = seconds <= level.minutes * 60
+  const minutes = getMinutes(reading)
+  const fast = seconds <= minutes * 60
 
   useEffect(() => {
     const timer = setTimeout(() => setBoost(1), 500)
@@ -56,7 +56,7 @@ export function ReadingResult({ reading, result, saver, onRestart }) {
           <Stars className="animate-pop" count={stars} size="3rem" />
           <h1 className="display-2 mt-2">{again ? 'Đọc lại xong rồi!' : `Tàu chạy thêm ${formatKm(after.km - before.km)}`}</h1>
           <p className="lead mt-1 font-medium text-ice-navy">Đúng {right}/{total} câu, hết {formatTime(seconds)}.</p>
-          <p className="mx-auto mt-1 max-w-lg leading-relaxed">{starNote(result)} {after.next ? `Còn ${formatKm(after.left)} nữa tới ga ${after.next.name}.` : 'Tàu đã tới Hà Nội!'}</p>
+          <p className="mx-auto mt-1 max-w-lg leading-relaxed">{starNote(result)} {after.next ? `Còn ${formatKm(after.left)} nữa tới ga ${after.next.name}.` : 'Tàu đã tới ga cuối!'}</p>
         </div>
         <TrainScene boost={boost} className="-mt-6 h-48 sm:h-60" />
       </section>
@@ -74,11 +74,11 @@ export function ReadingResult({ reading, result, saver, onRestart }) {
           <h2 className="text-lg font-bold">{fell.length ? 'Bẫy em vừa dính' : 'Không dính bẫy nào'}</h2>
           {fell.length
             ? <ul className="mt-2 grid gap-2.5">{fell.map((trap) => <li className="leading-snug" key={trap.id}><strong className="text-ice-navy">{trap.name}{trap.count > 1 && ` (${trap.count} lần)`}.</strong> {trap.tip}</li>)}</ul>
-            : <p className="mt-1.5 leading-relaxed">Câu nào em cũng chọn theo bằng chứng. Thử bài khó hơn xem bẫy có bắt được em không.</p>}
+            : <p className="mt-1.5 leading-relaxed">Câu nào em cũng chọn theo bằng chứng. {reading.level === 'D' ? 'Bài này khó ngang đề thi đấy.' : 'Thử bài khó hơn xem bẫy có bắt được em không.'}</p>}
         </section>
         <section className="panel p-5 sm:p-6">
           <h2 className="text-lg font-bold">{reading.level === 'A' ? 'Bài này để làm quen, chưa cần vội' : fast ? 'Kịp giờ phòng thi' : 'Lâu hơn giờ phòng thi một chút'}</h2>
-          <p className="mt-1.5 leading-relaxed">{reading.level === 'A' ? 'Trong đề thi, bài 8 câu nên xong trong 10 phút, bài 10 câu trong 15 phút.' : `Trong đề thi, bài ${total} câu nên xong trong ${level.minutes} phút. Em hết ${formatTime(seconds)}${fast ? '.' : ', tính cả lúc đọc lời giải. Đọc nhiều là nhanh dần.'}`}</p>
+          <p className="mt-1.5 leading-relaxed">{reading.level === 'A' ? 'Trong đề thi, bài 8 câu nên xong trong 10 phút, bài 10 câu trong 15 phút.' : `Trong đề thi, bài ${total} câu nên xong trong ${minutes} phút. Em hết ${formatTime(seconds)}${fast ? '.' : ', tính cả lúc đọc lời giải. Đọc nhiều là nhanh dần.'}`}</p>
         </section>
         <section className="panel p-5 sm:p-6">
           <h2 className="text-lg font-bold">Ngữ pháp: {reading.grammar.point}</h2>

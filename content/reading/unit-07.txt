@@ -191,3 +191,67 @@ Q| y-chinh | Which of the following best states the main idea of the passage? | 
 - Inventors should be punished for the harmful effects of their ideas. :: them | Bài không đòi phạt ai.
 - The amount of information online has grown faster than anyone expected. :: hep | Chỉ liên quan một ý ở đoạn 3.
 G| Mệnh đề chỉ cách thức và kết quả | designed as though every pause were a loss | As though (như as if) + quá khứ giả định: cách làm giống như điều không có thật. So + tính từ + that chỉ kết quả: so convenient that it spread.
+
+=== cau-noi-cu-quay-lai | 7 | D | The Sentence That Came Back
+sum| Một câu nghe nhắc nhiều lần thì thấy thật lúc nào không hay, kể cả khi mình thừa biết nó sai.
+hook| Nghe đi nghe lại một câu sai, người ta thấy câu đó thế nào? | Càng sai | *Đáng tin hơn | Không có gì thay đổi | Nghe quen thì thấy thật, kể cả với người đủ hiểu biết để biết câu đó sai.
+src| Hasher, Goldstein và Toppino 1977 ; https://doi.org/10.1016/S0022-5371(77)80012-1 || Fazio và cộng sự 2015 ; https://pubmed.ncbi.nlm.nih.gov/26301795/ || Pennycook và cộng sự 2018 ; https://pubmed.ncbi.nlm.nih.gov/30247057/ || Brashier và cộng sự 2020 ; https://pubmed.ncbi.nlm.nih.gov/31473395/
+pic| macaw parrot
+P| *Ai cũng nhắc đi nhắc lại, nhưng ít ai kiểm tra tác dụng | Trẻ em thích quảng cáo hơn người lớn
+Advertisers have long behaved as though repeating a claim often enough could make it true, and politicians rarely need to be taught the trick. || Giới quảng cáo từ lâu đã làm như thể nhắc một điều đủ nhiều lần là biến nó thành sự thật, và các chính trị gia thì chẳng cần ai dạy mánh này.
+Their slogans return day after day until even young children can recite {them}. || Khẩu hiệu của họ trở lại ngày này qua ngày khác, tới khi trẻ nhỏ cũng đọc thuộc lòng.
+For decades, however, hardly anyone had examined whether repetition actually influences what people believe or merely makes a message harder to forget. || Nhưng suốt nhiều thập kỷ, hầu như chẳng ai kiểm tra xem việc lặp lại có thật sự ảnh hưởng tới điều người ta tin, hay chỉ làm thông điệp khó quên hơn.
+P| *Câu nào quay lại thì được tin hơn, đúng hay sai cũng vậy | Sinh viên tra cứu để biết câu nào đúng
+In 1977 three psychologists in the United States put the idea to the test by showing students sixty statements on each of three occasions, two weeks apart: twenty of them appeared every time, while the rest were always new. || Năm 1977, ba nhà tâm lý học ở Mỹ đem ý tưởng này ra thử bằng cách cho sinh viên xem ba đợt, mỗi đợt sáu mươi câu, cách nhau hai tuần: có hai mươi câu lần nào cũng xuất hiện, còn lại luôn là câu mới.
+Some were true and others false, but all of them sounded {plausible}, although few people could have known the answers for certain. || Có câu đúng, có câu sai, nhưng câu nào nghe cũng có lý, dù ít ai biết chắc đáp án.
+The students' confidence in the new statements remained steady, whereas their confidence in the repeated ones increased every time, regardless of whether they were accurate. || Niềm tin của sinh viên vào những câu mới vẫn y nguyên, còn với các câu lặp lại thì mỗi lần lại tin hơn, bất kể câu đó có đúng hay không.
+Nobody had offered a single piece of evidence; the sentences had simply come back. || Không ai đưa ra lấy một bằng chứng nào; mấy câu ấy chỉ đơn giản là quay lại.
+P| *Hiểu biết cũng không che chở được mình | Người hiểu biết không bao giờ bị lừa
+It is comforting to assume that this happens only to people who know too little, but a study published in 2015 found that repeated statements seemed more believable even to those whose knowledge should have protected them. || Ta dễ tự an ủi rằng chuyện này chỉ xảy ra với người biết quá ít, nhưng một nghiên cứu công bố năm 2015 cho thấy câu lặp lại nghe đáng tin hơn ngay cả với những người mà vốn hiểu biết lẽ ra phải che chở được họ.
+The explanation appears to lie in the way the mind saves effort, since a sentence we have met before is considerably easier to process. || Lời giải thích có lẽ nằm ở cách bộ não tiết kiệm sức, vì một câu từng gặp thì dễ xử lý hơn hẳn.
+{So similar is this ease to the feeling of recognising a fact that we seldom stop to tell the two apart.} || Cảm giác dễ dàng ấy giống cảm giác nhận ra một sự thật tới mức ta hiếm khi dừng lại để phân biệt hai thứ.
+P| *Hỏi “có đúng không” ngay lần đầu gặp | Nên đọc mỗi tin ít nhất mười lần
+The effect has its limits: {absurd} claims, for instance that the earth is a perfect square, gain nothing from being repeated. || Hiệu ứng này cũng có giới hạn: những điều vô lý, chẳng hạn trái đất là một hình vuông hoàn hảo, thì nhắc lại cũng chẳng được gì.
+In a later investigation the illusion also disappeared when participants had been asked to evaluate each statement at first sight, although only if they knew something about the subject. || Trong một nghiên cứu sau đó, ảo giác này cũng biến mất khi người tham gia được yêu cầu đánh giá từng câu ngay lần đầu nhìn thấy, nhưng chỉ khi họ có chút hiểu biết về chủ đề ấy.
+Before a surprising claim becomes familiar, therefore, ask whether it is true and how you would know; by the tenth encounter, it may be too late to ask with an open mind. || Vậy nên trước khi một điều gây ngạc nhiên trở nên quen thuộc, hãy hỏi nó có đúng không và làm sao mình biết; tới lần gặp thứ mười, có khi đã quá muộn để hỏi bằng cái đầu cởi mở.
+Q| muc-dich | In paragraph 1, the writer mainly ______. | hardly anyone had examined whether repetition
+* raises a question that had rarely been studied :: Câu cuối đoạn: hầu như chưa ai kiểm tra lặp lại có đổi được niềm tin không.
+- explains how politicians write their slogans :: chep | Có politicians và slogans, nhưng bài không nói cách viết.
+- argues that advertising should be controlled :: them | Bài không đòi siết hay cấm quảng cáo.
+- describes how children learn new sentences :: chep | Trẻ con chỉ là ví dụ: nghe nhiều tới mức thuộc.
+Q| dong-nghia | The word plausible in paragraph 2 is closest in meaning to ______. | all of them sounded plausible
+* believable :: Nghe có lý, nghe có thể đúng.
+- enjoyable :: gan | Chỉ giống cái đuôi, nghĩa là thú vị.
+- well-known :: nguoc | Câu sau nói ít ai biết chắc.
+- shocking :: nguoc | Câu gây sốc thì khó mà nghe có lý.
+Q| trai-nghia | The word absurd in paragraph 4 is OPPOSITE in meaning to ______. | absurd claims
+* sensible :: Absurd là vô lý, sensible là hợp lý.
+- ridiculous :: nguoc | Cùng nghĩa với absurd, mà đề hỏi trái nghĩa.
+- dangerous :: them | Vô lý với nguy hiểm không phải hai đầu đối nhau.
+- unusual :: nghia | Lạ thì gần nghĩa với absurd hơn là trái nghĩa.
+Q| quy-chieu | The word them in paragraph 1 refers to ______. | Their slogans return day after day
+* slogans :: Trẻ nhỏ đọc thuộc lòng các khẩu hiệu.
+- young children :: gan | Trẻ nhỏ là người đọc, không phải thứ được đọc.
+- politicians :: lac | Chính trị gia ở câu trước, không ai “đọc thuộc” họ.
+- advertisers :: lac | Người quảng cáo cũng ở câu trước.
+Q| dien-dat-lai | Which of the following best paraphrases the underlined sentence in paragraph 3? | So similar is this ease
+* We often mistake a sentence that feels easy for one that we know to be true. :: So similar that: giống tới mức ta hiếm khi tách được hai cảm giác.
+- We seldom find it easy to recognise facts that are similar to each other. :: chep | Mượn similar, recognise, seldom rồi ghép thành chuyện khác.
+- We can always tell a familiar sentence from a true one if we try. :: nguoc | Bài nói ta hiếm khi dừng lại để phân biệt.
+- We feel so comfortable with old facts that we refuse to learn new ones. :: them | Bài không nói gì về việc từ chối học.
+Q| khong-nhac-den | Which of the following statements would the writer NOT agree with? | even to those whose knowledge should have protected them
+* People who are well informed need not worry about repetition. :: Nghiên cứu năm 2015: đủ hiểu biết vẫn bị ảnh hưởng.
+- Feeling sure of something does not prove that it is true. :: lac | Người viết đồng ý: tin hơn mà chẳng có bằng chứng nào.
+- Some claims are too silly to gain from being repeated. :: lac | Đồng ý: trái đất hình vuông thì nhắc mấy cũng vô ích.
+- The best time to question a claim is when we first meet it. :: lac | Đồng ý: đó là lời khuyên ở đoạn 4.
+Q| vi-tri | In which paragraph does the writer describe how an experiment was organised? | three occasions, two weeks apart
+- Paragraph 1 :: lac | Đoạn 1 mới nêu câu hỏi.
+* Paragraph 2 :: Ba lần, cách nhau hai tuần, sáu mươi câu: đủ cả cách làm.
+- Paragraph 3 :: lac | Đoạn 3 chỉ nhắc kết quả một nghiên cứu rồi giải thích.
+- Paragraph 4 :: lac | Đoạn 4 nhắc nghiên cứu khác nhưng chủ yếu để đưa lời khuyên.
+Q| vi-tri | In which paragraph does the writer suggest something readers can do for themselves? | ask whether it is true and how you would know | prove
+- Paragraph 1 :: lac | Đoạn 1 chỉ mở đầu.
+- Paragraph 2 :: lac | Đoạn 2 kể thí nghiệm.
+- Paragraph 3 :: lac | Đoạn 3 giải thích nguyên nhân.
+* Paragraph 4 :: Ask whether it is true là lời khuyên ở dạng mệnh lệnh.
+G| Mệnh đề chỉ cách thức và kết quả | as though repeating a claim often enough | As though + mệnh đề: như thể. Đoạn 3 có dạng đảo: So similar is this ease that, tức là giống tới mức mà.
